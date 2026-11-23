@@ -172,6 +172,21 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     }
 
     /**
+     * Returns the items that pass the filter, in the order they are shown.
+     *
+     * @return list<array{value: string, label: string, description?: string, checked?: bool, group?: string}>
+     */
+    public function getVisibleItems(): array
+    {
+        return \array_map(fn (int $index): array => $this->items[$index], $this->filteredItemIndices);
+    }
+
+    public function isMultiselect(): bool
+    {
+        return $this->multiselect;
+    }
+
+    /**
      * Get the currently selected item.
      *
      * @return array{value: string, label: string, description?: string, checked?: bool, group?: string}|null

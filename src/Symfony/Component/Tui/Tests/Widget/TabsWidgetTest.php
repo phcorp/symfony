@@ -916,4 +916,13 @@ class TabsWidgetTest extends TestCase
         $this->assertStringContainsString("\x1b[39m\x1b[1m\x1b[7m First ", $focused[1]);
         $this->assertSame(1, substr_count($focused[1], "\x1b[7m"));
     }
+
+    public function testGetPosition()
+    {
+        $tabs = new TabsWidget();
+        $this->assertSame(TabPosition::Top, $tabs->getPosition());
+
+        $tabs->setPosition(TabPosition::Left);
+        $this->assertSame(TabPosition::Left, $tabs->getPosition());
+    }
 }
