@@ -616,7 +616,7 @@ abstract class AbstractWidget
      * Also requests a render after dispatching, since listeners typically
      * mutate UI state.
      */
-    final protected function dispatch(AbstractEvent $event): void
+    final public function dispatch(AbstractEvent $event): void
     {
         // Per-widget listeners (no target check needed, they're already scoped)
         foreach ($this->listeners[$event::class] ?? [] as $listener) {

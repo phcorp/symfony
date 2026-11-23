@@ -111,6 +111,11 @@ class InputWidget extends AbstractWidget implements FocusableInterface, VisualOr
         return $this;
     }
 
+    public function getPrompt(): string
+    {
+        return $this->prompt;
+    }
+
     /**
      * @return $this
      */
