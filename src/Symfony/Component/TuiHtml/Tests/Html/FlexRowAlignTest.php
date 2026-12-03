@@ -1,0 +1,105 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\TuiHtml\Tests\Html;
+
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Tui\Terminal\ScreenBuffer;
+use Symfony\Component\Tui\Terminal\VirtualTerminal;
+use Symfony\Component\Tui\Tui;
+
+final class FlexRowAlignTest extends TestCase
+{
+    public function testAnEmptyFlexChildHasNoContentHeight()
+    {
+        $terminal = new VirtualTerminal(20, 6);
+        $tui = new Tui(null, $terminal);
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<div style="display: flex; height: 3"><div style="display: flex"></div><div>text</div></div>');
+        $view->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $this->assertStringContainsString('text', $terminal->getOutput());
+        $tui->stop();
+    }
+
+    public function testTransparentInlineBlockBordersAlignWithPaintedSiblings()
+    {
+        $terminal = new VirtualTerminal(20, 6);
+        $tui = new Tui(null, $terminal);
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<style>.row { display: flex } .row p { display: inline-block; border: 1px solid } #clear { border-color: transparent }</style><div class="row"><p>A</p><p id="clear">B</p></div>');
+        $view->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $buffer = new ScreenBuffer(20, 6);
+        $buffer->write($terminal->getOutput());
+        $tui->stop();
+        $this->assertSame('│A│ B', rtrim(explode("\n", $buffer->getScreen())[1]));
+    }
+
+    public function testAnImageAlternativeKeepsTheMinimumWidthOfWrappedText()
+    {
+        $tui = new Tui(null, new VirtualTerminal(20, 6));
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<div style="display: flex; width: min-content"><img id="image" alt="one two three"></div>')->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $this->assertSame(5.0, $view->getSession()->render()->getBounds($view->getById('image'))[0]->width / 8, 'Its longest word, like Chrome (5.02 cells): the alternative has no brackets.');
+        $tui->stop();
+    }
+
+    public function testAnImageAlternativeKeepsItsFirstLinesInAFixedRow()
+    {
+        $terminal = new VirtualTerminal(20, 6);
+        $tui = new Tui(null, $terminal);
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<div style="display: flex; align-items: center; height: 2"><div style="display: flex; align-items: center; width: 3ch; height: 2"><img alt="Image alternative" width="24"></div><p>X</p></div>');
+        $view->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $buffer = new ScreenBuffer(20, 6);
+        $buffer->write($terminal->getOutput());
+        // Chrome draws the same rows: each word on its own line, cut at the width of the image
+        $this->assertSame(['ImaX', 'alt'], \array_slice(array_map(rtrim(...), explode("\n", $buffer->getScreen())), 0, 2));
+        $tui->stop();
+    }
+
+    #[RequiresPhpExtension('gd')]
+    public function testRoundedImageRowsDoNotHideTheFirstRowOfAnIcon()
+    {
+        $terminal = new VirtualTerminal(20, 6);
+        $tui = new Tui(null, $terminal);
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<div style="display: flex; align-items: center; height: 1"><svg width="8" height="32" viewBox="0 0 8 32"><rect width="8" height="16" fill="#ff0000"/><rect y="16" width="8" height="16" fill="#0000ff"/></svg><p>X</p></div>');
+        $view->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $this->assertStringContainsString('255;0;0', $terminal->getOutput());
+        $tui->stop();
+    }
+
+    public function testVisibleFlexOverflowTakesThePointerAndClippedOverflowDoesNot()
+    {
+        $terminal = new VirtualTerminal(20, 10);
+        $tui = new Tui(null, $terminal);
+        $view = \Symfony\Component\TuiHtml\Tests\Fixtures\HtmlBuilderFactory::withoutDocumentSpacing()->build('<style>p { margin: 0 } .clipped { overflow: hidden }</style><p>previous<br>previous<br>previous</p><div id="row" style="display: flex; align-items: center; height: 1"><a id="tall" href="/next">a<br>b<br>c<br>d<br>e</a><div>X</div></div><p id="after">after</p>');
+        $view->mount($tui);
+        $tui->start();
+        $tui->processRender();
+        $this->assertSame($view->getById('tall'), $view->elementAt(1, 0));
+        $this->assertSame($view->getById('after'), $view->elementAt(4, 0));
+        $this->assertSame($view->getById('tall'), $view->elementAt(5, 0));
+        $view->getById('row')->classList->add('clipped');
+        $view->getSession()->invalidate();
+        $tui->requestRender();
+        $tui->processRender();
+        $this->assertNotSame($view->getById('tall'), $view->elementAt(1, 0));
+        $this->assertNotSame($view->getById('tall'), $view->elementAt(5, 0));
+        $tui->stop();
+    }
+}
