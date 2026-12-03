@@ -1,0 +1,91 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "name": "none",
+      "html": "<ol ><li style=\"display:none\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "1. ",
+        "2. "
+      ]
+    },
+    {
+      "name": "block",
+      "html": "<ol ><li style=\"display:block\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "1. ",
+        "2. "
+      ]
+    },
+    {
+      "name": "inline",
+      "html": "<ol ><li style=\"display:inline\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "1. ",
+        "2. "
+      ]
+    },
+    {
+      "name": "contents",
+      "html": "<ol ><li style=\"display:contents\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "1. ",
+        "2. "
+      ]
+    },
+    {
+      "name": "hidden",
+      "html": "<ol ><li style=\"visibility:hidden\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "2. ",
+        "3. "
+      ]
+    },
+    {
+      "name": "no-marker",
+      "html": "<ol ><li style=\"list-style-type:none\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "2. ",
+        "3. "
+      ]
+    },
+    {
+      "name": "none-value",
+      "html": "<ol ><li style=\"display:none\" value=\"10\">a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "1. ",
+        "2. "
+      ]
+    },
+    {
+      "name": "none-reversed",
+      "html": "<ol reversed><li style=\"display:none\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "2. ",
+        "1. "
+      ]
+    },
+    {
+      "name": "none-reversed-start",
+      "html": "<ol reversed start=\"10\"><li style=\"display:none\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "10. ",
+        "9. "
+      ]
+    },
+    {
+      "name": "none-start",
+      "html": "<ol start=\"10\"><li style=\"display:none\" >a</li><li>b</li><li>c</li></ol>",
+      "names": [
+        "10. ",
+        "11. "
+      ]
+    }
+  ]
+}

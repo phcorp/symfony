@@ -1,0 +1,175 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "hits": [
+    "a",
+    "b"
+  ],
+  "controls": [
+    {
+      "fit": "contain",
+      "hits": [
+        [
+          8,
+          8,
+          "a"
+        ],
+        [
+          8,
+          40,
+          "image"
+        ],
+        [
+          40,
+          8,
+          "b"
+        ],
+        [
+          40,
+          40,
+          "image"
+        ],
+        [
+          8,
+          72,
+          "image"
+        ],
+        [
+          72,
+          40,
+          "image"
+        ],
+        [
+          104,
+          40,
+          "image"
+        ]
+      ]
+    },
+    {
+      "fit": "cover",
+      "hits": [
+        [
+          8,
+          8,
+          "a"
+        ],
+        [
+          8,
+          40,
+          "image"
+        ],
+        [
+          40,
+          8,
+          "b"
+        ],
+        [
+          40,
+          40,
+          "image"
+        ],
+        [
+          8,
+          72,
+          "image"
+        ],
+        [
+          72,
+          40,
+          "image"
+        ],
+        [
+          104,
+          40,
+          "image"
+        ]
+      ]
+    },
+    {
+      "fit": "none",
+      "hits": [
+        [
+          8,
+          8,
+          "a"
+        ],
+        [
+          8,
+          40,
+          "image"
+        ],
+        [
+          40,
+          8,
+          "b"
+        ],
+        [
+          40,
+          40,
+          "image"
+        ],
+        [
+          8,
+          72,
+          "image"
+        ],
+        [
+          72,
+          40,
+          "image"
+        ],
+        [
+          104,
+          40,
+          "image"
+        ]
+      ]
+    },
+    {
+      "fit": "fill",
+      "hits": [
+        [
+          8,
+          8,
+          "a"
+        ],
+        [
+          8,
+          40,
+          "image"
+        ],
+        [
+          40,
+          8,
+          "b"
+        ],
+        [
+          40,
+          40,
+          "image"
+        ],
+        [
+          8,
+          72,
+          "image"
+        ],
+        [
+          72,
+          40,
+          "image"
+        ],
+        [
+          104,
+          40,
+          "image"
+        ]
+      ]
+    }
+  ]
+}

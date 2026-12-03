@@ -1,0 +1,242 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "declarations": "overflow:visible visible",
+      "expected": [
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "declarations": "overflow:visible clip",
+      "expected": [
+        "visible",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "overflow:visible hidden",
+      "expected": [
+        "auto",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow:visible auto",
+      "expected": [
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:visible scroll",
+      "expected": [
+        "auto",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow:clip visible",
+      "expected": [
+        "clip",
+        "visible"
+      ]
+    },
+    {
+      "declarations": "overflow:clip clip",
+      "expected": [
+        "clip",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "overflow:clip hidden",
+      "expected": [
+        "clip",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow:clip auto",
+      "expected": [
+        "clip",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:clip scroll",
+      "expected": [
+        "clip",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow:hidden visible",
+      "expected": [
+        "hidden",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:hidden clip",
+      "expected": [
+        "hidden",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "overflow:hidden hidden",
+      "expected": [
+        "hidden",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow:hidden auto",
+      "expected": [
+        "hidden",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:hidden scroll",
+      "expected": [
+        "hidden",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow:auto visible",
+      "expected": [
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:auto clip",
+      "expected": [
+        "auto",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "overflow:auto hidden",
+      "expected": [
+        "auto",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow:auto auto",
+      "expected": [
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:auto scroll",
+      "expected": [
+        "auto",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow:scroll visible",
+      "expected": [
+        "scroll",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:scroll clip",
+      "expected": [
+        "scroll",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "overflow:scroll hidden",
+      "expected": [
+        "scroll",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow:scroll auto",
+      "expected": [
+        "scroll",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow:scroll scroll",
+      "expected": [
+        "scroll",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow-x:hidden",
+      "expected": [
+        "hidden",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow-y:scroll",
+      "expected": [
+        "auto",
+        "scroll"
+      ]
+    },
+    {
+      "declarations": "overflow:CLIP HIDDEN",
+      "expected": [
+        "clip",
+        "hidden"
+      ]
+    },
+    {
+      "declarations": "overflow-x:HIDDEN;overflow-y:CLIP",
+      "expected": [
+        "hidden",
+        "clip"
+      ]
+    },
+    {
+      "declarations": "--o:HIDDEN;overflow:var(--o) visible",
+      "expected": [
+        "hidden",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow-x:hidden;overflow-y:initial",
+      "expected": [
+        "hidden",
+        "auto"
+      ]
+    },
+    {
+      "declarations": "overflow-x:clip;overflow-y:hidden;overflow-y:visible",
+      "expected": [
+        "clip",
+        "visible"
+      ]
+    },
+    {
+      "declarations": "overflow-x:initial;overflow-y:auto",
+      "expected": [
+        "auto",
+        "auto"
+      ]
+    }
+  ]
+}
