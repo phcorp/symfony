@@ -18,9 +18,13 @@ use Symfony\Component\Tui\Style\DefaultStyleSheet;
 use Symfony\Component\Tui\Style\Direction;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Terminal\TerminalInterface;
 use Symfony\Component\Tui\Widget\AbstractWidget;
 use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
+use Symfony\Component\Tui\Widget\ParentInterface;
+use Symfony\Component\Tui\Widget\SelfRenderingInterface;
+use Symfony\Component\Tui\Widget\TabsWidget;
 
 /**
  * Renders the widget tree with style resolution, layout, and chrome.
@@ -31,8 +35,9 @@ use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
  * 3. Calls widget->render() with enriched context
  * 4. Applies chrome (padding, border, background) around widget content
  *
- * All widget types are rendered through the Renderer: containers via
- * renderContainer(), and leaf widgets by delegating to widget->render().
+ * Containers normally use renderContainer(), and leaf widgets delegate to
+ * widget->render(). SelfRenderingInterface widgets own their complete box,
+ * so their render() method also handles layout and chrome.
  *
  * @experimental
  *
@@ -40,7 +45,7 @@ use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-final class Renderer implements WidgetRendererInterface
+final class Renderer implements WidgetRendererInterface, RendererInterface
 {
     private StyleSheet $styleSheet;
     private FontRegistry $fontRegistry;
@@ -82,12 +87,29 @@ final class Renderer implements WidgetRendererInterface
         }
     }
 
+    public function resolveElement(AbstractWidget $widget, string $element): Style
+    {
+        return $this->styleSheet->resolveElement($widget, $element);
+    }
+
+    public function invalidateStyles(): void
+    {
+        // Nothing to do: a style resolved here depends on its widget alone,
+        // and is cached on that widget's render revision, which the change bumped
+    }
+
+    public function createFrameWriter(TerminalInterface $terminal): FrameWriterInterface
+    {
+        return new ScreenWriter($terminal);
+    }
+
     /**
      * Add a stylesheet.
      */
     public function addStyleSheet(StyleSheet $styleSheet): void
     {
         $this->styleSheet->merge($styleSheet);
+        $this->styleCache = new \WeakMap();
     }
 
     /**
@@ -128,6 +150,7 @@ final class Renderer implements WidgetRendererInterface
     public function renderWidgetLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
     {
         $widget->beforeRender();
+        $renderRevision = $widget->getRenderRevision();
 
         $cacheColumns = $context->getColumns();
         $cacheRows = $context->getRows();
@@ -140,7 +163,9 @@ final class Renderer implements WidgetRendererInterface
 
         if ($resolvedStyle->getHidden()) {
             $lines = new ArrayLineBuffer([]);
-            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            if ($renderRevision === $widget->getRenderRevision()) {
+                $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            }
 
             return $lines;
         }
@@ -152,11 +177,16 @@ final class Renderer implements WidgetRendererInterface
 
         $styledContext = $context->withStyle($resolvedStyle);
 
-        if ($widget instanceof ContainerWidget) {
+        if ($widget instanceof SelfRenderingInterface) {
+            $lines = new ArrayLineBuffer($widget->render($styledContext));
+        } elseif ($widget instanceof ContainerWidget) {
             $lines = $this->renderContainer($widget, $styledContext, $resolvedStyle);
         } else {
             $innerContext = $this->chromeApplier->computeInnerContext($styledContext, $resolvedStyle);
-            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($widget->render($innerContext)), $context->getColumns(), $resolvedStyle, $widget);
+            $rendered = $widget instanceof TabsWidget
+                ? $widget->renderWithContent($innerContext, fn (AbstractWidget $child, RenderContext $context, int $row, int $column): array => $this->renderTabContent($child, $context, $row, $column, $resolvedStyle))
+                : $widget->render($innerContext);
+            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($rendered), $context->getColumns(), $resolvedStyle, $widget);
         }
 
         // Reflection once per class: the hook costs nothing to widgets that
@@ -166,7 +196,9 @@ final class Renderer implements WidgetRendererInterface
         }
 
         $this->validateLines($widget, $lines, $context->getColumns());
-        $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+        if ($renderRevision === $widget->getRenderRevision()) {
+            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+        }
         $this->positionTracker->markRendered($widget);
 
         return $lines;
@@ -188,6 +220,22 @@ final class Renderer implements WidgetRendererInterface
 
     public function measureIntrinsicWidth(AbstractWidget $widget, int $maxColumns, int $rows): int
     {
+        if ($widget instanceof SelfRenderingInterface) {
+            $savedStack = $this->positionTracker->suppressStack();
+            try {
+                $lines = $this->renderWidgetLines($widget, new RenderContext($maxColumns, $rows, null, $this->fontRegistry));
+                $width = 0;
+                foreach ($lines as $line) {
+                    $width = max($width, AnsiUtils::visibleWidth($line));
+                }
+
+                return min(max(1, $width), $maxColumns);
+            } finally {
+                $widget->clearRenderCache();
+                $this->positionTracker->restoreStack($savedStack);
+            }
+        }
+
         $resolvedStyle = $this->resolveStyle($widget);
 
         // Apply maxColumns from the widget's own style
@@ -340,5 +388,30 @@ final class Renderer implements WidgetRendererInterface
                 throw new RenderException(\sprintf("Widget \"%s\" rendered line %d with width %d, exceeding the available %d columns.\nLine preview: \"%s\".", $widget::class, $i, $lineWidth, $availableColumns, mb_substr(AnsiUtils::stripAnsiCodes($line), 0, 100)), $i, $lineWidth, $availableColumns);
             }
         }
+    }
+
+    private function renderTabContent(AbstractWidget $widget, RenderContext $context, int $row, int $column, Style $tabStyle): array
+    {
+        if (!$this->positionTracker->isActive()) {
+            return $this->renderWidgetLines($widget, $context)->toArray();
+        }
+        [$parentRow, $parentColumn] = $this->positionTracker->currentOffset();
+        [$chromeTop, $chromeLeft] = $this->chromeApplier->computeChromeOffset($tabStyle);
+        $row += $parentRow + $chromeTop;
+        $column += $parentColumn + $chromeLeft;
+        $cached = $widget->getRenderCache($context->getColumns(), $context->getRows());
+        $rect = new WidgetRect($row, $column, $context->getColumns(), null === $cached ? 0 : \count($cached));
+        if (null !== $cached && $widget instanceof ParentInterface && !$this->positionTracker->moveSubtree($widget, $rect)) {
+            $widget->clearRenderCache();
+        }
+        $this->positionTracker->push($row, $column);
+        try {
+            $lines = $this->renderWidgetLines($widget, $context);
+        } finally {
+            $this->positionTracker->pop();
+        }
+        $this->positionTracker->setWidgetRect($widget, new WidgetRect($row, $column, $context->getColumns(), \count($lines)));
+
+        return $lines->toArray();
     }
 }

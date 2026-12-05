@@ -1,0 +1,323 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "right-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:right;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "center-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:center;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "start-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:start;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "end-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:end;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "left-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:left;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "end-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:end;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "start-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:start;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "left-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:left;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "right-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:right;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "center-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:center;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "justify-ltr",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:justify;direction:ltr}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            0,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    },
+    {
+      "name": "justify-rtl",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}p{margin:0;width:5ch;white-space:nowrap;text-align:justify;direction:rtl}</style><p id=\"p\"><span id=\"span\">abcdefghij</span></p>",
+      "selectors": [
+        "p",
+        "span"
+      ],
+      "rects": {
+        "paragraph": [
+          0,
+          0,
+          48.15625,
+          16
+        ],
+        "fragments": [
+          [
+            -48.171875,
+            -2,
+            96.328125,
+            19
+          ]
+        ],
+        "advance": 9.6328125
+      }
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

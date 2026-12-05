@@ -1,0 +1,1658 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "name": "original-diagonal-spike-default-g0",
+      "family": "original-diagonal-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "original-diagonal-spike-default-g8",
+      "family": "original-diagonal-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          16,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "original-diagonal-spike-nonzero-g0",
+      "family": "original-diagonal-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "original-diagonal-spike-nonzero-g8",
+      "family": "original-diagonal-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          16,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "original-diagonal-spike-evenodd-g0",
+      "family": "original-diagonal-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "original-diagonal-spike-evenodd-g8",
+      "family": "original-diagonal-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          16,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "cyclic-spike-default-g0",
+      "family": "cyclic-spike",
+      "rule": "default",
+      "shape": "polygon(96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(96px 24px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "cyclic-spike-nonzero-g0",
+      "family": "cyclic-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(96px 24px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "cyclic-spike-evenodd-g0",
+      "family": "cyclic-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,96px 24px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 96px 24px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-spike-default-g0",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          32,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-spike-nonzero-g0",
+      "family": "nested-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          32,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-spike-evenodd-g0",
+      "family": "nested-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          32,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "duplicate-spike-default-g0",
+      "family": "duplicate-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "duplicate-spike-nonzero-g0",
+      "family": "duplicate-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "duplicate-spike-evenodd-g0",
+      "family": "duplicate-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,8px 16px,96px 24px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 8px 16px, 96px 24px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "partial-collinear-spike-default-g0",
+      "family": "partial-collinear-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 52px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "partial-collinear-spike-nonzero-g0",
+      "family": "partial-collinear-spike",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 52px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "partial-collinear-spike-evenodd-g0",
+      "family": "partial-collinear-spike",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,52px 20px,8px 16px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 96px 24px, 52px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-default-g0",
+      "family": "all-collinear",
+      "rule": "default",
+      "shape": "polygon(0 0,96px 24px,48px 12px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,96px 24px,48px 12px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-default-g8",
+      "family": "all-collinear",
+      "rule": "default",
+      "shape": "polygon(0 0,96px 24px,48px 12px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,96px 24px,48px 12px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-nonzero-g0",
+      "family": "all-collinear",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,96px 24px,48px 12px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,96px 24px,48px 12px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-nonzero-g8",
+      "family": "all-collinear",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,96px 24px,48px 12px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,96px 24px,48px 12px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-evenodd-g0",
+      "family": "all-collinear",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,96px 24px,48px 12px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,96px 24px,48px 12px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "all-collinear-evenodd-g8",
+      "family": "all-collinear",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,96px 24px,48px 12px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,96px 24px,48px 12px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 96px 24px, 48px 12px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-default-g0",
+      "family": "exact-out-back",
+      "rule": "default",
+      "shape": "polygon(0 0,96px 24px,0 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,96px 24px,0 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-default-g8",
+      "family": "exact-out-back",
+      "rule": "default",
+      "shape": "polygon(0 0,96px 24px,0 0)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,96px 24px,0 0);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-nonzero-g0",
+      "family": "exact-out-back",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,96px 24px,0 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,96px 24px,0 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-nonzero-g8",
+      "family": "exact-out-back",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,96px 24px,0 0)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,96px 24px,0 0);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-evenodd-g0",
+      "family": "exact-out-back",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,96px 24px,0 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,96px 24px,0 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "exact-out-back-evenodd-g8",
+      "family": "exact-out-back",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,96px 24px,0 0)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,96px 24px,0 0);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 96px 24px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "genuine-thin-triangle-default-g0",
+      "family": "genuine-thin-triangle",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16.25px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "genuine-thin-triangle-nonzero-g0",
+      "family": "genuine-thin-triangle",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16.25px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "genuine-thin-triangle-evenodd-g0",
+      "family": "genuine-thin-triangle",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 16px,96px 24px,8px 16.25px,8px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 16px, 96px 24px, 8px 16.25px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "double-same-winding-default-g0",
+      "family": "double-same-winding",
+      "rule": "default",
+      "shape": "polygon(0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          48,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 48px 0px, 48px 96px, 0px 96px)",
+        "canvasAlpha16x20": 255
+      }
+    },
+    {
+      "name": "double-same-winding-nonzero-g0",
+      "family": "double-same-winding",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          48,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 48px 0px, 48px 96px, 0px 96px)",
+        "canvasAlpha16x20": 255
+      }
+    },
+    {
+      "name": "double-same-winding-evenodd-g0",
+      "family": "double-same-winding",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,48px 0,48px 96px,0 96px,0 0,48px 0,48px 96px,0 96px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          48,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 48px 0px, 48px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "double-opposite-winding-default-g0",
+      "family": "double-opposite-winding",
+      "rule": "default",
+      "shape": "polygon(0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 0px 96px, 48px 96px, 48px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "double-opposite-winding-nonzero-g0",
+      "family": "double-opposite-winding",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 0px 96px, 48px 96px, 48px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "double-opposite-winding-evenodd-g0",
+      "family": "double-opposite-winding",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 0px 96px, 48px 96px, 48px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "bowtie-default-g0",
+      "family": "bowtie",
+      "rule": "default",
+      "shape": "polygon(0 0,96px 96px,0 96px,96px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,96px 96px,0 96px,96px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          80,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 96px, 0px 96px, 96px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "bowtie-nonzero-g0",
+      "family": "bowtie",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,96px 96px,0 96px,96px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,96px 96px,0 96px,96px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          80,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 96px 96px, 0px 96px, 96px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "bowtie-evenodd-g0",
+      "family": "bowtie",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,96px 96px,0 96px,96px 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,96px 96px,0 96px,96px 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          80,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 96px 96px, 0px 96px, 96px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "connected-lobes-default-g0",
+      "family": "connected-lobes",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 8px, 80px 24px, 96px 24px, 96px 40px, 80px 40px, 80px 24px, 8px 8px, 8px 16px, 0px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "connected-lobes-nonzero-g0",
+      "family": "connected-lobes",
+      "rule": "nonzero",
+      "shape": "polygon(nonzero,0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(nonzero,0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 8px, 80px 24px, 96px 24px, 96px 40px, 80px 40px, 80px 24px, 8px 8px, 8px 16px, 0px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "connected-lobes-evenodd-g0",
+      "family": "connected-lobes",
+      "rule": "evenodd",
+      "shape": "polygon(evenodd,0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(evenodd,0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          96,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(evenodd, 0px 0px, 8px 0px, 8px 8px, 80px 24px, 96px 24px, 96px 40px, 80px 40px, 80px 24px, 8px 8px, 8px 16px, 0px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-rotated-3",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          8,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-rotated-4",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px,32px 20px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px,32px 20px);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          32,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px, 32px 20px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-reversed",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(0 96px,8px 96px,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 0,0 0)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 96px,8px 96px,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 0,0 0);shape-margin:0px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          32,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 96px, 8px 96px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 0px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "connected-lobes-bridge-only-band",
+      "family": "connected-lobes",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px)",
+      "margin": 0,
+      "from": 12,
+      "height": 8,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 8px,80px 24px,96px 24px,96px 40px,80px 40px,80px 24px,8px 8px,8px 16px,0 16px);shape-margin:0px}#probe{margin:0;padding-top:12px;line-height:8px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          62,
+          16,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 8px, 80px 24px, 96px 24px, 96px 40px, 80px 40px, 80px 24px, 8px 8px, 8px 16px, 0px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-spike-default-g0-margin8",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,8px 0,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          40,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 8px 0px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "double-opposite-winding-default-g0-margin8",
+      "family": "double-opposite-winding",
+      "rule": "default",
+      "shape": "polygon(0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 0,48px 0,48px 96px,0 96px,0 0,0 96px,48px 96px,48px 0);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          56,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 0px, 48px 0px, 48px 96px, 0px 96px, 0px 0px, 0px 96px, 48px 96px, 48px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-rotated-3-margin8",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(32px 20px,96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          16,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-rotated-4-margin8",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px,32px 20px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(96px 24px,32px 20px,8px 16px,8px 96px,0 96px,0 0,8px 0,8px 16px,32px 20px);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          40,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(96px 24px, 32px 20px, 8px 16px, 8px 96px, 0px 96px, 0px 0px, 8px 0px, 8px 16px, 32px 20px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "nested-reversed-margin8",
+      "family": "nested-spike",
+      "rule": "default",
+      "shape": "polygon(0 96px,8px 96px,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 0,0 0)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/16px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(0 96px,8px 96px,8px 16px,32px 20px,96px 24px,32px 20px,8px 16px,8px 0,0 0);shape-margin:8px}#probe{margin:0;padding-top:16px;line-height:16px}</style><div id=\"owner\"></div><p id=\"probe\"><span id=\"atom\">X</span></p>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          40,
+          24,
+          0.3125,
+          0
+        ],
+        "supports": true,
+        "computed": "polygon(0px 96px, 8px 96px, 8px 16px, 32px 20px, 96px 24px, 32px 20px, 8px 16px, 8px 0px, 0px 0px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "coincident-g0",
+      "family": "coincident",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,8px 16px,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,8px 16px,8px 16px);shape-margin:0px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 8px 16px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "coincident-g8",
+      "family": "coincident",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,8px 16px,8px 16px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,8px 16px,8px 16px);shape-margin:8px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 8px 16px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "two-unique-g0",
+      "family": "two-unique",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,40px 48px,8px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,40px 48px,8px 16px);shape-margin:0px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 40px 48px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "two-unique-g8",
+      "family": "two-unique",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,40px 48px,8px 16px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,40px 48px,8px 16px);shape-margin:8px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 40px 48px, 8px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "horizontal-g0",
+      "family": "horizontal",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,40px 16px,72px 16px)",
+      "margin": 0,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,40px 16px,72px 16px);shape-margin:0px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 40px 16px, 72px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "horizontal-g8",
+      "family": "horizontal",
+      "rule": "nonzero",
+      "shape": "polygon(8px 16px,40px 16px,72px 16px)",
+      "margin": 8,
+      "from": 16,
+      "height": 16,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(8px 16px,40px 16px,72px 16px);shape-margin:8px}#atom{display:inline-block;width:1px;height:16px;vertical-align:top}</style><div id=owner></div><div style=\"height:16px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          16,
+          1,
+          16
+        ],
+        "supports": true,
+        "computed": "polygon(8px 16px, 40px 16px, 72px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    },
+    {
+      "name": "anchored-direction-margin8",
+      "family": "anchored-direction",
+      "rule": "nonzero",
+      "shape": "polygon(16px 32px,32px 8px,16px 8px,16px 16px,32px 16px,32px 8px,16px 32px,0 16px)",
+      "margin": 8,
+      "from": 24,
+      "height": 8,
+      "html": "<!doctype html><style>html,body{margin:0}body{width:192px;font:.5px/1px monospace}#owner{float:left;width:96px;height:96px;shape-outside:polygon(16px 32px,32px 8px,16px 8px,16px 16px,32px 16px,32px 8px,16px 32px,0 16px);shape-margin:8px}#atom{display:inline-block;width:1px;height:8px;vertical-align:top}</style><div id=owner></div><div style=\"height:24px\"></div><span id=atom></span>",
+      "result": {
+        "owner": [
+          0,
+          0,
+          96,
+          96
+        ],
+        "atom": [
+          0,
+          24,
+          1,
+          8
+        ],
+        "supports": true,
+        "computed": "polygon(16px 32px, 32px 8px, 16px 8px, 16px 16px, 32px 16px, 32px 8px, 16px 32px, 0px 16px)",
+        "canvasAlpha16x20": 0
+      }
+    }
+  ]
+}

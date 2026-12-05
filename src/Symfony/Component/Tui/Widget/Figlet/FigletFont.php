@@ -77,8 +77,12 @@ final class FigletFont
         $headerParts = preg_split('/\s+/', $header) ?: [];
         $height = (int) ($headerParts[1] ?? 0);
         $commentLines = (int) ($headerParts[5] ?? 0);
+        $baseline = (int) ($headerParts[2] ?? $height);
+        if ($baseline < 0 || $baseline > $height) {
+            throw new InvalidArgumentException('FIGlet font baseline must lie within its height.');
+        }
 
-        $font = new self($height, $hardblank);
+        $font = new self($height, $hardblank, $baseline);
 
         // Character data starts after header + comments
         $lineIndex = 1 + $commentLines;
@@ -114,6 +118,11 @@ final class FigletFont
         return $font;
     }
 
+    public function getBaseline(): int
+    {
+        return $this->baseline;
+    }
+
     /**
      * Get the font height in lines.
      */
@@ -143,6 +152,7 @@ final class FigletFont
     private function __construct(
         private int $height,
         private string $hardblank,
+        private int $baseline,
     ) {
     }
 
