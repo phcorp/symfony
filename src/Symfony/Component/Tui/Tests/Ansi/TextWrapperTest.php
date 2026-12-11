@@ -49,7 +49,7 @@ class TextWrapperTest extends TestCase
         yield 'newlines preserved' => ["Hello\nWorld", 20, ['Hello', 'World']];
         yield 'CRLF line endings' => ["Hello\r\nWorld", 20, ['Hello', 'World']];
         yield 'CR line endings' => ["Hello\rWorld\r", 20, ['Hello', 'World', '']];
-        yield 'mixed line endings' => ["a\r\nb\rc\nd", 20, ['a', 'b', 'c', 'd']];
+        yield 'mixed line endings' => ["a\r\nb\rc\nd", 20, ['a', 'b', 'c', 'd']]; // codespell:ignore nd
         yield 'CR line endings with invalid width' => ["Hello\r\nWorld", 0, ['Hello', 'World']];
         yield 'multiple spaces preserved' => ['Hello   World', 20, ['Hello   World']];
     }
@@ -290,6 +290,18 @@ class TextWrapperTest extends TestCase
         ]];
     }
 
+    public function testASoftHyphenBreaksOnlyWithRoomForTheHyphen()
+    {
+        $this->assertSame(['ab hy-', 'phenation'], TextWrapper::wrapTextWithAnsi("ab hy\u{00AD}phen\u{00AD}ation", 9), 'hyphen- would not fit.');
+        $this->assertSame(['ab hyphen-', 'ation'], TextWrapper::wrapTextWithAnsi("ab hy\u{00AD}phen\u{00AD}ation", 10));
+    }
+
+    public function testAWordJoinerKeepsCjkCharactersTogether()
+    {
+        $this->assertSame(['あい', "東\u{2060}京", 'かき'], TextWrapper::wrapTextWithAnsi("あい東\u{2060}京かき", 4));
+        $this->assertSame(['あ', "い\u{2060}\e[1m東\e[22m", 'かき'], TextWrapper::wrapTextWithAnsi("あい\u{2060}\e[1m東\e[22mかき", 4), 'Across styles too.');
+    }
+
     /**
      * @param list<string> $expected
      */
@@ -413,11 +425,9 @@ class TextWrapperTest extends TestCase
         $this->assertSame([$thumbs.$thumbs, $thumbs], TextWrapper::wrapTextWithAnsi($thumbs.$thumbs.$thumbs, 4));
     }
 
-    public function testStyleEndingAtWrapIsNotCarriedToNextLine()
+    public function testUnderlineIsClosedBeforeAnExplicitLineBreak()
     {
-        $this->assertSame(["ab \e[4mcd\e[24m", 'ef'], TextWrapper::wrapTextWithAnsi("ab \e[4mcd\e[24m ef", 5));
-        $this->assertSame(["ab \e[44;4mcd\e[24;49m", 'ef'], TextWrapper::wrapTextWithAnsi("ab \e[44;4mcd\e[24;49m ef", 5));
-        $this->assertSame(["ab \e[4mcd\e[24m"], TextWrapper::wrapTextWithAnsi("ab \e[4mcd\e[24m ", 5));
+        $this->assertSame(["\e[4mabc\e[24m", "\e[4mdef\e[24m"], TextWrapper::wrapTextWithAnsi("\e[4mabc\ndef\e[24m", 3));
     }
 
     public function testStrikethroughIsTurnedOffAtLineEndAndOnAgainOnTheNextLine()
@@ -443,12 +453,29 @@ class TextWrapperTest extends TestCase
         $this->assertSame(["aaa\e[9m\e[29m", "\e[9mabcdefghi\e[29m", "\e[9mj\e[29m"], TextWrapper::wrapTextWithAnsi("aaa\e[9m    abcdefghij\e[29m", 9));
     }
 
-    public function testStyleStartingInWhitespaceAtWrapGoesOnWithNextWord()
+    public function testSoftHyphenBreakBeforeAPieceTooLongForALineShowsTheHyphen()
     {
+        $text = "breaks super\u{AD}califragilistic words.";
+
+        $this->assertSame(['breaks super-', 'califragilisti', 'c words.'], TextWrapper::wrapTextWithAnsi($text, 14));
+        $this->assertSame(['breaks', 'super-', 'califragilis', 'tic words.'], TextWrapper::wrapTextWithAnsi($text, 12));
+    }
+
+    public function testSoftHyphenBreakShowsTheHyphen()
+    {
+        $this->assertSame(['Configu-', 'ration'], TextWrapper::wrapTextWithAnsi("Configu\u{00AD}ration", 8));
+    }
+
+    public function testAStyleEndingWhereTheLineBreaksIsNotCarriedToTheNextLine()
+    {
+        // The codes that end the underline come before the space the line breaks at
+        $this->assertSame(["ab \e[4mcd\e[24m", 'ef'], TextWrapper::wrapTextWithAnsi("ab \e[4mcd\e[24m ef", 5));
+        $this->assertSame(["ab \e[44;4mcd\e[24;49m", 'ef'], TextWrapper::wrapTextWithAnsi("ab \e[44;4mcd\e[24;49m ef", 5));
+        // A style starting in the space goes on with the next word
         $this->assertSame(["ab\e[1m", "\e[1mef\e[22m"], TextWrapper::wrapTextWithAnsi("ab \e[1m ef\e[22m", 3));
     }
 
-    public function testLinkThatWrapsIsClosedAndReopenedOnEachLine()
+    public function testALinkThatWrapsIsClosedAndOpenedAgainOnEachLine()
     {
         $this->assertSame(
             ["see \e]8;;https://x.org\x07the\e]8;;\x07", "\e]8;;https://x.org\x07link text\e]8;;\x07", 'end'],
@@ -488,5 +515,17 @@ class TextWrapperTest extends TestCase
         yield 'hyperlink before a long word' => ["\e]8;;https://x.org\x07abc abcdef\e]8;;\x07", ["\e]8;;https://x.org\x07abc\e]8;;\x07", "\e]8;;https://x.org\x07abc\e]8;;\x07", "\e]8;;https://x.org\x07def\e]8;;\x07"]];
         yield 'space at the end' => ["\e[31mabc abc ", ["\e[31mabc", "\e[31mabc"]];
         yield 'space before a newline' => ["\e[31mabc \nabc", ["\e[31mabc", "\e[31mabc"]];
+    }
+
+    public function testNoBreakSpacesThatBreakAWordAreDroppedAtTheBreak()
+    {
+        $this->assertSame(['ab', "x\u{00A0}y", 'zzzzz', 'z'], TextWrapper::wrapTextWithAnsi("ab x\u{00A0}y\u{00A0}zzzzzz", 5));
+        $this->assertSame(["\e[44mfoo\e[49m", "\e[44mbarbaz\e[49m", "\e[44mqux\e[0m"], TextWrapper::wrapTextWithAnsi("\e[44mfoo\u{00A0}barbaz\u{00A0}qux\e[0m", 7));
+        $this->assertSame(['aaaa', 'bbb'], TextWrapper::wrapTextWithAnsi("aaaa\u{00A0} bbb", 4));
+        // The line after the break starts with the active codes, also when whitespace after the break carries its own
+        $this->assertSame(["\e[31mabc", "\e[31m\u{200B}def"], TextWrapper::wrapTextWithAnsi("\e[31mabc \u{200B}def", 3));
+        $this->assertSame(["\e[31mabc\e[1m", "\e[1;31mdef\e[0m"], TextWrapper::wrapTextWithAnsi("\e[31mabc \e[1m def\e[0m", 3));
+        // A no-break space inside a word that fits stays
+        $this->assertSame(["a\u{00A0}b", 'cd'], TextWrapper::wrapTextWithAnsi("a\u{00A0}b cd", 3));
     }
 }
