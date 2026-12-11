@@ -168,6 +168,7 @@ final class Terminal implements TerminalInterface
             $this->signalCallbackId = null;
         }
 
+        $this->popPushedTitles();
         // Disable bracketed paste mode
         $this->write("\x1b[?2004l");
         if ($this->bidiModeSet) {

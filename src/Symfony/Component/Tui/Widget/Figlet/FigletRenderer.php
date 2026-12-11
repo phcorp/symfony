@@ -11,6 +11,9 @@
 
 namespace Symfony\Component\Tui\Widget\Figlet;
 
+use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Exception\InvalidArgumentException;
+use Symfony\Component\Tui\Exception\LengthException;
 use Symfony\Component\Tui\Render\Compositor;
 use Symfony\Component\Tui\Style\Color;
 
@@ -34,6 +37,11 @@ use Symfony\Component\Tui\Style\Color;
  */
 final class FigletRenderer
 {
+    /** The widest letter or word spacing, in columns */
+    public const MAX_SPACING = 1000;
+    /** The most cells all the spacing of a text adds */
+    public const MAX_SPACING_CELLS = 1_000_000;
+
     public function __construct(
         private FigletFont $font,
     ) {
@@ -42,12 +50,20 @@ final class FigletRenderer
     /**
      * Render a string as FIGlet ASCII art.
      *
-     * @param string|int|Color|null $color Optional foreground color applied to each line
+     * @param string|int|Color|null $color          Optional foreground color applied to each line
+     * @param list<int>|null        $caretPositions Optional source-grapheme advances in terminal columns
      *
      * @return string[] One entry per output line
      */
-    public function render(string $text, string|int|Color|null $color = null): array
+    public function render(string $text, string|int|Color|null $color = null, int $letterSpacing = 0, int $wordSpacing = 0, bool $trim = true, ?array &$caretPositions = null): array
     {
+        if ($letterSpacing < 0 || $wordSpacing < 0 || $letterSpacing > self::MAX_SPACING || $wordSpacing > self::MAX_SPACING) {
+            throw new InvalidArgumentException(\sprintf('FIGlet spacing must be between zero and %d columns.', self::MAX_SPACING));
+        }
+        $track = null !== $caretPositions;
+        if ($track) {
+            $caretPositions = [0];
+        }
         if ('' === $text) {
             return [];
         }
@@ -55,23 +71,65 @@ final class FigletRenderer
         $height = $this->font->getHeight();
         $outputLines = array_fill(0, $height, '');
 
+        $spacingAt = $boundaries = [];
+        $widths = $track ? array_fill(0, $height, 0) : [];
+        if ($letterSpacing > 0 || $track) {
+            $offset = 0;
+            foreach (grapheme_str_split($text) ?: [] as $grapheme) {
+                if ($offset > 0) {
+                    $spacingAt[$offset] = true;
+                }
+                $offset += mb_strlen($grapheme);
+                $boundaries[$offset] = true;
+            }
+        }
+        $gapCells = 0;
+        // The advance of the last grapheme grows with the spacing before the next one, so it is kept apart until then
+        $carets = [];
+        $caret = 0;
+
         // Build output by appending each character's art horizontally
         $ascii = !preg_match('/[\x80-\xFF]/', $text) && 'UTF-8' === mb_internal_encoding();
         $length = $ascii ? \strlen($text) : mb_strlen($text);
         for ($i = 0; $i < $length; ++$i) {
             $charLines = $this->font->getCharacter($ascii ? \ord($text[$i]) : mb_ord(mb_substr($text, $i, 1)));
 
+            $before = isset($spacingAt[$i]) ? $letterSpacing : 0;
+            $after = $wordSpacing && ' ' === mb_substr($text, $i, 1) ? $wordSpacing : 0;
+            $gapCells += ($before + $after) * $height;
+            if ($gapCells > self::MAX_SPACING_CELLS) {
+                throw new LengthException('FIGlet spacing exceeds the additional cell budget.');
+            }
+            if ($track && $before > 0) {
+                $caret += $before;
+            }
+            $gap = $before + $after;
+            $before = $before > 0 ? str_repeat(' ', $before) : '';
+            $after = $after > 0 ? str_repeat(' ', $after) : '';
             for ($row = 0; $row < $height; ++$row) {
-                $outputLines[$row] .= $charLines[$row];
+                $outputLines[$row] .= $before.$charLines[$row].$after;
+                if ($track) {
+                    $widths[$row] += $gap + AnsiUtils::visibleWidth($charLines[$row]);
+                }
+            }
+            if ($track && isset($boundaries[$i + 1])) {
+                $carets[] = $caret;
+                $caret = $widths ? max($widths) : 0;
             }
         }
 
-        // Strip trailing whitespace from each line
-        $outputLines = array_map('rtrim', $outputLines);
+        if ($track) {
+            $caretPositions = [...$carets, $caret];
+        }
 
-        // Remove blank trailing lines
-        while ($outputLines && '' === end($outputLines)) {
-            array_pop($outputLines);
+        if ($trim) {
+            // Strip trailing whitespace from each line
+            $outputLines = array_map('rtrim', $outputLines);
+
+            // Remove blank trailing lines
+            while ($outputLines && '' === end($outputLines)) {
+                array_pop($outputLines);
+            }
         }
 
         if (null !== $color) {

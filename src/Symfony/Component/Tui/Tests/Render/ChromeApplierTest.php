@@ -360,6 +360,17 @@ final class ChromeApplierTest extends TestCase
         $this->assertStringContainsString('Text', $result[2]);
     }
 
+    public function testClampedBorderKeepsItsSideColorsAndCornerShapes()
+    {
+        $style = new Style(border: new Border(1, 1, 1, 1, sideColors: [0 => 'red'], cornerShapes: ['round', 'round', 'round', 'round']));
+
+        // 2 columns: the borders are clamped to the left one
+        $lines = $this->createApplier()->apply(new ArrayLineBuffer(['x']), 2, $style, new TextWidget('x'))->toArray();
+
+        $this->assertStringContainsString('╭', AnsiUtils::stripAnsiCodes($lines[0]));
+        $this->assertStringContainsString("\x1b[31m", $lines[0]);
+    }
+
     // ---------------------------------------------------------------
     // helpers
     // ---------------------------------------------------------------

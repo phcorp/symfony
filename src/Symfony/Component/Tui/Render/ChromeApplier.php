@@ -12,7 +12,6 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
-use Symfony\Component\Tui\Style\Border;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\TextAlign;
 use Symfony\Component\Tui\Widget\AbstractWidget;
@@ -73,7 +72,7 @@ final class ChromeApplier
         if ($borderLeft + $borderRight > $maxHorizontalBorder) {
             $borderLeft = min($borderLeft, $maxHorizontalBorder);
             $borderRight = min($borderRight, max(0, $maxHorizontalBorder - $borderLeft));
-            $border = new Border($borderTop, $borderRight, $borderBottom, $borderLeft, $border->pattern, $border->color);
+            $border = $border->withWidths($borderTop, $borderRight, $borderBottom, $borderLeft);
         }
 
         $innerWidth = max(1, $width - $borderLeft - $borderRight);

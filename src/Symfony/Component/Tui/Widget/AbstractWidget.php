@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Event\AbstractEvent;
+use Symfony\Component\Tui\Exception\InvalidArgumentException;
 use Symfony\Component\Tui\Exception\RenderException;
 use Symfony\Component\Tui\Render\LineBufferInterface;
 use Symfony\Component\Tui\Render\RenderContext;
@@ -29,6 +30,12 @@ use Symfony\Component\Tui\Tui;
  */
 abstract class AbstractWidget
 {
+    /**
+     * The state of a widget that does not take the focus nor act on input,
+     * matched by ':disabled', see setState().
+     */
+    public const STATE_DISABLED = 'disabled';
+
     private int $renderRevision = 0;
     private ?string $id = null;
     private ?string $label = null;
@@ -39,6 +46,9 @@ abstract class AbstractWidget
 
     /** @var string[] */
     private array $styleClasses = [];
+
+    /** @var array<string, true> */
+    private array $states = [];
 
     /** @var array<class-string<AbstractEvent>, list<callable>> */
     private array $listeners = [];
@@ -185,7 +195,61 @@ abstract class AbstractWidget
             $flags[] = 'focus';
         }
 
+        foreach ($this->states as $state => $_) {
+            if ('root' !== $state && 'focus' !== $state) {
+                $flags[] = $state;
+            }
+        }
+
         return $flags;
+    }
+
+    /**
+     * Turns a custom state flag on or off.
+     *
+     * State flags are matched by state selectors, like the built-in "root"
+     * and "focus" ones: a widget with the "hover" state matches ':hover',
+     * '.button:hover' and Button::class.':hover'.
+     *
+     * A widget with the disabled state (STATE_DISABLED) leaves the focus
+     * cycle, and loses the focus if it has it.
+     *
+     * @return $this
+     *
+     * @throws InvalidArgumentException For the built-in "root" and "focus" states, which follow the widget
+     */
+    final public function setState(string $state, bool $on = true): static
+    {
+        if ('root' === $state || 'focus' === $state) {
+            throw new InvalidArgumentException(\sprintf('The "%s" state follows the widget and cannot be set; use the focus manager or the widget tree instead.', $state));
+        }
+        if ($on === isset($this->states[$state])) {
+            return $this;
+        }
+
+        if ($on) {
+            $this->states[$state] = true;
+        } else {
+            unset($this->states[$state]);
+        }
+
+        $this->invalidate();
+
+        // A widget that no longer takes the focus loses it
+        if ($on && self::STATE_DISABLED === $state && $this instanceof FocusableInterface && $this->isFocused()) {
+            $this->context?->getFocusManager()->revalidateFocus();
+        }
+
+        return $this;
+    }
+
+    final public function hasState(string $state): bool
+    {
+        return match ($state) {
+            'root' => null === $this->parent,
+            'focus' => $this instanceof FocusableInterface && $this->isFocused(),
+            default => isset($this->states[$state]),
+        };
     }
 
     final public function invalidate(): void
@@ -365,6 +429,16 @@ abstract class AbstractWidget
         }
 
         return null;
+    }
+
+    /**
+     * The lines of the last render stored, whatever its size, null when the widget changed since or none is stored.
+     *
+     * @internal
+     */
+    final public function getCurrentRenderCache(): ?LineBufferInterface
+    {
+        return $this->renderCacheRevision === $this->renderRevision ? $this->renderCacheLines : null;
     }
 
     /**
