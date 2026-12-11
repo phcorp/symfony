@@ -36,7 +36,7 @@ use Symfony\Component\Tui\Widget\Util\StringUtils;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class EditorWidget extends AbstractWidget implements FocusableInterface, VerticallyExpandableInterface
+class EditorWidget extends AbstractWidget implements FocusableInterface, VerticallyExpandableInterface, VisualOrderInterface
 {
     use BracketedPasteTrait;
     use FocusableTrait;

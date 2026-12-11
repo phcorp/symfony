@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\CollapseEvent;
 use Symfony\Component\Tui\Event\ExpandEvent;
 use Symfony\Component\Tui\Input\Key;
@@ -48,7 +49,7 @@ use Symfony\Component\Tui\Render\RenderContext;
  *
  * @author Sylvain Blondeau <contact@sylvainblondeau.dev>
  */
-class CollapsibleWidget extends AbstractWidget implements FocusableInterface, ParentInterface
+class CollapsibleWidget extends AbstractWidget implements FocusableInterface, ParentInterface, VisualOrderInterface
 {
     use FocusableTrait;
     use KeybindingsTrait;
@@ -188,6 +189,9 @@ class CollapsibleWidget extends AbstractWidget implements FocusableInterface, Pa
                 $lines[] = AnsiUtils::truncateToWidth($indent.$description, $columns);
             }
         }
+
+        // The lines of the content come in visual order
+        $lines = array_map(Bidi::visual(...), $lines);
 
         if ($this->expanded && null !== $widgetContext = $this->getContext()) {
             $contentContext = $context->withRows(max(0, $context->getRows() - \count($lines)));
