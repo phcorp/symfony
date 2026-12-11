@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\TabChangeEvent;
 use Symfony\Component\Tui\Focus\FocusManager;
 use Symfony\Component\Tui\Input\Key;
@@ -28,7 +29,7 @@ use Symfony\Component\Tui\Render\RenderContext;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface
+class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface, VisualOrderInterface
 {
     use FocusableTrait;
     use KeybindingsTrait;
@@ -642,7 +643,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
     private function buildHorizontalTabSegment(TabItem $tab, bool $active): array
     {
         $chars = self::HORIZONTAL_BORDER_CHARS[$this->position->value];
-        $label = ' '.$tab->getLabel().' ';
+        $label = ' '.Bidi::visual($tab->getLabel()).' ';
         $contentWidth = max(1, AnsiUtils::visibleWidth($label));
 
         $outer = $this->applyElement('separator', $chars['outer_left']).$this->applyElement('separator', str_repeat('─', $contentWidth)).$this->applyElement('separator', $chars['outer_right']);
@@ -694,7 +695,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
             return TabPosition::Right === $this->position ? $inner.$outer : $outer.$inner;
         }
 
-        $label = ' '.$tab->getLabel().' ';
+        $label = ' '.Bidi::visual($tab->getLabel()).' ';
         $styled = $active ? $this->applyElement('tab-active', $label) : $this->applyElement('tab', $label);
         $label = $this->padLine(AnsiUtils::truncateToWidth($styled, $innerWidth, ''), $innerWidth);
 

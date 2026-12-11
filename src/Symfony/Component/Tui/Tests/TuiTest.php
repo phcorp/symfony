@@ -13,6 +13,7 @@ namespace Symfony\Component\Tui\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresFunction;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Tui\Ansi\AnsiUtils;
@@ -864,6 +865,23 @@ class TuiTest extends TestCase
         [, $whileParentRuns] = explode('[fork]', explode('[child exited]', $output, 2)[0], 2) + [1 => ''];
         $this->assertStringNotContainsString("\x1b[?25h", $whileParentRuns, 'The child leaves the terminal of its parent alone.');
         $this->assertStringNotContainsString("\x1b[?2004l", $whileParentRuns, 'The child leaves the terminal of its parent alone.');
+    }
+
+    #[RequiresPhpExtension('intl')]
+    #[DataProvider('provideBidiSwitches')]
+    public function testTheBidiModeIsRestoredOnlyWhenItWasChanged(string $switch, bool $changed)
+    {
+        [$output, $status] = $this->runFixture('exit_during_run.php', $switch);
+
+        $this->assertSame(0, $status, $output);
+        $this->assertSame($changed ? 1 : 0, substr_count($output, "\x1b[8l"));
+        $this->assertSame($changed ? 1 : 0, substr_count(explode('[exit]', $output, 2)[1] ?? '', "\x1b[8h"), 'Like the mode set at the start, whatever the drawing switched to since.');
+    }
+
+    public static function provideBidiSwitches(): iterable
+    {
+        yield 'switched off while running' => ['bidi-off', true];
+        yield 'switched on while running' => ['bidi-on', false];
     }
 
     public function testATuiStartedAndDroppedWithoutStoppingIsCollected()

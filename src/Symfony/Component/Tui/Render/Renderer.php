@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Exception\RenderException;
 use Symfony\Component\Tui\Style\Align;
 use Symfony\Component\Tui\Style\DefaultStyleSheet;
@@ -21,6 +22,7 @@ use Symfony\Component\Tui\Style\StyleSheet;
 use Symfony\Component\Tui\Widget\AbstractWidget;
 use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
+use Symfony\Component\Tui\Widget\VisualOrderInterface;
 
 /**
  * Renders the widget tree with style resolution, layout, and chrome.
@@ -164,7 +166,13 @@ final class Renderer implements WidgetRendererInterface
             $lines = $this->renderContainer($widget, $styledContext, $resolvedStyle);
         } else {
             $innerContext = $this->chromeApplier->computeInnerContext($styledContext, $resolvedStyle);
-            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($widget->render($innerContext)), $context->getColumns(), $resolvedStyle, $widget);
+            $rendered = $widget->render($innerContext);
+            // The terminal is told not to reorder bidirectional text (see Terminal): drawn here in visual order, as
+            // left-to-right paragraphs like the terminals that reorder by default
+            if (!$widget instanceof VisualOrderInterface && Bidi::isAvailable()) {
+                $rendered = array_map(Bidi::visual(...), $rendered);
+            }
+            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($rendered), $context->getColumns(), $resolvedStyle, $widget);
         }
 
         // Reflection once per class: the hook costs nothing to widgets that
