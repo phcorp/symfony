@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Ansi\TextWrapper;
 use Symfony\Component\Tui\Event\CancelEvent;
 use Symfony\Component\Tui\Event\SelectEvent;
@@ -27,7 +28,7 @@ use Symfony\Component\Tui\Render\RenderContext;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class SettingsListWidget extends AbstractWidget implements FocusableInterface, ParentInterface
+class SettingsListWidget extends AbstractWidget implements FocusableInterface, ParentInterface, VisualOrderInterface
 {
     use FocusableTrait;
     use KeybindingsTrait;
@@ -246,7 +247,8 @@ class SettingsListWidget extends AbstractWidget implements FocusableInterface, P
         $hint = AnsiUtils::truncateToWidth($hint, $columns);
         $lines[] = $hint;
 
-        return $lines;
+        // Drawn in visual order here, as the lines of the submenu are
+        return array_map(Bidi::visual(...), $lines);
     }
 
     protected function onDetach(): void

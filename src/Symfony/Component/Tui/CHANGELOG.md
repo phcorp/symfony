@@ -5,6 +5,9 @@ CHANGELOG
 ---
 
  * Add `Tui::all()` to get the widgets added to the root container
+ * Draw bidirectional text in visual order when the intl extension is available, the terminal set to its explicit BiDi mode while the TUI runs: the lines of widgets as left-to-right paragraphs, those of `InputWidget` and `EditorWidget` in the direction of their value; add `Bidi::isAvailable()` and `Bidi::setEnabled()` to check and override it, and `VisualOrderInterface` for widgets that reorder their lines themselves with `Bidi::direction()` and `Bidi::reorderLine()`, as do those that render other widgets whose lines hold text to reorder
+ * Add `Bidi::needsReordering()`, `Bidi::levels()` and `Bidi::visualOrder()` to know where each grapheme of a line is drawn, like to place a cursor, and `Bidi::terminalReorders()`
+ * Add `AnsiUtils::splitAround()`
 
 8.2
 ---

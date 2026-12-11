@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Exception\RenderException;
 use Symfony\Component\Tui\Style\Align;
 use Symfony\Component\Tui\Style\DefaultStyleSheet;
@@ -21,6 +22,7 @@ use Symfony\Component\Tui\Style\StyleSheet;
 use Symfony\Component\Tui\Widget\AbstractWidget;
 use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
+use Symfony\Component\Tui\Widget\VisualOrderInterface;
 
 /**
  * Renders the widget tree with style resolution, layout, and chrome.
@@ -53,6 +55,12 @@ final class Renderer implements WidgetRendererInterface
 
     /** Current terminal columns, set during render() for breakpoint resolution */
     private ?int $currentColumns = null;
+    /** Whether the lines of widgets are drawn in visual order, decided once during a frame, null outside of one (see Bidi::isAvailable()) */
+    private ?bool $visualOrder = null;
+    /** How many widgets that are not containers are rendering, the innermost one rendering others */
+    private int $widgetsRendering = 0;
+    /** The widgets rendered by a rendering one that gave lines to reorder, already in visual order */
+    private int $visualChildRenders = 0;
 
     /**
      * Resolved styles for the current frame, keyed on the widget's render
@@ -124,9 +132,14 @@ final class Renderer implements WidgetRendererInterface
         $context = new RenderContext($columns, $rows, null, $this->fontRegistry, fillRows: true);
         $this->currentColumns = $columns;
         $this->styleCache = new \WeakMap();
+        $this->visualOrder = Bidi::isAvailable();
         $this->positionTracker->reset();
 
-        $result = $this->renderWidgetLines($root, $context);
+        try {
+            $result = $this->renderWidgetLines($root, $context);
+        } finally {
+            $this->visualOrder = null;
+        }
 
         $this->positionTracker->setWidgetRect($root, new WidgetRect(0, 0, $columns, \count($result)));
 
@@ -134,6 +147,17 @@ final class Renderer implements WidgetRendererInterface
     }
 
     public function renderWidgetLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
+    {
+        $lines = $this->renderLines($widget, $context);
+        // Lines asked for by a widget while it renders: its lines are not reordered again when they hold these
+        if (0 < $this->widgetsRendering && ($this->visualOrder ?? Bidi::isAvailable()) && Bidi::mayNeedReordering(implode('', $lines->toArray()))) {
+            ++$this->visualChildRenders;
+        }
+
+        return $lines;
+    }
+
+    private function renderLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
     {
         $widget->beforeRender();
 
@@ -164,7 +188,22 @@ final class Renderer implements WidgetRendererInterface
             $lines = $this->renderContainer($widget, $styledContext, $resolvedStyle);
         } else {
             $innerContext = $this->chromeApplier->computeInnerContext($styledContext, $resolvedStyle);
-            $lines = $this->chromeApplier->apply(new ArrayLineBuffer(array_values($widget->render($innerContext))), $context->getColumns(), $resolvedStyle, $widget);
+            $visualChildRenders = $this->visualChildRenders;
+            ++$this->widgetsRendering;
+            try {
+                $rendered = array_values($widget->render($innerContext));
+            } finally {
+                --$this->widgetsRendering;
+            }
+            // The terminal is told not to reorder bidirectional text (see Terminal): drawn here in visual order, as
+            // left-to-right paragraphs like the terminals that reorder by default. A widget that rendered others whose
+            // lines hold text to reorder holds them already in visual order: it reorders its own lines itself (see
+            // VisualOrderInterface)
+            // One look at all the lines: most hold nothing to reorder
+            if (!$widget instanceof VisualOrderInterface && $visualChildRenders === $this->visualChildRenders && ($this->visualOrder ?? Bidi::isAvailable()) && Bidi::mayNeedReordering(implode('', $rendered))) {
+                $rendered = array_map(Bidi::visual(...), $rendered);
+            }
+            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($rendered), $context->getColumns(), $resolvedStyle, $widget);
         }
 
         // Reflection once per class: the hook costs nothing to widgets that
