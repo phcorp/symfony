@@ -14,6 +14,7 @@ namespace Symfony\Component\Tui\Terminal;
 use Revolt\EventLoop;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Input\StdinBuffer;
 
 /**
@@ -48,6 +49,8 @@ final class Terminal implements TerminalInterface
     private bool $started = false;
     private ?string $title = null;
     private bool $titleSaved = false;
+    /** Whether start() asked the terminal not to reorder bidirectional text, for stop() to undo */
+    private bool $bidiModeSet = false;
     private ?string $stdinCallbackId = null;
     private ?string $signalCallbackId = null;
     private ?string $pendingInputTimerId = null;
@@ -110,6 +113,11 @@ final class Terminal implements TerminalInterface
 
         // Enable bracketed paste mode
         $this->write("\x1b[?2004h");
+        // Bidirectional text is drawn in visual order (see Bidi): the terminal is not to reorder it again, like the
+        // explicit mode of the BiDi in Terminal Emulators recommendation (BDSM reset)
+        if ($this->bidiModeSet = Bidi::isEnabled()) {
+            $this->write("\x1b[8l");
+        }
 
         // stop() gave the terminal its own title back
         if (null !== $this->title && !$this->titleSaved) {
@@ -177,6 +185,10 @@ final class Terminal implements TerminalInterface
             $this->signalCallbackId = null;
         }
 
+        if ($this->bidiModeSet) {
+            $this->write("\x1b[8h");
+            $this->bidiModeSet = false;
+        }
         // Disable bracketed paste mode
         $this->write("\x1b[?2004l");
 
@@ -294,7 +306,7 @@ final class Terminal implements TerminalInterface
      */
     private function fireAndForget(array $command): void
     {
-        $cmd = implode(' ', array_map('escapeshellarg', $command)).' >/dev/null 2>&1 &';
+        $cmd = implode(' ', \array_map('escapeshellarg', $command)).' >/dev/null 2>&1 &';
         $process = proc_open($cmd, [
             0 => ['pipe', 'r'],
             1 => ['pipe', 'w'],

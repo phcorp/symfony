@@ -979,7 +979,7 @@ class AnsiUtilsTest extends TestCase
         $this->assertSame(["\u{2068}Alice\u{2069} \u{2068}Bob\u{2069}"], TextWrapper::wrapTextWithAnsi("\u{2068}Alice\u{2069} \u{2068}Bob\u{2069}", 9));
         $this->assertSame(["\u{2068}Alice\u{2069}", "\u{2068}Bob\u{2069}"], TextWrapper::wrapTextWithAnsi("\u{2068}Alice\u{2069} \u{2068}Bob\u{2069}", 5));
         $this->assertSame(["ab\u{200B}c", 'def'], TextWrapper::wrapTextWithAnsi("ab\u{200B}c def", 3));
-        $this->assertSame(["abcde\u{0301}", 'fgh'], array_map(AnsiUtils::stripAnsiCodes(...), TextWrapper::wrapTextWithAnsi("abcde\x1b[1m\u{0301}\x1b[0mfgh", 5)));
+        $this->assertSame(["abcde\u{0301}", 'fgh'], \array_map(AnsiUtils::stripAnsiCodes(...), TextWrapper::wrapTextWithAnsi("abcde\x1b[1m\u{0301}\x1b[0mfgh", 5)));
     }
 
     public function testGraphemeWidthOfMalformedUtf8()
@@ -1082,5 +1082,22 @@ class AnsiUtilsTest extends TestCase
             $this->assertSame(8196 - $i, AnsiUtils::visibleWidth($text));
             $this->assertSame(str_repeat('x', 8192 - $i).$family."y\x1b[0m", AnsiUtils::truncateToWidth($text, 8195 - $i, ''));
         }
+    }
+
+    public function testReapplyBackgroundAfterResets()
+    {
+        $bg = "\x1b[48;5;4m";
+        $this->assertSame("a\x1b[0m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[0mb", $bg));
+        $this->assertSame("a\x1b[m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[mb", $bg));
+        $this->assertSame("a\x1b[1;49m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[1;49mb", $bg));
+        $this->assertSame("a\x1b[38;2;0;0;0;49m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[38;2;0;0;0;49mb", $bg));
+        // The zero channels of a color are not resets, nor a background set after a reset
+        $this->assertSame("a\x1b[38;2;0;0;0mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[38;2;0;0;0mb", $bg));
+        $this->assertSame("a\x1b[38;2;0;0;0;48;2;153;153;51mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[38;2;0;0;0;48;2;153;153;51mb", $bg));
+        $this->assertSame("a\x1b[0;48;5;1mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[0;48;5;1mb", $bg));
+        $this->assertSame("a\x1b[38;5;0mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[38;5;0mb", $bg));
+        $this->assertSame('plain', AnsiUtils::reapplyBackgroundAfterResets('plain', $bg));
+        // Each sequence of a line, some repeated, like those around the words of a paragraph; not one that is not SGR
+        $this->assertSame("\x1b[1ma\x1b[0m{$bg} \x1b[0;48;5;1mb\x1b[0m{$bg}\x1b[2Kc\x1b[1md\x1b[0m{$bg}\x1b[22;49m{$bg}e\x1b[", AnsiUtils::reapplyBackgroundAfterResets("\x1b[1ma\x1b[0m \x1b[0;48;5;1mb\x1b[0m\x1b[2Kc\x1b[1md\x1b[0m\x1b[22;49me\x1b[", $bg));
     }
 }

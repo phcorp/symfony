@@ -13,6 +13,7 @@ namespace Symfony\Component\Tui\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresFunction;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
@@ -123,7 +124,7 @@ class TuiTest extends TestCase
         $tui->requestRender();
         $tui->processRender();
         $this->assertSame(['A'], $screen->getScrollback());
-        $this->assertSame(['', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testHorizontalStatusRowsStayLastingWhenAPopupDisappears()
@@ -216,8 +217,8 @@ class TuiTest extends TestCase
         $tui->add(new TextWidget('footer'));
         $tui->requestRender();
         $tui->processRender();
-        $this->assertSame(['A'.str_repeat(' ', 19).'side', 'B'], array_map('rtrim', $screen->getScrollback()));
-        $this->assertSame(['C', 'input', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['A'.str_repeat(' ', 19).'side', 'B'], \array_map('rtrim', $screen->getScrollback()));
+        $this->assertSame(['C', 'input', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     #[DataProvider('changesAboveScrolledCommittedRows')]
@@ -233,7 +234,7 @@ class TuiTest extends TestCase
         $tui->requestRender();
         $tui->processRender();
         $this->assertSame(['A1', 'A2', 'm1'], $screen->getScrollback());
-        $this->assertSame(['m2', 'm3', 'm4', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['m2', 'm3', 'm4', 'footer'], \array_map('rtrim', $screen->getLines()));
 
         // Rows above a finalized widget may only change together with a full render.
         match ($change) {
@@ -245,7 +246,7 @@ class TuiTest extends TestCase
         $tui->requestRender(true);
         $tui->processRender();
         $this->assertSame($expectedScrollback, $screen->getScrollback());
-        $this->assertSame(['m2', 'm3', 'm4', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['m2', 'm3', 'm4', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     public static function changesAboveScrolledCommittedRows(): iterable
@@ -268,7 +269,7 @@ class TuiTest extends TestCase
             $tui->requestRender();
             $tui->processRender();
             $this->assertSame([], $screen->getScrollback());
-            $this->assertSame($hidden ? ['input', 'footer', '', ''] : ['P2', 'P3', 'P4', 'footer'], array_map('rtrim', $screen->getLines()));
+            $this->assertSame($hidden ? ['input', 'footer', '', ''] : ['P2', 'P3', 'P4', 'footer'], \array_map('rtrim', $screen->getLines()));
         }
     }
 
@@ -292,7 +293,7 @@ class TuiTest extends TestCase
             $tui->requestRender();
             $tui->processRender();
             $this->assertSame([], $screen->getScrollback());
-            $this->assertSame($hidden ? ['A', 'B', 'C', '', 'footer'] : ['A', '', 'popup', '', 'footer'], array_map('rtrim', $screen->getLines()));
+            $this->assertSame($hidden ? ['A', 'B', 'C', '', 'footer'] : ['A', '', 'popup', '', 'footer'], \array_map('rtrim', $screen->getLines()));
         }
     }
 
@@ -313,7 +314,7 @@ class TuiTest extends TestCase
         $tui->processRender();
         $tui->stop();
         $screen->write('SHELL');
-        $this->assertSame(['SHELL', '', '', ''], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['SHELL', '', '', ''], \array_map('rtrim', $screen->getLines()));
         $this->assertSame([], $screen->getScrollback());
     }
 
@@ -331,7 +332,7 @@ class TuiTest extends TestCase
         $tui->processRender();
         $tui->stop();
         $screen->write('SHELL');
-        $this->assertSame(['final', 'footer', 'SHELL', '', '', '', '', ''], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['final', 'footer', 'SHELL', '', '', '', '', ''], \array_map('rtrim', $screen->getLines()));
         $this->assertSame([], $screen->getScrollback());
     }
 
@@ -357,12 +358,12 @@ class TuiTest extends TestCase
         $tui->requestRender();
         $tui->processRender();
         $this->assertSame([], $screen->getScrollback());
-        $this->assertSame(['A', 'B', 'C', 'popup', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['A', 'B', 'C', 'popup', 'footer'], \array_map('rtrim', $screen->getLines()));
         $popup->setText("popup\nsecond");
         $tui->requestRender();
         $tui->processRender();
         $this->assertSame([], $screen->getScrollback());
-        $this->assertSame(['A', 'B', 'popup', 'second', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['A', 'B', 'popup', 'second', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testRejectsTerminalUsingDifferentEventDispatcher()
@@ -1127,7 +1128,7 @@ class TuiTest extends TestCase
 
         $output = $terminal->getOutput();
         $lines = explode("\r\n", $output);
-        $stripped = array_map(static fn (string $l) => AnsiUtils::stripAnsiCodes($l), $lines);
+        $stripped = \array_map(static fn (string $l) => AnsiUtils::stripAnsiCodes($l), $lines);
 
         // Content should start at the first line, not be pushed to the bottom
         $headerLineIndex = null;
@@ -1175,7 +1176,7 @@ class TuiTest extends TestCase
         // Stands in for the shell prompt printed once the process exits
         $screen->write('PROMPT');
 
-        $screenLines = array_map(rtrim(...), explode("\n", $screen->getScreen()));
+        $screenLines = \array_map(rtrim(...), explode("\n", $screen->getScreen()));
 
         // The frame and the prompt need $lines + 1 rows, so a frame filling the
         // screen legitimately scrolls by one line — but never by more than that
@@ -1213,7 +1214,7 @@ class TuiTest extends TestCase
         $screen->write($output);
 
         $expected = \array_slice([...$frame, 'output 1', 'output 2', ...$frame], -$rows);
-        $this->assertSame($expected, \array_slice(array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, \count($expected)));
+        $this->assertSame($expected, \array_slice(\array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, \count($expected)));
         $this->assertStringNotContainsString("\x1b[2J", $output, 'The screen is not cleared.');
         $this->assertStringNotContainsString("\x1b[3J", $output, 'The scrollback is not cleared.');
 
@@ -1223,7 +1224,7 @@ class TuiTest extends TestCase
         $screen->write($terminal->consumeOutput());
 
         $expected[\count($expected) - 1] = 'changed';
-        $this->assertSame($expected, \array_slice(array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, \count($expected)));
+        $this->assertSame($expected, \array_slice(\array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, \count($expected)));
     }
 
     /**
@@ -1378,7 +1379,7 @@ class TuiTest extends TestCase
         $screen->write($terminal->getOutput());
         $screen->write('PROMPT');
 
-        $this->assertSame(['one', '>', 'three', 'PROMPT'], \array_slice(array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, 4));
+        $this->assertSame(['one', '>', 'three', 'PROMPT'], \array_slice(\array_map(rtrim(...), explode("\n", $screen->getScreen())), 0, 4));
     }
 
     /**
@@ -1425,7 +1426,7 @@ class TuiTest extends TestCase
         $tui->processRender();
 
         $this->assertSame(['A', 'B', 'C', 'D', 'E', 'footer', 'output'], $screen->getScrollback());
-        $this->assertSame(['C', 'D', 'E', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['C', 'D', 'E', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     #[TestWith([4, 8])]
@@ -1457,7 +1458,7 @@ class TuiTest extends TestCase
 
         // The expanded container gains a blank row at height 8, shifting every committed row below it.
         $frame = 8 === $rows ? ['X', '', 'A', 'B', 'C', 'D', 'E', 'footer'] : ['X', 'A', 'B', 'C', 'D', 'E', 'footer'];
-        $this->assertSame(['output', ...$frame], array_map('rtrim', [...$screen->getScrollback(), ...$screen->getLines()]));
+        $this->assertSame(['output', ...$frame], \array_map('rtrim', [...$screen->getScrollback(), ...$screen->getLines()]));
     }
 
     public function testAddingAStyleSheetReplaysTheCommittedRows()
@@ -1472,7 +1473,7 @@ class TuiTest extends TestCase
         $tui->addStyleSheet(new StyleSheet(['.message' => new Style()->withPadding([1, 0, 0, 0])]));
         $tui->processRender();
 
-        $this->assertSame(['', 'T1', '', 'T2', '', 'T3', '', 'T4', '', 'T5'], array_map('rtrim', [...$screen->getScrollback(), ...$screen->getLines()]));
+        $this->assertSame(['', 'T1', '', 'T2', '', 'T3', '', 'T4', '', 'T5'], \array_map('rtrim', [...$screen->getScrollback(), ...$screen->getLines()]));
     }
 
     public static function styleSheetAddedBeforeTheFirstFrameProvider(): iterable
@@ -1499,8 +1500,8 @@ class TuiTest extends TestCase
         $addStyleSheet($tui, new StyleSheet(['.message' => new Style()->withPadding([1, 0, 0, 0])]));
         $tui->processRender();
 
-        $this->assertSame(['user 1', 'user 2', '', 'T1', '', 'T2', '', 'T3'], array_map('rtrim', $screen->getScrollback()));
-        $this->assertSame(['', 'T4', '', 'T5'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['user 1', 'user 2', '', 'T1', '', 'T2', '', 'T3'], \array_map('rtrim', $screen->getScrollback()));
+        $this->assertSame(['', 'T4', '', 'T5'], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testAForcedRenderBeforeTheFirstFrameStillClearsTheUserScrollback()
@@ -1515,8 +1516,8 @@ class TuiTest extends TestCase
         $tui->start();
         $tui->processRender();
 
-        $this->assertSame(['', 'T1', '', 'T2', '', 'T3'], array_map('rtrim', $screen->getScrollback()));
-        $this->assertSame(['', 'T4', '', 'T5'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['', 'T1', '', 'T2', '', 'T3'], \array_map('rtrim', $screen->getScrollback()));
+        $this->assertSame(['', 'T4', '', 'T5'], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testStopWithAFullRepaintPendingIgnoresRowsRetainedToEraseThePopup()
@@ -1533,7 +1534,7 @@ class TuiTest extends TestCase
         $tui->stop();
         $screen->write('PROMPT');
 
-        $this->assertSame(['final', 'PROMPT', '', ''], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['final', 'PROMPT', '', ''], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testSameSizeResizeKeepsAShortFrameThatEndsOnTheLastRow()
@@ -1547,12 +1548,12 @@ class TuiTest extends TestCase
         $tui->processRender();
 
         $resize(40, 6);
-        $this->assertSame(['shell 1', 'shell 2', 'shell 3', 'm1', 'editor', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['shell 1', 'shell 2', 'shell 3', 'm1', 'editor', 'footer'], \array_map('rtrim', $screen->getLines()));
 
         $editor->setText('edited');
         $tui->requestRender();
         $tui->processRender();
-        $this->assertSame(['shell 1', 'shell 2', 'shell 3', 'm1', 'edited', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['shell 1', 'shell 2', 'shell 3', 'm1', 'edited', 'footer'], \array_map('rtrim', $screen->getLines()));
     }
 
     public function testSameSizeResizeRepaintsTheScreenWithoutReplayingCommittedRows()
@@ -1565,7 +1566,7 @@ class TuiTest extends TestCase
         $tui->requestRender();
         $tui->processRender();
         $this->assertSame(['m1', 'm2', 'm3'], $screen->getScrollback());
-        $this->assertSame(['m4', 'm5', 'm6', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['m4', 'm5', 'm6', 'footer'], \array_map('rtrim', $screen->getLines()));
 
         // Nothing moved, so the rows on screen are written again where they are and the scrollback is left alone
         $written = $resize(40, 4);
@@ -1574,7 +1575,7 @@ class TuiTest extends TestCase
         $this->assertStringContainsString('m4', $written);
         $this->assertStringContainsString('footer', $written);
         $this->assertSame(['m1', 'm2', 'm3'], $screen->getScrollback());
-        $this->assertSame(['m4', 'm5', 'm6', 'footer'], array_map('rtrim', $screen->getLines()));
+        $this->assertSame(['m4', 'm5', 'm6', 'footer'], \array_map('rtrim', $screen->getLines()));
 
         // A real size change still replays
         $this->assertStringContainsString("\x1b[2J\x1b[3J\x1b[H", $resize(30, 4));
@@ -1606,7 +1607,7 @@ class TuiTest extends TestCase
         $written = $resize(40, 12);
         $this->assertStringNotContainsString("\x1b[3J", $written);
         $this->assertSame([], $screen->getScrollback());
-        $this->assertSame(array_pad($frame, 12, ''), array_map('rtrim', $screen->getLines()));
+        $this->assertSame(array_pad($frame, 12, ''), \array_map('rtrim', $screen->getLines()));
     }
 
     public static function framesOnAnUntrustedScreen(): iterable
@@ -2174,7 +2175,7 @@ class TuiTest extends TestCase
 
             $screen = new ScreenBuffer(40, 8);
             $screen->write($terminal->getOutput());
-            $visible = array_map(rtrim(...), explode("\n", $screen->getScreen()));
+            $visible = \array_map(rtrim(...), explode("\n", $screen->getScreen()));
 
             $this->assertTrue(
                 (bool) array_filter($visible, static fn (string $line): bool => str_contains($line, '→')),
@@ -2212,7 +2213,7 @@ class TuiTest extends TestCase
 
             $screen = new ScreenBuffer(40, 8);
             $screen->write($terminal->getOutput());
-            $visible = array_map(rtrim(...), explode("\n", $screen->getScreen()));
+            $visible = \array_map(rtrim(...), explode("\n", $screen->getScreen()));
 
             $this->assertTrue(
                 (bool) array_filter($visible, static fn (string $line): bool => str_contains($line, '→')),
@@ -2399,6 +2400,23 @@ class TuiTest extends TestCase
 
         $this->assertSame(15, $status, $output);
         $this->assertStringEndsWith('[signal][default handler]', $output);
+    }
+
+    #[RequiresPhpExtension('intl')]
+    #[DataProvider('provideBidiSwitches')]
+    public function testTheBidiModeIsRestoredOnlyWhenItWasChanged(string $switch, bool $changed)
+    {
+        [$output, $status] = $this->runFixture('exit_during_run.php', $switch);
+
+        $this->assertSame(0, $status, $output);
+        $this->assertSame($changed ? 1 : 0, substr_count($output, "\x1b[8l"));
+        $this->assertSame($changed ? 1 : 0, substr_count(explode('[exit]', $output, 2)[1] ?? '', "\x1b[8h"), 'Like the mode set at the start, whatever the drawing switched to since.');
+    }
+
+    public static function provideBidiSwitches(): iterable
+    {
+        yield 'switched off while running' => ['bidi-off', true];
+        yield 'switched on while running' => ['bidi-on', false];
     }
 
     public function testATuiStartedAndDroppedWithoutStoppingIsCollected()
