@@ -518,4 +518,26 @@ class CellBufferTest extends TestCase
 
         $this->assertSame(' 漢 ', $buf->toLines()[0]);
     }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideStylesKeptThroughTheBuffer(): iterable
+    {
+        yield 'concealed text' => ["\e[8mab", "\e[0;8mab\e[0m"];
+        yield 'a double underline' => ["\e[21mab", "\e[0;21mab\e[0m"];
+        yield 'an overline' => ["\e[53mab", "\e[0;53mab\e[0m"];
+        yield 'a curly underline, not a background' => ["\e[4:3mab", "\e[0;4mab\e[0m"];
+        yield 'a double underline given with a colon' => ["\e[4:2mab", "\e[0;21mab\e[0m"];
+        yield 'a color given with colons' => ["\e[38:2::1:2:3mab", "\e[0;38;2;1;2;3mab\e[0m"];
+    }
+
+    #[DataProvider('provideStylesKeptThroughTheBuffer')]
+    public function testStylesAreKeptThroughTheBuffer(string $line, string $expected)
+    {
+        $buffer = new CellBuffer(2, 1);
+        $buffer->writeAnsiLines([$line]);
+
+        $this->assertSame([$expected], $buffer->toLines());
+    }
 }

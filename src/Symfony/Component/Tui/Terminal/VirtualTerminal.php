@@ -67,6 +67,7 @@ final class VirtualTerminal implements TerminalInterface
 
     public function stop(): void
     {
+        $this->popPushedTitles();
         $this->onResize = null;
         $this->stdinBuffer?->clear();
         $this->stdinBuffer = null;

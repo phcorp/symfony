@@ -34,15 +34,6 @@ use Symfony\Component\Tui\Exception\InvalidArgumentException;
  */
 final class CellBuffer
 {
-    // Attribute bitmask constants
-    public const ATTR_BOLD = 1;
-    public const ATTR_DIM = 2;
-    public const ATTR_ITALIC = 4;
-    public const ATTR_UNDERLINE = 8;
-    public const ATTR_BLINK = 16;
-    public const ATTR_REVERSE = 32;
-    public const ATTR_STRIKETHROUGH = 64;
-
     /**
      * Flat arrays indexed by (row * width + col).
      *
@@ -198,7 +189,7 @@ final class CellBuffer
                         $seqEnd = $j + 1;
                         // Only parse SGR (ends with 'm')
                         if ('m' === $line[$j]) {
-                            $this->parseSgrInline($line, $i + 2, $j, $fgState, $bgState, $attrState);
+                            SgrCodec::parse($line, $i + 2, $j, $fgState, $bgState, $attrState);
                         }
                         $i = $seqEnd;
                         continue;
@@ -473,7 +464,7 @@ final class CellBuffer
 
                 // Emit SGR change if needed
                 if ($cellFg !== $currentFg || $cellBg !== $currentBg || $cellAttrs !== $currentAttrs) {
-                    $line .= $this->buildSgr($cellFg, $cellBg, $cellAttrs);
+                    $line .= SgrCodec::build($cellFg, $cellBg, $cellAttrs);
                     $currentFg = $cellFg;
                     $currentBg = $cellBg;
                     $currentAttrs = $cellAttrs;
@@ -491,153 +482,5 @@ final class CellBuffer
         }
 
         return $lines;
-    }
-
-    /**
-     * Build an SGR escape sequence from cell attributes.
-     *
-     * Always emits a full reset + set to avoid state accumulation issues.
-     */
-    private function buildSgr(string $fg, string $bg, int $attrs): string
-    {
-        // Fast path: reset to default (no style)
-        if ('' === $fg && '' === $bg && 0 === $attrs) {
-            return "\x1b[0m";
-        }
-
-        $sgr = "\x1b[0";
-
-        if ($attrs & self::ATTR_BOLD) {
-            $sgr .= ';1';
-        }
-        if ($attrs & self::ATTR_DIM) {
-            $sgr .= ';2';
-        }
-        if ($attrs & self::ATTR_ITALIC) {
-            $sgr .= ';3';
-        }
-        if ($attrs & self::ATTR_UNDERLINE) {
-            $sgr .= ';4';
-        }
-        if ($attrs & self::ATTR_BLINK) {
-            $sgr .= ';5';
-        }
-        if ($attrs & self::ATTR_REVERSE) {
-            $sgr .= ';7';
-        }
-        if ($attrs & self::ATTR_STRIKETHROUGH) {
-            $sgr .= ';9';
-        }
-        if ('' !== $fg) {
-            $sgr .= ';'.$fg;
-        }
-        if ('' !== $bg) {
-            $sgr .= ';'.$bg;
-        }
-
-        return $sgr.'m';
-    }
-
-    /**
-     * Parse SGR parameters directly from the string (avoids regex, explode, array_map).
-     *
-     * @param string $line  The full line string
-     * @param int    $start Start of parameter chars (after "\x1b[")
-     * @param int    $end   Position of the 'm' terminator
-     */
-    private function parseSgrInline(string $line, int $start, int $end, string &$fg, string &$bg, int &$attrs): void
-    {
-        // Fast path: \x1b[0m or \x1b[m, pure reset
-        if ($start === $end || (1 === $end - $start && '0' === $line[$start])) {
-            $fg = '';
-            $bg = '';
-            $attrs = 0;
-
-            return;
-        }
-
-        // Parse semicolon-delimited integers directly from the string
-        $num = 0;
-        $hasNum = false;
-        /** @var int[] $codes */
-        $codes = [];
-
-        for ($p = $start; $p <= $end; ++$p) {
-            $ch = $line[$p] ?? 'm';
-            if ($ch >= '0' && $ch <= '9') {
-                $num = $num * 10 + \ord($ch) - 48;
-                $hasNum = true;
-            } elseif (';' === $ch || 'm' === $ch) {
-                $codes[] = $hasNum ? $num : 0;
-                $num = 0;
-                $hasNum = false;
-            }
-        }
-
-        $i = 0;
-        $count = \count($codes);
-
-        while ($i < $count) {
-            $c = $codes[$i];
-
-            if (0 === $c) {
-                $fg = '';
-                $bg = '';
-                $attrs = 0;
-            } elseif ($c >= 1 && $c <= 9) {
-                // Attributes
-                $attrs |= match ($c) {
-                    1 => self::ATTR_BOLD,
-                    2 => self::ATTR_DIM,
-                    3 => self::ATTR_ITALIC,
-                    4 => self::ATTR_UNDERLINE,
-                    5 => self::ATTR_BLINK,
-                    7 => self::ATTR_REVERSE,
-                    9 => self::ATTR_STRIKETHROUGH,
-                    default => 0,
-                };
-            } elseif ($c >= 22 && $c <= 29) {
-                // Attribute off
-                $attrs &= match ($c) {
-                    22 => ~(self::ATTR_BOLD | self::ATTR_DIM),
-                    23 => ~self::ATTR_ITALIC,
-                    24 => ~self::ATTR_UNDERLINE,
-                    25 => ~self::ATTR_BLINK,
-                    27 => ~self::ATTR_REVERSE,
-                    29 => ~self::ATTR_STRIKETHROUGH,
-                    default => ~0,
-                };
-            } elseif ($c >= 30 && $c <= 37) {
-                $fg = (string) $c;
-            } elseif (39 === $c) {
-                $fg = '';
-            } elseif ($c >= 40 && $c <= 47) {
-                $bg = (string) $c;
-            } elseif (49 === $c) {
-                $bg = '';
-            } elseif ($c >= 90 && $c <= 97) {
-                $fg = (string) $c;
-            } elseif ($c >= 100 && $c <= 107) {
-                $bg = (string) $c;
-            } elseif (38 === $c && $i + 1 < $count) {
-                if (5 === $codes[$i + 1] && $i + 2 < $count) {
-                    $fg = '38;5;'.$codes[$i + 2];
-                    $i += 2;
-                } elseif (2 === $codes[$i + 1] && $i + 4 < $count) {
-                    $fg = '38;2;'.$codes[$i + 2].';'.$codes[$i + 3].';'.$codes[$i + 4];
-                    $i += 4;
-                }
-            } elseif (48 === $c && $i + 1 < $count) {
-                if (5 === $codes[$i + 1] && $i + 2 < $count) {
-                    $bg = '48;5;'.$codes[$i + 2];
-                    $i += 2;
-                } elseif (2 === $codes[$i + 1] && $i + 4 < $count) {
-                    $bg = '48;2;'.$codes[$i + 2].';'.$codes[$i + 3].';'.$codes[$i + 4];
-                    $i += 4;
-                }
-            }
-
-            ++$i;
-        }
     }
 }
