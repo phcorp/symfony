@@ -1,0 +1,837 @@
+{
+  "metadata": {
+    "purpose": "Independent Chrome scroll/view timeline samples with original terminal inputs retained; unitless two-row heights and insets projected to 32 CSS pixels. Each sample waits two native frames after scrolling. Native font size 8px with line-height 16px keeps glyph ink inside each terminal-height line, separating font overflow from timeline semantics."
+  },
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "properties": [
+    "opacity"
+  ],
+  "scenes": [
+    {
+      "name": "view() 0",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 0
+      }
+    },
+    {
+      "name": "view() 16",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 16
+      }
+    },
+    {
+      "name": "--subject 0",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--subject}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--subject}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 0
+      }
+    },
+    {
+      "name": "--subject 16",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--subject}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--subject}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 16
+      }
+    },
+    {
+      "name": "--page 0",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--page}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--page}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 0
+      }
+    },
+    {
+      "name": "--page 16",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--page}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:--page}</style><div id=\"wrap\"><div id=\"box\"><div>Before</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 16
+      }
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view(block 2 2)}</style><div id=\"wrap\"><div id=\"box\"><div>One</div><div>Two</div><div>Three</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view(block 32px 32px)}</style><div id=\"wrap\"><div id=\"box\"><div>One</div><div>Two</div><div>Three</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 0
+      }
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:2;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view(block 2 2)}</style><div id=\"wrap\"><div id=\"box\"><div>One</div><div>Two</div><div>Three</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#wrap{timeline-scope:--subject,--page}#box{height:32px;overflow:auto;scroll-timeline:--page block}#target{view-timeline:--subject block;opacity:0;animation:fade linear both;animation-timeline:view(block 32px 32px)}</style><div id=\"wrap\"><div id=\"box\"><div>One</div><div>Two</div><div>Three</div><div id=\"target\">Subject</div><div>After</div><div>End</div></div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 16
+      }
+    },
+    {
+      "name": "zero",
+      "source": "<style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#box{height:0;overflow:auto}#target{opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"box\"><div id=\"target\">Subject</div><div>End</div></div>",
+      "html": "<!doctype html><style>html,body{margin:0;font:8px/16px monospace}</style><style>@keyframes fade{from{opacity:.2}to{opacity:.8}}#box{height:0;overflow:auto}#target{opacity:0;animation:fade linear both;animation-timeline:view()}</style><div id=\"box\"><div id=\"target\">Subject</div><div>End</div></div>",
+      "selector": "#target",
+      "scroll": {
+        "selector": "#box",
+        "top": 0
+      }
+    }
+  ],
+  "records": [
+    {
+      "name": "view() 0",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view() 0",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 390
+    },
+    {
+      "name": "view() 0",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view() 0",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 768
+    },
+    {
+      "name": "view() 0",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view() 0",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view() 16",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--subject 0",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.4"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--subject 16",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.6"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--page 0",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "--page 16",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.5"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view(block 2 2) 0",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "view(block 2 2) 16",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0"
+      },
+      "height": 16,
+      "width": 1440
+    },
+    {
+      "name": "zero",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "opacity": "0.2"
+      },
+      "height": 16,
+      "width": 1440
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

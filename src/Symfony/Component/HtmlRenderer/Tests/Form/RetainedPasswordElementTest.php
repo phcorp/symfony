@@ -1,0 +1,77 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\HtmlRenderer\Tests\Form;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HtmlRenderer\HtmlRenderer;
+use Symfony\Component\HtmlRenderer\RenderingContext;
+
+final class RetainedPasswordElementTest extends TestCase
+{
+    #[DataProvider('provideViewports')]
+    public function testOriginalPasswordKeepsItsValueOutOfGeneratedContent(int $width, int $height, int $resolution)
+    {
+        $session = new HtmlRenderer()->createSession('<style>input::before { content: attr(value) }</style><input type="password" id="p" aria-label="Password" value="s3cr3t">', new RenderingContext($width, $height, null, null, null, null, ['resolution' => $resolution]));
+        $document = $session->getDocument();
+        $source = $document->saveHtml();
+        $password = $document->getElementById('p');
+        $result = $session->render();
+        self::assertSame('password', $password->getAttribute('type'));
+        self::assertSame('s3cr3t', $session->getValue($password));
+        $text = implode('', array_column(array_filter($result->getDisplayList()->getOperations(), static fn (array $operation) => 'text' === $operation['type']), 'text'));
+        self::assertStringContainsString('••••••', $text);
+        self::assertStringNotContainsString('s3cr3t', $text);
+        self::assertStringNotContainsString('s3cr3t', json_encode($result->getDisplayList()->getOperations(), \JSON_THROW_ON_ERROR));
+        self::assertArrayNotHasKey('value', $result->getComputedStyle($password));
+        self::assertSame($source, $document->saveHtml());
+        self::assertSame($password, $document->getElementById('p'));
+    }
+
+    #[DataProvider('providePseudoControls')]
+    public function testPasswordPseudoElementsStayAbsentWithAppearanceAndCaseChanges(string $pseudo, string $type, string $appearance, int $width, int $height, int $resolution)
+    {
+        $session = new HtmlRenderer()->createSession('<style>input{appearance:'.$appearance.'}input::'.$pseudo.'{content:attr(value) "VISIBLE"}</style><input id="p" type="'.$type.'" value="s3cr3t">', new RenderingContext($width, $height, null, null, null, null, ['resolution' => $resolution]));
+        $document = $session->getDocument();
+        $source = $document->saveHtml();
+        $password = $document->getElementById('p');
+        $result = $session->render();
+        self::assertSame([], $result->getBounds($password, $pseudo));
+        $text = implode('', array_column(array_filter($result->getDisplayList()->getOperations(), static fn (array $operation) => 'text' === $operation['type']), 'text'));
+        self::assertSame('••••••', $text);
+        self::assertSame('s3cr3t', $session->getValue($password));
+        self::assertSame($source, $document->saveHtml());
+        self::assertSame($result, $session->render());
+    }
+
+    public static function providePseudoControls(): iterable
+    {
+        foreach (['before', 'after'] as $pseudo) {
+            foreach (['password', 'PaSsWoRd'] as $type) {
+                foreach (['auto', 'none'] as $appearance) {
+                    foreach (self::provideViewports() as $viewport => [$width, $height, $resolution]) {
+                        yield $pseudo.' '.$type.' '.$appearance.' '.$viewport => [$pseudo, $type, $appearance, $width, $height, $resolution];
+                    }
+                }
+            }
+        }
+    }
+
+    public static function provideViewports(): iterable
+    {
+        foreach (['mobile' => [390, 844], 'tablet' => [768, 1024], 'desktop' => [1440, 900]] as $viewport => [$width, $height]) {
+            foreach ([1, 2] as $resolution) {
+                yield $viewport.' @'.$resolution => [$width, $height, $resolution];
+            }
+        }
+    }
+}

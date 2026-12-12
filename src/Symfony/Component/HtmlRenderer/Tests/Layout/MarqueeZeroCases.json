@@ -1,0 +1,875 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "scroll",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "slide",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "left",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"left\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    },
+    {
+      "behavior": "alternate",
+      "direction": "right",
+      "trueSpeed": false,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"right\" scrollamount=\"0\" scrolldelay=\"10\">News</marquee>",
+      "advance": 9.6328125,
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "nowrap",
+      "amount": 0,
+      "delay": 10,
+      "rect": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "transform": "none"
+    }
+  ]
+}

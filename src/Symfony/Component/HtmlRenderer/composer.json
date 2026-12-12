@@ -1,0 +1,59 @@
+{
+    "name": "symfony/html-renderer",
+    "type": "library",
+    "description": "A standalone HTML and CSS rendering engine",
+    "keywords": [
+        "html",
+        "css",
+        "rendering",
+        "layout"
+    ],
+    "homepage": "https://symfony.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Fabien Potencier",
+            "email": "fabien@symfony.com"
+        },
+        {
+            "name": "Symfony Community",
+            "homepage": "https://symfony.com/contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.4.1",
+        "ext-dom": "*",
+        "psr/log": "^1|^2|^3",
+        "symfony/polyfill-ctype": "^1.8",
+        "symfony/polyfill-mbstring": "^1.31"
+    },
+    "require-dev": {
+        "org_heigl/hyphenator": "^3.2",
+        "symfony/asset-mapper": "^7.4|^8.0",
+        "symfony/dependency-injection": "^7.4|^8.0",
+        "symfony/event-dispatcher": "^7.4|^8.0",
+        "symfony/filesystem": "^7.4|^8.0",
+        "symfony/phpunit-bridge": "^8.2",
+        "symfony/property-access": "^7.4|^8.0",
+        "symfony/ux-twig-component": "^3.5",
+        "twig/twig": "^3.12|^4.0"
+    },
+    "conflict": {
+        "org_heigl/hyphenator": "<3.2",
+        "symfony/asset-mapper": "<7.4"
+    },
+    "suggest": {
+        "ext-gd": "To compute alpha-based image exclusion shapes",
+        "org_heigl/hyphenator": "To hyphenate words using language dictionaries",
+        "symfony/asset-mapper": "To load compiled stylesheets and images from mapped assets"
+    },
+    "autoload": {
+        "psr-4": {
+            "Symfony\\Component\\HtmlRenderer\\": ""
+        },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "minimum-stability": "dev"
+}
