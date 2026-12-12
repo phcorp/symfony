@@ -1,0 +1,171 @@
+{
+  "bright with hyphen": {
+    "value": "bright-red",
+    "expectedCode": "\u001b[91m",
+    "expectedRgb": [
+      255,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[91m",
+    "originalMatchesExpected": true,
+    "route": "default-terminal-alias"
+  },
+  "bright with underscore": {
+    "value": "bright_red",
+    "expectedCode": "\u001b[91m",
+    "expectedRgb": [
+      255,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[91m",
+    "originalMatchesExpected": true,
+    "route": "default-terminal-alias"
+  },
+  "palette": {
+    "value": "33",
+    "expectedCode": "\u001b[38;5;33m",
+    "expectedRgb": [
+      0,
+      135,
+      255
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;5;33m",
+    "originalMatchesExpected": true,
+    "route": "default-terminal-alias"
+  },
+  "tailwind": {
+    "value": "emerald-500",
+    "expectedCode": "\u001b[38;2;16;185;129m",
+    "expectedRgb": [
+      16,
+      185,
+      129
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;16;185;129m",
+    "originalMatchesExpected": true,
+    "route": "explicit-context-tailwind"
+  },
+  "rgb spaces and alpha": {
+    "value": "rgb(255 85 0 / 50%)",
+    "expectedCode": "\u001b[38;2;128;43;0m",
+    "expectedRgb": [
+      128,
+      43,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;43;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "rgba": {
+    "value": "rgba(255,85,0,.5)",
+    "expectedCode": "\u001b[38;2;128;43;0m",
+    "expectedRgb": [
+      128,
+      43,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;43;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "hsla alpha slash": {
+    "value": "hsl(0 100% 50% / .5)",
+    "expectedCode": "\u001b[38;2;128;0;0m",
+    "expectedRgb": [
+      128,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;0;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "hwb alpha": {
+    "value": "hwb(120 0% 0% / 25%)",
+    "expectedCode": "\u001b[38;2;0;64;0m",
+    "expectedRgb": [
+      0,
+      64,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;0;64;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "oklch alpha": {
+    "value": "oklch(62.8% 0.2577 29.23 / 50%)",
+    "expectedCode": "\u001b[38;2;128;0;0m",
+    "expectedRgb": [
+      128,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;0;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "relative alpha": {
+    "value": "rgb(from #ff8800 r g b / calc(alpha / 2))",
+    "expectedCode": "\u001b[38;2;128;68;0m",
+    "expectedRgb": [
+      128,
+      68,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;68;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "relative keeps the origin alpha": {
+    "value": "rgb(from rgb(255 0 0 / 50%) r g b)",
+    "expectedCode": "\u001b[38;2;128;0;0m",
+    "expectedRgb": [
+      128,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;128;0;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "color-mix with transparent": {
+    "value": "color-mix(in srgb, #ff0000 30%, transparent)",
+    "expectedCode": "\u001b[38;2;77;0;0m",
+    "expectedRgb": [
+      77,
+      0,
+      0
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;77;0;0m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  },
+  "color-mix percentages under 100": {
+    "value": "color-mix(in srgb, #ff0000 20%, #0000ff 30%)",
+    "expectedCode": "\u001b[38;2;51;0;77m",
+    "expectedRgb": [
+      51,
+      0,
+      77
+    ],
+    "scheme": "dark",
+    "originalActualCode": "\u001b[38;2;51;0;77m",
+    "originalMatchesExpected": true,
+    "route": "alpha-public-document"
+  }
+}
