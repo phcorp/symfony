@@ -1,0 +1,72 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\TuiHtml\Tests\Render;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Tui\Style\Style;
+use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Terminal\VirtualTerminal;
+use Symfony\Component\Tui\Tui;
+use Symfony\Component\Tui\Widget\ContainerWidget;
+use Symfony\Component\Tui\Widget\InputWidget;
+use Symfony\Component\TuiHtml\Render\TerminalRenderer;
+
+final class TerminalRendererFocusTest extends TestCase
+{
+    #[DataProvider('providePolicies')]
+    public function testNativeHiddenFocusPolicySurvivesProtocolDecoration(bool $decorated, bool $theme)
+    {
+        $sheet = new StyleSheet(['.hidden' => (new Style())->withHidden(true)]);
+        $tui = new Tui($sheet, new VirtualTerminal(30, 8));
+        if ($decorated) {
+            $tui->setRenderer(new TerminalRenderer($tui->getRenderer()));
+        }
+        $first = new InputWidget();
+        $hidden = new InputWidget();
+        $container = new ContainerWidget();
+        $nested = new InputWidget();
+        $container->add($nested);
+        $last = new InputWidget();
+        if ($theme) {
+            $hidden->addStyleClass('hidden');
+            $container->addStyleClass('hidden');
+        } else {
+            $hidden->setStyle((new Style())->withHidden(true));
+            $container->setStyle((new Style())->withHidden(true));
+        }
+        $tui->add($first)->add($hidden)->add($container)->add($last);
+        $tui->start();
+        try {
+            $tui->processRender();
+            self::assertSame([$first, $last], $tui->getFocusManager()->getCycle());
+            self::assertSame($first, $tui->getFocus());
+            $tui->handleInput("\x1b[17~");
+            self::assertSame($last, $tui->getFocus());
+            $last->setStyle((new Style())->withHidden(true));
+            $tui->processRender();
+            self::assertSame([$first], $tui->getFocusManager()->getCycle());
+            self::assertNotSame($last, $tui->getFocus());
+        } finally {
+            $tui->stop();
+        }
+    }
+
+    public static function providePolicies(): iterable
+    {
+        foreach ([false, true] as $decorated) {
+            foreach ([false, true] as $theme) {
+                yield ($decorated ? 'decorated' : 'native').($theme ? ' theme' : ' instance') => [$decorated, $theme];
+            }
+        }
+    }
+}

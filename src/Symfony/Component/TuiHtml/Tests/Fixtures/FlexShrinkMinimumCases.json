@@ -1,0 +1,417 @@
+{
+  "metadata": {
+    "nativeReferenceSha256": "ca138d43df3437215181e77af193e464fdcbce17e27cd26751ecec374555239f",
+    "policy": "Native fractional widths projected with the existing largest-remainder terminal policy. Original inputs remain separate from additional explicit-minimum controls."
+  },
+  "cases": [
+    {
+      "index": 0,
+      "original": true,
+      "columns": 20,
+      "shrinks": [
+        0,
+        1
+      ],
+      "texts": [
+        "keep this width",
+        "this one gives way"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        15,
+        5
+      ]
+    },
+    {
+      "index": 1,
+      "original": true,
+      "columns": 16,
+      "shrinks": [
+        3,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        10,
+        10
+      ]
+    },
+    {
+      "index": 2,
+      "original": true,
+      "columns": 17,
+      "shrinks": [
+        1,
+        2
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        10,
+        10
+      ]
+    },
+    {
+      "index": 3,
+      "original": true,
+      "columns": 17,
+      "shrinks": [
+        2,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        10,
+        10
+      ]
+    },
+    {
+      "index": 4,
+      "original": true,
+      "columns": 30,
+      "shrinks": [
+        1,
+        0.5
+      ],
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        20,
+        20
+      ]
+    },
+    {
+      "index": 5,
+      "original": true,
+      "columns": 30,
+      "shrinks": [
+        0.4,
+        0.2
+      ],
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        20,
+        20
+      ]
+    },
+    {
+      "index": 6,
+      "original": true,
+      "columns": 10,
+      "shrinks": [
+        0,
+        0
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        10,
+        10
+      ]
+    },
+    {
+      "index": 7,
+      "original": true,
+      "columns": 12,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        10,
+        10
+      ]
+    },
+    {
+      "index": 8,
+      "original": true,
+      "columns": 12,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        9
+      ],
+      "expectedCells": [
+        9,
+        10
+      ]
+    },
+    {
+      "index": 9,
+      "original": true,
+      "columns": 21,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "Volume",
+        "a long text that gives way"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        6,
+        15
+      ]
+    },
+    {
+      "index": 10,
+      "original": true,
+      "columns": 7,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "Volume",
+        "abcdef"
+      ],
+      "minimums": [],
+      "expectedCells": [
+        6,
+        6
+      ]
+    },
+    {
+      "index": 11,
+      "original": true,
+      "columns": 20,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "a",
+        "b"
+      ],
+      "minimums": [
+        5
+      ],
+      "expectedCells": [
+        5,
+        1
+      ]
+    },
+    {
+      "index": 12,
+      "original": true,
+      "columns": 10,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        8,
+        8
+      ],
+      "expectedCells": [
+        8,
+        8
+      ]
+    },
+    {
+      "index": 13,
+      "original": false,
+      "columns": 16,
+      "shrinks": [
+        3,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        7,
+        9
+      ]
+    },
+    {
+      "index": 14,
+      "original": false,
+      "columns": 17,
+      "shrinks": [
+        1,
+        2
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        9,
+        8
+      ]
+    },
+    {
+      "index": 15,
+      "original": false,
+      "columns": 17,
+      "shrinks": [
+        2,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        8,
+        9
+      ]
+    },
+    {
+      "index": 16,
+      "original": false,
+      "columns": 30,
+      "shrinks": [
+        1,
+        0.5
+      ],
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        13,
+        17
+      ]
+    },
+    {
+      "index": 17,
+      "original": false,
+      "columns": 30,
+      "shrinks": [
+        0.4,
+        0.2
+      ],
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        16,
+        18
+      ]
+    },
+    {
+      "index": 18,
+      "original": false,
+      "columns": 12,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        6,
+        6
+      ]
+    },
+    {
+      "index": 19,
+      "original": false,
+      "columns": 12,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbb"
+      ],
+      "minimums": [
+        9,
+        0
+      ],
+      "expectedCells": [
+        9,
+        3
+      ]
+    },
+    {
+      "index": 20,
+      "original": false,
+      "columns": 7,
+      "shrinks": [
+        1,
+        1
+      ],
+      "texts": [
+        "Volume",
+        "abcdef"
+      ],
+      "minimums": [
+        0,
+        0
+      ],
+      "expectedCells": [
+        4,
+        3
+      ]
+    }
+  ]
+}

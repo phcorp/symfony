@@ -202,6 +202,7 @@
         "stopwatch": "src/Symfony/Component/Stopwatch",
         "string": "src/Symfony/Component/String",
         "tui": "src/Symfony/Component/Tui",
+        "tui-html": "src/Symfony/Component/TuiHtml",
         "translation": {
             "prefixes": [{ "from": "src/Symfony/Component/Translation", "to": "", "excludes": ["Bridge"] }]
         },
