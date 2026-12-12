@@ -14,6 +14,7 @@ namespace Symfony\Component\Tui\Terminal;
 use Revolt\EventLoop;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Input\StdinBuffer;
 
 /**
@@ -40,6 +41,8 @@ final class Terminal implements TerminalInterface
     private string $initialSttyState = '';
     private bool $kittyProtocolActive = false;
     private bool $started = false;
+    /** Whether start() asked the terminal not to reorder bidirectional text, for stop() to undo */
+    private bool $bidiModeSet = false;
     private ?string $stdinCallbackId = null;
     private ?string $signalCallbackId = null;
     private ?string $pendingInputTimerId = null;
@@ -98,6 +101,11 @@ final class Terminal implements TerminalInterface
 
         // Enable bracketed paste mode
         $this->write("\x1b[?2004h");
+        // Bidirectional text is drawn in visual order (see Bidi): the terminal is not to reorder it again, like the
+        // explicit mode of the BiDi in Terminal Emulators recommendation (BDSM reset)
+        if ($this->bidiModeSet = Bidi::isAvailable()) {
+            $this->write("\x1b[8l");
+        }
 
         // Set up signal handlers for resize using Revolt's event loop
         if (\defined('SIGWINCH')) {
@@ -160,8 +168,13 @@ final class Terminal implements TerminalInterface
             $this->signalCallbackId = null;
         }
 
+        $this->popPushedTitles();
         // Disable bracketed paste mode
         $this->write("\x1b[?2004l");
+        if ($this->bidiModeSet) {
+            $this->write("\x1b[8h");
+            $this->bidiModeSet = false;
+        }
 
         // Disable Kitty keyboard protocol if we enabled it
         if ($this->kittyProtocolActive) {

@@ -1,0 +1,170 @@
+[
+  {
+    "name": "ltr-image-latin",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-image-latin",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-latin-image",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"ltr\">X <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-latin-image",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\">X <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-image-hebrew",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> \u05d0\u05d1</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-hebrew-image",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\">\u05d0\u05d1 <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-latin-sandwich",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\">AA <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> B</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-hebrew-sandwich",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\">\u05d0\u05d1\u05d2 <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> \u05d3</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-images-only",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"><img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-images-only",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"><img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-image-hebrew-image",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> \u05d0\u05d1 <img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-image-hebrew-image",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> \u05d0\u05d1 <img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-linked",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><a href=\"/x\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</a></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-nested",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><span><em><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></em> X</span></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-ltr-span",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><span dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</span></p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-rtl-span",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"ltr\"><span dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> \u05d0\u05d1</span></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-bdi",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><bdi dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</bdi></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-override",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><span style=\"unicode-bidi:bidi-override\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</span></p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-plaintext",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;unicode-bidi:plaintext;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-float-left",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" style=\"float:left\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-float-right",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" style=\"float:right\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-absolute",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" style=\"position:absolute;left:10px;top:0\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-relative",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" style=\"position:relative;left:8px\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-inline-block",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;}</style><p id=\"p\" dir=\"rtl\"><span id=\"a\" style=\"display:inline-block;width:16px;height:16px;background:red\"></span> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-vertical",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;writing-mode:vertical-rl;height:160px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-vertical",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;writing-mode:vertical-rl;height:160px;}</style><p id=\"p\" dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> X</p>",
+    "dpr": 1
+  },
+  {
+    "name": "rtl-wrapped",
+    "direction": "rtl",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:40px;}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> AAA <img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"> BB</p>",
+    "dpr": 1
+  },
+  {
+    "name": "ltr-wrapped",
+    "direction": "ltr",
+    "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:40px;}</style><p id=\"p\" dir=\"ltr\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> AAA <img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22green%22/%3E%3C/svg%3E\"> BB</p>",
+    "dpr": 1
+  }
+]

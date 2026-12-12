@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\CancelEvent;
 use Symfony\Component\Tui\Event\ChangeEvent;
 use Symfony\Component\Tui\Event\SubmitEvent;
@@ -29,7 +30,7 @@ use Symfony\Component\Tui\Widget\Util\StringUtils;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class InputWidget extends AbstractWidget implements FocusableInterface
+class InputWidget extends AbstractWidget implements FocusableInterface, VisualOrderInterface
 {
     use BracketedPasteTrait;
     use FocusableTrait;
@@ -360,6 +361,11 @@ class InputWidget extends AbstractWidget implements FocusableInterface
         $afterCursor = implode('', \array_slice($visibleGraphemes, $cursorVisibleIndex + 1));
 
         $textWithCursor = $beforeCursor.$marker.$atCursor.$afterCursor;
+
+        // Keep the prompt outside the value's paragraph; cursor markers move with their character.
+        if (Bidi::isAvailable() && Bidi::hasRightToLeft($value)) {
+            $textWithCursor = Bidi::reorderLine($textWithCursor, Bidi::direction($value) ?? 0);
+        }
 
         // Pad to width
         $visualLength = AnsiUtils::visibleWidth($textWithCursor);

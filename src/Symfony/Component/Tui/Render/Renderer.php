@@ -12,15 +12,20 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Exception\RenderException;
 use Symfony\Component\Tui\Style\Align;
 use Symfony\Component\Tui\Style\DefaultStyleSheet;
 use Symfony\Component\Tui\Style\Direction;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Terminal\TerminalInterface;
 use Symfony\Component\Tui\Widget\AbstractWidget;
 use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
+use Symfony\Component\Tui\Widget\ParentInterface;
+use Symfony\Component\Tui\Widget\TabsWidget;
+use Symfony\Component\Tui\Widget\VisualOrderInterface;
 
 /**
  * Renders the widget tree with style resolution, layout, and chrome.
@@ -40,7 +45,7 @@ use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-final class Renderer implements WidgetRendererInterface
+final class Renderer implements WidgetRendererInterface, RendererInterface
 {
     private StyleSheet $styleSheet;
     private FontRegistry $fontRegistry;
@@ -82,12 +87,23 @@ final class Renderer implements WidgetRendererInterface
         }
     }
 
+    public function resolveElement(AbstractWidget $widget, string $element): Style
+    {
+        return $this->styleSheet->resolveElement($widget, $element);
+    }
+
+    public function createFrameWriter(TerminalInterface $terminal): FrameWriterInterface
+    {
+        return new ScreenWriter($terminal);
+    }
+
     /**
      * Add a stylesheet.
      */
     public function addStyleSheet(StyleSheet $styleSheet): void
     {
         $this->styleSheet->merge($styleSheet);
+        $this->styleCache = new \WeakMap();
     }
 
     /**
@@ -136,6 +152,7 @@ final class Renderer implements WidgetRendererInterface
     public function renderWidgetLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
     {
         $widget->beforeRender();
+        $renderRevision = $widget->getRenderRevision();
 
         $cacheColumns = $context->getColumns();
         $cacheRows = $context->getRows();
@@ -148,7 +165,9 @@ final class Renderer implements WidgetRendererInterface
 
         if ($resolvedStyle->getHidden()) {
             $lines = new ArrayLineBuffer([]);
-            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            if ($renderRevision === $widget->getRenderRevision()) {
+                $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            }
 
             return $lines;
         }
@@ -164,7 +183,15 @@ final class Renderer implements WidgetRendererInterface
             $lines = $this->renderContainer($widget, $styledContext, $resolvedStyle);
         } else {
             $innerContext = $this->chromeApplier->computeInnerContext($styledContext, $resolvedStyle);
-            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($widget->render($innerContext)), $context->getColumns(), $resolvedStyle, $widget);
+            $rendered = $widget instanceof TabsWidget
+                ? $widget->renderWithContent($innerContext, fn (AbstractWidget $child, RenderContext $context, int $row, int $column): array => $this->renderTabContent($child, $context, $row, $column, $resolvedStyle))
+                : $widget->render($innerContext);
+            // The terminal is told not to reorder bidirectional text (see Terminal): drawn here in visual order, as
+            // left-to-right paragraphs like the terminals that reorder by default
+            if (!$widget instanceof VisualOrderInterface && Bidi::isAvailable()) {
+                $rendered = array_map(Bidi::visual(...), $rendered);
+            }
+            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($rendered), $context->getColumns(), $resolvedStyle, $widget);
         }
 
         // Reflection once per class: the hook costs nothing to widgets that
@@ -174,7 +201,9 @@ final class Renderer implements WidgetRendererInterface
         }
 
         $this->validateLines($widget, $lines, $context->getColumns());
-        $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+        if ($renderRevision === $widget->getRenderRevision()) {
+            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+        }
         $this->positionTracker->markRendered($widget);
 
         return $lines;
@@ -352,5 +381,30 @@ final class Renderer implements WidgetRendererInterface
                 throw new RenderException(\sprintf("Widget \"%s\" rendered line %d with width %d, exceeding the available %d columns.\nLine preview: \"%s\".", $widget::class, $i, $lineWidth, $availableColumns, mb_substr(AnsiUtils::stripAnsiCodes($line), 0, 100)), $i, $lineWidth, $availableColumns);
             }
         }
+    }
+
+    private function renderTabContent(AbstractWidget $widget, RenderContext $context, int $row, int $column, Style $tabStyle): array
+    {
+        if (!$this->positionTracker->isActive()) {
+            return $this->renderWidgetLines($widget, $context)->toArray();
+        }
+        [$parentRow, $parentColumn] = $this->positionTracker->currentOffset();
+        [$chromeTop, $chromeLeft] = $this->chromeApplier->computeChromeOffset($tabStyle);
+        $row += $parentRow + $chromeTop;
+        $column += $parentColumn + $chromeLeft;
+        $cached = $widget->getRenderCache($context->getColumns(), $context->getRows());
+        $rect = new WidgetRect($row, $column, $context->getColumns(), null === $cached ? 0 : \count($cached));
+        if (null !== $cached && $widget instanceof ParentInterface && !$this->positionTracker->moveSubtree($widget, $rect)) {
+            $widget->clearRenderCache();
+        }
+        $this->positionTracker->push($row, $column);
+        try {
+            $lines = $this->renderWidgetLines($widget, $context);
+        } finally {
+            $this->positionTracker->pop();
+        }
+        $this->positionTracker->setWidgetRect($widget, new WidgetRect($row, $column, $context->getColumns(), \count($lines)));
+
+        return $lines->toArray();
     }
 }

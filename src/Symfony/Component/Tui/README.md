@@ -9,6 +9,123 @@ interactive CLI applications in PHP.
 are not covered by Symfony's
 [Backward Compatibility Promise](https://symfony.com/doc/current/contributing/code/bc.html).
 
+Getting Started
+---------------
+
+```bash
+composer require symfony/tui
+```
+
+```php
+use Symfony\Component\Tui\Event\SubmitEvent;
+use Symfony\Component\Tui\Style\Style;
+use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Tui;
+use Symfony\Component\Tui\Widget\InputWidget;
+use Symfony\Component\Tui\Widget\TextWidget;
+
+$tui = new Tui(new StyleSheet()->addRule('.title', new Style()->withColor('green')));
+
+$title = new TextWidget('What is your name?');
+$title->addStyleClass('title');
+$name = new InputWidget();
+$name->onSubmit(static function (SubmitEvent $event) use ($title): void {
+    $title->setText('Hello '.$event->getValue().'!');
+});
+
+$tui->add($title)->add($name);
+$tui->run();
+```
+
+F6 and Shift+F6 move the focus between widgets. The intl extension enables drawing right-to-left text, like Arabic
+and Hebrew, in visual order.
+
+Rendering backends
+------------------
+
+Tui draws its widget tree with a renderer, its native one by default (`Tui::getRenderer()`). Another backend
+implements `RendererInterface` (styles, layout, frames) and is selected with `Tui::setRenderer()` before the TUI
+starts; its `FrameWriterInterface` writes the frames to the terminal, and implementing `FocusPolicyInterface` too
+decides which widgets take the focus and in what order. Widgets keep working with any backend, which matches the
+custom states set with `AbstractWidget::setState()`.
+The TuiHtml component (`symfony/tui-html`) integrates the standalone HtmlRenderer component with Tui; applications
+using native widgets need neither package.
+
+The lifecycle of a renderer:
+
+ 1. `Tui::setRenderer()`, before `Tui::start()`: the renderer creates its frame writer (`createFrameWriter()`) and gets
+    the style sheets added so far (`addStyleSheet()`); if either fails, the previous renderer stays in place. The
+    render caches of the widgets are cleared, and the frame writer of the previous renderer is closed.
+ 2. Each frame: `renderFrame()` draws the tree and the frame writer writes the lines; the focused widget is then asked
+    again to the focus policy (`FocusPolicyInterface::allowsFocus()`). A widget that draws others, like a tab panel, has
+    them drawn with `renderWidgetLines()`, through `WidgetContext::renderWidget()`.
+ 3. Between frames: `resolveStyle()` and `getWidgetRect()` answer widgets and pointer events, and
+    `orderFocusCycle()` is called on each focus move.
+ 4. `Tui::stop()`: the frame writer is closed (`FrameWriterInterface::close()`), and the terminal given back even
+    when that fails.
+
+A renderer can also decorate the native one. Styles still come from style sheets, with state selectors for custom
+states; a decorator adds what the native renderer does not decide, like which widgets take the focus. Implementing
+`RendererDecoratorInterface` lets code that looks for a given renderer, like the HTML views of TuiHtml for theirs, find
+it through the decorator:
+
+```php
+use Symfony\Component\Tui\Focus\FocusPolicyInterface;
+use Symfony\Component\Tui\Focus\RendererFocusPolicy;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
+use Symfony\Component\Tui\Render\LineBufferInterface;
+use Symfony\Component\Tui\Render\RenderContext;
+use Symfony\Component\Tui\Render\RendererDecoratorInterface;
+use Symfony\Component\Tui\Render\RendererInterface;
+use Symfony\Component\Tui\Render\WidgetRect;
+use Symfony\Component\Tui\Style\Style;
+use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Terminal\TerminalInterface;
+use Symfony\Component\Tui\Tui;
+use Symfony\Component\Tui\Widget\AbstractWidget;
+use Symfony\Component\Tui\Widget\ContainerWidget;
+use Symfony\Component\Tui\Widget\InputWidget;
+
+/**
+ * Draws like the renderer it decorates, and keeps the widgets with the "muted" state out of the focus cycle.
+ */
+final class MutingRenderer implements RendererDecoratorInterface, FocusPolicyInterface
+{
+    private readonly FocusPolicyInterface $focusPolicy;
+
+    public function __construct(private readonly RendererInterface $inner)
+    {
+        // What the decorated renderer allows: by default, the widgets that are not hidden
+        $this->focusPolicy = new RendererFocusPolicy($inner);
+    }
+
+    public function allowsFocus(AbstractWidget $widget): bool
+    {
+        return !$widget->hasState('muted') && $this->focusPolicy->allowsFocus($widget);
+    }
+
+    public function orderFocusCycle(array $widgets): array
+    {
+        return $this->focusPolicy->orderFocusCycle($widgets);
+    }
+
+    public function getDecoratedRenderer(): RendererInterface { return $this->inner; }
+    public function resolveStyle(AbstractWidget $widget): Style { return $this->inner->resolveStyle($widget); }
+    public function addStyleSheet(StyleSheet $styleSheet): void { $this->inner->addStyleSheet($styleSheet); }
+    public function resolveElement(AbstractWidget $widget, string $element): Style { return $this->inner->resolveElement($widget, $element); }
+    public function createFrameWriter(TerminalInterface $terminal): FrameWriterInterface { return $this->inner->createFrameWriter($terminal); }
+    public function getWidgetRect(AbstractWidget $widget): ?WidgetRect { return $this->inner->getWidgetRect($widget); }
+    public function removeWidgetRect(AbstractWidget $widget): void { $this->inner->removeWidgetRect($widget); }
+    public function renderFrame(ContainerWidget $root, int $columns, int $rows): LineBufferInterface { return $this->inner->renderFrame($root, $columns, $rows); }
+    public function renderWidgetLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface { return $this->inner->renderWidgetLines($widget, $context); }
+}
+
+$tui = new Tui(new StyleSheet([':muted' => new Style(dim: true)]));
+$tui->setRenderer(new MutingRenderer($tui->getRenderer()));
+$tui->add(new InputWidget())->add((new InputWidget())->setState('muted'));
+$tui->run();
+```
+
 Sponsor
 -------
 

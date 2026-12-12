@@ -1,0 +1,2252 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "name": "left-pab",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"p\"></span><span id=\"a\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            8,
+            16
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "left-apb",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            41,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "left-abp",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"b\"></span><span id=\"p\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ],
+          [
+            73,
+            1,
+            8,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            73,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "right-pab",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:right;width:40px;height:16px;}#b{float:right;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"p\"></span><span id=\"a\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            8,
+            16
+          ],
+          [
+            121,
+            1,
+            40,
+            16
+          ],
+          [
+            89,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            121,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            89,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "right-apb",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:right;width:40px;height:16px;}#b{float:right;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            121,
+            1,
+            40,
+            16
+          ],
+          [
+            1,
+            1,
+            8,
+            16
+          ],
+          [
+            89,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            121,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            89,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "right-abp",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:right;width:40px;height:16px;}#b{float:right;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"b\"></span><span id=\"p\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            121,
+            1,
+            40,
+            16
+          ],
+          [
+            89,
+            1,
+            32,
+            16
+          ],
+          [
+            1,
+            1,
+            8,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            121,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            89,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            41,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:block;width:40px;height:16px;}#b{display:block;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            1,
+            17,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            17,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-prefix-block-positioned",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><div id=\"p\"></div><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            1,
+            17,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            17,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "float-prefix-block-positioned",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><div id=\"p\"></div><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            1,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-break-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><br><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            1,
+            17,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            1,
+            17,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "relative-owner",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;left:20.25px;top:11.5px;padding:3.125px 4.25px}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            20.25,
+            11.5,
+            170.5,
+            72.25
+          ],
+          [
+            25.5,
+            15.625,
+            40,
+            16
+          ],
+          [
+            65.5,
+            15.625,
+            8,
+            16
+          ],
+          [
+            65.5,
+            15.625,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            20.25,
+            11.5,
+            170.5,
+            72.25
+          ],
+          "a": [
+            25.5,
+            15.625,
+            40,
+            16
+          ],
+          "p": [
+            65.5,
+            15.625,
+            8,
+            16
+          ],
+          "b": [
+            65.5,
+            15.625,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "explicit-left",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;left:7.25px}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            8.25,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            8.25,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "explicit-top",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;top:9.5px}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            10.5,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            41,
+            10.5,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "explicit-both",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;left:7.25px;top:9.5px}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            8.25,
+            10.5,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            8.25,
+            10.5,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "rtl-left-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;direction:rtl}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            153,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            153,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "rtl-right-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;direction:rtl}#a{float:right;width:40px;height:16px;}#b{float:right;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            121,
+            1,
+            40,
+            16
+          ],
+          [
+            113,
+            1,
+            8,
+            16
+          ],
+          [
+            89,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            121,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            113,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            89,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "clear-positioned",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;clear:left}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            41,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            41,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "tall-first-float",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;height:32px}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            32
+          ],
+          [
+            41,
+            1,
+            8,
+            16
+          ],
+          [
+            41,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            32
+          ],
+          "p": [
+            41,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            41,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "float-middle-top-ancestor",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;margin-left:12px;margin-top:20px}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            12,
+            20,
+            162,
+            66
+          ],
+          [
+            13,
+            21,
+            40,
+            16
+          ],
+          [
+            53,
+            21,
+            8,
+            16
+          ],
+          [
+            53,
+            21,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            12,
+            20,
+            162,
+            66
+          ],
+          "a": [
+            13,
+            21,
+            40,
+            16
+          ],
+          "p": [
+            53,
+            21,
+            8,
+            16
+          ],
+          "b": [
+            53,
+            21,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-exact-fit",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline-block;vertical-align:top;width:160px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            160,
+            16
+          ],
+          [
+            161,
+            1,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            160,
+            16
+          ],
+          "p": [
+            161,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-followed-by-float",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;float:left;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            33,
+            1,
+            40,
+            16
+          ],
+          [
+            73,
+            1,
+            8,
+            16
+          ],
+          [
+            1,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            33,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            73,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-centered",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;text-align:center;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            45,
+            1,
+            40,
+            16
+          ],
+          [
+            85,
+            1,
+            8,
+            16
+          ],
+          [
+            85,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            45,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            85,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            85,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inline-right-aligned",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;text-align:right;border:1px solid;}#a{display:inline-block;vertical-align:top;width:40px;height:16px;}#b{display:inline-block;vertical-align:top;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            89,
+            1,
+            40,
+            16
+          ],
+          [
+            129,
+            1,
+            8,
+            16
+          ],
+          [
+            129,
+            1,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            89,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            129,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            129,
+            1,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "float-full-room",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:160px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            160,
+            16
+          ],
+          [
+            161,
+            1,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            160,
+            16
+          ],
+          "p": [
+            161,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "trimmed-space-before-positioned",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{display:inline;width:auto;height:auto;}#b{display:block;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\">X </span><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            -1,
+            9.640625,
+            19
+          ],
+          [
+            10.640625,
+            1,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            -1,
+            9.640625,
+            19
+          ],
+          "p": [
+            10.640625,
+            1,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            1,
+            -1,
+            9.640625,
+            19
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "float-break-middle",
+      "html": "<!doctype html><style>html,body{margin:0}body{width:320px;font:16px/16px monospace}#owner{position:relative;width:160px;height:64px;border:1px solid;}#a{float:left;width:40px;height:16px;}#b{float:left;width:32px;height:16px;}#p{position:absolute;width:8px;height:16px;background:red;}</style><div id=\"owner\"><span id=\"a\"></span><br><span id=\"p\"></span><span id=\"b\"></span></div>",
+      "result": {
+        "rects": [
+          [
+            0,
+            0,
+            162,
+            66
+          ],
+          [
+            1,
+            1,
+            40,
+            16
+          ],
+          [
+            33,
+            17,
+            8,
+            16
+          ],
+          [
+            1,
+            17,
+            32,
+            16
+          ]
+        ],
+        "font": "16px / 16px monospace",
+        "ids": {
+          "owner": [
+            0,
+            0,
+            162,
+            66
+          ],
+          "a": [
+            1,
+            1,
+            40,
+            16
+          ],
+          "p": [
+            33,
+            17,
+            8,
+            16
+          ],
+          "b": [
+            1,
+            17,
+            32,
+            16
+          ]
+        },
+        "ownerStyle": {
+          "width": "160px",
+          "height": "64px"
+        },
+        "textWidths": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

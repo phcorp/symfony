@@ -13,6 +13,7 @@ namespace Symfony\Component\Tui\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresFunction;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Tui\Ansi\AnsiUtils;
@@ -21,10 +22,13 @@ use Symfony\Component\Tui\Event\TickEvent;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
 use Symfony\Component\Tui\Input\Key;
 use Symfony\Component\Tui\Input\Keybindings;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
 use Symfony\Component\Tui\Render\Renderer;
+use Symfony\Component\Tui\Render\RendererInterface;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\StyleSheet;
 use Symfony\Component\Tui\Terminal\ScreenBuffer;
+use Symfony\Component\Tui\Terminal\TerminalInterface;
 use Symfony\Component\Tui\Terminal\VirtualTerminal;
 use Symfony\Component\Tui\Tui;
 use Symfony\Component\Tui\Widget\ContainerWidget;
@@ -34,6 +38,95 @@ use Symfony\Component\Tui\Widget\TextWidget;
 
 class TuiTest extends TestCase
 {
+    #[DataProvider('provideShutdownFailures')]
+    public function testShutdownClosesWriterAndRestoresTerminalAfterFailure(string $failure)
+    {
+        $error = new \RuntimeException('Shutdown failed.');
+        $writer = $this->createMock(FrameWriterInterface::class);
+        if ('state' === $failure) {
+            $writer->expects($this->once())->method('getState')->willThrowException($error);
+        } else {
+            $writer->expects($this->once())->method('getState')->willReturn(['cursor_row' => 0, 'line_count' => 1]);
+        }
+        $close = $writer->expects($this->once())->method('close');
+        if ('close' === $failure) {
+            $close->willThrowException($error);
+        }
+        $terminal = $this->createMock(TerminalInterface::class);
+        $terminal->method('getEventDispatcher')->willReturn(new EventDispatcher());
+        $terminal->method('write')->willReturnCallback(static function (string $output) use ($failure, $error): void {
+            if (('write' === $failure && "\r\n" === $output) || ('restore' === $failure && "\x1b[0 q" === $output)) {
+                throw $error;
+            }
+        });
+        $terminal->expects($this->once())->method('showCursor');
+        $terminal->expects($this->once())->method('stop');
+        $renderer = $this->createStub(RendererInterface::class);
+        $renderer->method('createFrameWriter')->willReturn($writer);
+        $tui = new Tui(terminal: $terminal, renderer: $renderer);
+
+        try {
+            $tui->stop();
+            $this->fail('The shutdown error must propagate.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame($error, $e);
+        }
+
+        $tui->stop();
+    }
+
+    public static function provideShutdownFailures(): iterable
+    {
+        yield 'reading writer state' => ['state'];
+        yield 'positioning the cursor' => ['write'];
+        yield 'closing the writer' => ['close'];
+        yield 'restoring cursor shape' => ['restore'];
+    }
+
+    public function testRendererGivenToTheConstructorGetsTheStylesheetGivenWithIt()
+    {
+        $styleSheet = new StyleSheet()->addRule('.marked', new Style()->withColor('blue'));
+        $renderer = new Renderer();
+        new Tui($styleSheet, new VirtualTerminal(20, 5), null, null, $renderer);
+
+        $widget = new TextWidget('x');
+        $widget->addStyleClass('marked');
+        $this->assertNotNull($renderer->resolveStyle($widget)->getColor());
+    }
+
+    public function testSelectedRendererGetsTheStylesheetsAddedBefore()
+    {
+        $tui = new Tui(new StyleSheet()->addRule('.first', new Style()->withColor('blue')), new VirtualTerminal(20, 5));
+        $tui->addStyleSheet(new StyleSheet()->addRule('.second', new Style()->withColor('red')));
+        $renderer = new Renderer();
+        $tui->setRenderer($renderer);
+
+        $this->assertSame($renderer, $tui->getRenderer());
+        $first = new TextWidget('x');
+        $first->addStyleClass('first');
+        $second = new TextWidget('x');
+        $second->addStyleClass('second');
+        $this->assertNotNull($renderer->resolveStyle($first)->getColor());
+        $this->assertNotNull($renderer->resolveStyle($second)->getColor());
+    }
+
+    public function testAStylesheetAddedAfterAFrameIsDrawnInTheNext()
+    {
+        $terminal = new VirtualTerminal(20, 3);
+        $tui = new Tui(null, $terminal);
+        $tui->add($text = new TextWidget('x'));
+        $text->addStyleClass('on');
+        $tui->start();
+        $tui->processRender();
+        $this->assertStringNotContainsString("\x1b[1m", $terminal->consumeOutput());
+
+        $tui->addStyleSheet(new StyleSheet(['.on' => (new Style())->withBold(true)]));
+        $tui->processRender();
+
+        $this->assertStringContainsString("\x1b[1m", $terminal->consumeOutput());
+        $tui->stop();
+    }
+
     public function testRejectsTerminalUsingDifferentEventDispatcher()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -864,6 +957,23 @@ class TuiTest extends TestCase
         [, $whileParentRuns] = explode('[fork]', explode('[child exited]', $output, 2)[0], 2) + [1 => ''];
         $this->assertStringNotContainsString("\x1b[?25h", $whileParentRuns, 'The child leaves the terminal of its parent alone.');
         $this->assertStringNotContainsString("\x1b[?2004l", $whileParentRuns, 'The child leaves the terminal of its parent alone.');
+    }
+
+    #[RequiresPhpExtension('intl')]
+    #[DataProvider('provideBidiSwitches')]
+    public function testTheBidiModeIsRestoredOnlyWhenItWasChanged(string $switch, bool $changed)
+    {
+        [$output, $status] = $this->runFixture('exit_during_run.php', $switch);
+
+        $this->assertSame(0, $status, $output);
+        $this->assertSame($changed ? 1 : 0, substr_count($output, "\x1b[8l"));
+        $this->assertSame($changed ? 1 : 0, substr_count(explode('[exit]', $output, 2)[1] ?? '', "\x1b[8h"), 'Like the mode set at the start, whatever the drawing switched to since.');
+    }
+
+    public static function provideBidiSwitches(): iterable
+    {
+        yield 'switched off while running' => ['bidi-off', true];
+        yield 'switched on while running' => ['bidi-on', false];
     }
 
     public function testATuiStartedAndDroppedWithoutStoppingIsCollected()

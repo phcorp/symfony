@@ -320,6 +320,26 @@ class ProgressBarTest extends TestCase
         $this->assertSame(0, $bar->getMaxSteps());
     }
 
+    public function testAnIndeterminateBarHasTheIndeterminateState()
+    {
+        $bar = new ProgressBarWidget();
+        $this->assertTrue($bar->hasState('indeterminate'));
+
+        $bar->setMaxSteps(10);
+        $this->assertFalse($bar->hasState('indeterminate'));
+    }
+
+    public function testAFinishedIndeterminateBarIsNoLongerIndeterminate()
+    {
+        $bar = new ProgressBarWidget();
+        $bar->start();
+        $bar->advance(5);
+        $bar->finish();
+
+        $this->assertSame(5, $bar->getMaxSteps());
+        $this->assertFalse($bar->hasState('indeterminate'));
+    }
+
     public function testNegativeMaxStepsMakesIndeterminate()
     {
         $bar = new ProgressBarWidget(-1);

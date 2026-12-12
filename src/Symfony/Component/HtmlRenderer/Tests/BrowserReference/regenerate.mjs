@@ -1,0 +1,1097 @@
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const directory = resolve(dirname(fileURLToPath(import.meta.url)), '../Fixtures/BrowserReference');
+const settings = JSON.parse(await readFile(join(directory, 'profiles.json'), 'utf8'));
+const selectArgument = process.argv.slice(2).find(argument => argument.startsWith('--select-markup-cases='));
+const selectPath = selectArgument ? resolve(selectArgument.slice('--select-markup-cases='.length)) : null;
+const containmentArgument = process.argv.slice(2).find(argument => argument.startsWith('--paint-containment-cases='));
+const containmentPath = containmentArgument ? resolve(containmentArgument.slice('--paint-containment-cases='.length)) : null;
+const borderArgument = process.argv.slice(2).find(argument => argument.startsWith('--border-cases='));
+const borderPath = borderArgument ? resolve(borderArgument.slice('--border-cases='.length)) : null;
+const inlineDecorationArgument = process.argv.slice(2).find(argument => argument.startsWith('--inline-decoration-cases='));
+const inlineDecorationPath = inlineDecorationArgument ? resolve(inlineDecorationArgument.slice('--inline-decoration-cases='.length)) : null;
+const inlineAlignmentArgument = process.argv.slice(2).find(argument => argument.startsWith('--inline-alignment-cases='));
+const inlineAlignmentPath = inlineAlignmentArgument ? resolve(inlineAlignmentArgument.slice('--inline-alignment-cases='.length)) : null;
+const gridArgument = process.argv.slice(2).find(argument => argument.startsWith('--grid-cases='));
+const gridPath = gridArgument ? resolve(gridArgument.slice('--grid-cases='.length)) : null;
+const markerArgument = process.argv.slice(2).find(argument => argument.startsWith('--marker-cases='));
+const markerPath = markerArgument ? resolve(markerArgument.slice('--marker-cases='.length)) : null;
+const marqueeArgument = process.argv.slice(2).find(argument => argument.startsWith('--marquee-cases='));
+const marqueePath = marqueeArgument ? resolve(marqueeArgument.slice('--marquee-cases='.length)) : null;
+const floatArgument = process.argv.slice(2).find(argument => argument.startsWith('--float-cases='));
+const floatPath = floatArgument ? resolve(floatArgument.slice('--float-cases='.length)) : null;
+const caretArgument = process.argv.slice(2).find(argument => argument.startsWith('--caret-context-cases='));
+const caretPath = caretArgument ? resolve(caretArgument.slice('--caret-context-cases='.length)) : null;
+const inputArgument = process.argv.slice(2).find(argument => argument.startsWith('--input-selection-cases='));
+const inputPath = inputArgument ? resolve(inputArgument.slice('--input-selection-cases='.length)) : null;
+const commandArgument = process.argv.slice(2).find(argument => argument.startsWith('--command-cases='));
+const commandPath = commandArgument ? resolve(commandArgument.slice('--command-cases='.length)) : null;
+const mediaArgument = process.argv.slice(2).find(argument => argument.startsWith('--media-cases='));
+const mediaPath = mediaArgument ? resolve(mediaArgument.slice('--media-cases='.length)) : null;
+const initialArgument = process.argv.slice(2).find(argument => argument.startsWith('--initial-letter-cases='));
+const initialPath = initialArgument ? resolve(initialArgument.slice('--initial-letter-cases='.length)) : null;
+const columnArgument = process.argv.slice(2).find(argument => argument.startsWith('--column-cases='));
+const columnPath = columnArgument ? resolve(columnArgument.slice('--column-cases='.length)) : null;
+if ([inlineDecorationPath, inlineAlignmentPath, selectPath, containmentPath, borderPath, gridPath, markerPath, marqueePath, floatPath, initialPath, mediaPath, commandPath, inputPath, caretPath, columnPath].filter(Boolean).length > 1) throw new Error('Layout fixture sets must be regenerated separately.');
+const requestedFixtures = process.argv.slice(2).filter(argument => argument !== inlineDecorationArgument && argument !== inlineAlignmentArgument && argument !== selectArgument && argument !== containmentArgument && argument !== borderArgument && argument !== gridArgument && argument !== markerArgument && argument !== marqueeArgument && argument !== floatArgument && argument !== initialArgument && argument !== mediaArgument && argument !== commandArgument && argument !== inputArgument && argument !== caretArgument && argument !== columnArgument).map(argument => argument.replace(/^--fixture=/, ''));
+if (requestedFixtures.some(fixture => !settings.fixtures.includes(fixture))) throw new Error('Unknown fixture selection.');
+const selectedFixtures = requestedFixtures.length ? settings.fixtures.filter(fixture => requestedFixtures.includes(fixture)) : settings.fixtures;
+const previous = requestedFixtures.length ? JSON.parse(await readFile(join(directory, 'manifest.json'), 'utf8')) : null;
+const chrome = process.env.CHROME_BINARY || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const temporary = await mkdtemp(join(tmpdir(), 'html-renderer-reference-'));
+const child = spawn(chrome, ['--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-pipe', `--user-data-dir=${join(temporary, 'profile')}`], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+let sequence = 0;
+let incoming = '';
+const exited = new Promise(resolve => child.once('exit', resolve));
+const pending = new Map();
+let errors = '';
+child.stderr.on('data', data => { errors = (errors + data).slice(-4000); });
+child.stdio[4].on('data', data => {
+    incoming += data;
+    let end;
+    while ((end = incoming.indexOf('\0')) >= 0) {
+        const message = JSON.parse(incoming.slice(0, end));
+        incoming = incoming.slice(end + 1);
+        if (!message.id || !pending.has(message.id)) continue;
+        const { resolve, reject, timer } = pending.get(message.id);
+        pending.delete(message.id);
+        clearTimeout(timer);
+        message.error ? reject(new Error(JSON.stringify(message.error))) : resolve(message.result);
+    }
+});
+child.on('exit', code => {
+    for (const { reject, timer } of pending.values()) {
+        clearTimeout(timer);
+        reject(new Error(`Chrome exited (${code}): ${errors}`));
+    }
+    pending.clear();
+});
+function command(method, params = {}, sessionId) {
+    return new Promise((resolve, reject) => {
+        const id = ++sequence;
+        const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Timed out: ${method}`)); }, 30000);
+        pending.set(id, { resolve, reject, timer });
+        child.stdio[3].write(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
+    });
+}
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function capture() {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    const metrics = Object.create(null);
+    const normalMetrics = Object.create(null);
+    const elements = Object.create(null);
+    const probes = [];
+    const properties = ['display', 'position', 'box-sizing', 'color', 'background-color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'word-spacing', 'direction', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width', 'grid-template-columns', 'column-gap', 'row-gap', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
+    const rectangle = rect => [rect.x, rect.y, rect.width, rect.height];
+    const family = value => value.replace(/["']/g, '').replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ').trim().toLowerCase();
+    const number = value => Number.parseFloat(value) || 0;
+    const signature = style => JSON.stringify([family(style.fontFamily), number(style.fontSize), number(style.fontWeight), style.direction, style.fontStyle, number(style.letterSpacing), number(style.wordSpacing)]);
+    const record = (text, style) => {
+        const key = signature(style);
+        const output = metrics[key] ||= Object.create(null);
+        if (!Object.hasOwn(normalMetrics, key)) {
+            const probe = document.createElement('span');
+            probe.style.cssText = `position:fixed;left:-10000px;top:0;display:inline-block;white-space:pre;margin:0;padding:0;border:0;width:max-content;height:auto;font:${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily};line-height:normal;letter-spacing:${style.letterSpacing};word-spacing:${style.wordSpacing};direction:${style.direction}`;
+            probe.textContent = 'M';
+            document.documentElement.append(probe);
+            const height = probe.getBoundingClientRect().height;
+            if (!Number.isFinite(height) || height < 0) throw new Error('The normal line-height probe is invalid.');
+            normalMetrics[key] = { lineHeight: height, text: 'M', method: 'off-flow-independent-inline-block', computedFont: getComputedStyle(probe).font };
+            probe.remove();
+        }
+        context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        context.direction = style.direction;
+        context.fontKerning = style.fontKerning;
+        context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+        context.wordSpacing = style.wordSpacing === 'normal' ? '0px' : style.wordSpacing;
+        const graphemes = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+        if (graphemes.length > 128) return;
+        for (let start = 0; start <= graphemes.length; ++start) {
+            for (let end = start; end <= graphemes.length; ++end) {
+                const part = graphemes.slice(start, end).join('');
+                if (Object.hasOwn(output, part)) continue;
+                const measured = context.measureText(part);
+                output[part] = [measured.width, measured.fontBoundingBoxAscent, measured.fontBoundingBoxDescent];
+            }
+        }
+    };
+    for (const element of document.querySelectorAll('*')) {
+        if (['STYLE', 'SCRIPT', 'HEAD', 'TITLE', 'META'].includes(element.tagName)) continue;
+        const style = getComputedStyle(element);
+        if (style.display === 'none') continue;
+        const texts = [element.textContent, element.getAttribute('value'), element.getAttribute('placeholder')].filter(text => text !== null).map(text => text.replace(/[\t\r\n\f ]+/g, ' '));
+        for (const text of texts) {
+            record('0M -\u00a0\u200b', style);
+            record(text, style);
+            if (document.title === 'Browser defaults') {
+                record(text, { ...Object.fromEntries(['fontStyle', 'fontWeight', 'fontSize', 'direction', 'fontKerning', 'letterSpacing', 'wordSpacing'].map(key => [key, style[key]])), fontFamily: 'sans-serif' });
+            }
+        }
+    }
+    for (const element of document.querySelectorAll('[data-reference]')) {
+        const style = getComputedStyle(element);
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const bounds = element.getBoundingClientRect();
+        elements[element.id] = { bounds: rectangle(bounds), style: Object.fromEntries(properties.map(name => [name, style.getPropertyValue(name)])), textRectangles: [...range.getClientRects()].map(rectangle) };
+        if (element.hasAttribute('data-paint')) {
+            const corner = element.getAttribute('data-paint') === 'rounded-corner';
+            const point = corner ? [bounds.x + .5 / devicePixelRatio, bounds.y + .5 / devicePixelRatio] : [element.getAttribute('data-paint') === 'outside-right' ? bounds.right + 4 : bounds.x + bounds.width / 2, bounds.y + bounds.height / 2];
+            const devicePixel = point.map(value => Math.floor(value * devicePixelRatio));
+            const probe = { element: element.id, point, devicePixel, pixelCenter: devicePixel.map(value => (value + .5) / devicePixelRatio) };
+            // This causal control is deliberately limited to the fixed solid-paint microfixture.
+            const overlay = document.getElementById('overlay');
+            if (document.title === 'Solid paint scopes' && overlay?.contains(element)) {
+                const opacity = Number(getComputedStyle(overlay).opacity);
+                const center = probe.pixelCenter;
+                const interior = [overlay, document.getElementById('stripe')].every(node => { const box = node.getBoundingClientRect(); return Math.min(Math.abs(center[0] - box.left), Math.abs(center[0] - box.right), Math.abs(center[1] - box.top), Math.abs(center[1] - box.bottom)) > 1 / devicePixelRatio; });
+                if (opacity > 0 && opacity < 1 && interior) {
+                    const base = document.getElementById('base');
+                    const stripe = document.getElementById('stripe');
+                    const control = new OffscreenCanvas(innerWidth * devicePixelRatio, innerHeight * devicePixelRatio);
+                    const paint = control.getContext('2d');
+                    paint.scale(devicePixelRatio, devicePixelRatio);
+                    paint.fillStyle = 'white'; paint.fillRect(0, 0, innerWidth, innerHeight);
+                    const fill = (target, node) => { const box = node.getBoundingClientRect(); target.fillStyle = getComputedStyle(node).backgroundColor; target.fillRect(box.x, box.y, box.width, box.height); };
+                    fill(paint, base);
+                    const layer = new OffscreenCanvas(control.width, control.height);
+                    const group = layer.getContext('2d'); group.scale(devicePixelRatio, devicePixelRatio);
+                    fill(group, overlay); fill(group, stripe);
+                    paint.save(); paint.setTransform(1, 0, 0, 1, 0, 0); paint.globalAlpha = opacity; paint.drawImage(layer, 0, 0); paint.restore();
+                    const isolated = [...paint.getImageData(...devicePixel, 1, 1).data];
+                    paint.fillStyle = 'white'; paint.fillRect(0, 0, innerWidth, innerHeight); fill(paint, base);
+                    paint.globalAlpha = opacity; fill(paint, overlay); fill(paint, stripe); paint.globalAlpha = 1;
+                    probe.opacityControl = { kind: 'isolated-solid-group', opacity, isolated, nonisolated: [...paint.getImageData(...devicePixel, 1, 1).data] };
+                }
+            }
+            probes.push(probe);
+            if (corner) {
+                const center = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2];
+                const pixel = center.map(value => Math.floor(value * devicePixelRatio));
+                probes.push({ element: element.id, point: center, devicePixel: pixel, pixelCenter: pixel.map(value => (value + .5) / devicePixelRatio) });
+            }
+        }
+    }
+    const normal = document.createElement('span');
+    normal.style.cssText = 'position:absolute;display:inline-block;font:normal 400 16px Arial;line-height:normal';
+    normal.textContent = 'M';
+    document.body.append(normal);
+    const normalLineHeight = normal.getBoundingClientRect().height;
+    normal.remove();
+    return { userAgent: navigator.userAgent, devicePixelRatio, viewport: [innerWidth, innerHeight], clientWidth: document.documentElement.clientWidth, elements, metrics, normalMetrics, probes, normalLineHeight };
+}
+
+function prepareMarquee(html) {
+    document.head.innerHTML = '';
+    document.body.innerHTML = html;
+    const element = document.getElementById('m');
+    element.stop();
+    element.start();
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const style = getComputedStyle(element);
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = style.font;
+        resolve({ viewport: [innerWidth, innerHeight, devicePixelRatio], clientWidth: document.documentElement.clientWidth, advance: context.measureText('0').width, display: style.display, overflow: style.overflow, whiteSpace: style.whiteSpace, amount: element.scrollAmount, delay: element.scrollDelay, trueSpeed: element.hasAttribute('truespeed') });
+    })));
+}
+
+async function captureMarquee(mode, contentSelector) {
+    const range = document.createRange();
+    const element = document.getElementById('m');
+    const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode();
+    if (!text) throw new Error('Missing authored marquee text.');
+    range.selectNodeContents(text);
+    const content = contentSelector ? element.querySelector(contentSelector) : null;
+    if (contentSelector && !content) throw new Error('Missing marquee content witness.');
+    const rectangle = () => { const r = range.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; };
+    if (mode === 'dimensions') {
+        const r = document.getElementById('m').getBoundingClientRect();
+        return { rect: [r.x, r.y, r.width, r.height] };
+    }
+    if (mode === 'static') {
+        if (this.getAnimations().length) throw new Error('Static marquee unexpectedly animates.');
+        return { rect: rectangle(), transform: getComputedStyle(this).transform };
+    }
+    if (mode === 'finite') {
+        const first = this.getAnimations().find(animation => animation.playState !== 'finished');
+        if (!first) throw new Error('Missing native finite marquee animation.');
+        const start = new DOMMatrixReadOnly(first.effect.getKeyframes()[0].transform);
+        const initial = rectangle();
+        const origin = [initial[0] - start.e, initial[1] - start.f];
+        const sequence = [];
+        for (let step = 0; step < 4; ++step) {
+            const animation = this.getAnimations().find(animation => animation.playState !== 'finished');
+            if (!animation) break;
+            const trajectory = { frames: animation.effect.getKeyframes(), timing: animation.effect.getTiming() };
+            animation.finish();
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            sequence.push(trajectory);
+            if (!this.getAnimations().some(animation => animation.playState !== 'finished')) return { sequence, final: rectangle(), origin };
+        }
+        throw new Error('Native finite marquee did not finish.');
+    }
+    const animations = this.getAnimations();
+    const animation = animations.filter(animation => animation.playState !== 'finished').at(-1) || animations.at(-1);
+    for (const other of animations) if (other !== animation) other.cancel();
+    if (!animation) {
+        const element = document.getElementById('m');
+        if (element.scrollAmount !== 0 && !(element.scrollDelay === 0 && element.hasAttribute('truespeed'))) throw new Error('Missing native marquee animation.');
+        return { keyframes: [], timing: { duration: 0 }, samplingDuration: 0, samples: [{ fraction: 0, rect: rectangle() }] };
+    }
+    const timing = animation.effect.getTiming();
+    const samplingDuration = Math.max(1, timing.duration);
+    animation.onfinish = null;
+    if (samplingDuration !== timing.duration) animation.effect.updateTiming({ duration: samplingDuration });
+    animation.pause();
+    await animation.ready;
+    for (const other of this.getAnimations()) if (other !== animation) other.cancel();
+    const keyframes = animation.effect.getKeyframes();
+    const start = new DOMMatrixReadOnly(keyframes[0].transform);
+    const end = new DOMMatrixReadOnly(keyframes[1].transform);
+    animation.currentTime = 0;
+    const initial = rectangle();
+    const origin = [initial[0] - start.e, initial[1] - start.f];
+    const samples = [0, .25, .5, .75, 1].map(fraction => {
+        animation.currentTime = samplingDuration * fraction;
+        const actual = new DOMMatrixReadOnly(getComputedStyle(this).transform);
+        if (Math.abs(actual.e - (start.e + (end.e - start.e) * fraction)) > .001 || Math.abs(actual.f - (start.f + (end.f - start.f) * fraction)) > .001) throw new Error('Sampled native animation does not own the computed transform.');
+        const sample = { fraction, rect: rectangle() };
+        if (content) { const r = content.getBoundingClientRect(); sample.contentRect = [r.x, r.y, r.width, r.height]; }
+        return sample;
+    });
+    return { keyframes, timing, samplingDuration, origin, samples };
+}
+
+
+function captureColumnBoxes() {
+    const root = document.getElementById('root');
+    if (!root) throw new Error('Missing column reference container.');
+    const origin = root.getBoundingClientRect();
+    const boxes = {};
+    for (const element of root.querySelectorAll('[id]')) {
+        boxes[element.id] = [...element.getClientRects()].map(rect => [rect.x - origin.x, rect.y - origin.y, rect.width, rect.height]);
+    }
+
+    return { clientWidth: document.documentElement.clientWidth, viewport: [window.innerWidth, window.innerHeight, window.devicePixelRatio], boxes };
+}
+
+function captureFloatWrapping() {
+    const root = document.getElementById('root');
+    if (!root) throw new Error('Missing float reference container.');
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    context.font = getComputedStyle(root).font;
+    const advance = context.measureText('0').width;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const glyphs = [];
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest('style,script')) continue;
+        for (let index = 0; index < node.length; ++index) {
+            const range = document.createRange();
+            range.setStart(node, index);
+            range.setEnd(node, index + 1);
+            const bounds = range.getBoundingClientRect();
+            if (bounds.width > 0) glyphs.push({ text: node.data.slice(index, index + 1), x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height });
+        }
+    }
+    if (!(advance > 0) || !glyphs.length || glyphs[0].text !== 'F') throw new Error('Missing source glyph origin or advance.');
+    const origin = glyphs[0].y;
+    const lines = [];
+    for (const glyph of glyphs) {
+        const y = (glyph.y - origin) / 16;
+        let line = lines.find(candidate => Math.abs(candidate.y - y) < .00001);
+        if (!line) { line = { y, glyphs: [] }; lines.push(line); }
+        line.glyphs.push({ ...glyph, column: glyph.x / advance });
+    }
+    for (const line of lines) {
+        line.glyphs.sort((a, b) => a.x - b.x);
+        line.text = line.glyphs.map(glyph => glyph.text).join('');
+    }
+    lines.sort((a, b) => a.y - b.y);
+    return { viewport: [innerWidth, innerHeight, devicePixelRatio], clientWidth: document.documentElement.clientWidth, advance, origin, rootWidth: root.getBoundingClientRect().width, lines };
+}
+
+
+function captureInitialLetter(value, mode, hitPoints) {
+    const paragraph = document.querySelector('p');
+    if (!paragraph) throw new Error('Missing initial-letter paragraph.');
+    const body = getComputedStyle(paragraph);
+    const initial = getComputedStyle(paragraph, '::first-letter');
+    const context = document.createElement('canvas').getContext('2d');
+    const measure = text => {
+        const metrics = context.measureText(text);
+        return { advance: metrics.width, left: metrics.actualBoundingBoxLeft, right: metrics.actualBoundingBoxRight, inkAscent: metrics.actualBoundingBoxAscent, inkDescent: metrics.actualBoundingBoxDescent, fontAscent: metrics.fontBoundingBoxAscent, fontDescent: metrics.fontBoundingBoxDescent };
+    };
+    let initialText = '';
+    for (const { segment } of new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(paragraph.textContent.trimStart())) {
+        initialText += segment;
+        if (!/^\p{P}+$/u.test(segment)) break;
+    }
+    if (!initialText) throw new Error('Missing initial text.');
+    context.font = body.font;
+    const capMetrics = measure('H');
+    const letterMetrics = measure(initialText);
+    const size = Number.parseFloat(value) || 1;
+    const capHeight = (size - 1) * Number.parseFloat(body.lineHeight) + capMetrics.inkAscent;
+    const fittedSize = Number.parseFloat(body.fontSize) * capHeight / capMetrics.inkAscent;
+    context.font = `${initial.fontStyle} ${initial.fontWeight} ${fittedSize}px ${initial.fontFamily}`;
+    const fitted = { size: fittedSize, cap: measure('H'), letter: measure(initialText) };
+    const bounds = paragraph.getBoundingClientRect();
+    const bodyGlyphs = [];
+    if (!['ruby', 'nested-large', 'linked-hit', 'linked-no-initial'].includes(mode)) {
+        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+        let skipped = initialText.length;
+        for (let node; node = walker.nextNode();) {
+            for (let index = 0; index < node.length; ++index) {
+                const glyph = node.data[index];
+                if (skipped > 0) { --skipped; continue; }
+                if (/\s/u.test(glyph)) continue;
+                if (glyph.charCodeAt(0) > 127) throw new Error('The body-origin fixtures require ASCII text.');
+                const range = document.createRange();
+                range.setStart(node, index);
+                range.setEnd(node, index + 1);
+                const rect = range.getBoundingClientRect();
+                bodyGlyphs.push([glyph, rect.x, rect.y + capMetrics.fontAscent]);
+            }
+        }
+    }
+    const shapedRuns = {};
+    if ('rtl' === body.direction) {
+        const text = paragraph.textContent.trim().match(/\S+$/u)?.[0];
+        if (text) {
+            const probe = document.createElement('span');
+            probe.style.cssText = `position:fixed;left:0;top:-10000px;display:inline-block;white-space:pre;width:max-content;margin:0;padding:0;border:0;font:${body.font};direction:rtl;unicode-bidi:isolate`;
+            probe.textContent = text;
+            document.body.append(probe);
+            const origin = probe.getBoundingClientRect().x;
+            shapedRuns[text] = [];
+            for (let index = 0; index < text.length; ++index) {
+                const range = document.createRange();
+                range.setStart(probe.firstChild, index);
+                range.setEnd(probe.firstChild, index + 1);
+                const rect = range.getBoundingClientRect();
+                shapedRuns[text].push([rect.x - origin, rect.width]);
+            }
+            probe.remove();
+            const after = paragraph.getBoundingClientRect();
+            if ([bounds.x, bounds.y, bounds.width, bounds.height].some((value, index) => value !== [after.x, after.y, after.width, after.height][index])) throw new Error('Font shaping probe changed document geometry.');
+        }
+    }
+    return { viewport: [innerWidth, innerHeight, devicePixelRatio], clientWidth: document.documentElement.clientWidth, paragraph: [bounds.x, bounds.y, bounds.width, bounds.height], initialText, capMetrics, letterMetrics, fitted, ...(Array.isArray(hitPoints) ? { hitPoints: hitPoints.map(([x, y]) => { const element = document.elementFromPoint(x, y); return [x, y, element?.id || element?.localName]; }) } : {}), ...(!['ruby', 'nested-large', 'linked-hit', 'linked-no-initial'].includes(mode) ? { bodyGlyphs } : {}), ...('rtl' === body.direction ? { shapedRuns } : {}) };
+}
+
+function captureInline() {
+    const rect = r => [r.x, r.y, r.width, r.height];
+    const paragraph = document.getElementById('p');
+    const span = document.getElementById('span');
+    const style = getComputedStyle(span);
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const probe = context.measureText('Mg');
+    const normal = document.createElement('span');
+    normal.style.cssText = `position:absolute;left:0;top:0;display:inline-block;font:${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily};line-height:normal;white-space:pre`;
+    normal.append(document.createTextNode('Mg'));
+    const marker = document.createElement('i'); marker.style.cssText = 'display:inline-block;width:0;height:0;padding:0;border:0;vertical-align:baseline'; normal.append(marker);
+    document.body.append(normal);
+    const normalHeight = normal.getBoundingClientRect().height;
+    const normalBaseline = marker.getBoundingClientRect().top - normal.getBoundingClientRect().top;
+    normal.remove();
+
+    const lineMarker = document.createElement('i');
+    lineMarker.style.cssText = 'all:initial;display:inline-block;width:0;height:0;padding:0;border:0;margin:0;vertical-align:baseline;line-height:0;font-size:0';
+    paragraph.prepend(lineMarker);
+    const lineBaseline = lineMarker.getBoundingClientRect().top - paragraph.getBoundingClientRect().top;
+    lineMarker.remove();
+
+    const characters = [];
+    const iterator = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    for (let node; node = iterator.nextNode();) {
+        for (let i = 0; i < node.length; ++i) {
+            const range = document.createRange();
+            range.setStart(node, i); range.setEnd(node, i + 1);
+            characters.push([node.data[i], ...rect(range.getBoundingClientRect())]);
+        }
+    }
+    const shapedRuns = {};
+    if (style.direction === 'rtl') {
+        const source = paragraph.textContent;
+        if (!/^[\x20-\x7e]+$/.test(source)) throw new Error('The recorded shaping calibration requires ASCII source.');
+        const before = rect(paragraph.getBoundingClientRect());
+        const lines = new Map();
+        for (const [value, x, y, width] of characters) {
+            if (width > 0) lines.set(y, (lines.get(y) ?? '') + value);
+        }
+        const runs = new Set([...source].map((value, start) => source.slice(start)));
+        for (const value of lines.values()) if (value.trim()) runs.add(value.trim());
+        for (const text of runs) {
+            const probe = document.createElement('span');
+            probe.style.cssText = `position:fixed;left:0;top:-10000px;display:inline-block;white-space:pre;width:max-content;margin:0;padding:0;border:0;font:${style.font};direction:rtl;unicode-bidi:isolate`;
+            probe.textContent = text;
+            document.body.append(probe);
+            const bounds = probe.getBoundingClientRect();
+            const glyphs = [];
+            for (let index = 0; index < text.length; ++index) {
+                const range = document.createRange();
+                range.setStart(probe.firstChild, index); range.setEnd(probe.firstChild, index + 1);
+                const glyph = range.getBoundingClientRect();
+                glyphs.push([glyph.x - bounds.x, glyph.width]);
+            }
+            const carets = [];
+            for (let index = 0; index <= text.length; ++index) {
+                const range = document.createRange();
+                range.setStart(probe.firstChild, index); range.collapse(true);
+                carets.push(range.getBoundingClientRect().x - bounds.x);
+            }
+            shapedRuns[text] = { width: bounds.width, glyphs, carets };
+            probe.remove();
+        }
+        if (JSON.stringify(before) !== JSON.stringify(rect(paragraph.getBoundingClientRect()))) throw new Error('Shaping probes changed document geometry.');
+    }
+    const targets = Object.fromEntries([...paragraph.querySelectorAll('[id]')].filter(element => element !== span).map(element => [element.id, [...element.getClientRects()].map(rect)]));
+    const caretProbes = {};
+    const glyphProbes = {};
+    for (const element of paragraph.querySelectorAll('[data-direction-target]')) {
+        const bounds = element.getBoundingClientRect();
+        const offset = x => {
+            const caret = document.caretRangeFromPoint(x, bounds.y + bounds.height / 2);
+            if (!caret || !paragraph.contains(caret.startContainer)) throw new Error('Native caret probe escaped its paragraph.');
+            const prefix = document.createRange();
+            prefix.setStart(paragraph, 0); prefix.setEnd(caret.startContainer, caret.startOffset);
+            return prefix.toString().length;
+        };
+        caretProbes[element.id] = { left: offset(bounds.x + bounds.width / 4), right: offset(bounds.x + bounds.width * 3 / 4) };
+        const font = getComputedStyle(element);
+        const prefix = document.createRange(); prefix.setStart(paragraph, 0); prefix.setEnd(element, 0);
+        glyphProbes[element.id] = { paragraphText: paragraph.textContent, sourceStart: prefix.toString().length, text: element.textContent, font: `${font.fontStyle} ${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, color: font.color, x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height, baseline: bounds.y + normalBaseline };
+
+    }
+
+    return { paragraph: rect(paragraph.getBoundingClientRect()), fragments: [...span.getClientRects()].map(rect), characters, ...(Object.keys(targets).length ? { targets } : {}), ...(Object.keys(caretProbes).length ? { caretProbes, glyphProbes } : {}), ...(style.direction === 'rtl' ? { shapedRuns } : {}),
+        advance: context.measureText('0').width,
+        font: {lineBaseline, ascent: probe.fontBoundingBoxAscent, descent: probe.fontBoundingBoxDescent, normalHeight, normalBaseline, size: parseFloat(style.fontSize), lineHeight: parseFloat(style.lineHeight)},
+        decoration: {mode: style.boxDecorationBreak, left: style.paddingLeft, right: style.paddingRight, border: style.borderLeftWidth} };
+}
+
+async function compareGlyph(png, probe, clip, dpr) {
+    const image = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob());
+    const actual = document.createElement('canvas');
+    actual.width = image.width; actual.height = image.height;
+    const input = actual.getContext('2d', { alpha: false });
+    input.drawImage(image, 0, 0);
+    const pixels = input.getImageData(0, 0, image.width, image.height).data;
+    const scores = {};
+    for (const direction of ['ltr', 'rtl']) {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width; canvas.height = image.height;
+        const context = canvas.getContext('2d', { alpha: false });
+        context.scale(dpr, dpr);
+        context.fillStyle = '#ffffff'; context.fillRect(0, 0, clip.width, clip.height);
+        context.font = probe.font; context.fillStyle = probe.color;
+        context.direction = direction; context.textAlign = 'left'; context.textBaseline = 'alphabetic';
+        context.fillText(probe.text, probe.x - clip.x, probe.baseline - clip.y);
+        const sample = context.getImageData(0, 0, image.width, image.height).data;
+        let error = 0;
+        for (let index = 0; index < pixels.length; index += 4) for (let channel = 0; channel < 3; ++channel) error += Math.abs(pixels[index + channel] - sample[index + channel]);
+        scores[direction] = error;
+    }
+    return { scores, dimensions: [image.width, image.height] };
+}
+
+try {
+    if (caretPath) {
+        if (requestedFixtures.length) throw new Error('Caret and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(caretPath, 'utf8'));
+        if (!Array.isArray(data.controls) || !data.controls.length || !Array.isArray(data.profiles) || !data.profiles.length || data.controls.some(tag => !['input', 'textarea'].includes(tag))) throw new Error('Missing or unsupported caret scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            for (const tag of data.controls) {
+                await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+                const control = tag === 'input' ? '<input id="t">' : '<textarea id="t" wrap="off"></textarea>';
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: '<!doctype html><style>html,body{margin:0}input,textarea{box-sizing:content-box;width:calc(100vw - 20.25px);height:32px;font:16px/16px monospace;padding:0;border:0;margin:0;overflow:auto;scrollbar-width:none}</style>' + control }, sessionId);
+                await command('Runtime.evaluate', { expression: `(() => { const input = document.getElementById('t'); input.value = 'abcdefghijklmnopq'; input.focus(); })()` }, sessionId);
+                const states = [];
+                for (const phase of ['initial', 'narrow', 'expanded']) {
+                    const currentWidth = phase === 'narrow' ? 101 : width;
+                    if (phase !== 'initial') await command('Emulation.setDeviceMetricsOverride', { width: currentWidth, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+                    await command('Runtime.evaluate', { expression: 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))', awaitPromise: true, returnByValue: true }, sessionId);
+                    const response = await command('Runtime.evaluate', {
+                        expression: `(() => {
+                            const input = document.getElementById('t');
+                            const rect = input.getBoundingClientRect();
+                            return { phase: ${JSON.stringify(phase)}, viewport: [innerWidth, innerHeight, devicePixelRatio], width: rect.width, scroll: input.scrollLeft, selection: [input.selectionStart, input.selectionEnd], value: input.value, focused: document.activeElement === input };
+                        })()`, returnByValue: true
+                    }, sessionId);
+                    if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                    if (JSON.stringify(response.result.value.viewport) !== JSON.stringify([currentWidth, height, dpr])) throw new Error('Caret viewport mismatch.');
+                    states.push(response.result.value);
+                }
+                records.push({ viewport, tag, states });
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(caretPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} caret context scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (inputPath) {
+        if (requestedFixtures.length) throw new Error('Input and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(inputPath, 'utf8'));
+        if (!Array.isArray(data.types) || !data.types.length || !Array.isArray(data.profiles) || !data.profiles.length || data.types.some(type => !['text', 'search', 'tel', 'url', 'password'].includes(type))) throw new Error('Missing or unsupported input scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            for (const type of data.types) {
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<input id="t" type="${type}" value="abc">` }, sessionId);
+                const response = await command('Runtime.evaluate', {
+                    expression: `(() => {
+                        const input = document.getElementById('t');
+                        const initial = [input.selectionStart, input.selectionEnd];
+                        input.focus();
+                        const focused = [input.selectionStart, input.selectionEnd];
+                        input.value = 'replacement';
+                        const replaced = [input.selectionStart, input.selectionEnd];
+                        return { viewport: [innerWidth, innerHeight, devicePixelRatio], type: ${JSON.stringify(type)}, initial, focused, replaced };
+                    })()`, returnByValue: true
+                }, sessionId);
+                if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                if (JSON.stringify(response.result.value.viewport) !== JSON.stringify(viewport)) throw new Error('Input viewport mismatch.');
+                records.push(response.result.value);
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(inputPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} input selection scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (commandPath) {
+        if (requestedFixtures.length) throw new Error('Command and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(commandPath, 'utf8'));
+        if (!Array.isArray(data.actions) || !data.actions.length || !Array.isArray(data.profiles) || !data.profiles.length || data.actions.some(action => !['none', 'stopPropagation', 'preventDefault'].includes(action))) throw new Error('Missing or unsupported command scenes.');
+        const html = await readFile(resolve(dirname(commandPath), data.fixture), 'utf8');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            for (const action of data.actions) {
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: '<!doctype html>' + html }, sessionId);
+                const response = await command('Runtime.evaluate', {
+                    expression: `(() => {
+                        const action = ${JSON.stringify(action)};
+                        const events = [];
+                        const dialog = document.getElementById('d');
+                        dialog.addEventListener('command', event => {
+                            if (action !== 'none') event[action]();
+                            events.push({ type: event.type, command: event.command, source: event.source?.id, target: event.target.id, bubbles: event.bubbles, cancelable: event.cancelable, defaultPrevented: event.defaultPrevented });
+                        });
+                        document.getElementById('o').click();
+                        return { viewport: [innerWidth, innerHeight, devicePixelRatio], action, events, open: dialog.open, modal: dialog.matches(':modal') };
+                    })()`, returnByValue: true
+                }, sessionId);
+                if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                if (JSON.stringify(response.result.value.viewport) !== JSON.stringify(viewport)) throw new Error('Command viewport mismatch.');
+                records.push(response.result.value);
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(commandPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} command scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (mediaPath) {
+        if (requestedFixtures.length) throw new Error('Media and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(mediaPath, 'utf8'));
+        if (!Array.isArray(data.queries) || !data.queries.length || !Array.isArray(data.profiles) || !data.profiles.length) throw new Error('Missing media scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const style = data.queries.map((query, index) => `#q${index}{--matches:no}@media ${query}{#q${index}{--matches:yes}}`).join('');
+        const body = data.queries.map((query, index) => `<p id="q${index}">X</p>`).join('');
+        const cases = [];
+        let initialFont = null;
+        for (const profile of data.profiles) {
+            const [width, height, dpr] = profile.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            await command('Emulation.setEmulatedMedia', { media: profile.type }, sessionId);
+            await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<!doctype html><style>${style}</style>${body}` }, sessionId);
+            const response = await command('Runtime.evaluate', {
+                expression: `document.fonts.ready.then(() => {
+                    const queries = ${JSON.stringify(data.queries)};
+                    const font = getComputedStyle(document.documentElement);
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    context.font = font.fontSize + ' ' + font.fontFamily;
+                    return { viewport: [innerWidth, innerHeight, devicePixelRatio], font: { family: font.fontFamily, size: parseFloat(font.fontSize), zeroWidth: context.measureText('0').width }, matches: queries.map((query, index) => { const css = getComputedStyle(document.getElementById('q' + index)).getPropertyValue('--matches').trim() === 'yes'; if (css !== matchMedia(query).matches) throw new Error('Stylesheet and media evaluator disagree.'); return css; }) };
+                })`, awaitPromise: true, returnByValue: true
+            }, sessionId);
+            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+            const reference = response.result.value;
+            if (JSON.stringify(reference.viewport) !== JSON.stringify(profile.viewport)) throw new Error('Media viewport mismatch.');
+            initialFont ??= reference.font;
+            if (JSON.stringify(initialFont) !== JSON.stringify(reference.font)) throw new Error('Initial font varies between profiles.');
+            for (const [index, query] of data.queries.entries()) cases.push({ query, viewport: profile.viewport, type: profile.type, matches: reference.matches[index] });
+        }
+        data.cases = cases;
+        data.chrome = version.product;
+        data.initialFont = initialFont;
+        await writeFile(mediaPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${cases.length} media query scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (initialPath) {
+        if (requestedFixtures.length) throw new Error('Initial-letter and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(initialPath, 'utf8'));
+        if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('Missing initial-letter scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        for (const scene of data.cases) {
+            const [width, height, dpr] = scene.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+            const response = await command('Runtime.evaluate', { expression: `document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))).then(() => (${captureInitialLetter.toString()})(${JSON.stringify(scene.value)}, ${JSON.stringify(scene.mode)}, ${JSON.stringify(scene.hitPoints)}))`, awaitPromise: true, returnByValue: true }, sessionId);
+            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+            const reference = response.result.value;
+            if (reference.clientWidth !== width || JSON.stringify(reference.viewport) !== JSON.stringify(scene.viewport)) throw new Error('Initial-letter viewport mismatch.');
+            const snapshot = await command('DOMSnapshot.captureSnapshot', { computedStyles: [] }, sessionId);
+            const boxes = [];
+            for (const document of snapshot.documents) {
+                const rare = document.nodes.pseudoType || { index: [], value: [] };
+                const types = new Map(rare.index.map((node, index) => [node, snapshot.strings[rare.value[index]]]));
+                for (let index = 0; index < document.layout.nodeIndex.length; ++index) {
+                    const node = document.layout.nodeIndex[index];
+                    const text = snapshot.strings[document.layout.text[index]];
+                    const pseudo = types.get(node);
+                    if ('first-letter' === pseudo || reference.initialText === text) boxes.push({ node: snapshot.strings[document.nodes.nodeName[node]], pseudo: pseudo || null, text: text || '', bounds: document.layout.bounds[index] });
+                }
+            }
+            Object.assign(scene, reference, { boxes });
+        }
+        data.chrome = version.product;
+        await writeFile(initialPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} initial-letter scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (columnPath) {
+        if (requestedFixtures.length) throw new Error('Column and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(columnPath, 'utf8'));
+        if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('Missing column scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const groups = new Map();
+        for (const scene of data.cases) {
+            const [width, height, dpr] = scene.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+            const response = await command('Runtime.evaluate', { expression: `document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))).then(() => (${captureColumnBoxes.toString()})())`, awaitPromise: true, returnByValue: true }, sessionId);
+            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+            const reference = response.result.value;
+            if (reference.clientWidth !== width || JSON.stringify(reference.viewport) !== JSON.stringify(scene.viewport)) throw new Error('Column viewport mismatch.');
+            delete reference.viewport;
+            Object.assign(scene, reference);
+            const geometry = JSON.stringify(reference.boxes);
+            if (groups.has(scene.name) && groups.get(scene.name) !== geometry) throw new Error('Column geometry differs across viewport profiles.');
+            groups.set(scene.name, geometry);
+        }
+        data.chrome = version.product;
+        await writeFile(columnPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} column scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (floatPath) {
+        if (requestedFixtures.length) throw new Error('Float and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(floatPath, 'utf8'));
+        if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('Missing float scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const groups = new Map();
+        for (const scene of data.cases) {
+            const [width, height, dpr] = scene.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+            const response = await command('Runtime.evaluate', { expression: `document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))).then(() => (${captureFloatWrapping.toString()})())`, awaitPromise: true, returnByValue: true }, sessionId);
+            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+            const reference = response.result.value;
+            if (reference.clientWidth !== width || JSON.stringify(reference.viewport) !== JSON.stringify(scene.viewport)) throw new Error('Float viewport mismatch.');
+            const snapshot = await command('DOMSnapshot.captureSnapshot', { computedStyles: [] }, sessionId);
+            const markers = [];
+            for (const document of snapshot.documents) {
+                const pseudos = document.nodes.pseudoType || { index: [], value: [] };
+                for (let index = 0; index < pseudos.index.length; ++index) {
+                    if (snapshot.strings[pseudos.value[index]] !== 'marker') continue;
+                    const layout = document.layout.nodeIndex.indexOf(pseudos.index[index]);
+                    if (layout >= 0) markers.push(document.layout.bounds[layout]);
+                }
+            }
+            Object.assign(scene, reference, { markers });
+            const geometry = JSON.stringify([reference.advance, reference.origin, reference.rootWidth, reference.lines, markers]);
+            if (groups.has(scene.name) && groups.get(scene.name) !== geometry) throw new Error('Float geometry differs across viewport profiles.');
+            groups.set(scene.name, geometry);
+        }
+        data.chrome = version.product;
+        await writeFile(floatPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} float scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (marqueePath) {
+        if (requestedFixtures.length) throw new Error('Marquee and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(marqueePath, 'utf8'));
+        if (!Array.isArray(data.cases) || !data.cases.length) throw new Error('Missing marquee scenes.');
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        await command('Animation.enable', {}, sessionId);
+        await command('Animation.setPlaybackRate', { playbackRate: 0 }, sessionId);
+        for (const scene of data.cases) {
+            const [width, height, dpr] = scene.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            const initialized = await command('Runtime.evaluate', { expression: `(${prepareMarquee.toString()})(${JSON.stringify(scene.html)})`, awaitPromise: true, returnByValue: true }, sessionId);
+            if (initialized.exceptionDetails) throw new Error(JSON.stringify(initialized.exceptionDetails));
+            const profile = initialized.result.value;
+            if (profile.clientWidth !== width || JSON.stringify(profile.viewport) !== JSON.stringify(scene.viewport)) throw new Error('Marquee viewport mismatch.');
+            delete profile.clientWidth;
+            const { root } = await command('DOM.getDocument', { depth: -1, pierce: true }, sessionId);
+            const nodes = [root];
+            let host;
+            while (nodes.length) {
+                const node = nodes.pop();
+                if (node.nodeName === 'MARQUEE' && node.attributes?.some((name, index) => index % 2 === 0 && name === 'id' && node.attributes[index + 1] === 'm')) host = node;
+                nodes.push(...(node.children || []));
+            }
+            const shadow = host?.shadowRoots?.find(node => node.shadowRootType === 'user-agent');
+            const mover = shadow?.children?.find(node => node.nodeName === 'DIV');
+            if (!mover) throw new Error('Missing native marquee content container.');
+            const remote = await command('DOM.resolveNode', { nodeId: mover.nodeId }, sessionId);
+            const mode = Object.hasOwn(scene, 'dimensions') ? 'dimensions' : (Object.hasOwn(scene, 'sequence') ? 'finite' : (Object.hasOwn(scene, 'rect') ? 'static' : 'motion'));
+            const measured = await command('Runtime.callFunctionOn', { objectId: remote.object.objectId, functionDeclaration: captureMarquee.toString(), arguments: [{ value: mode }, { value: scene.contentSelector || null }], awaitPromise: true, returnByValue: true }, sessionId);
+            if (measured.exceptionDetails) throw new Error(JSON.stringify({ viewport: scene.viewport, html: scene.html, details: measured.exceptionDetails }));
+            Object.assign(scene, profile, measured.result.value);
+            delete scene.metricSource;
+        }
+        data.version = version;
+        await writeFile(marqueePath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} marquee scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (markerPath) {
+        if (requestedFixtures.length) throw new Error('Marker and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(markerPath, 'utf8'));
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        for (const scene of data.cases) {
+            const [width, height, dpr] = scene.viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            const response = await command('Runtime.evaluate', { expression: `(() => { document.head.innerHTML = ''; document.body.innerHTML = ${JSON.stringify(scene.html)}; const item = document.getElementById('item'); const range = document.createRange(); const node = [...item.childNodes].find(child => child.nodeType === Node.TEXT_NODE && child.textContent.trim()); range.setStart(node, 0); range.setEnd(node, 2); const bounds = item.getBoundingClientRect(); const text = range.getBoundingClientRect(); const canvas = document.createElement('canvas'); const context = canvas.getContext('2d'); context.font = getComputedStyle(item).font; return { viewport: [innerWidth, innerHeight, devicePixelRatio], item: [bounds.x, bounds.y, bounds.width, bounds.height], text: [text.x, text.y, text.width, text.height], advance: context.measureText('0').width }; })()`, returnByValue: true }, sessionId);
+            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+            const reference = response.result.value;
+            const viewport = await command('Runtime.evaluate', { expression: 'document.documentElement.clientWidth', returnByValue: true }, sessionId);
+            if (viewport.result.value !== width || JSON.stringify(reference.viewport) !== JSON.stringify(scene.viewport)) throw new Error('Marker viewport mismatch.');
+            const { root } = await command('DOM.getDocument', { depth: -1, pierce: true }, sessionId);
+            const nodes = [root];
+            let marker;
+            while (nodes.length) {
+                const node = nodes.pop();
+                if (node.pseudoType === 'marker') marker = node;
+                nodes.push(...(node.children || []), ...(node.pseudoElements || []));
+            }
+            if (!marker) throw new Error('Missing marker box.');
+            const quad = (await command('DOM.getBoxModel', { nodeId: marker.nodeId }, sessionId)).model.content;
+            scene.viewport = reference.viewport;
+            scene.item = reference.item;
+            scene.text = reference.text;
+            scene.advance = reference.advance;
+            scene.marker = [quad[0], quad[1], quad[2] - quad[0], quad[5] - quad[1]];
+        }
+        data.chrome = version.product;
+        await writeFile(markerPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} marker scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (selectPath) {
+        if (requestedFixtures.length) throw new Error('Select markup and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(selectPath, 'utf8'));
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            for (const scene of data.scenes) {
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+                const response = await command('Runtime.evaluate', {
+                    expression: `(() => {
+                        const host = document.querySelector('x-host');
+                        const root = host?.shadowRoot ?? document;
+                        return { viewport: [innerWidth, innerHeight, devicePixelRatio], selects: [...root.querySelectorAll('select')].map(select => ({ id: select.id, options: [...select.querySelectorAll('option')].map(option => ({ text: option.textContent, html: option.innerHTML, bold: option.querySelector('b')?.textContent ?? null, italic: option.querySelector('i')?.textContent ?? null })) })), title: document.title, style: document.querySelector('style')?.textContent ?? null, script: document.querySelector('script')?.textContent ?? null, attribute: document.querySelector('div')?.getAttribute('title') ?? null, textarea: document.querySelector('textarea')?.textContent ?? null, shadow: !!host?.shadowRoot };
+                    })()`, returnByValue: true
+                }, sessionId);
+                if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                if (JSON.stringify(response.result.value.viewport) !== JSON.stringify(viewport)) throw new Error('Select markup viewport mismatch.');
+                records.push({ name: scene.name, ...response.result.value });
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(selectPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} select markup scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (containmentPath) {
+        if (requestedFixtures.length) throw new Error('Paint containment and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(containmentPath, 'utf8'));
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            for (const scene of data.scenes) {
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+                if (data.waitForImages) {
+                    const decoded = await command('Runtime.evaluate', { expression: 'Promise.all([...document.images].map(image => image.decode()))', awaitPromise: true, returnByValue: true }, sessionId);
+                    if (decoded.exceptionDetails) throw new Error(JSON.stringify(decoded.exceptionDetails));
+                }
+                const measured = await command('Runtime.evaluate', {
+                    expression: `(() => { const r = document.getElementById('host').getBoundingClientRect(); return { viewport: [innerWidth, innerHeight, devicePixelRatio], bounds: [r.x, r.y, r.width, r.height], hits: ${JSON.stringify(data.points)}.map(([x,y]) => { const target = document.elementFromPoint(x,y); return target?.id || target?.localName; }) }; })()`, returnByValue: true
+                }, sessionId);
+                if (measured.exceptionDetails) throw new Error(JSON.stringify(measured.exceptionDetails));
+                if (JSON.stringify(measured.result.value.viewport) !== JSON.stringify(viewport)) throw new Error('Containment viewport mismatch.');
+                const screenshot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, fromSurface: true }, sessionId);
+                const sampled = await command('Runtime.evaluate', {
+                    expression: `(async () => { const image = await createImageBitmap(await (await fetch('data:image/png;base64,${screenshot.data}')).blob()); const canvas = new OffscreenCanvas(image.width, image.height); const context = canvas.getContext('2d'); context.drawImage(image,0,0); return ${JSON.stringify(data.points)}.map(([x,y]) => [...context.getImageData(Math.floor(x*devicePixelRatio),Math.floor(y*devicePixelRatio),1,1).data]); })()`, awaitPromise: true, returnByValue: true
+                }, sessionId);
+                if (sampled.exceptionDetails) throw new Error(JSON.stringify(sampled.exceptionDetails));
+                records.push({ name: scene.name, ...measured.result.value, pixels: sampled.result.value });
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(containmentPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} paint containment scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (borderPath) {
+        if (requestedFixtures.length) throw new Error('Border and page fixtures must be regenerated separately.');
+        const data = JSON.parse(await readFile(borderPath, 'utf8'));
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const { frameTree } = await command('Page.getFrameTree', {}, sessionId);
+        const records = [];
+        for (const viewport of data.profiles) {
+            const [width, height, dpr] = viewport;
+            await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+            for (const scene of data.scenes) {
+                await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: scene.html }, sessionId);
+                const response = await command('Runtime.evaluate', {
+                    expression: `(async () => {
+                        const target = document.querySelector(${JSON.stringify(scene.selector)});
+                        getComputedStyle(target, ${JSON.stringify(scene.pseudo ?? null)}).color;
+                        ${scene.animationTime == null ? '' : `for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = ${JSON.stringify(scene.animationTime)}; }`}
+                        ${scene.scroll == null ? '' : `const scroller = document.querySelector(${JSON.stringify(scene.scroll.selector)}); scroller.scrollTop = ${JSON.stringify(scene.scroll.top)}; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));`}
+                        const style = getComputedStyle(target, ${JSON.stringify(scene.pseudo ?? null)});
+                        const rect = target.getBoundingClientRect();
+                        return { viewport: [innerWidth, innerHeight, devicePixelRatio], styles: Object.fromEntries(${JSON.stringify(data.properties)}.map(property => [property, style.getPropertyValue(property)])), height: rect.height, width: rect.width${scene.animationTime == null ? '' : ', animationCount: document.getAnimations().length'} };
+                    })()`, awaitPromise: true, returnByValue: true
+                }, sessionId);
+                if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                if (JSON.stringify(response.result.value.viewport) !== JSON.stringify(viewport)) throw new Error('Border viewport mismatch.');
+                records.push({ name: scene.name, ...response.result.value });
+            }
+        }
+        data.records = records;
+        data.chrome = version.product;
+        await writeFile(borderPath, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${records.length} border scenes`);
+        await command('Target.closeTarget', { targetId });
+    } else if (gridPath || inlineAlignmentPath || inlineDecorationPath) {
+        const path = inlineDecorationPath ?? inlineAlignmentPath ?? gridPath;
+        const kind = inlineDecorationPath ? 'inline decoration' : inlineAlignmentPath ? 'inline alignment' : 'Grid';
+        if (requestedFixtures.length) throw new Error(`${kind} and page fixtures must be regenerated separately.`);
+        const data = JSON.parse(await readFile(path, 'utf8'));
+        const version = await command('Browser.getVersion');
+        const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+        await command('Page.enable', {}, sessionId);
+        const measured = new Map();
+        const glyphProofs = [];
+        for (const [width, height] of data.viewports) {
+            for (const dpr of data.devicePixelRatios) {
+                await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false }, sessionId);
+                for (const scene of data.cases) {
+                    const html = scene.html.replace('<!doctype html>', '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">');
+                    const url = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+                    await command('Page.navigate', { url }, sessionId);
+                    let rects;
+                    for (let retry = 0; retry < 100; ++retry) {
+                        const expression = inlineDecorationPath ? `(() => { if (location.href !== ${JSON.stringify(url)} || document.readyState !== 'complete' || !document.getElementById('span')) return null; if (innerWidth !== ${width} || innerHeight !== ${height} || devicePixelRatio !== ${dpr}) throw new Error('Viewport mismatch'); return (${captureInline.toString()})(); })()` : inlineAlignmentPath ? `(() => { if (location.href !== ${JSON.stringify(url)} || document.readyState !== 'complete' || !document.getElementById('p') || !document.getElementById('span') || document.fonts.status !== 'loaded') return null; if (innerWidth !== ${width} || innerHeight !== ${height} || document.documentElement.clientWidth !== ${width} || devicePixelRatio !== ${dpr}) throw new Error('Inline alignment viewport mismatch'); const p = document.getElementById('p'); const span = document.getElementById('span'); const rect = r => [r.x, r.y, r.width, r.height]; const context = document.createElement('canvas').getContext('2d'); const style = getComputedStyle(span); context.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily; return { paragraph: rect(p.getBoundingClientRect()), fragments: [...span.getClientRects()].map(rect), advance: context.measureText('0').width }; })()` : `(() => { if (location.href !== ${JSON.stringify(url)} || document.readyState !== 'complete' || !document.querySelector(${JSON.stringify(scene.followingText ?? '#item')})) return null; if (innerWidth !== ${width} || innerHeight !== ${height} || document.documentElement.clientWidth !== ${width} || devicePixelRatio !== ${dpr}) throw new Error('Grid viewport mismatch: ' + JSON.stringify([innerWidth, innerHeight, document.documentElement.clientWidth, devicePixelRatio])); const following = ${JSON.stringify(scene.followingText ?? null)}; const nodes = following ? [document.querySelector(following), document.querySelector(following).nextSibling] : ['ref', 'item'].map(id => document.getElementById(id)); return nodes.map(node => { let r; if (node.nodeType === Node.TEXT_NODE) { const range = document.createRange(); range.selectNodeContents(node); r = range.getBoundingClientRect(); } else { r = node.getBoundingClientRect(); } return [r.x, r.y, r.width, r.height]; }); })()`;
+                        const response = await command('Runtime.evaluate', { expression, returnByValue: true }, sessionId);
+                        if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                        rects = response.result.value;
+                        if (rects) break;
+                        await new Promise(resolve => setTimeout(resolve, 20));
+                    }
+                    if (!rects) throw new Error(`${kind} scene did not load: ${scene.name}`);
+                    if (rects.glyphProbes) {
+                        rects.paintDirections = {};
+                        for (const [id, probe] of Object.entries(rects.glyphProbes)) {
+                            const clip = { x: Math.floor(probe.x), y: Math.floor(probe.y), width: Math.ceil(probe.x + probe.width) - Math.floor(probe.x), height: Math.ceil(probe.y + probe.height) - Math.floor(probe.y), scale: 1 };
+                            const png = (await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, clip }, sessionId)).data;
+                            const response = await command('Runtime.evaluate', { expression: `(${compareGlyph.toString()})(${JSON.stringify(png)}, ${JSON.stringify(probe)}, ${JSON.stringify(clip)}, ${dpr})`, awaitPromise: true, returnByValue: true }, sessionId);
+                            if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                            const result = response.result.value;
+                            const direction = result.scores.ltr < result.scores.rtl ? 'ltr' : 'rtl';
+                            if (result.scores.ltr === result.scores.rtl) throw new Error('Glyph orientation controls are indistinguishable.');
+                            const opposite = direction === 'ltr' ? 'rtl' : 'ltr';
+                            if (result.dimensions[0] !== clip.width * dpr || result.dimensions[1] !== clip.height * dpr) throw new Error('Glyph screenshot DPR mismatch.');
+                            if (result.scores[direction] * 4 >= result.scores[opposite]) throw new Error('Glyph orientation comparison is ambiguous.');
+                            if (!/^[\x20-\x7e]$/.test(probe.text)) throw new Error('The orientation fixture requires a single ASCII glyph.');
+                            const run = rects.shapedRuns[probe.paragraphText];
+                            run.directions ??= {};
+                            run.directions[probe.sourceStart] = direction;
+
+                            rects.paintDirections[id] = direction;
+                            glyphProofs.push({ scene: scene.name, viewport: [width, height, dpr], id, ...result, direction, pngSha256: sha(Buffer.from(png, 'base64')) });
+                        }
+                        delete rects.glyphProbes;
+                    }
+
+                    if (measured.has(scene.name) && JSON.stringify(measured.get(scene.name)) !== JSON.stringify(rects)) throw new Error(`${kind} geometry differs across profiles: ${scene.name}`);
+                    measured.set(scene.name, rects);
+                }
+            }
+        }
+        data.chrome = version.product;
+        if (inlineDecorationPath) data.glyphProofs = glyphProofs;
+        for (const scene of data.cases) scene.rects = measured.get(scene.name);
+        await writeFile(path, JSON.stringify(data, null, 2) + '\n');
+        console.log(`Recorded ${data.cases.length} ${kind} scenes across ${data.viewports.length * data.devicePixelRatios.length} profiles`);
+        await command('Target.closeTarget', { targetId });
+    } else {
+        for (const [file, key] of [['bootstrap.css', 'css_sha256'], ['LICENSE', 'license_sha256']]) {
+            if (sha(await readFile(join(directory, 'bootstrap', file))) !== settings.bootstrap[key]) throw new Error(`The pinned Bootstrap ${file} digest differs from its reviewed source.`);
+        }
+        const version = await command('Browser.getVersion');
+        const cases = previous ? previous.cases : [];
+        if (previous && previous.browser.product !== version.product) throw new Error('A new Chrome version requires complete regeneration.');
+        for (const fixture of selectedFixtures) {
+            let html = await readFile(join(directory, `${fixture}.html`), 'utf8');
+            if (html.includes('/* BOOTSTRAP_CSS */')) html = html.replace('/* BOOTSTRAP_CSS */', await readFile(join(directory, 'bootstrap/bootstrap.css'), 'utf8'));
+            const pagePath = join(temporary, `${fixture}.html`);
+            await writeFile(pagePath, html);
+            for (const profile of settings.profiles) {
+                const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+                const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+                await command('Page.enable', {}, sessionId);
+                await command('DOM.enable', {}, sessionId);
+                await command('CSS.enable', {}, sessionId);
+                await command('Emulation.setDeviceMetricsOverride', { width: profile.width, height: profile.height, deviceScaleFactor: profile.dpr, mobile: false }, sessionId);
+                await command('Emulation.setEmulatedMedia', { media: 'screen', features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
+                await command('Page.navigate', { url: pathToFileURL(pagePath).href }, sessionId);
+                let ready = false;
+                for (let retry = 0; retry < 100; ++retry) {
+                    const response = await command('Runtime.evaluate', { expression: `location.href === ${JSON.stringify(pathToFileURL(pagePath).href)} && document.readyState === "complete"`, returnByValue: true }, sessionId);
+                    if (response.result.value) { ready = true; break; }
+                    await new Promise(resolve => setTimeout(resolve, 20));
+                }
+                if (!ready) throw new Error(`Page did not load: ${fixture}`);
+                const response = await command('Runtime.evaluate', { expression: `document.fonts.ready.then(() => (${capture.toString()})())`, awaitPromise: true, returnByValue: true }, sessionId);
+                if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+                const reference = response.result.value;
+                if (reference.viewport[0] !== profile.width || reference.viewport[1] !== profile.height || reference.clientWidth !== profile.width || reference.devicePixelRatio !== profile.dpr) throw new Error(`Viewport witness mismatch: ${JSON.stringify(reference.viewport)} / ${profile.id}`);
+                const { root } = await command('DOM.getDocument', {}, sessionId);
+                for (const id of Object.keys(reference.elements)) {
+                    const { nodeId } = await command('DOM.querySelector', { nodeId: root.nodeId, selector: `#${id}` }, sessionId);
+                    reference.elements[id].platformFonts = (await command('CSS.getPlatformFontsForNode', { nodeId }, sessionId)).fonts;
+                }
+                const screenshot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, fromSurface: true }, sessionId);
+                const screenshotBytes = Buffer.from(screenshot.data, 'base64');
+                const samples = await command('Runtime.evaluate', { expression: `(async () => { const image = await createImageBitmap(await (await fetch('data:image/png;base64,${screenshot.data}')).blob()); const canvas = new OffscreenCanvas(image.width, image.height); const context = canvas.getContext('2d'); context.drawImage(image, 0, 0); return ${JSON.stringify(reference.probes)}.map(probe => ({...probe, rgba: [...context.getImageData(Math.floor(probe.point[0] * devicePixelRatio), Math.floor(probe.point[1] * devicePixelRatio), 1, 1).data]})); })()`, awaitPromise: true, returnByValue: true }, sessionId);
+                if (samples.exceptionDetails) throw new Error(JSON.stringify(samples.exceptionDetails));
+                reference.probes = samples.result.value;
+                reference.browser = version;
+                reference.profile = profile;
+                reference.sourceSha256 = sha(html);
+                reference.screenshotSha256 = sha(screenshotBytes);
+                reference.screenshotSize = [screenshotBytes.readUInt32BE(16), screenshotBytes.readUInt32BE(20)];
+                if (reference.screenshotSize[0] !== profile.width*profile.dpr || reference.screenshotSize[1] !== profile.height*profile.dpr) throw new Error('Screenshot device-pixel size differs from the profile.');
+                const name = `${fixture}-${profile.id}`;
+                await mkdir(join(directory, 'chrome'), { recursive: true });
+                await writeFile(join(directory, 'chrome', `${name}.png`), screenshotBytes);
+                await writeFile(join(directory, 'chrome', `${name}.json`), JSON.stringify(reference, null, 2) + '\n');
+                const entry = { id: name, fixture, profile: profile.id, reference: `chrome/${name}.json`, screenshot: `chrome/${name}.png` };
+                const existing = cases.findIndex(item => item.id === name);
+                if (existing < 0) cases.push(entry); else cases[existing] = entry;
+                console.log(`Recorded ${name}, ${Object.keys(reference.metrics).length} font profiles`);
+                await command('Target.closeTarget', { targetId });
+            }
+        }
+        const defaults = new Map();
+        for (const entry of cases.filter(entry => entry.fixture === 'ua-defaults')) {
+            const reference = JSON.parse(await readFile(join(directory, entry.reference), 'utf8'));
+            const style = reference.elements.html.style;
+            defaults.set(entry.profile, { sourceReference: entry.reference, family: style['font-family'], size: Number.parseFloat(style['font-size']), weight: Number.parseInt(style['font-weight']), direction: style.direction, style: style['font-style'], normalLineHeight: reference.elements.sample.bounds[3] });
+        }
+        for (const entry of cases) {
+            if (!defaults.has(entry.profile)) throw new Error('The captured UA default font profile is missing.');
+            const reference = JSON.parse(await readFile(join(directory, entry.reference), 'utf8'));
+            reference.deviceDefaultFont = defaults.get(entry.profile);
+            const defaultFont = reference.deviceDefaultFont;
+            const defaultReference = JSON.parse(await readFile(join(directory, defaultFont.sourceReference), 'utf8'));
+            const defaultKey = JSON.stringify([defaultFont.family.replace(/["']/g, '').toLowerCase(), defaultFont.size, defaultFont.weight, defaultFont.direction, defaultFont.style, 0, 0]);
+            if (!defaultReference.metrics[defaultKey] || !defaultReference.normalMetrics[defaultKey]) throw new Error('The actual default-font measurements are missing.');
+            for (const [key, values] of Object.entries(defaultReference.metrics)) {
+                if (!defaultReference.normalMetrics[key]) throw new Error('A recorded font profile lacks its normal measurement.');
+                if (!Object.hasOwn(reference.metrics, key)) {
+                    reference.metrics[key] = values;
+                    reference.normalMetrics[key] = defaultReference.normalMetrics[key];
+                    reference.metricSources = { ...(reference.metricSources || {}), [key]: defaultFont.sourceReference };
+                }
+            }
+            await writeFile(join(directory, entry.reference), JSON.stringify(reference, null, 2) + '\n');
+        }
+        await writeFile(join(directory, 'manifest.json'), JSON.stringify({ browser: version, choices: settings.choices, bootstrap: settings.bootstrap, cases }, null, 2) + '\n');
+    }
+} finally {
+    try { await command('Browser.close'); } catch {}
+    child.kill();
+    await exited;
+    await rm(temporary, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}

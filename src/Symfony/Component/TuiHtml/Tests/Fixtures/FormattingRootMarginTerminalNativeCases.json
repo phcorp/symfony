@@ -1,0 +1,131 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "table before",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::before{content:\"-\";display:table;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          16,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          46,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::after{content:\"-\";display:table;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::before{content:\"-\";display:flex;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          16,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          46,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::after{content:\"-\";display:flex;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::before{content:\"-\";display:grid;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          16,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          46,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{background:blue}#ref::after{content:\"-\";display:grid;margin:1lh 0}</style><div id=\"ref\"><span id=\"item\">tabled</span></div><div>next</div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          48
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}
