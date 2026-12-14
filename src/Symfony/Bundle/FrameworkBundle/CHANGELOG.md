@@ -14,6 +14,7 @@ CHANGELOG
  * Allow filtering `assertHttpClientRequestCount()` by URL and HTTP method
  * Add `--resolve-env` to `debug:container --parameter` to resolve environment variables in parameter values
  * Add the `framework.session.signing_secret` option to sign session data
+ * Add `framework.gui`, which configures the desktop applications of the Gui component
 
 8.2
 ---

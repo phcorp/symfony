@@ -49,6 +49,7 @@ use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\Form\DependencyInjection\FormPass;
 use Symfony\Component\Form\FormEvents;
+use Symfony\Component\Gui\GuiBundle;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerBundle;
 use Symfony\Component\HttpClient\HttpClientBundle;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -145,6 +146,7 @@ class_exists(Registry::class);
 #[RequiredBundle(ObjectMapperBundle::class, ignoreOnInvalid: true)]
 #[RequiredBundle(KeyManagementBundle::class, ignoreOnInvalid: true)]
 #[RequiredBundle(JsonSchemaBundle::class, ignoreOnInvalid: true)]
+#[RequiredBundle(GuiBundle::class, ignoreOnInvalid: true)]
 class FrameworkBundle extends Bundle
 {
     public function boot(): void
@@ -199,6 +201,7 @@ class FrameworkBundle extends Bundle
             'semaphore' => 'symfony/semaphore',
             'serializer' => 'symfony/serializer',
             'translation' => 'symfony/translation',
+            'gui' => 'symfony/gui',
             'type_info' => 'symfony/type-info',
             'uid' => 'symfony/uid',
             'validation' => 'symfony/validator',
