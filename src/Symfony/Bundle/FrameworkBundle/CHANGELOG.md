@@ -5,6 +5,7 @@ CHANGELOG
 ---
 
  * Add the `framework.secrets.algorithm` option and the `$algorithm` argument of `SodiumVault` to create post-quantum X-Wing keys
+ * Add `framework.gui`, which configures the desktop applications of the Gui component
 
 8.2
 ---

@@ -68,6 +68,7 @@ use Symfony\Component\Form\Attribute\AsFormType;
 use Symfony\Component\Form\CacheWarmer\TypeInfoFormTypeGuesserCacheWarmer;
 use Symfony\Component\Form\Form;
 use Symfony\Component\Form\TypeInfoFormTypeGuesser;
+use Symfony\Component\Gui\GuiBundle;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerBundle;
 use Symfony\Component\HttpClient\CachingHttpClient;
@@ -2489,6 +2490,19 @@ abstract class FrameworkExtensionTestCase extends TestCase
         $this->assertSame(['include_null_properties' => true], $container->getParameter('.json_streamer.default_options'));
     }
 
+    public function testGuiConfigurationIsForwardedToGuiBundle()
+    {
+        $container = $this->createContainerFromFile('gui');
+
+        $this->assertTrue($container->has('test_gui_config'));
+        $config = $container->getParameter('.gui.config');
+        $this->assertSame('Acme Notes', $config['app']['name']);
+        $this->assertSame('com.acme.notes', $config['app']['id']);
+        $this->assertSame('system', $config['runtime']['mode']);
+        $this->assertStringContainsString('GUI_VERSION', $config['app']['version']);
+        $this->assertTrue($container->hasDefinition('console.command.gui_build'));
+    }
+
     public function testSecretsDecryptionEnvVarWithDot()
     {
         $container = $this->createContainerFromClosure(static function (ContainerBuilder $container) {
@@ -2612,6 +2626,7 @@ abstract class FrameworkExtensionTestCase extends TestCase
         $container->registerExtension(new WebhookBundle()->getContainerExtension());
         $container->registerExtension(new HttpClientBundle()->getContainerExtension());
         $container->registerExtension(new MailerBundle()->getContainerExtension());
+        $container->registerExtension(new GuiBundle()->getContainerExtension());
         $container->getCompilerPassConfig()->setMergePass(new MergeExtensionConfigurationPass(['cache']));
 
         return $container;

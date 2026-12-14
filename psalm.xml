@@ -22,6 +22,8 @@
             <directory name="src/Symfony/Component/Emoji/Resources/data/" />
             <!-- these templates are include()'d in HtmlErrorRenderer's scope, so they can't be analyzed standalone -->
             <directory name="src/Symfony/Component/ErrorHandler/Resources/views/" />
+            <!-- scripts run by hand or by the packagers, with the paths of their arguments -->
+            <directory name="src/Symfony/Component/Gui/Resources/" />
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
@@ -40,6 +42,30 @@
                 <file name="src/Symfony/Component/Clock/DatePoint.php" />
             </errorLevel>
         </MissingImmutableAnnotation>
+        <TaintedFile>
+            <errorLevel type="suppress">
+                <!-- The build runs by hand, on the project whose paths it is given -->
+                <directory name="src/Symfony/Component/Gui/Build/" />
+                <directory name="src/Symfony/Component/Gui/Config/" />
+            </errorLevel>
+        </TaintedFile>
+        <TaintedInclude>
+            <errorLevel type="suppress">
+                <!-- The build runs by hand, on the project whose paths it is given -->
+                <directory name="src/Symfony/Component/Gui/Config/" />
+            </errorLevel>
+        </TaintedInclude>
+        <TaintedSSRF>
+            <errorLevel type="suppress">
+                <!-- The build runs by hand, on the project whose paths it is given -->
+                <directory name="src/Symfony/Component/Gui/Build/" />
+                <directory name="src/Symfony/Component/Gui/Config/" />
+            </errorLevel>
+            <errorLevel type="suppress">
+                <!-- The address of the host is checked to be a loopback one -->
+                <file name="src/Symfony/Component/Gui/Protocol/HostConnection.php" />
+            </errorLevel>
+        </TaintedSSRF>
         <UndefinedClass>
             <errorLevel type="suppress">
                 <!-- These classes have been added in PHP 8.4 -->
