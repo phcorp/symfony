@@ -49,6 +49,9 @@ final class HostStub
         [$app, $host] = stream_socket_pair('\\' === \DIRECTORY_SEPARATOR ? \STREAM_PF_INET : \STREAM_PF_UNIX, \STREAM_SOCK_STREAM, \STREAM_IPPROTO_IP);
         $this->stream = $host;
         stream_set_blocking($host, false);
+        if (\in_array('surface', (array) ($hello['capabilities'] ?? []), true)) {
+            $app = MeasuringStream::wrap($app, $host, $this->read(...));
+        }
         $this->connection = HostConnection::fromStream($app, $hello);
     }
 
@@ -59,9 +62,7 @@ final class HostStub
      */
     public function receive(): array
     {
-        while ('' !== $bytes = (string) fread($this->stream, 65536)) {
-            $this->buffer .= $bytes;
-        }
+        $this->read();
 
         $messages = [];
         while (\strlen($this->buffer) >= 4 && \strlen($this->buffer) >= 4 + $length = unpack('N', $this->buffer)[1]) {
@@ -84,6 +85,13 @@ final class HostStub
         }
 
         return $messages;
+    }
+
+    private function read(): void
+    {
+        while ('' !== $bytes = (string) fread($this->stream, 65536)) {
+            $this->buffer .= $bytes;
+        }
     }
 
     /**
@@ -197,6 +205,9 @@ final class HostStub
                         $this->nodes[$op['id']]['props'][$name] = $value;
                     }
                 }
+                break;
+            case 'splice':
+                array_splice($this->nodes[$op['id']]['props']['ops'], $op['from'], $op['remove'], $op['insert']);
                 break;
             case 'move':
                 $old = $this->nodes[$op['id']]['parent'];

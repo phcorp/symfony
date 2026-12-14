@@ -2,15 +2,20 @@ import AppKit
 import CoreText
 import GuiHostCore
 
-/// The drawing surface of a `canvas`: `lines` of runs on a grid of canvas-font cells. It is an
-/// input method client: what an input method composes is drawn at the cursor, what it commits
-/// is typed.
+/// The drawing surface of a `canvas`, `lines` of runs on a grid of canvas-font cells, or of a
+/// `surface`, drawing operations in points. It is an input method client: what an input method
+/// composes is drawn at the cursor, what it commits is typed.
 final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextInputClient {
     weak var node: CanvasNodeView?
     var lines: [[Style.Run]] = []
     var cursor: (row: Int, column: Int)?
-    /// The cells of the controls shown over it, left undrawn: see CellBoxes.
-    var covered = CellBoxes()
+    /// What a `surface` draws; nil for a canvas.
+    var ops: [SurfaceOp]?
+    /// Where the input method composes on a surface.
+    private var caret: NSRect {
+        for case let .fill(rect, _, _, caret) in ops ?? [] where caret { return rect }
+        return .zero
+    }
     var focusable = true
     /// What the input method is composing: drawn here only, never sent.
     private(set) var marked = ""
@@ -19,6 +24,8 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
     private var interpreting: NSEvent?
     /// The cell the pointer was last sent at, so that a move is sent once per cell.
     private var pointerCell: (row: Int, column: Int)?
+    /// The same in points.
+    private var pointerPoint = NSPoint.zero
     private var wheel = WheelAccumulator()
     private var tracking: NSTrackingArea?
 
@@ -137,11 +144,21 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
     private func sendLeave(modifiers: [String]) {
         guard let cell = pointerCell else { return }
         pointerCell = nil
-        node?.host?.sendPointer(node?.id ?? 0, Pointer(action: "leave", row: cell.row, column: cell.column, modifiers: modifiers))
+        send(Pointer(action: "leave", row: cell.row, column: cell.column, modifiers: modifiers))
     }
 
     override func scrollWheel(with event: NSEvent) {
         guard let host = node?.host else { return }
+        if ops != nil {
+            // A line of a mouse wheel is as many points as browsers scroll by
+            let unit = event.hasPreciseScrollingDeltas ? 1.0 : 40.0
+            let dx = -Double(event.scrollingDeltaX) * unit, dy = -Double(event.scrollingDeltaY) * unit
+            guard dx != 0 || dy != 0 else { return }
+            let cell = cell(of: event)
+            pointerPoint = convert(event.locationInWindow, from: nil)
+            send(Pointer(action: "wheel", row: cell.row, column: cell.column, modifiers: Self.modifiers(of: event), rows: 0, columns: 0, dx: dx, dy: dy))
+            return
+        }
         if event.phase == .began { wheel.reset() }
         guard let delta = wheel.add(deltaX: Double(event.scrollingDeltaX), deltaY: Double(event.scrollingDeltaY), precise: event.hasPreciseScrollingDeltas,
                                     cellWidth: Double(host.cell.width), cellHeight: Double(host.cell.height)) else { return }
@@ -293,7 +310,7 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
         menu.opened = { [weak self] in self?.menuTookTheRelease() }
         contextMenu = menu
         let cell = node?.host?.cell ?? CellSize(width: 8, height: 16)
-        let at = NSPoint(x: CGFloat(column) * cell.width, y: CGFloat(row) * cell.height)
+        let at = ops == nil ? NSPoint(x: CGFloat(column) * cell.width, y: CGFloat(row) * cell.height) : pointerPoint
         // Not in the handler of the message: popUp tracks the menu until it closes
         DispatchQueue.main.async { [weak self] in
             MainActor.assumeIsolated {
@@ -314,7 +331,7 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
         controlClick = false
         // Left already (a leave was sent): no cell to send the release at
         guard let cell = pointerCell else { return }
-        node?.host?.sendPointer(node?.id ?? 0, Pointer(action: "release", row: cell.row, column: cell.column, button: "right", modifiers: Self.modifiers(NSEvent.modifierFlags.subtracting(dropping))))
+        send(Pointer(action: "release", row: cell.row, column: cell.column, button: "right", modifiers: Self.modifiers(NSEvent.modifierFlags.subtracting(dropping))))
     }
 
     /// After a menu: `leave` (if a cell was sent) when it closed with the pointer off the surface,
@@ -338,15 +355,27 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
     private func sendPointer(_ action: String, _ event: NSEvent, button: String, dropping: NSEvent.ModifierFlags = []) {
         let cell = cell(of: event)
         pointerCell = cell
-        node?.host?.sendPointer(node?.id ?? 0, Pointer(action: action, row: cell.row, column: cell.column, button: button, modifiers: Self.modifiers(of: event, dropping: dropping)))
+        pointerPoint = convert(event.locationInWindow, from: nil)
+        send(Pointer(action: action, row: cell.row, column: cell.column, button: button, modifiers: Self.modifiers(of: event, dropping: dropping)))
     }
 
-    /// A move to another cell; within a cell, nothing.
+    private func send(_ pointer: Pointer) {
+        var pointer = pointer
+        if ops != nil {
+            pointer.x = Double(pointerPoint.x)
+            pointer.y = Double(pointerPoint.y)
+        }
+        node?.host?.sendPointer(node?.id ?? 0, pointer)
+    }
+
+    /// A move to another cell of a canvas, or another point of a surface; within one, nothing.
     private func sendMove(_ event: NSEvent, button: String?) {
         let cell = cell(of: event)
-        if let last = pointerCell, last == cell { return }
+        let point = convert(event.locationInWindow, from: nil)
+        if let last = pointerCell, last == cell, ops == nil || point == pointerPoint { return }
         pointerCell = cell
-        node?.host?.sendPointer(node?.id ?? 0, Pointer(action: "move", row: cell.row, column: cell.column, button: button, modifiers: Self.modifiers(of: event, dropping: controlClick ? .control : [])))
+        pointerPoint = point
+        send(Pointer(action: "move", row: cell.row, column: cell.column, button: button, modifiers: Self.modifiers(of: event, dropping: controlClick ? .control : [])))
     }
 
     static func modifiers(of event: NSEvent, dropping: NSEvent.ModifierFlags = []) -> [String] {
@@ -449,7 +478,7 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
     func firstRect(forCharacterRange range: NSRange, actualRange: NSRangePointer?) -> NSRect {
         guard let window, let cell = node?.host?.cell else { return .zero }
         let origin = cursor ?? (0, 0)
-        let rect = NSRect(x: CGFloat(origin.column) * cell.width, y: CGFloat(origin.row) * cell.height, width: cell.width, height: cell.height)
+        let rect = ops == nil ? NSRect(x: CGFloat(origin.column) * cell.width, y: CGFloat(origin.row) * cell.height, width: cell.width, height: cell.height) : caret
         return window.convertToScreen(convert(rect, to: nil))
     }
 
@@ -469,6 +498,11 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
 
     override func draw(_ dirtyRect: NSRect) {
         guard let node, let host = node.host, let context = NSGraphicsContext.current?.cgContext else { return }
+        if let ops {
+            host.surfacePainter.draw(ops, in: context, scale: Double(window?.backingScaleFactor ?? 2))
+            if !marked.isEmpty { drawMarked(context: context) }
+            return
+        }
         let font = host.canvasFont
         let cell = host.cell
         let cw = CGFloat(cell.width)
@@ -490,10 +524,6 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
                 let runFont = Style.font(font, bold: run.bold, italic: run.italic)
                 for character in run.text {
                     let width = Self.cellWidth(of: character)
-                    if covered.contains(row: row, column: column) {
-                        column += width
-                        continue
-                    }
                     let rect = NSRect(x: CGFloat(column) * cw, y: top, width: CGFloat(width) * cw, height: ch)
                     if let bg = colors.bg {
                         bg.setFill()
@@ -537,6 +567,15 @@ final class CanvasSurface: NSView, NSMenuItemValidation, @preconcurrency NSTextI
                 NSBezierPath(rect: rect.insetBy(dx: 0.5, dy: 0.5)).stroke()
             }
         }
+    }
+
+    /// What the input method composes, underlined, from the caret over the document.
+    private func drawMarked(context: CGContext) {
+        let caret = caret
+        let text = NSAttributedString(string: marked, attributes: [
+            .font: NSFont.systemFont(ofSize: max(9, caret.height * 0.75)), .foregroundColor: NSColor.textColor, .backgroundColor: NSColor.textBackgroundColor, .underlineStyle: NSUnderlineStyle.single.rawValue,
+        ])
+        text.draw(at: caret.origin)
     }
 
     /// What the input method composes, underlined, from the cursor cell over the lines.
@@ -646,7 +685,8 @@ final class ClipView: FlippedView {
 }
 
 /// `canvas`: lines of runs in the canvas font on a cell grid, a cursor, and every key sent as `key`.
-/// Its children are native controls placed over it (`place`, `clip`).
+/// `surface`: the same with drawing operations (`ops`) in points, and native controls placed over it
+/// (`frame`, `clip`) as children.
 final class CanvasNodeView: NodeView {
     let surface = CanvasSurface()
     private var clips: [Int: ClipView] = [:]
@@ -660,17 +700,40 @@ final class CanvasNodeView: NodeView {
     }
 
     override var nativeView: NSView { surface }
+
+    /// The wheel over a control that does not scroll: the document's, like in browsers.
+    override func scrollWheel(with event: NSEvent) {
+        if kind == "surface" { surface.scrollWheel(with: event) } else { super.scrollWheel(with: event) }
+    }
     override var focusTarget: NSView? { surface.focusable ? surface : nil }
     override var stretches: Bool { true }
 
+    /// The size the application was told.
+    private var sentSize: NSSize?
+
     override func apply(old: [String: JSON]) {
+        surface.focusable = isFocusable && !isDisabled
+        if kind == "surface" {
+            if surface.ops == nil || props["ops"] != old["ops"] {
+                let ops = (props["ops"]?.arrayValue ?? []).compactMap(SurfaceOp.init)
+                surface.ops = ops
+                surface.needsDisplay = true
+                // Its text for assistive technologies, a run after the other
+                surface.setAccessibilityValue(ops.compactMap { op -> String? in
+                    if case let .text(_, text, _, _, _, _, _) = op { return text }
+                    return nil
+                }.joined(separator: " "))
+            }
+            surface.setAccessibilityRole(.group)
+            surface.setAccessibilityElement(true)
+            return
+        }
         surface.lines = (props["lines"]?.arrayValue ?? []).map { ($0.arrayValue ?? []).map(Style.Run.init) }
         if let cursor = props["cursor"]?.arrayValue?.compactMap(\.intValue), cursor.count == 2 {
             surface.cursor = (cursor[0], cursor[1])
         } else {
             surface.cursor = nil
         }
-        surface.focusable = isFocusable && !isDisabled
         surface.setAccessibilityRole(.textArea)
         surface.setAccessibilityElement(true)
         surface.setAccessibilityValue(surface.lines.map { $0.map(\.text).joined() }.joined(separator: "\n"))
@@ -678,6 +741,8 @@ final class CanvasNodeView: NodeView {
     }
 
     override func contentSize(width: CGFloat?) -> NSSize {
+        // A surface takes the room its parent has
+        if kind == "surface" { return NSSize(width: width ?? 320, height: 120) }
         let columns = props["columns"]?.intValue ?? (surface.lines.map { $0.reduce(0) { $0 + $1.text.count } }.max() ?? 1)
         let rows = max(1, surface.lines.count)
         return NSSize(width: width ?? CGFloat(columns) * cell.width, height: CGFloat(rows) * cell.height)
@@ -704,38 +769,32 @@ final class CanvasNodeView: NodeView {
         }
     }
 
-    /// A box of cells of the canvas, `[row, column, columns, rows]`, in points from the surface.
-    private func cellRect(_ json: JSON?, in rect: NSRect) -> NSRect? {
-        guard let box = json?.arrayValue?.compactMap(\.intValue), box.count == 4 else { return nil }
-        return NSRect(x: rect.minX + CGFloat(box[1]) * cell.width, y: rect.minY + CGFloat(box[0]) * cell.height,
-                      width: CGFloat(max(0, box[2])) * cell.width, height: CGFloat(max(0, box[3])) * cell.height)
+    /// A box of the surface (`frame`, `clip`), in points from its corner.
+    private func box(_ json: JSON?, in rect: NSRect) -> NSRect? {
+        guard let box = json?.arrayValue?.compactMap(\.doubleValue), box.count == 4 else { return nil }
+        return NSRect(x: rect.minX + box[0], y: rect.minY + box[1], width: max(0, box[2]), height: max(0, box[3]))
     }
 
     override func layoutContent(_ rect: NSRect) {
-        surface.frame = rect
-        surface.needsDisplay = true
-        var covered: [[Int]] = []
-        defer { surface.covered = CellBoxes(covered) }
+        if surface.frame != rect {
+            surface.frame = rect
+            surface.needsDisplay = true
+        }
+        if kind == "surface", sentSize != rect.size {
+            sentSize = rect.size
+            host?.sendSurfaceSize(id, width: rect.width, height: rect.height)
+        }
         for child in nodeChildren {
             guard let clip = clips[child.id] else { continue }
-            // A hidden control leaves the canvas seen: its opaque box goes with it
-            guard !child.isNodeHidden, let frame = cellRect(child.props["place"], in: rect) else {
+            let frame = box(child.props["frame"], in: rect)
+            let shown = box(child.props["clip"], in: rect)
+            // Hidden, or clipped to nothing: not shown, and Tab skips it
+            guard !child.isNodeHidden, let frame, shown.map({ $0.width > 0 && $0.height > 0 }) ?? true else {
                 clip.isHidden = true
                 continue
             }
-            let shown = cellRect(child.props["clip"], in: rect)
-            // Clipped to nothing: not shown, and Tab skips it
-            if let shown, shown.width <= 0 || shown.height <= 0 {
-                clip.isHidden = true
-                continue
-            }
-            covered.append((child.props["clip"] ?? child.props["place"])?.arrayValue?.compactMap(\.intValue) ?? [])
             clip.isHidden = false
-            // Opaque, in the colour of the canvas: what the canvas draws under the control does not show through
-            effectiveAppearance.performAsCurrentDrawingAppearance {
-                clip.layer?.backgroundColor = (Style.color(self.style["bg"]) ?? .textBackgroundColor).cgColor
-            }
-            // On the cells, not rounded to points: the canvas draws its cells where they fall
+            // A control draws its focus ring and its shadow past its frame: only `clip` cuts it
             clip.frame = shown ?? frame
             clip.layer?.masksToBounds = shown != nil
             child.frame = frame.offsetBy(dx: -clip.frame.minX, dy: -clip.frame.minY)

@@ -64,7 +64,7 @@ Each host is split in two:
   slider, `toggle` a checkbox's `checked` and a disclosure's `expanded`,
   `select` the `selected` of a pop-up, a list box or a list (`checked` for
   a multiple list), `tab` the `active` tab. An update of the node's other props (a
-  `maxLength`, `disabled`, a `place` after a scroll) keeps it; an update of
+  `maxLength`, `disabled`, a `frame` after a scroll) keeps it; an update of
   that prop sets it.
 - Unknown kinds draw as an empty box. Unknown props are ignored.
 
@@ -72,7 +72,7 @@ Each host is split in two:
 |---|---|
 | `stack` | Vertical or horizontal box. `gap` and `padding` are in cells, converted with the cell size. Children with `grow` > 0 share the free space by weight; the others take their natural size. The root fills the window. |
 | `label` | Selectable read-only text, wrapping to the width. `runs` are drawn as attributed text. |
-| `textfield` | Single-line entry. `prompt` is shown before it as a label. `change` on every edit, `submit` on Enter (value = text), `cancel` on Escape. `maxLength`: see below. |
+| `textfield` | Single-line entry. `prompt` is shown before it as a label. `change` on every edit, `submit` on Enter (value = text), `cancel` on Escape. `maxLength`: see below. `placeholder` is shown in it while it is empty, as in a `password` and a `number`. |
 | `textarea` | Multi-line, scrolls. `change` on edit. `submit` on Ctrl+Enter or Cmd+Enter. Height is between `minLines` and `maxLines` lines. `maxLength`: see below. |
 | `list` | One row per item: label, plus description in secondary text. `select` with the index on double-click or Enter. For `multiple`, a checkbox per row, and `select` sends the list of checked indexes when one changes; Enter, or an OK button on touch screens, sends `submit`, without a value: the user is done. A host that sends Enter as a `key` need not. Moving the selection with the arrow keys sends no event; it shows `selected` from the props. |
 | `form` | Two columns: label, then a popup/dropdown when `choices` is set, else a text field, which the user cannot edit for a `readOnly` row. `setting` with `{id, value}` when a value is committed. |
@@ -80,12 +80,13 @@ Each host is split in two:
 | `disclosure` | Expander with `summary`, `description` as secondary text, and its children as content. `toggle` with the new state. |
 | `progress` | Determinate when `progress` is a number from 0 to 1, indeterminate when it is null. `text` is shown with it. |
 | `spinner` | Spinning indicator while `running`, with `text`. A Cancel button when `cancellable`, which sends `cancel`. |
-| `canvas` | A custom view that draws `lines` (rows of runs) in the canvas font on a cell grid: `fg`/`bg` colours, bold, dim (alpha 0.6), italic, underline, strikethrough, reverse. Draw the `cursor` cell. It takes focus when `focusable`; every key press then goes out as `key`, and it takes input methods (see Input). Its children are native controls placed over it (see below). |
+| `canvas` | A custom view that draws `lines` (rows of runs) in the canvas font on a cell grid: `fg`/`bg` colours, bold, dim (alpha 0.6), italic, underline, strikethrough, reverse. Draw the `cursor` cell. It takes focus when `focusable`; every key press then goes out as `key`, and it takes input methods (see Input). |
+| `surface` | What an HTML document draws, in device-independent pixels: `ops`, drawn in order, with native controls over it (see below). It fills the room its parent has. It takes the focus, keys and input methods like a canvas. |
 | `button` | Push button showing `text`. `press` when clicked, or Space/Enter while focused. |
 | `checkbox` | Check box with `text` as its label, checked when `checked`. `toggle` with the new state when the user flips it. With `group`, a radio button: clicking it when unchecked sends `toggle` `true`; the application unchecks the others of the group. |
 | `popup` | Pop-up button (drop-down) of `choices`, showing `selected`. `select` with the index the user picks. |
 | `password` | A `textfield` in a secure field: bullets, nothing of it on the pasteboard, no prompt. `change`, `submit`, `cancel`, `maxLength` as a text field. Its value is never logged. macOS: NSSecureTextField. Linux: GtkPasswordEntry. Windows: PasswordBox, which tells nothing of its selection: an edit is found by comparing the value with the one before, and cut to `maxLength`. |
-| `number` | A field with a stepper: `value` (the text), `min`, `max`, `step` (1). Up and Down in it, and the stepper, go to the next step, within min and max: a value off the steps to the nearest one that way, an empty one from 0. What is typed is sent as `change` as it is, a number or not, past min or max or off the steps, and kept, also when it is committed (Enter, the focus leaving): the application says it is invalid. `submit` (Enter), `cancel` (Escape). macOS: NSTextField and NSStepper, stepped like HTML. Linux: GtkSpinButton, snapped to the steps from min, from its last number when its text is not one: past min or max, as HTML's stepUp and stepDown, count steps on (Page Up and Page Down 10), then min, or the highest step at or below max; a step that would go the other way (Up above max, Down below min) leaves the number, nothing sent; with max off the steps, Up stops at the highest step at or below it, never max. Every step is the host's, not GTK's (which climbs off the steps when a key is held); a stepper arrow held repeats after 500 ms, every 50 ms. Placed over a canvas, its text is one character wide at least, so that the field and both arrows fit its cells. Windows: a TextBox and two RepeatButtons, stepped like macOS. |
+| `number` | A field with a stepper: `value` (the text), `min`, `max`, `step` (1). Up and Down in it, and the stepper, go to the next step, within min and max: a value off the steps to the nearest one that way, an empty one from 0. What is typed is sent as `change` as it is, a number or not, past min or max or off the steps, and kept, also when it is committed (Enter, the focus leaving): the application says it is invalid. `submit` (Enter), `cancel` (Escape). macOS: NSTextField and NSStepper, stepped like HTML. Linux: GtkSpinButton, snapped to the steps from min, from its last number when its text is not one: past min or max, as HTML's stepUp and stepDown, count steps on (Page Up and Page Down 10), then min, or the highest step at or below max; a step that would go the other way (Up above max, Down below min) leaves the number, nothing sent; with max off the steps, Up stops at the highest step at or below it, never max. Every step is the host's, not GTK's (which climbs off the steps when a key is held); a stepper arrow held repeats after 500 ms, every 50 ms. Placed over a surface, its text is one character wide at least, so that the field and both arrows fit its cells. Windows: a TextBox and two RepeatButtons, stepped like macOS. |
 | `slider` | A horizontal slider: `value` (a number) between `min` (0) and `max` (100), on a step from min (`step`, 1). `change` with the value, on a step, as it moves. The arrows move it by a step, Page Up and Page Down by a tenth of the range, Home and End to the bounds. macOS: NSSlider, tick marks for up to 21 steps. Linux: GtkScale. Windows: Slider, snapping to the steps when dragged. |
 | `listbox` | A list of `choices`, `selected` the indexes of the selected ones; several with `multiple` (Cmd/Ctrl-click, Shift-click). `select` with the list of selected indexes when the user changes them. macOS: NSTableView. Linux: GtkListBox. Windows: ListBox, Extended selection when `multiple`. |
 
@@ -118,37 +119,59 @@ removes it lifts it.
   its commit is there already when `PreviewTextInput` comes: it is cut once the
   composition is over.
 
-### Controls over a canvas (`canvas-controls`)
+### HTML documents (`surface`)
 
-A host that does this lists `canvas-controls` in `hello.capabilities`; the
-application sends children to a canvas only then. A host lists `password`,
-`number`, `slider` and `listbox` too when it draws those kinds; without them,
-the application sends a number field as a `textfield`, and keeps the others
-drawn in the canvas.
+A host that does this lists `surface` in `hello.capabilities`; the application
+draws HTML only then. The application lays the document out with the sizes the
+host measures, and sends what to draw. All lengths are in device-independent
+pixels, from the top-left corner of the surface, and may be fractions.
 
-- Each child of a canvas is the native control of its kind, drawn above the
-  canvas surface at `place`, `[row, column, columns, rows]` in cells from
-  the canvas's top-left corner: `x = column * cell.width`,
-  `y = row * cell.height`, `columns * cell.width` wide, `rows * cell.height`
-  high. The control fills that box; it does not change the canvas's size.
-- `clip`, `[row, column, columns, rows]` in canvas cells too, is the part
-  shown: draw the control at `place`, cut to `clip`. `hidden`: not shown.
-- The canvas draws no characters in the cells of a control shown over it
-  (its `clip`, else its `place`): a glyph like `─` or `→` reaches past its
-  cell, into the one before the control, where the control's box does not
-  hide it.
-- Placed `textfield` and `textarea` draw their text in the canvas font
-  without a prompt. `disabled` greys a control out.
-- The focus chain (Tab order, key-view loop) goes from the canvas through its
+- The size: the host sends `surface` (`node`, `width`, `height`) once the
+  surface has one, and each time it changes.
+- `measure` asks for the advances of texts in a font; the host answers with
+  `metrics`, with the same `id`. The application waits for it: answer at once,
+  without waiting for a frame or for the application. The widths are those of
+  what `text` draws: measure and draw with the same font, features, hinting and
+  fallbacks, or the words of a line drift apart. The mobile and desktop hosts
+  each have one class for both. `family` is a list, the first one that is
+  installed is used; `system-ui`, `sans-serif`, `serif` and `monospace` are
+  always there.
+- `resource` gives an image an id, as bytes in base64; null `data` drops it.
+  Ids are hashes: an image is sent once. SVG is sent to the hosts that list
+  `svg` only.
+- `ops`: the operations, see `drawing` in protocol.json. `clip`, `transform`
+  and `opacity` apply up to their `pop`; `opacity` is of the group, not of each
+  operation in it. An unknown operation is skipped. The `splice` op of a `patch`
+  replaces some of them: `remove` operations from index `from`, with `insert`.
+- A `fill` with `caret` is the caret of a field the document draws: an input
+  method composes there, and a touch host shows its keyboard while there is
+  one. The host draws what is being composed over it.
+- Draw within what is asked of a screen: refuse images, shadows and counts of
+  tiles whose size is not one.
+
+The controls of the document are the children of the surface:
+
+- A host lists `password`, `number`, `slider` and `listbox` too when it draws
+  those kinds; without them, the application sends a number field as a
+  `textfield`, and draws the others itself.
+- Each child is the native control of its kind, drawn above the surface at
+  `frame`, `[x, y, width, height]`, which it fills; it does not change the size
+  of the surface. `font` is the one of its text.
+- `clip`, a box like `frame`, is the part shown, when something cuts it.
+  `hidden`: not shown.
+- A placed `textfield` or `textarea` has no prompt. `disabled` greys a control
+  out.
+- The focus chain (Tab order, key-view loop) goes from the surface through its
   children in the order of the nodes, wherever they are placed, then on to
-  what follows the canvas (Shift+Tab: the other way). A control that is
+  what follows the surface (Shift+Tab: the other way). A control that is
   hidden or clipped to nothing is skipped.
-- `keys` on the canvas (`tab`, `shift+tab`): while the canvas or one of its
+- `keys` on the surface (`tab`, `shift+tab`): while the surface or one of its
   controls has the focus, those keys are sent as `key` and not used. The
   application then moves the focus with `focus`. While an input method
-  composes in the canvas or in the focused control, they are the input
+  composes in the surface or in the focused control, they are the input
   method's.
 - Clicking a control focuses it and sends `event` `focus`, like any control.
+- The wheel over a control that does not use it goes to the surface.
 
 Common props:
 - `style.fg`/`style.bg`: text and background colour. The others: font traits.
@@ -165,20 +188,20 @@ Common props:
 - `focus` from the application focuses that node's control (`null`: the
   window).
 - Keys the focused control does not use, menu shortcuts not bound to a
-  native item, and every key in a canvas are sent as `key`, using Tui key
+  native item, and every key in a canvas or a surface are sent as `key`, using Tui key
   ids. Modifiers come in the order `ctrl+shift+alt+super+`; macOS Cmd is
   `super`. Then the key: `enter`, `escape`, `tab`, `space`, `backspace`,
   `delete`, `insert`, `home`, `end`, `page_up`, `page_down`, `up`, `down`,
   `left`, `right`, `f1`–`f12`, or the lowercase character.
   - `text` is the typed text without modifiers, or null.
   - Tab and Shift+Tab move the native focus and are not sent, unless a
-    canvas asks for them with `keys`.
-- Paste into a canvas sends `paste`.
-- A canvas takes input methods: dead keys, the input methods of Chinese,
+    surface asks for them with `keys`.
+- Paste into a canvas or a surface sends `paste`.
+- A canvas or a surface takes input methods: dead keys, the input methods of Chinese,
   Japanese or Korean, the emoji and symbol picker.
   - What is still being composed (the preedit, marked text) is drawn by the
     host only, underlined, from the `cursor` cell (or the first cell when
-    there is none), over the lines. The candidate window opens next to that
+    there is none), or from the `caret` of a surface, over what is drawn. The candidate window opens next to that
     cell. It is not sent. Windows: WPF tells an input method where the
     composition is only for a TextBox (for another element, an empty
     rectangle, and the window opens in the screen's top left corner), so the
@@ -192,21 +215,24 @@ Common props:
 - When the content area changes size, send `resize` with the new columns
   and rows, at most once per 50 ms while resizing.
 
-### The mouse on a canvas (`pointer`)
+### The mouse on a canvas or a surface (`pointer`)
 
 A host that does this lists `pointer` in `hello.capabilities`. What the mouse
 or the trackpad does on the surface of a canvas is sent as `pointer`, `node`
-the canvas; never what it does on a control placed over the canvas, which
-handles it itself, nor on other controls.
+the canvas; never what it does on another control. A surface works the same,
+with the point too, and what it does on a control placed over it is not sent:
+the control handles it itself.
 
 - `row` and `column`: the cell under the pointer, from the canvas's top-left
   corner, the position divided by `cell.width` and `cell.height`, rounded down
   (also when negative: a drag goes on past the canvas's edges).
+- `x` and `y`, on a surface: the point, in device-independent pixels.
 - `press` and `release`: a button, `button` `left`, `middle` or `right`. A
   press focuses the canvas as before; its `event` `focus` goes first. While a
   button is held, its moves and its release are the canvas's (the platform's
   implicit grab), wherever the pointer is.
-- `move`: the pointer went to another cell (not every pixel), `button` the one
+- `move`: the pointer went to another cell (not every pixel), or on a surface to
+  another point, `button` the one
   held or null. Only while the window is the key one, or a button is held.
 - `leave`: the pointer left the canvas with no button held, at the cell it was
   last sent at. A host that cannot tell sends nothing.
@@ -215,7 +241,10 @@ handles it itself, nor on other controls.
   pixels are added up per cell height and width, and sent once they make whole
   cells, the rest kept for the next delta and dropped when a new gesture
   starts. The platform's direction setting (natural scrolling) applies: rows
-  are positive when the content should move up, showing what is below.
+  are positive when the content should move up, showing what is below. On a
+  surface, `dx` and `dy` are the distances in pixels, sent as they come, a line of
+  a mouse wheel being 100/3 pixels or what the platform says, and `rows` and
+  `columns` are 0.
 - `button` and `modifiers` are always sent (`button` null for `leave`,
   `wheel` and a move with no button), `modifiers` the ids `ctrl`, `shift`,
   `alt`, `super` held, in that order; `rows` and `columns` with `wheel` only.
@@ -357,30 +386,33 @@ application is killed with `TerminateProcess`.
 
 ## Canvas test (`--canvas-test`)
 
-Controls over a canvas, Tab handed to the application, input methods and
-rects after a resize, end to end: `<host> --canvas-test --dev -- php
+A surface and the controls over it, Tab handed to the application, input
+methods and rects after a resize, end to end: `<host> --canvas-test --dev -- php
 tools/fake-app.php` with `FAKE_APP_CANVAS=1`. The application sends the
-fixtures, `patch-canvas-controls` (controls 30 to 35 over canvas 21, `keys`
-tab and shift+tab, `maxLength` 40 on text field 30), then clips textarea 35 to
-its first row, gives it `maxLength` 8 and makes canvas 21 focusable, and shows what it gets in label node 2.
+fixtures, `patch-surface` (controls 30 to 35 over surface 22, `keys`
+tab and shift+tab, `maxLength` 40 on text field 30), removes what would leave the
+surface no room, then clips textarea 35 to its first line, gives it `maxLength` 8,
+and shows what it gets in label node 2.
 Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host waits up to 5 s for each text:
 
-1. `hello` listed `canvas-controls`; node 2 reads "canvas ready". Every child of
-   node 21 has a native control above the canvas surface, its frame at `place`
-   from the canvas's corner (within a pixel), and node 35 shows its first row
+1. `hello` listed `surface`; node 2 reads "canvas ready". Every child of
+   node 22 has a native control above the surface, at its `frame`
+   from the surface's corner (within a pixel), and node 35 shows its first line
    only. The host moves button 34 above the others and clips
-   popup 33 to nothing, as a patch would; Tab from the canvas goes through 30,
-   31, 32, 34 to 39, then out of the canvas (Windows: around to the first node,
+   popup 33 to nothing, as a patch would; Tab from the surface goes through 30,
+   31, 32, 34 to 39, then out of the surface (Windows: around to the first node,
    not to the menu bar); the host puts them back. Linux: then
    with `focusable` false on 36 and 37, Tab skips them. Windows: then checkbox
-   32 placed on no columns is skipped too. macOS: once 36 to 39 are there (step
+   32 placed on no width is skipped too. macOS: once 36 to 39 are there (step
    3), every view of 30 to 39, down to a stepper's arrows and a check box's label
-   (not the content of a scroll view), fits the cells of its `place` within half
-   a point; a stepper too big for its row is scaled down whole.
+   (not the content of a scroll view), fits its `frame` within half
+   a point; a stepper too big for it is scaled down whole.
    Windows: every element drawn for 30 to 39, down to a number's arrows and a
    list box's rows (what a scroll viewer or a clip cuts off not counted), fits
-   the cells of its `place` within half a DIP; a placed control's edges are on
-   the pixels nearest its cells', and a placed list box has no border.
+   its `frame` within half a DIP; a placed control's edges are on
+   the pixels nearest its frame's. Then what each operation draws is read back
+   from a bitmap, at scales of 1 and 1.5, and texts are as wide as measured
+   (macOS and Linux: their unit tests do this).
 2. Through the toolkit, as a user would: "Ada" typed into 30, "event 30 change
    \"Ada\""; 31 clicked, "event 31 toggle false"; 32 clicked, "event 32 toggle
    true"; 33 set to its third choice, "event 33 select 2"; 34 clicked, "event
@@ -401,15 +433,15 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    With `password`, `number`, `slider` and `listbox` in `hello`, the application
    also sends `patch-native-inputs` (36 to 39), and the host goes through them
    (Linux: first, every placed control, 30 to 39, its widget's bounds within its
-   cells; one cell high, a text field, password or number field has no top and
-   bottom frame lines, and a placed text area's height is its cells, not
-   minLines; one row high, it has neither a scrollbar nor top and bottom frame
+   frame; one line high, a text field, password or number field has no top and
+   bottom frame lines, and a placed text area's height is its frame's, not
+   minLines; one line high, it has neither a scrollbar nor top and bottom frame
    lines, and scrolls as its cursor moves),
    printing no password: "s3cret" typed into 36, "event 36 change (6
    characters)" (the application shows its length only); 10 digits pasted, "(8
    characters)", its `maxLength`. In 37 (1, 0 to 10 by 0.5): Up, "event 37
    change \"1.5\""; Down twice, "0.5"; the stepper's up arrow, "1" (macOS: 37
-   moved onto row 0 of the canvas, as under its rows it is not in the window, and
+   moved to the top of the surface, as it may be out of the window, and
    back after; its arrows drawn over its whole frame; the up arrow, the down
    arrow, the up arrow clicked through `NSWindow.sendEvent` at their centres,
    which hit-test to the stepper: "1", "0.5", "1"); x typed at
@@ -421,9 +453,8 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    [1,2]"; Down, "[3]".
    Linux, then: x typed at the end of the row "name" of form 12 ("Ada"), nothing
    sent; the application moves the focus (`focus` 34): "event 12 setting
-   {\"id\":\"name\",\"value\":\"Adax\"}". Canvas 21 drawn with ─ along row 2 has
-   ink before text field 30 and none in its cells. Text field 3 moved into the
-   canvas by a patch of the move alone hides its prompt, and shows it moved back.
+   {\"id\":\"name\",\"value\":\"Adax\"}".  Text field 3 moved onto the
+   surface by a patch of the move alone hides its prompt, and shows it moved back.
    Nodes moved out of a stack, tabs and a canvas that the same patch removes stay,
    and are updated, moved and removed; `linux/smoke.sh` runs the test again built
    with AddressSanitizer, which aborts on a read of the removed container.
@@ -432,23 +463,23 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    and the button has the focus. Linux: first, Tab while GTK's input method
    composes in 30 (Ctrl+Shift+U) sends nothing and the focus stays; Escape
    drops the composition.
-5. In the canvas, the way the platform's input method talks to it (macOS: the
+5. In the surface, the way the platform's input method talks to it (macOS: the
    NSTextInputClient calls; Linux: GTK's input method, Ctrl+Shift+U, as Xvfb
    has no dead keys; Windows: the composition events, on the TextBox that takes
    the canvas's focus over the cursor cell, see Input): text marked (the host
    shows it, nothing is sent), then "é" committed, then "日本": "typed é日本".
    A plain key typed after it goes out once. Linux: Tab while the canvas
    composes é sends nothing, and the focus stays; Super+A (xdotool, through
-   Xvfb, no window manager to take Super) with the canvas focused goes out once
+   Xvfb, no window manager to take Super) with the surface focused goes out once
    as "key super+a", no text (GDK gives it as GDK_SUPER_MASK with Mod4). Then a
-   `contextmenu` at cell (1, 2) of canvas 21: shown there, its labels in two
+   `contextmenu` at cell (1, 2) of surface 22: shown there, its labels in two
    sections, the disabled item greyed out; Copy Link Address, activated as its
    button does, sends "contextmenu-select copy", the disabled item nothing;
    `clipboard` puts its text on the clipboard, as xclip reads it; Paste sends
    `paste` with what xclip, another X client, put on the clipboard, and nothing
    once `clipboard` emptied it; dismissing sends nothing; a second menu
    replaces the first.
-6. With `pointer` in `hello`, the mouse on canvas 21, handed to the view under it
+6. With `pointer` in `hello`, the mouse on surface 22, handed to the view under it
    the way the window hands events over (macOS: the view `hitTest` finds, as
    `NSWindow.sendEvent` takes the first click of a window that is not key; Linux:
    the canvas's gesture controllers; Windows: the cursor moved and the buttons and
@@ -456,17 +487,16 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    cursor's real position): a left
    click on cell (0, 1), "pointer release 0 1 left", the press then the release
    sent, and the canvas focused; a press at (0, 1), drags to (1, 3) twice and the
-   release there, "pointer release 1 3 left", one move sent for the cell; 3 lines
-   of a mouse wheel down where the mouse is, "pointer wheel <row> <column> 3 0"
+   release there, "pointer release 1 3 left", a move sent for each point; 3 lines
+   of a mouse wheel down where the mouse is, "pointer wheel <row> <column> <pixels> 0"
    (Linux: X11 delivers one event per notch, so three `wheel` messages of one
-   row each are sent, adding up to 3; Windows: then a notch of a horizontal
-   wheel right, "pointer wheel <row> <column> 0 1");
+   row each are sent, adding up; Windows: then a notch of a horizontal
+   wheel right, "pointer wheel <row> <column> 0 100");
    a move with no button to (2, 4), "pointer move 2 4"; a click at the middle of
-   text field 30 focuses it, and no `pointer` is sent (the controls under the
-   last row of canvas 21 are not over it, as it draws 3 rows).
+   text field 30 focuses it, and no `pointer` is sent.
    Windows, then: a press at (2, 4) dragged onto text field 30 and released there,
    its moves and release sent, then "leave" at the release's cell; over 30 with
-   no button, moves and the wheel send nothing; a press at (2, 4) dragged 40
+   no button, moves send nothing, and the wheel scrolls the document; a press at (2, 4) dragged 40
    pixels off the window (SetCursorPos, the canvas keeping the mouse) and
    released there, its move and release sent at the cell past the canvas's
    edges, then "leave" there.
@@ -479,7 +509,7 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    out, kept; the mouse back in, the open hand with no new message.
    macOS, then, with the moves of text field 30 handed to the surface, as its
    tracking area gets them: a move to (2, 5), then onto 30 and along it, "leave
-   2 5" once and no move; the wheel over 30, nothing; a press at (2, 4) dragged
+   2 5" once and no move; the wheel over 30, which has no use for it, the surface's; a press at (2, 4) dragged
    onto 30 and released there, its move and release sent, then "leave" (none
    mid-drag); back to (2, 3), "pointer move 2 3". A Control-click at (1, 2),
    "pointer release 1 2 right": the press and release of the right button, no
@@ -506,7 +536,7 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    nothing changes; `none`; `hand2`, not a CSS keyword, the arrow (no cursor
    set); `text`; `default`, the arrow; `pointer` again. Then, from a move to
    (0, 1), a press there dragged to (1, 3) and onto the middle of text field 30,
-   released there: "21 focus", press, the two moves, the release and then
+   released there: "22 focus", press, the two moves, the release and then
    "leave" at the field's cell (GTK's implicit grab keeps the drag the canvas's;
    the leave it tells of meanwhile is held back to the release); two moves along
    30 with no button held, nothing.
@@ -536,7 +566,7 @@ Once 35 changes to "Notesabc", it lowers the `maxLength` of 30 to 30. The host w
    past a restart, and the next run puts it back before its window shows (the
    step before the change, in `%TEMP%\gui-canvas-scale-step.txt`); by hand,
    delete `HKCU\Control Panel\Desktop\PerMonitorSettings\<monitor>\DpiValue`.
-7. The window is made 10 cells wider: "rects <the new width of node 21>".
+7. The window is made 10 cells wider: "rects <the new width of node 22>".
 8. `close`; exit 0 once the application said `bye` and exited.
 
 macOS, with `GUI_CANVAS_REAL_INPUT=1` (and the Accessibility permission to post
@@ -552,9 +582,10 @@ on label 2, which closes the menu with the button still down: "leave 1 2".
 `GUI_CANVAS_CAPTURE=<dir>` writes a PNG of the window after step 5, and of the
 native inputs. `windows/vm/canvas.sh` runs the test in a Windows VM.
 
-`tools/html-demo.php` shows an HTML view with every native control in a window,
-next to what stays in the canvas; `HTML_DEMO=dropdown` and `HTML_DEMO=dialog`
-open a list and a dialog the view draws over the controls, which are hidden then.
+`tools/html-demo.php` shows an HTML document with every native control in a window,
+next to what the document draws itself; `HTML_DEMO=dialog`
+opens its dialog, which is drawn over the rest: the controls under it are drawn
+with the document then.
 
 The context menu of a real application (Linux, `linux/contextmenu.sh`): `tools/html-demo.php`
 run by a PHP 8.4 or newer with dom that loads the checkout: `GUI_TEST_PHP` names one, like the
@@ -612,8 +643,9 @@ suspension; only the PHP worker waits, at a VM safe point. Foregrounding resumes
 it. Closing a transport resumes the worker so it can shut down.
 
 Native text controls retain their instances across patches. Composition stays
-local until committed, then maxLength counts Unicode scalar values. Canvas
-children use the shared place/clip cell geometry. Touch hosts advertise `touch`
+local until committed, then maxLength counts Unicode scalar values. The
+controls of a surface are at its `frame`, in points or density-independent
+pixels, and smaller than the platform's: a finger beside a check box is taken for it. Touch hosts advertise `touch`
 as well as `pointer`; PHP selects coarse pointer/no-hover media queries. A
 finger leaving the canvas ends its hover state. Vertical swipes emit wheel
 messages and horizontal drags emit pointer moves. Native controls own their

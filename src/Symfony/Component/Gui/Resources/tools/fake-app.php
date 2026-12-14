@@ -65,14 +65,16 @@ if ($features) {
 }
 $nativeInputs = $canvas && [] === array_diff(['password', 'number', 'slider', 'listbox'], $hello['capabilities'] ?? []);
 if ($canvas) {
-    $send($fixtures['patch-canvas-controls']);
+    $send($fixtures['resource']);
+    $send($fixtures['patch-surface']);
     // A host that draws them gets a password field (36), a number field (37), a slider (38) and a list box (39) too
     if ($nativeInputs) {
         $send($fixtures['patch-native-inputs']);
     }
     $send(['type' => 'patch', 'ops' => [
-        ['op' => 'update', 'id' => 35, 'props' => ['clip' => [8, 10, 30, 1], 'maxLength' => 8]],
-        ['op' => 'update', 'id' => 21, 'props' => ['focusable' => true]],
+        // The room of the window for the surface
+        ...array_map(static fn (int $id) => ['op' => 'remove', 'id' => $id], [10, 11, 12, 13, 16, 18, 19, 20]),
+        ['op' => 'update', 'id' => 35, 'props' => ['clip' => [80, 250, 240, 17], 'maxLength' => 8]],
     ]]);
     $show('canvas ready');
 }
@@ -104,11 +106,11 @@ while (null !== $message = $read()) {
             }
         } elseif ('pointer' === $message['type']) {
             $show(sprintf('pointer %s %d %d%s%s%s', $message['action'], $message['row'], $message['column'], isset($message['button']) ? ' '.$message['button'] : '',
-                'wheel' === $message['action'] ? sprintf(' %d %d', $message['rows'] ?? 0, $message['columns'] ?? 0) : '',
+                'wheel' === $message['action'] ? sprintf(' %d %d', $message['dy'] ?? 0, $message['dx'] ?? 0) : '',
                 $message['modifiers'] ?? [] ? ' +'.implode('+', $message['modifiers']) : ''));
-        } elseif ('rects' === $message['type'] && isset($message['rects']['21'])) {
+        } elseif ('rects' === $message['type'] && isset($message['rects']['22'])) {
             // Once the width changed, from a resize: a label update lays the window out again too
-            $width = $message['rects']['21'][2];
+            $width = $message['rects']['22'][2];
             $firstWidth ??= $width;
             if ($width !== $firstWidth && $width !== $shownWidth) {
                 $shownWidth = $width;

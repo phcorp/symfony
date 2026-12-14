@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Windows host's --canvas-test (HOSTS.md) in the Windows VM, from the Mac: the stand-in app
-# (tools/fake-app.php, FAKE_APP_CANVAS=1) places native controls over a canvas, and the test drives them,
+# (tools/fake-app.php, FAKE_APP_CANVAS=1) places native controls over a surface, and the test drives them,
 # the canvas's input method path, Tab and a resize. The window is brought to the front, as the test needs
 # the keyboard focus. It must pass and leave no process behind.
 #

@@ -96,6 +96,22 @@ final class HostWindowController: NSObject, NSWindowDelegate, NodeHost {
 
     let canvasFont: NSFont
     let cell: CellSize
+    let surfaceFonts = SurfaceFonts()
+    private let surfaceImages = SurfaceImages { mime, data in
+        // SVG, which AppKit draws at any size
+        guard let image = NSImage(data: data), image.isValid else { return nil }
+        return .drawing { context, rect in
+            // Drawn by the view, on the main thread
+            nonisolated(unsafe) let context = context
+            MainActor.assumeIsolated {
+                NSGraphicsContext.saveGraphicsState()
+                NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: true)
+                image.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+                NSGraphicsContext.restoreGraphicsState()
+            }
+        }
+    }
+    private(set) lazy var surfacePainter = SurfacePainter(fonts: surfaceFonts, images: surfaceImages)
 
     init(manifest: Manifest, manifestDirectory: String?, options: LaunchOptions) {
         self.manifest = manifest
@@ -238,7 +254,7 @@ final class HostWindowController: NSObject, NSWindowDelegate, NodeHost {
         send(.hello(Hello(
             columns: grid.columns, rows: grid.rows, cellWidth: cell.width, cellHeight: cell.height,
             scale: Double(window.backingScaleFactor), appearance: sentAppearance!,
-            capabilities: ["menu", "notify", "progress", "appearance", "open", "beep", "canvas-controls", "password", "number", "slider", "listbox", "pointer", "contextmenu", "clipboard"]
+            capabilities: ["menu", "notify", "progress", "appearance", "open", "beep", "surface", "svg", "password", "number", "slider", "listbox", "pointer", "contextmenu", "clipboard"]
         )))
         helloSent = true
         if !pendingOpen.isEmpty {
@@ -301,6 +317,10 @@ final class HostWindowController: NSObject, NSWindowDelegate, NodeHost {
             handle(flow.bye())
         case let .contextMenu(node, row, column, items):
             (reconciler.views[node] as? CanvasNodeView)?.surface.showContextMenu(items, row: row, column: column) { [weak self] in self?.send($0) }
+        case let .measure(id, font, texts):
+            send(.metrics(id: id, surfaceFonts.metrics(font), widths: texts.map { surfaceFonts.width($0, font) }))
+        case let .resource(id, mime, data):
+            surfaceImages.receive(id: id, mime: mime, data: data.flatMap { Data(base64Encoded: $0) })
         case let .clipboard(text):
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
@@ -480,13 +500,18 @@ final class HostWindowController: NSObject, NSWindowDelegate, NodeHost {
         send(.pointer(node: node, pointer))
     }
 
+    func sendSurfaceSize(_ node: Int, width: Double, height: Double) {
+        guard helloSent else { return }
+        send(.surface(node: node, width: width, height: height))
+    }
+
     func sendCommitted(_ text: String) {
         for press in KeyId.committed(text) {
             send(.key(key: press.key, text: press.text))
         }
     }
 
-    /// The canvas a responder is in: the canvas itself, or a control placed over it.
+    /// The canvas or the surface a responder is in: itself, or a control placed over it.
     func canvas(of responder: NSResponder?) -> CanvasNodeView? {
         var view: NSView? = reconciler.view(for: responder)
         while let current = view {

@@ -112,6 +112,15 @@ public struct NodeTree: Sendable {
                     continue
                 }
                 removeSubtree(id, &result)
+            case let .splice(id, from, remove, insert):
+                guard let ops = nodes[id]?.props["ops"]?.arrayValue, from >= 0, remove >= 0, from + remove <= ops.count else {
+                    result.errors.append("splice \(id): no such node or operations")
+                    continue
+                }
+                nodes[id]?.props["ops"] = .array(Array(ops[..<from]) + insert + Array(ops[(from + remove)...]))
+                if !result.created.contains(id) {
+                    result.updated.insert(id)
+                }
             }
         }
         result.restructured = result.restructured.filter { nodes[$0] != nil }

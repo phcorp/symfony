@@ -151,9 +151,11 @@ public sealed class HostWindow : Window
                 break;
             }
 
-            // A control over the canvas, or any other, scrolls itself
-            if (element is Control)
+            // Over a control of a surface: the document scrolls
+            if (element is Grid { Children: [SurfaceView surface, ..] })
             {
+                surface.HorizontalWheel((short)((wParam.ToInt64() >> 16) & 0xffff));
+                handled = true;
                 break;
             }
         }
@@ -162,7 +164,7 @@ public sealed class HostWindow : Window
     }
 
     /// <summary>What this host does beyond the core protocol, in hello.</summary>
-    public static readonly string[] Capabilities = { "menu", "notify", "progress", "beep", "appearance", "open", "canvas-controls", "password", "number", "slider", "listbox", "pointer", "contextmenu", "clipboard" };
+    public static readonly string[] Capabilities = { "menu", "notify", "progress", "beep", "appearance", "open", "surface", "password", "number", "slider", "listbox", "pointer", "contextmenu", "clipboard" };
 
     /// <summary>Hooks for --self-test.</summary>
     public event Action? Patched;
@@ -249,6 +251,7 @@ public sealed class HostWindow : Window
     {
         // The window's: a control placed before it is in the window would read a default one
         Dpi = () => VisualTreeHelper.GetDpi(this),
+        Resized = (node, width, height) => Send(new SurfaceMessage(node, width, height)),
     };
 
     private async Task StartAsync()
@@ -390,6 +393,13 @@ public sealed class HostWindow : Window
                 break;
             case ContextMenuMessage menu:
                 ShowContextMenu(menu);
+                break;
+            case MeasureMessage measure:
+                // The application waits for it
+                Send(reconciler.Surfaces.Measure(measure));
+                break;
+            case ResourceMessage resource:
+                reconciler.Surfaces.Resource(resource.Id, resource.Data);
                 break;
             case ClipboardMessage clipboard:
                 _ = SetClipboard(clipboard.Text);

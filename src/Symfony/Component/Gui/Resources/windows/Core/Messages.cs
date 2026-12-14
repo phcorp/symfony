@@ -45,6 +45,9 @@ public sealed record MoveOp(int Id, int Parent, int Index) : PatchOp;
 
 public sealed record RemoveOp(int Id) : PatchOp;
 
+/// <summary>Changes the ops of a surface: from the index From, Remove of them go and those of Insert take their place.</summary>
+public sealed record SpliceOp(int Id, int From, int Remove, JsonArray Insert) : PatchOp;
+
 /// <summary>An op this host does not know: skipped.</summary>
 public sealed record UnknownOp(JsonObject Raw) : PatchOp;
 
@@ -112,9 +115,10 @@ public sealed record KeyMessage(string Key, Opt<string?> Text) : Message
 /// <summary>
 /// What the mouse does on a canvas's surface (host → application, with the pointer capability): the cell under it,
 /// press, release, move, leave or wheel. Button is null for leave, wheel and a move with no button held; Rows and
-/// Columns are sent with wheel only.
+/// Columns are sent with wheel only. On a surface, X and Y, the point in DIPs, are sent too, and with wheel Dx and Dy,
+/// the DIPs to scroll by.
 /// </summary>
-public sealed record PointerMessage(int Node, string Action, int Row, int Column, string? Button, IReadOnlyList<string> Modifiers, Opt<int> Rows = default, Opt<int> Columns = default) : Message
+public sealed record PointerMessage(int Node, string Action, int Row, int Column, string? Button, IReadOnlyList<string> Modifiers, Opt<int> Rows = default, Opt<int> Columns = default, Opt<double> X = default, Opt<double> Y = default, Opt<double> Dx = default, Opt<double> Dy = default) : Message
 {
     public override string Type => "pointer";
 }
@@ -146,6 +150,30 @@ public sealed record ContextMenuMessage(int Node, int Row, int Column, IReadOnly
 public sealed record ContextMenuSelectMessage(string Id) : Message
 {
     public override string Type => "contextmenu-select";
+}
+
+/// <summary>An image the ops of surfaces draw by its id (application → host, with the surface capability); Data null: none does anymore.</summary>
+public sealed record ResourceMessage(string Id, Opt<string> Mime, string? Data) : Message
+{
+    public override string Type => "resource";
+}
+
+/// <summary>The size of texts in a font (application → host, with the surface capability): the application waits for the metrics.</summary>
+public sealed record MeasureMessage(int Id, JsonObject Font, IReadOnlyList<string> Texts) : Message
+{
+    public override string Type => "measure";
+}
+
+/// <summary>The answer to measure: the metrics of the font in DIPs, and the advance of each text.</summary>
+public sealed record MetricsMessage(int Id, double Ascent, double Descent, double LineGap, Opt<double> CapHeight, IReadOnlyList<double> Widths) : Message
+{
+    public override string Type => "metrics";
+}
+
+/// <summary>The size of a surface in DIPs (host → application), after each layout that changes it.</summary>
+public sealed record SurfaceMessage(int Node, double Width, double Height) : Message
+{
+    public override string Type => "surface";
 }
 
 /// <summary>Text to put on the clipboard (application → host, with the clipboard capability).</summary>
@@ -241,11 +269,16 @@ public static class MessageCodec
             "pointer" => new PointerMessage(
                 Int(o, "node"), Str(o, "action"), Int(o, "row"), Int(o, "column"),
                 o["button"]?.GetValue<string>(), Arr(o, "modifiers").Select(m => m!.GetValue<string>()).ToList(),
-                o.ContainsKey("rows") ? Int(o, "rows") : Opt<int>.None, o.ContainsKey("columns") ? Int(o, "columns") : Opt<int>.None),
+                o.ContainsKey("rows") ? Int(o, "rows") : Opt<int>.None, o.ContainsKey("columns") ? Int(o, "columns") : Opt<int>.None,
+                OptNum(o, "x"), OptNum(o, "y"), OptNum(o, "dx"), OptNum(o, "dy")),
             "cursor" => new CursorMessage(Int(o, "node"), Str(o, "shape")),
             "paste" => new PasteMessage(Str(o, "text")),
             "contextmenu" => new ContextMenuMessage(Int(o, "node"), Int(o, "row"), Int(o, "column"), Arr(o, "items").Select(i => ParseContextMenuItem(i as JsonObject ?? throw new MessageException("a context menu item is an object"))).ToList()),
             "contextmenu-select" => new ContextMenuSelectMessage(Str(o, "id")),
+            "resource" => new ResourceMessage(Str(o, "id"), o.ContainsKey("mime") ? Str(o, "mime") : Opt<string>.None, o["data"] is null ? null : Str(o, "data")),
+            "measure" => new MeasureMessage(Int(o, "id"), (JsonObject)Obj(o, "font").DeepClone(), Arr(o, "texts").Select(t => t is JsonValue v && v.TryGetValue<string>(out var s) ? s : throw new MessageException("texts are strings")).ToList()),
+            "metrics" => new MetricsMessage(Int(o, "id"), Num(o, "ascent"), Num(o, "descent"), Num(o, "lineGap"), OptNum(o, "capHeight"), Arr(o, "widths").Select(w => w!.GetValue<double>()).ToList()),
+            "surface" => new SurfaceMessage(Int(o, "node"), Num(o, "width"), Num(o, "height")),
             "clipboard" => new ClipboardMessage(Str(o, "text")),
             "rects" => new RectsMessage(Obj(o, "rects").Select(entry => new KeyValuePair<int, int[]>(
                 int.Parse(entry.Key, System.Globalization.CultureInfo.InvariantCulture),
@@ -380,6 +413,45 @@ public static class MessageCodec
                     o["columns"] = m.Columns.Value;
                 }
 
+                foreach (var (name, value) in new[] { ("x", m.X), ("y", m.Y), ("dx", m.Dx), ("dy", m.Dy) })
+                {
+                    if (value.IsSet)
+                    {
+                        o[name] = value.Value;
+                    }
+                }
+
+                break;
+            case ResourceMessage m:
+                o["id"] = m.Id;
+                if (m.Mime.IsSet)
+                {
+                    o["mime"] = m.Mime.Value;
+                }
+
+                o["data"] = m.Data;
+                break;
+            case MeasureMessage m:
+                o["id"] = m.Id;
+                o["font"] = m.Font.DeepClone();
+                o["texts"] = new JsonArray(m.Texts.Select(t => (JsonNode?)t).ToArray());
+                break;
+            case MetricsMessage m:
+                o["id"] = m.Id;
+                o["ascent"] = m.Ascent;
+                o["descent"] = m.Descent;
+                o["lineGap"] = m.LineGap;
+                if (m.CapHeight.IsSet)
+                {
+                    o["capHeight"] = m.CapHeight.Value;
+                }
+
+                o["widths"] = new JsonArray(m.Widths.Select(w => (JsonNode?)w).ToArray());
+                break;
+            case SurfaceMessage m:
+                o["node"] = m.Node;
+                o["width"] = m.Width;
+                o["height"] = m.Height;
                 break;
             case CursorMessage m:
                 o["node"] = m.Node;
@@ -460,6 +532,7 @@ public static class MessageCodec
         "update" => new UpdateOp(Int(o, "id"), Props(o)),
         "move" => new MoveOp(Int(o, "id"), Int(o, "parent"), Int(o, "index")),
         "remove" => new RemoveOp(Int(o, "id")),
+        "splice" => new SpliceOp(Int(o, "id"), Int(o, "from"), Int(o, "remove"), (JsonArray)Arr(o, "insert").DeepClone()),
         _ => new UnknownOp((JsonObject)o.DeepClone()),
     };
 
@@ -469,6 +542,7 @@ public static class MessageCodec
         UpdateOp u => new JsonObject { ["op"] = "update", ["id"] = u.Id, ["props"] = u.Props.DeepClone() },
         MoveOp m => new JsonObject { ["op"] = "move", ["id"] = m.Id, ["parent"] = m.Parent, ["index"] = m.Index },
         RemoveOp r => new JsonObject { ["op"] = "remove", ["id"] = r.Id },
+        SpliceOp s => new JsonObject { ["op"] = "splice", ["id"] = s.Id, ["from"] = s.From, ["remove"] = s.Remove, ["insert"] = s.Insert.DeepClone() },
         UnknownOp u => (JsonObject)u.Raw.DeepClone(),
         _ => throw new MessageException("unknown op"),
     };
@@ -535,6 +609,8 @@ public static class MessageCodec
 
     private static double Num(JsonObject o, string name) =>
         o[name] is JsonValue v && v.TryGetValue<double>(out var d) ? d : throw new MessageException($"{name} must be a number");
+
+    private static Opt<double> OptNum(JsonObject o, string name) => o.ContainsKey(name) ? Num(o, name) : Opt<double>.None;
 
     private static bool Bool(JsonObject o, string name) =>
         o[name] is JsonValue v && v.TryGetValue<bool>(out var b) ? b : throw new MessageException($"{name} must be a boolean");

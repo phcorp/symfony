@@ -23,21 +23,6 @@ public struct CellSize: Sendable, Equatable {
     }
 }
 
-/// Boxes of cells, `[row, column, columns, rows]` like `place` and `clip`: those of the controls over a canvas, whose
-/// cells the canvas leaves undrawn. A glyph drawn there, like `─` or `→`, reaches past its cell, into the cell before
-/// the control, where the opaque box under the control does not hide it: small dots at the left edge of the control.
-public struct CellBoxes: Sendable, Equatable {
-    public var boxes: [[Int]]
-
-    public init(_ boxes: [[Int]] = []) {
-        self.boxes = boxes.filter { $0.count == 4 }
-    }
-
-    public func contains(row: Int, column: Int) -> Bool {
-        boxes.contains { row >= $0[0] && row < $0[0] + $0[3] && column >= $0[1] && column < $0[1] + $0[2] }
-    }
-}
-
 /// `#rrggbb` as components from 0 to 1.
 public struct RGB: Sendable, Equatable {
     public var red: Double

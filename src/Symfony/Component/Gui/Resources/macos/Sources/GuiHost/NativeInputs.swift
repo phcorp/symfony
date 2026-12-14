@@ -1,7 +1,7 @@
 import AppKit
 import GuiHostCore
 
-/// The control size that fits a height: a placed control is a row of cells high.
+/// The control size that fits a height: a placed control has the one the document gives it.
 @MainActor
 private func fittingControlSize(for height: CGFloat) -> NSControl.ControlSize {
     height >= 24 ? .regular : height >= 19 ? .small : .mini
@@ -38,11 +38,6 @@ final class NumberNodeView: NodeView, NSTextFieldDelegate {
     override var focusTarget: NSView? { field }
 
     override func placedChanged() {
-        field.font = placed ? host?.canvasFont : nil
-        field.isBezeled = !placed
-        field.isBordered = false
-        field.drawsBackground = placed
-        field.backgroundColor = .textBackgroundColor
         apply(old: props)
     }
 
@@ -52,7 +47,8 @@ final class NumberNodeView: NodeView, NSTextFieldDelegate {
         if value != field.stringValue, value != old["value"]?.stringValue || field.currentEditor() == nil {
             field.stringValue = value
         }
-        field.placeholderString = props["label"]?.stringValue
+        field.placeholderString = props["placeholder"]?.stringValue ?? (placed ? nil : props["label"]?.stringValue)
+        if placed { field.font = controlFont }
         field.isEnabled = !isDisabled
         stepper.isEnabled = !isDisabled
     }
@@ -125,7 +121,7 @@ final class NumberNodeView: NodeView, NSTextFieldDelegate {
     }
 }
 
-/// A slider that the keys move by its step, as TuiHtml's does: Left and Down back, Right and Up on,
+/// A slider that the keys move by its step, like in browsers: Left and Down back, Right and Up on,
 /// Page Up and Page Down by a tenth of the range, Home and End to the bounds.
 final class SteppingSlider: NSSlider {
     var step: Double = 1
@@ -247,8 +243,10 @@ final class ListboxNodeView: NodeView, NSTableViewDataSource, NSTableViewDelegat
         table.allowsMultipleSelection = props["multiple"]?.boolValue == true
         // One row stays selected in a single list, like a <select size>
         table.allowsEmptySelection = table.allowsMultipleSelection || choices.isEmpty
-        if choices != self.choices {
+        let height = placed ? ceil(controlFont.ascender - controlFont.descender + controlFont.leading) : 17
+        if choices != self.choices || height != table.rowHeight {
             self.choices = choices
+            table.rowHeight = height
             table.reloadData()
         }
         let rows = table.allowsMultipleSelection ? selectedRows : IndexSet(selectedRows.prefix(1))
@@ -259,9 +257,7 @@ final class ListboxNodeView: NodeView, NSTableViewDataSource, NSTableViewDelegat
     }
 
     override func placedChanged() {
-        // A row a line of cells, in the canvas font
-        table.rowHeight = placed ? max(1, cell.height) : 17
-        table.reloadData()
+        scroll.borderType = placed ? .lineBorder : .noBorder
         apply(old: props)
     }
 
@@ -275,7 +271,7 @@ final class ListboxNodeView: NodeView, NSTableViewDataSource, NSTableViewDelegat
             return label
         }()
         label.stringValue = row < choices.count ? choices[row] : ""
-        label.font = placed ? host?.canvasFont : .systemFont(ofSize: NSFont.systemFontSize)
+        label.font = controlFont
         return label
     }
 

@@ -44,6 +44,9 @@ public sealed class NodeView
 
     public TextBox? Field { get; set; }
 
+    /// <summary>placeholder: over an empty field, which WPF has no such text for.</summary>
+    public TextBlock? Hint { get; set; }
+
     /// <summary>maxLength: the most code points typing and pastes may make the field's value; null for none.</summary>
     public int? MaxLength { get; set; }
 
@@ -75,12 +78,13 @@ public sealed class NodeView
 
     public Button? Button { get; set; }
 
+    /// <summary>A canvas, or a surface (SurfaceView).</summary>
     public CanvasView? Canvas { get; set; }
 
-    /// <summary>A canvas's layer above its surface, where its children, native controls, are placed.</summary>
+    /// <summary>A surface's layer above its drawing, where its children, native controls, are placed.</summary>
     public System.Windows.Controls.Canvas? Overlay { get; set; }
 
-    /// <summary>A canvas's keys: sent as key, not used, while it or one of its controls has the focus.</summary>
+    /// <summary>A surface's keys: sent as key, not used, while it or one of its controls has the focus.</summary>
     public HashSet<string> Keys { get; set; } = new();
 
     /// <summary>The choices a popup shows, to rebuild its items only when they change.</summary>
@@ -137,18 +141,24 @@ public sealed class Reconciler
 
     public IReadOnlyDictionary<int, NodeView> Views => views;
 
+    /// <summary>What draws the surfaces, and measures for them.</summary>
+    public Surfaces Surfaces { get; } = new();
+
+    /// <summary>A surface took a size, in a layout: node, width, height.</summary>
+    public Action<int, double, double> Resized { get; init; } = (_, _, _) => { };
+
     /// <summary>The window's DPI, which placed controls are snapped to the pixels of.</summary>
     public Func<DpiScale> Dpi { get; init; } = () => new DpiScale(1, 1);
 
     /// <summary>
-    /// The controls placed over canvases, placed again on the pixels of a new DPI: the one given, as DpiChanged has it
+    /// The controls placed over surfaces, placed again on the pixels of a new DPI: the one given, as DpiChanged has it
     /// (the window may still report the old one during the event).
     /// </summary>
     public void Replace(NodeTree tree, DpiScale dpi)
     {
         foreach (var node in tree.Walk())
         {
-            if (node.Prop("place") is JsonArray && views.TryGetValue(node.Id, out var view))
+            if (node.Prop("frame") is JsonArray && views.TryGetValue(node.Id, out var view))
             {
                 Place(view, node, dpi);
             }
@@ -203,15 +213,6 @@ public sealed class Reconciler
             Fill(views[parent.Id], parent);
         }
 
-        // The cells each canvas leaves undrawn: those of the controls shown over it, again as they move or go
-        foreach (var (id, canvasView) in views)
-        {
-            if (canvasView.Canvas is not null && tree.Find(id) is { } canvasNode)
-            {
-                canvasView.Canvas.Covered = canvasNode.Children.Select(Covers).Where(c => c.HasValue).Select(c => c!.Value).ToList();
-            }
-        }
-
         if (result.RootChanged)
         {
             Root = tree.Root is { } root && views.TryGetValue(root.Id, out var rootView) ? rootView.Host : null;
@@ -251,7 +252,7 @@ public sealed class Reconciler
     public void Recell(CellMetrics newCell) => cell = newCell;
 
     /// <summary>
-    /// cursor: the pointer shown over the surface of canvas <paramref name="node"/>, set on its CanvasView alone. The
+    /// cursor: the pointer shown over canvas or surface <paramref name="node"/>, set on its CanvasView alone. The
     /// controls placed over it are its siblings, not its children, and keep their own; past the canvas, WPF shows the
     /// pointer of what is there. Null, and nothing changes, when the node is not a canvas.
     /// </summary>
@@ -324,22 +325,24 @@ public sealed class Reconciler
                 BuildSpinner(view);
                 break;
             case "canvas":
-                view.Canvas = new CanvasView(cell, theme, isShortcut);
-                view.Canvas.Key += (id, text) => key(id, text);
-                view.Canvas.Paste += text => paste(text);
-                view.Canvas.Pointer += message => pointer(message with { Node = view.Id });
-                view.Canvas.Shortcut += id => shortcut(id);
-                if (cursors.TryGetValue(view.Id, out var keyword))
-                {
-                    view.Canvas.Cursor = Wpf(CursorShapes.Of(keyword));
-                }
-
-                view.Control = view.Canvas;
+                host.Child = BuildCanvas(view, new CanvasView(cell, theme, isShortcut));
+                break;
+            case "surface":
+                var surface = new SurfaceView(cell, theme, isShortcut, Surfaces);
+                surface.SizeChanged += (_, e) => Resized(view.Id, e.NewSize.Width, e.NewSize.Height);
                 // The controls placed over it come after it: drawn above it, and after it in the Tab order
-                // Not clipped to the lines drawn: a control is cut only to its clip
                 view.Overlay = new System.Windows.Controls.Canvas();
-                host.Child = new Grid { Children = { view.Canvas, view.Overlay } };
-                host.PreviewKeyDown += (_, e) => CanvasKey(view, e);
+                var layers = new Grid { ClipToBounds = true, Children = { BuildCanvas(view, surface), view.Overlay } };
+                // A wheel that a control has no use for scrolls the document
+                layers.MouseWheel += (_, e) =>
+                {
+                    if (!e.Handled)
+                    {
+                        surface.Bubbled(e);
+                    }
+                };
+                host.Child = layers;
+                host.PreviewKeyDown += (_, e) => SurfaceKey(view, e);
                 break;
             case "button":
                 var button = new Button { Padding = new Thickness(4, 0, 4, 0), MinHeight = 0, VerticalContentAlignment = VerticalAlignment.Center };
@@ -384,6 +387,22 @@ public sealed class Reconciler
         return view;
     }
 
+    private CanvasView BuildCanvas(NodeView view, CanvasView canvas)
+    {
+        canvas.Key += (id, text) => key(id, text);
+        canvas.Paste += text => paste(text);
+        canvas.Pointer += message => pointer(message with { Node = view.Id });
+        canvas.Shortcut += id => shortcut(id);
+        if (cursors.TryGetValue(view.Id, out var keyword))
+        {
+            canvas.Cursor = Wpf(CursorShapes.Of(keyword));
+        }
+
+        view.Canvas = canvas;
+        view.Control = canvas;
+        return canvas;
+    }
+
     /// <summary>A check box, or with a group a radio button: the application unchecks the others of its group.</summary>
     private void BuildToggle(NodeView view, bool radio)
     {
@@ -397,6 +416,24 @@ public sealed class Reconciler
         view.Host.Child = toggle;
     }
 
+    /// <summary>The mark of Windows is larger than the box a document gives it: made smaller, not cut.</summary>
+    private static void FitToggle(ToggleButton toggle, double[]? frame)
+    {
+        toggle.LayoutTransform = Transform.Identity;
+        if (frame is null)
+        {
+            return;
+        }
+
+        toggle.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var size = toggle.DesiredSize;
+        var scale = Math.Min(frame[2] / size.Width, frame[3] / size.Height);
+        if (scale is > 0 and < 1)
+        {
+            toggle.LayoutTransform = new ScaleTransform(scale, scale);
+        }
+    }
+
     private void Toggled(NodeView view, bool state)
     {
         if (!view.Quiet)
@@ -405,15 +442,15 @@ public sealed class Reconciler
         }
     }
 
-    /// <summary>The keys a canvas takes, like Tab, from it or a control placed over it.</summary>
-    private void CanvasKey(NodeView view, KeyEventArgs e)
+    /// <summary>The keys a surface takes, like Tab, from it or a control placed over it.</summary>
+    private void SurfaceKey(NodeView view, KeyEventArgs e)
     {
         if (view.Keys.Count == 0 || e.Key is Key.ImeProcessed or Key.DeadCharProcessed)
         {
             return;
         }
 
-        // While an input method composes in the canvas or in its focused control, its keys are the input method's
+        // While an input method composes in the surface or in its focused control, its keys are the input method's
         if (view.Canvas!.IsComposing || (NodeOf(Keyboard.FocusedElement as DependencyObject) is { } focused && views.TryGetValue(focused, out var control) && control.Composing))
         {
             return;
@@ -426,6 +463,38 @@ public sealed class Reconciler
         }
     }
 
+    /// <summary>A field with its placeholder over it, which neither the mouse nor assistive technologies see.</summary>
+    private static Grid Hinted(NodeView view, Control field)
+    {
+        view.Hint = new TextBlock { IsHitTestVisible = false, Opacity = 0.6, Visibility = Visibility.Collapsed, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(6, 0, 4, 0) };
+        if (field is TextBox box)
+        {
+            box.TextChanged += (_, _) => ShowHint(view);
+        }
+
+        return new Grid { Children = { field, view.Hint } };
+    }
+
+    private static void ShowHint(NodeView view)
+    {
+        if (view is { Hint: { } hint, Control: Control field })
+        {
+            hint.Visibility = hint.Text.Length > 0 && (field is PasswordBox secret ? secret.SecurePassword.Length : ((TextBox)field).Text.Length) == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+    }
+
+    private static void UpdateHint(NodeView view, Node node)
+    {
+        if (view is { Hint: { } hint, Control: Control field })
+        {
+            hint.Text = node.String("placeholder") ?? "";
+            hint.FontFamily = field.FontFamily;
+            hint.FontSize = field.FontSize;
+            hint.Foreground = field.Foreground;
+            ShowHint(view);
+        }
+    }
+
     private void BuildTextField(NodeView view)
     {
         var prompt = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) };
@@ -434,7 +503,7 @@ public sealed class Reconciler
         view.Text = prompt;
         view.Field = field;
         view.Control = field;
-        view.Host.Child = new DockPanel { LastChildFill = true, Children = { prompt, field } };
+        view.Host.Child = new DockPanel { LastChildFill = true, Children = { prompt, Hinted(view, field) } };
         Edits(view, field);
         field.KeyDown += (_, e) =>
         {
@@ -803,9 +872,10 @@ public sealed class Reconciler
     {
         var box = new PasswordBox { VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(2) };
         view.Control = box;
-        view.Host.Child = box;
+        view.Host.Child = Hinted(view, box);
         box.PasswordChanged += (_, _) =>
         {
+            ShowHint(view);
             if (view.Quiet)
             {
                 view.Settled = box.Password;
@@ -885,7 +955,7 @@ public sealed class Reconciler
         DockPanel.SetDock(arrows, Dock.Right);
         view.Field = field;
         view.Control = field;
-        view.Host.Child = new DockPanel { LastChildFill = true, Children = { arrows, field } };
+        view.Host.Child = new DockPanel { LastChildFill = true, Children = { arrows, Hinted(view, field) } };
         Edits(view, field);
         field.PreviewKeyDown += (_, e) =>
         {
@@ -1079,18 +1149,8 @@ public sealed class Reconciler
             selected = selected.Take(1).ToList();
         }
 
-        // Placed: a row a line of cells, in the canvas font, and no border nor the 1 px padding of the template's
-        // border: its rows fill its place, nothing of it past its cells (the border was out of them, a margin of -1)
-        CanvasFont(list, placed);
-        if (placed)
-        {
-            list.BorderThickness = new Thickness(0);
-        }
-        else
-        {
-            list.ClearValue(Control.BorderThicknessProperty);
-        }
-
+        PlacedFont(list, node);
+        // Placed: no 1 px padding in its border, so that its rows fill its frame
         // The border at the root of its template, whatever its theme names it (Aero2: Bd, padded by 1)
         list.ApplyTemplate();
         if (VisualTreeHelper.GetChildrenCount(list) > 0 && VisualTreeHelper.GetChild(list, 0) is Border inner)
@@ -1107,17 +1167,8 @@ public sealed class Reconciler
         for (var i = 0; i < list.Items.Count; i++)
         {
             var item = (ListBoxItem)list.Items[i];
-            item.Padding = placed ? new Thickness(2, 0, 2, 0) : new Thickness(4, 1, 4, 1);
+            item.Padding = placed ? new Thickness(4, 0, 4, 0) : new Thickness(4, 1, 4, 1);
             item.MinHeight = 0;
-            if (placed)
-            {
-                item.Height = cell.Height;
-            }
-            else
-            {
-                item.ClearValue(FrameworkElement.HeightProperty);
-            }
-
             if (!selected.Contains(i))
             {
                 item.IsSelected = false;
@@ -1221,7 +1272,7 @@ public sealed class Reconciler
         {
             Common(view, node);
             Place(view, node);
-            var placed = node.Prop("place") is JsonArray { Count: 4 };
+            var placed = node.Prop("frame") is JsonArray { Count: 4 };
             switch (view.Kind)
             {
                 case "stack":
@@ -1232,34 +1283,37 @@ public sealed class Reconciler
                     UpdateLabel(view, node);
                     break;
                 case "textfield":
-                    CanvasFont(view.Field!, placed);
+                    PlacedField(view.Field!, node, placed);
                     view.Text!.Text = placed ? "" : node.String("prompt") ?? "";
                     view.Text.Visibility = string.IsNullOrEmpty(view.Text.Text) ? Visibility.Collapsed : Visibility.Visible;
                     SetValue(view, view.Field!, node.String("value") ?? "");
                     view.MaxLength = TextLimit.Of(node);
+                    UpdateHint(view, node);
                     break;
                 case "textarea":
                     SetValue(view, view.Field!, node.String("value") ?? "");
                     view.MaxLength = TextLimit.Of(node);
-                    CanvasFont(view.Field!, placed);
-                    // Placed: as high as its place
+                    PlacedField(view.Field!, node, placed);
+                    // Placed: as high as its frame
                     view.Field!.MinLines = placed ? 1 : Math.Max(1, node.Int("minLines") ?? 1);
                     view.Field.MaxLines = placed ? int.MaxValue : Math.Max(view.Field.MinLines, node.Int("maxLines") ?? int.MaxValue);
                     break;
                 case "password":
                     var secret = (PasswordBox)view.Control!;
-                    CanvasFont(secret, placed);
+                    PlacedField(secret, node, placed);
                     if (secret.Password != (node.String("value") ?? ""))
                     {
                         secret.Password = node.String("value") ?? "";
                     }
 
                     view.MaxLength = TextLimit.Of(node);
+                    UpdateHint(view, node);
                     break;
                 case "number":
-                    CanvasFont(view.Field!, placed);
+                    PlacedField(view.Field!, node, placed);
                     SetValue(view, view.Field!, node.String("value") ?? "");
                     view.Range = Stepping.Range(node);
+                    UpdateHint(view, node);
                     break;
                 case "slider":
                     UpdateSlider(view, node);
@@ -1269,6 +1323,7 @@ public sealed class Reconciler
                     break;
                 case "button":
                     ((Button)view.Control!).Content = node.String("text") ?? "";
+                    PlacedFont((Button)view.Control!, node);
                     break;
                 case "checkbox":
                     var radio = node.String("group") is not null;
@@ -1281,9 +1336,12 @@ public sealed class Reconciler
                     var toggle = (ToggleButton)view.Control!;
                     toggle.Content = node.String("text") ?? "";
                     toggle.IsChecked = node.Bool("checked") == true;
+                    PlacedFont(toggle, node);
+                    FitToggle(toggle, DrawingOp.Box(node.Props, "frame"));
                     break;
                 case "popup":
                     var popup = (ComboBox)view.Control!;
+                    PlacedFont(popup, node);
                     var choices = (node.Prop("choices") as JsonArray)?.Select(c => c?.GetValue<string>() ?? "").ToList() ?? new List<string>();
                     var shape = string.Join("\u0001", choices);
                     if (shape != view.Choices)
@@ -1339,12 +1397,17 @@ public sealed class Reconciler
                     view.Text!.Text = node.String("text") ?? "";
                     view.Button!.Visibility = node.Bool("cancellable") == true ? Visibility.Visible : Visibility.Collapsed;
                     break;
+                case "surface":
+                    ((SurfaceView)view.Canvas!).Update(node.Prop("ops") as JsonArray);
+                    view.Canvas.Background = Theme.Brush(Style(node, "bg"));
+                    view.Canvas.Entry.Focusable = node.Bool("focusable") ?? true;
+                    view.Keys = (node.Prop("keys") as JsonArray)?.Select(k => k?.GetValue<string>()).OfType<string>().ToHashSet() ?? new HashSet<string>();
+                    break;
                 case "canvas":
                     view.Canvas!.Update(node.Prop("lines") as JsonArray, node.Int("columns"), node.Prop("cursor") as JsonArray);
                     view.Canvas.Foreground = Theme.Brush(Style(node, "fg"));
                     view.Canvas.Background = Theme.Brush(Style(node, "bg"));
                     view.Canvas.Entry.Focusable = node.Bool("focusable") ?? true;
-                    view.Keys = (node.Prop("keys") as JsonArray)?.Select(k => k?.GetValue<string>()).OfType<string>().ToHashSet() ?? new HashSet<string>();
                     break;
             }
         }
@@ -1365,7 +1428,7 @@ public sealed class Reconciler
             ? new Thickness(p[3]!.GetValue<int>() * cell.Width, p[0]!.GetValue<int>() * cell.Height, p[1]!.GetValue<int>() * cell.Width, p[2]!.GetValue<int>() * cell.Height)
             : new Thickness(0);
         var bordered = node.Bool("border") == true;
-        if (bordered || view.Kind is not ("stack" or "label" or "textfield" or "textarea" or "list" or "form" or "tabs" or "disclosure" or "progress" or "spinner" or "canvas" or "button" or "checkbox" or "popup" or "password" or "number" or "slider" or "listbox"))
+        if (bordered || view.Kind is not ("stack" or "label" or "textfield" or "textarea" or "list" or "form" or "tabs" or "disclosure" or "progress" or "spinner" or "canvas" or "surface" or "button" or "checkbox" or "popup" or "password" or "number" or "slider" or "listbox"))
         {
             host.BorderThickness = new Thickness(1);
             host.CornerRadius = new CornerRadius(4);
@@ -1450,13 +1513,13 @@ public sealed class Reconciler
     }
 
     /// <summary>
-    /// A child of a canvas: at place, [row, column, columns, rows] in cells of the canvas, cut to clip, in
-    /// the same cells. Another node: in the flow of its parent.
+    /// A child of a surface: at frame, [x, y, width, height] in DIPs from the corner of the surface, cut to clip, in the
+    /// same. Another node: in the flow of its parent.
     /// </summary>
     private void Place(NodeView view, Node node, DpiScale? dpi = null)
     {
         var host = view.Host;
-        if (node.Prop("place") is not JsonArray { Count: 4 } place)
+        if (DrawingOp.Box(node.Props, "frame") is not { } frame)
         {
             host.ClearValue(System.Windows.Controls.Canvas.LeftProperty);
             host.ClearValue(System.Windows.Controls.Canvas.TopProperty);
@@ -1466,33 +1529,27 @@ public sealed class Reconciler
             return;
         }
 
-        var p = place.Select(v => v?.GetValue<int>() ?? 0).ToArray();
-        // Its box hides the lines under it, in the canvas's colour; hidden, it is collapsed, no box left
-        host.Background ??= (node.Parent is { Kind: "canvas" } canvas ? Theme.Brush(Style(canvas, "bg")) : null) ?? Behind(host);
-        // Its edges on the pixels nearest its cells', its size what is between them: layout rounding would round its
-        // corner and its size each up, and its far edges past its cells (102 for 101.6 from 101.6, at 100%). At the
-        // window's DPI, or the new one given while it changes
+        // Its edges on the nearest pixels, its size what is between them: layout rounding would round its corner and its
+        // size each up. At the window's DPI, or the new one given while it changes
         var scale = dpi ?? Dpi();
-        var (left, width) = Cells.Snap(p[1], p[2], cell.Width, scale.DpiScaleX);
-        var (top, height) = Cells.Snap(p[0], p[3], cell.Height, scale.DpiScaleY);
+        var (left, width) = Cells.Snap(frame[0], frame[2], scale.DpiScaleX);
+        var (top, height) = Cells.Snap(frame[1], frame[3], scale.DpiScaleY);
         System.Windows.Controls.Canvas.SetLeft(host, left);
         System.Windows.Controls.Canvas.SetTop(host, top);
         host.Width = width;
         host.Height = height;
-        if (node.Prop("clip") is JsonArray { Count: 4 } clip)
+        if (DrawingOp.Box(node.Props, "clip") is { } clip)
         {
-            var c = clip.Select(v => v?.GetValue<int>() ?? 0).ToArray();
             // In the control's own coordinates
-            host.Clip = new RectangleGeometry(new Rect((c[1] - p[1]) * cell.Width, (c[0] - p[0]) * cell.Height, Math.Max(0, c[2]) * cell.Width, Math.Max(0, c[3]) * cell.Height));
+            host.Clip = new RectangleGeometry(new Rect(clip[0] - left, clip[1] - top, clip[2], clip[3]));
         }
         else
         {
             host.ClearValue(UIElement.ClipProperty);
         }
 
-        // Nothing of it shown (clipped to nothing, off its place, or a place of no cells): out of the Tab order, as a
-        // hidden one is (Common set it for the other cases)
-        if (Covers(node) is null)
+        // Nothing of it shown: out of the Tab order, as a hidden one is (Common set it for the other cases)
+        if (!Shown(node))
         {
             KeyboardNavigation.SetIsTabStop(view.FocusTarget, false);
             if (view.FocusTarget is Control control)
@@ -1502,45 +1559,48 @@ public sealed class Reconciler
         }
     }
 
-    /// <summary>
-    /// The cells of a canvas a child shown over it covers: its clip, cut to its place, else its place, as [row,
-    /// column, columns, rows]; null when it covers none (hidden, not placed, or clipped to nothing).
-    /// </summary>
-    public static (int Row, int Column, int Columns, int Rows)? Covers(Node node)
+    /// <summary>Whether something of a child of a surface is seen: not hidden, with a frame, not clipped to nothing.</summary>
+    private static bool Shown(Node node)
     {
-        if (node.Bool("hidden") == true || node.Prop("place") is not JsonArray { Count: 4 } place)
+        if (node.Bool("hidden") == true || DrawingOp.Box(node.Props, "frame") is not { } frame)
         {
-            return null;
+            return false;
         }
 
-        var p = place.Select(v => v?.GetValue<int>() ?? 0).ToArray();
-        var (top, left, right, bottom) = (p[0], p[1], p[1] + Math.Max(0, p[2]), p[0] + Math.Max(0, p[3]));
-        if (node.Prop("clip") is JsonArray { Count: 4 } clip)
+        var seen = new Rect(frame[0], frame[1], frame[2], frame[3]);
+        if (DrawingOp.Box(node.Props, "clip") is { } clip)
         {
-            var c = clip.Select(v => v?.GetValue<int>() ?? 0).ToArray();
-            (top, left, right, bottom) = (Math.Max(top, c[0]), Math.Max(left, c[1]), Math.Min(right, c[1] + Math.Max(0, c[2])), Math.Min(bottom, c[0] + Math.Max(0, c[3])));
+            seen.Intersect(new Rect(clip[0], clip[1], clip[2], clip[3]));
         }
 
-        return right > left && bottom > top ? (top, left, right - left, bottom - top) : null;
+        return !seen.IsEmpty && seen.Width > 0 && seen.Height > 0;
     }
 
-    /// <summary>A text control placed over a canvas draws in its font, from its cells' edges.</summary>
-    private void CanvasFont(Control box, bool placed)
+    /// <summary>Over a surface, the text of a control is in the font of the document.</summary>
+    private void PlacedFont(Control control, Node node)
     {
-        if (placed)
+        if (node.Prop("frame") is JsonArray && node.Prop("font") is JsonObject font)
         {
-            box.FontFamily = cell.Family;
-            box.FontSize = cell.EmSize;
-            box.Padding = new Thickness(0);
-            box.BorderThickness = new Thickness(0);
+            var (typeface, size) = Surfaces.ControlFont(font);
+            control.FontFamily = typeface.FontFamily;
+            control.FontSize = size;
+            control.FontWeight = typeface.Weight;
+            control.FontStyle = typeface.Style;
         }
         else
         {
-            box.ClearValue(Control.FontFamilyProperty);
-            box.ClearValue(Control.FontSizeProperty);
-            box.Padding = new Thickness(2);
-            box.ClearValue(Control.BorderThicknessProperty);
+            control.ClearValue(Control.FontFamilyProperty);
+            control.ClearValue(Control.FontSizeProperty);
+            control.ClearValue(Control.FontWeightProperty);
+            control.ClearValue(Control.FontStyleProperty);
         }
+    }
+
+    /// <summary>A text field: placed, with no room around its text at the top and the bottom, its frame may be low.</summary>
+    private void PlacedField(Control box, Node node, bool placed)
+    {
+        PlacedFont(box, node);
+        box.Padding = placed && box is not TextBox { AcceptsReturn: true } ? new Thickness(1, 0, 1, 0) : new Thickness(2);
     }
 
     private void UpdateSlider(NodeView view, Node node)
@@ -1944,7 +2004,7 @@ public sealed class Reconciler
         }
     }
 
-    /// <summary>Makes a canvas's controls those given, in order, moving only those out of place.</summary>
+    /// <summary>Makes a surface's controls those given, in order, moving only those out of place.</summary>
     private static void Arrange(System.Windows.Controls.Canvas overlay, List<Border> children)
     {
         foreach (var gone in overlay.Children.OfType<UIElement>().Where(c => !children.Contains(c)).ToList())

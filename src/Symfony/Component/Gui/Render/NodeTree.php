@@ -36,8 +36,10 @@ final class NodeTree
     private array $widgets = [];
     /** @var array<int, WidgetMapperInterface|null> The mapper that drew each node of a widget */
     private array $nodeMappers = [];
-    /** @var array<string, int> Nodes that stand for no widget, keyed by parent and index */
+    /** @var array<string, int> Nodes that stand for no widget, by the id of their parent and their key */
     private array $synthetic = [];
+    /** @var array<int, string> The keys of the nodes that have one */
+    private array $keys = [];
     /** @var list<array<string, mixed>> */
     private array $ops = [];
     /** @var array<int, true> */
@@ -107,6 +109,28 @@ final class NodeTree
         return ($this->widgets[$id] ?? null)?->get();
     }
 
+    /**
+     * The node a widget has under its own, by its key.
+     */
+    public function getChildId(AbstractWidget $widget, string $key): ?int
+    {
+        $id = $this->synthetic[$this->getId($widget).'#'.$key] ?? null;
+
+        return null !== $id && isset($this->nodes[$id]) ? $id : null;
+    }
+
+    /**
+     * The widget whose mapper gave a node that stands for no widget, and the key of the node.
+     *
+     * @return array{AbstractWidget, string}|null
+     */
+    public function getOwner(int $id): ?array
+    {
+        $parent = $this->nodes[$id]['parent'] ?? null;
+
+        return isset($this->keys[$id]) && null !== $parent && null !== ($widget = $this->getWidget($parent)) ? [$widget, $this->keys[$id]] : null;
+    }
+
     public function getKind(int $id): ?string
     {
         return $this->nodes[$id]['kind'] ?? null;
@@ -154,6 +178,7 @@ final class NodeTree
         $this->widgets = [];
         $this->nodeMappers = [];
         $this->synthetic = [];
+        $this->keys = [];
         $this->ids = new \WeakMap();
         $this->rootId = null;
 
@@ -197,7 +222,7 @@ final class NodeTree
             $id = $this->ids[$item] ?? null;
         } else {
             $node = $item;
-            $id = $this->synthetic[$parentId.'#'.$index] ?? null;
+            $id = $this->synthetic[self::syntheticKey($parentId, $item, $index)] ?? null;
             $mapper = null;
         }
 
@@ -263,9 +288,16 @@ final class NodeTree
             }
 
             $changes = [];
+            $splice = null;
             foreach ($props as $name => $value) {
-                if (!\array_key_exists($name, $this->nodes[$id]['props']) || $this->nodes[$id]['props'][$name] !== $value) {
+                if (!\array_key_exists($name, $this->nodes[$id]['props'])) {
                     $changes[$name] = $value;
+                } elseif ($this->nodes[$id]['props'][$name] !== $value) {
+                    if ('ops' === $name) {
+                        $splice = self::splice($this->nodes[$id]['props'][$name], $value);
+                    } else {
+                        $changes[$name] = $value;
+                    }
                 }
             }
             foreach ($this->nodes[$id]['props'] as $name => $value) {
@@ -275,8 +307,11 @@ final class NodeTree
             }
             if ($changes) {
                 $this->ops[] = ['op' => 'update', 'id' => $id, 'props' => (object) $changes];
-                $this->nodes[$id]['props'] = $props;
             }
+            if (null !== $splice) {
+                $this->ops[] = ['op' => 'splice', 'id' => $id] + $splice;
+            }
+            $this->nodes[$id]['props'] = $props;
         }
 
         if ($item instanceof AbstractWidget) {
@@ -284,12 +319,41 @@ final class NodeTree
             $this->widgets[$id] = \WeakReference::create($item);
             $this->nodeMappers[$id] = $mapper;
         } else {
-            $this->synthetic[$parentId.'#'.$index] = $id;
+            $this->synthetic[self::syntheticKey($parentId, $item, $index)] = $id;
+            if (null !== $item->key) {
+                $this->keys[$id] = $item->key;
+            }
         }
 
         $this->placeChildren($id, $node->children, $context);
 
         return $id;
+    }
+
+    private static function syntheticKey(?int $parentId, Node $node, int $index): string
+    {
+        return $parentId.'#'.($node->key ?? $index);
+    }
+
+    /**
+     * What turns a list into another one: the part between what both start and end with.
+     *
+     * @param list<mixed> $from
+     * @param list<mixed> $to
+     *
+     * @return array{from: int, remove: int, insert: list<mixed>}
+     */
+    private static function splice(array $from, array $to): array
+    {
+        $before = \count($from);
+        $after = \count($to);
+        $common = min($before, $after);
+        for ($start = 0; $start < $common && $from[$start] === $to[$start]; ++$start) {
+        }
+        for ($end = 0; $end < $common - $start && $from[$before - 1 - $end] === $to[$after - 1 - $end]; ++$end) {
+        }
+
+        return ['from' => $start, 'remove' => $before - $start - $end, 'insert' => \array_slice($to, $start, $after - $start - $end)];
     }
 
     /**
@@ -372,6 +436,6 @@ final class NodeTree
         foreach ($this->nodes[$id]['children'] ?? [] as $child) {
             $this->forget($child);
         }
-        unset($this->nodes[$id], $this->widgets[$id], $this->nodeMappers[$id]);
+        unset($this->nodes[$id], $this->widgets[$id], $this->nodeMappers[$id], $this->keys[$id]);
     }
 }

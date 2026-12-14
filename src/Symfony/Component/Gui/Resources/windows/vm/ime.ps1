@@ -2,7 +2,7 @@
 # real into the host on the stand-in app in canvas mode. Adds ja-JP to the user's input languages (put back
 # at the end), brings the window to the front, switches its thread to Japanese, turns the IME on (VK_IME_ON)
 # and types n i h o n n, Space, Space (the candidate list), Enter: in text field 3, then in the canvas
-# (node 21, clicked). Checks what the application got: nothing while composing, the commit once, and that the
+# (node 22, clicked). Checks what the application got: nothing while composing, the commit once, and that the
 # candidate list opened next to the focused element. Then n i h o n n, Space, Enter in text field 30, 39
 # characters of its maxLength 40 in it: the composition shown whole, nothing sent, the commit cut to fit.
 # Part 2, with ime-app.php (which updates the other props of its fields every -Tick ms): n i h o n n, Space, then
@@ -241,7 +241,7 @@ try {
         $env:FAKE_APP_LOG = "$work\ime.app.log"
         $script:appLog = $env:FAKE_APP_LOG; $script:seen = 0
         $app = Start-Process (Join-Path $work 'host\GuiHost.exe') -ArgumentList '--dev', '--', 'php', 'tools\fake-app.php' -WorkingDirectory $work -PassThru
-        $window, $thread, $hello = Front $app '"21"'
+        $window, $thread, $hello = Front $app '"22"'
         $cell = $hello.cell.height * $hello.scale
 
         Say 'ime: 1. text field 3, focused by the application'
@@ -253,17 +253,17 @@ try {
         if ($commits.Count -ne 1 -or $commits[0] -match '[a-z]') { Fail "the field's commit went out as: $($commits -join ', ') (once, in kanji, expected)" }
         Say "ime: the field sent nothing while composing, then change `"$($commits[0])`" once"
 
-        Say 'ime: 2. the canvas (node 21), clicked on its second line'
-        $rects = (Get-Content -Encoding UTF8 $env:FAKE_APP_LOG | Where-Object { $_ -match '"type":"rects"' -and $_ -match '"21"' } | Select-Object -Last 1 | ConvertFrom-Json).rects
+        Say 'ime: 2. the canvas (node 22), clicked on its second line'
+        $rects = (Get-Content -Encoding UTF8 $env:FAKE_APP_LOG | Where-Object { $_ -match '"type":"rects"' -and $_ -match '"22"' } | Select-Object -Last 1 | ConvertFrom-Json).rects
         $edit = [Windows.Automation.AutomationElement]::FromHandle($window).FindFirst([Windows.Automation.TreeScope]::Descendants, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)))
         if (-not $edit) { Fail 'no text field found to place the canvas from' }
         $at = $edit.Current.BoundingRectangle
         # From text field 3's top (at row $rects.3[0]), the canvas's second line
-        $x = [int]($at.X + 60); $y = [int]($at.Y + ($rects.'21'[0] - $rects.'3'[0] + 1.5) * $hello.cell.height)
+        $x = [int]($at.X + 60); $y = [int]($at.Y + ($rects.'22'[0] - $rects.'3'[0] + 1.5) * $hello.cell.height)
         [Ime.Win]::SetCursorPos($x, $y); [Ime.Win]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [Ime.Win]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
         Start-Sleep -Milliseconds 700
         $focus = Got "a click at $x,$y"
-        if (-not ($focus -match '"node":21,"name":"focus"')) { Fail 'the canvas did not take the focus' }
+        if (-not ($focus -match '"node":22,"name":"focus"')) { Fail 'the canvas did not take the focus' }
         Japanese $window $thread
         $canvas = Romaji 'canvas' $cell
         $early = @($canvas.typed + $canvas.converted + $canvas.candidates)

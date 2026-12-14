@@ -18,12 +18,16 @@ use Symfony\Component\Gui\Event\OpenEvent;
 use Symfony\Component\Gui\Event\WindowCloseEvent;
 use Symfony\Component\Gui\Exception\InvalidArgumentException;
 use Symfony\Component\Gui\Exception\LogicException;
+use Symfony\Component\Gui\Html\HtmlWidget;
+use Symfony\Component\Gui\Html\SurfaceHost;
+use Symfony\Component\Gui\Html\SurfaceMapper;
 use Symfony\Component\Gui\Input\PointerHandler;
 use Symfony\Component\Gui\Mapper\MapperRegistry;
 use Symfony\Component\Gui\Mapper\WidgetMapperInterface;
 use Symfony\Component\Gui\Protocol\HostConnection;
 use Symfony\Component\Gui\Render\NativeRenderer;
 use Symfony\Component\Gui\Terminal\HostTerminal;
+use Symfony\Component\HtmlRenderer\RenderSession;
 use Symfony\Component\Tui\Exception\InvalidArgumentException as TuiInvalidArgumentException;
 use Symfony\Component\Tui\Input\KeyParser;
 use Symfony\Component\Tui\Render\RendererInterface;
@@ -70,6 +74,9 @@ final class Application
         }
 
         $terminal = new HostTerminal($this->connection, new EventDispatcher());
+        if (class_exists(RenderSession::class)) {
+            $mappers = [...$mappers, new SurfaceMapper(new SurfaceHost($this->connection))];
+        }
         $this->mappers = new MapperRegistry($mappers);
         $this->tui = new Tui($styleSheet, $terminal, renderer: new NativeRenderer($renderer, $this->mappers));
         $this->dark = 'dark' === ($this->connection->getHello()['appearance'] ?? null);
@@ -80,6 +87,7 @@ final class Application
             $this->connection->on('contextmenu-select', $pointer->select(...));
         }
 
+        $this->connection->on('surface', $this->onSurface(...));
         $this->connection->on('close', $this->onClose(...));
         $this->connection->on('disconnect', function (): void {
             $this->tui->stop();
@@ -231,6 +239,20 @@ final class Application
         $this->tui->requestRender();
 
         return $event;
+    }
+
+    /**
+     * The host tells the size of the surface of an HTML document.
+     *
+     * @param array<string, mixed> $message
+     */
+    private function onSurface(array $message): void
+    {
+        $renderer = $this->tui->getRenderer();
+        $widget = $renderer instanceof NativeRenderer && \is_int($message['node'] ?? null) ? $renderer->getWidget($message['node']) : null;
+        if ($widget instanceof HtmlWidget && is_numeric($message['width'] ?? null) && is_numeric($message['height'] ?? null)) {
+            $widget->resize((float) $message['width'], (float) $message['height']);
+        }
     }
 
     /**

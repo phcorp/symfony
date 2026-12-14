@@ -72,6 +72,7 @@ rendering backend, which draws with the renderer given to `Application`:
 | `CollapsibleWidget`                    | a disclosure             |
 | `ProgressBarWidget`                    | a progress bar           |
 | `LoaderWidget`, `CancellableLoaderWidget` | a spinner             |
+| `HtmlWidget`                           | a document, see below    |
 | others                                 | a canvas of styled text  |
 
 The protocol between the application and the host is described in
@@ -112,6 +113,75 @@ final class DownloadMapper implements WidgetMapperInterface
 
 $app = new Application(mappers: [new DownloadMapper()]);
 ```
+
+HTML documents
+--------------
+
+`HtmlWidget` draws an HTML document, laid out and styled by the
+[HtmlRenderer](../HtmlRenderer/README.md) component, in pixels: the host
+measures and draws the text with its own fonts, and draws the boxes, borders,
+gradients, shadows and images with its own graphics.
+
+```bash
+composer require symfony/html-renderer
+```
+
+```php
+use Symfony\Component\Gui\Event\FormSubmitEvent;
+use Symfony\Component\Gui\Event\LinkEvent;
+use Symfony\Component\Gui\Html\HtmlWidget;
+
+$page = HtmlWidget::fromString(<<<'HTML'
+    <style>
+        :root { color-scheme: light dark }
+        form { display: grid; gap: 12px; padding: 16px; border-radius: 12px; box-shadow: 0 2px 12px #0003 }
+    </style>
+    <form method="post">
+        <label>Name <input name="name"></label>
+        <button>Save</button>
+    </form>
+    <a href="https://symfony.com/">Documentation</a>
+    HTML);
+
+$page->on(FormSubmitEvent::class, static function (FormSubmitEvent $event): void {
+    save($event->getValues());
+});
+$page->on(LinkEvent::class, static function (LinkEvent $event): void { /* $event->getHref() */ });
+
+$app->getTui()->add($page);
+```
+
+The widget fills the room it has and scrolls the document in it. Text fields,
+passwords, numbers, text areas, check boxes, radio buttons, selects, ranges
+and buttons are native controls placed over the document, as long as it leaves
+them their look: one with a border, a background or `appearance: none` of its
+own, or that is turned, translucent or under something else, is drawn with the
+document, and works the same.
+
+The document is a `Dom\HTMLDocument`. Change it, then tell the session:
+
+```php
+$session = $page->getSession();
+$session->getDocument()->getElementById('status')->textContent = 'Saved';
+$session->invalidate();
+```
+
+A document loads `data:` URLs only, unless `fromString()` gets a resource
+loader. It has no JavaScript. Some things are not drawn the way browsers do:
+
+ * HTML needs a window: in a terminal, the widget throws a `LogicException`.
+   `Application::isNative()` tells which one the application runs in;
+ * filters, masks, blend modes, `border-image` and the blur of text shadows
+   have no effect, and a background clipped to the text gives it one color;
+ * SVG images are drawn on macOS and Linux only, and color emoji are not on
+   Windows;
+ * links in an `iframe` are not followed;
+ * a `select` with disabled options or with two options of the same value, and a
+   `textarea` with a placeholder, are drawn by the document, not as the native
+   controls;
+ * a document whose drawing is larger than about 6 MB, once encoded, is cut;
+ * layout takes time and memory with the length of the document: show long
+   ones by parts.
 
 The window
 ----------
@@ -241,7 +311,7 @@ The widget tree draws locally, with native form controls.
 The UI stays on the platform's main thread; PHP runs on its own thread and
 pauses at a VM safe point while the application is in the background. Native
 text fields use the system keyboard, including composition and Unicode input.
-Vertical swipes over canvases scroll; horizontal drags reach the canvas.
+Vertical swipes scroll; horizontal drags reach the canvas or the document.
 Native controls keep their own touch gestures. An application's normal PHP
 exit ends its process, so opening it again starts a fresh session.
 

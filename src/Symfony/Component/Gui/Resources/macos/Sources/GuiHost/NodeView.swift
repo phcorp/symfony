@@ -6,6 +6,9 @@ import GuiHostCore
 protocol NodeHost: AnyObject {
     var cell: CellSize { get }
     var canvasFont: NSFont { get }
+    var surfaceFonts: SurfaceFonts { get }
+    var surfacePainter: SurfacePainter { get }
+    func sendSurfaceSize(_ node: Int, width: Double, height: Double)
     func sendEvent(_ node: Int, _ name: String, _ value: JSON?)
     /// A key the focused control did not use, or any key in a canvas.
     func forwardKey(_ event: NSEvent)
@@ -60,12 +63,18 @@ class NodeView: NSView {
     var keyViews: [NSView] { focusTarget.map { [$0] } ?? [] }
     /// In a horizontal stack, whether the node takes the row's whole height.
     var stretches: Bool { false }
-    /// Whether it is a control placed over a canvas, which fills its place in the canvas font.
+    /// Whether it is a control placed over a surface, which fills its `frame`.
     var placed = false {
         didSet { if placed != oldValue { placedChanged() } }
     }
 
     func placedChanged() {}
+
+    /// The font the document gives the control (`font`), or the one of the system.
+    var controlFont: NSFont {
+        guard placed, let font = props["font"], let host else { return .systemFont(ofSize: NSFont.systemFontSize) }
+        return host.surfaceFonts.font(FontSpec(font)) as NSFont
+    }
 
     func update(props: [String: JSON]) {
         let old = self.props

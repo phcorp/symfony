@@ -23,7 +23,7 @@ namespace GuiHost;
 /// window then opens at the screen's top left corner). The TextBox holds only what is being composed; its
 /// keys and its commits go out as the canvas's.
 /// </remarks>
-public sealed class CanvasView : FrameworkElement
+public class CanvasView : FrameworkElement
 {
     private readonly CellMetrics cell;
     private readonly Theme theme;
@@ -151,30 +151,8 @@ public sealed class CanvasView : FrameworkElement
     /// <summary>An input method composes in the canvas: its keys are the input method's.</summary>
     public bool IsComposing => preedit.Length > 0;
 
-    /// <summary>
-    /// The cells of the controls shown over the canvas, [row, column, columns, rows]: no character is drawn there (a
-    /// glyph like ─ or → reaches past its cell, into the one before the control). Drawn again as they change.
-    /// </summary>
-    public IReadOnlyList<(int Row, int Column, int Columns, int Rows)> Covered
-    {
-        get => covered;
-        set
-        {
-            if (!value.SequenceEqual(covered))
-            {
-                covered = value;
-                InvalidateVisual();
-            }
-        }
-    }
-
-    private IReadOnlyList<(int Row, int Column, int Columns, int Rows)> covered = Array.Empty<(int, int, int, int)>();
-
-    /// <summary>Whether a character is drawn in a cell: not under a control.</summary>
-    public bool Draws(int row, int column) => !covered.Any(c => row >= c.Row && row < c.Row + c.Rows && column >= c.Column && column < c.Column + c.Columns);
-
     /// <summary>The text drawn, line by line: what the self-test and accessibility read.</summary>
-    public string Text => string.Join("\n", lines.Select(line => string.Concat(line.Select(run => run["t"]?.GetValue<string>() ?? ""))));
+    public virtual string Text => string.Join("\n", lines.Select(line => string.Concat(line.Select(run => run["t"]?.GetValue<string>() ?? ""))));
 
     public void Update(JsonArray? lineProps, int? columnsProp, JsonArray? cursorProp)
     {
@@ -195,10 +173,9 @@ public sealed class CanvasView : FrameworkElement
         // Over the cell where the preedit is drawn, to the right edge: where the input method's windows open
         // A commit the TextBox still holds, under a composition the same key started, is before it: the TextBox starts
         // that much to the left, so that the composition, and the input method's candidate list, are at the cell
-        var (row, column) = PreeditCell;
-        var x = column * cell.Width;
+        var at = PreeditBox;
         var shift = CommittedWidth();
-        input.Arrange(new Rect(x - shift, row * cell.Height, Math.Max(cell.Width, final.Width - x) + shift, cell.Height));
+        input.Arrange(new Rect(at.X - shift, at.Y, Math.Max(cell.Width, final.Width - at.X) + shift, at.Height));
         return final;
     }
 
@@ -271,31 +248,27 @@ public sealed class CanvasView : FrameworkElement
                     fg.Opacity = 0.6;
                 }
 
-                // The characters out of the cells of the controls over the canvas, in stretches between them
-                foreach (var (at, stretch) in Stretches(row, column, text))
+                var formatted = new FormattedText(
+                    text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                    new Typeface(cell.Family, Flag(run, "i") ? FontStyles.Italic : FontStyles.Normal, Flag(run, "b") ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal),
+                    cell.EmSize, fg, dpi);
+                var decorations = new TextDecorationCollection();
+                if (Flag(run, "u"))
                 {
-                    var formatted = new FormattedText(
-                        stretch, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-                        new Typeface(cell.Family, Flag(run, "i") ? FontStyles.Italic : FontStyles.Normal, Flag(run, "b") ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal),
-                        cell.EmSize, fg, dpi);
-                    var decorations = new TextDecorationCollection();
-                    if (Flag(run, "u"))
-                    {
-                        decorations.Add(TextDecorations.Underline);
-                    }
-
-                    if (Flag(run, "s"))
-                    {
-                        decorations.Add(TextDecorations.Strikethrough);
-                    }
-
-                    if (decorations.Count > 0)
-                    {
-                        formatted.SetTextDecorations(decorations);
-                    }
-
-                    context.DrawText(formatted, new Point(at * cell.Width, row * cell.Height));
+                    decorations.Add(TextDecorations.Underline);
                 }
+
+                if (Flag(run, "s"))
+                {
+                    decorations.Add(TextDecorations.Strikethrough);
+                }
+
+                if (decorations.Count > 0)
+                {
+                    formatted.SetTextDecorations(decorations);
+                }
+
+                context.DrawText(formatted, origin);
 
                 column += length;
             }
@@ -335,6 +308,17 @@ public sealed class CanvasView : FrameworkElement
 
     /// <summary>Where the text being composed starts: the cursor cell, else the first one.</summary>
     public (int Row, int Column) PreeditCell => cursor ?? (0, 0);
+
+    /// <summary>The box the text being composed is drawn from.</summary>
+    protected virtual Rect PreeditBox => new(PreeditCell.Column * cell.Width, PreeditCell.Row * cell.Height, cell.Width, cell.Height);
+
+    protected Theme Theme => theme;
+
+    /// <summary>The point sent with the cell: none on a canvas.</summary>
+    protected virtual (double X, double Y)? PointOf(Point at) => null;
+
+    /// <summary>What a wheel sends, by Windows' deltas; null while it makes no whole row or column.</summary>
+    protected virtual PointerMessage? Scrolled(Point at, int up, int right) => pointer.Wheel(CellAt(at), up, right, PointerModifiers());
 
     private void Composing(TextCompositionEventArgs e) => Compose(e.TextComposition.CompositionText is { Length: > 0 } text ? text : Composed);
 
@@ -393,7 +377,7 @@ public sealed class CanvasView : FrameworkElement
         {
             // The canvas's until it is released, wherever the pointer goes (the platform's implicit grab)
             CaptureMouse();
-            Pointer?.Invoke(pointer.Press(button, CellAt(e), PointerModifiers()));
+            Pointer?.Invoke(pointer.Press(button, CellAt(e), PointerModifiers(), PointOf(e.GetPosition(this))));
             e.Handled = true;
         }
     }
@@ -408,7 +392,7 @@ public sealed class CanvasView : FrameworkElement
 
         // Sent before the capture goes: letting it go raises MouseLeave at once when the pointer is off the canvas or
         // over a control placed on it, and its leave comes after the release
-        Pointer?.Invoke(pointer.Release(button, CellAt(e), PointerModifiers()));
+        Pointer?.Invoke(pointer.Release(button, CellAt(e), PointerModifiers(), PointOf(e.GetPosition(this))));
         if (pointer.Held is null && IsMouseCaptured)
         {
             ReleaseMouseCapture();
@@ -426,7 +410,7 @@ public sealed class CanvasView : FrameworkElement
             return;
         }
 
-        if (pointer.Move(CellAt(e), PointerModifiers()) is { } move)
+        if (pointer.Move(CellAt(e), PointerModifiers(), PointOf(e.GetPosition(this))) is { } move)
         {
             Pointer?.Invoke(move);
         }
@@ -447,14 +431,14 @@ public sealed class CanvasView : FrameworkElement
         // Taken away (another window, Alt+Tab): no release will come, no button is held anymore
         while (pointer.Held is { } button)
         {
-            Pointer?.Invoke(pointer.Release(button, CellAt(e), PointerModifiers()));
+            Pointer?.Invoke(pointer.Release(button, CellAt(e), PointerModifiers(), PointOf(e.GetPosition(this))));
         }
     }
 
     protected override void OnMouseWheel(MouseWheelEventArgs e)
     {
         base.OnMouseWheel(e);
-        if (pointer.Wheel(CellAt(e), e.Delta, 0, PointerModifiers()) is { } wheel)
+        if (Scrolled(e.GetPosition(this), e.Delta, 0) is { } wheel)
         {
             Pointer?.Invoke(wheel);
         }
@@ -465,7 +449,7 @@ public sealed class CanvasView : FrameworkElement
     /// <summary>A horizontal wheel (WM_MOUSEHWHEEL, which WPF does not route) turned over the canvas: positive right.</summary>
     public void HorizontalWheel(int delta)
     {
-        if (pointer.Wheel(CellAt(Mouse.GetPosition(this)), 0, delta, PointerModifiers()) is { } wheel)
+        if (Scrolled(Mouse.GetPosition(this), 0, delta) is { } wheel)
         {
             Pointer?.Invoke(wheel);
         }
@@ -473,7 +457,7 @@ public sealed class CanvasView : FrameworkElement
 
     private (int Row, int Column) CellAt(MouseEventArgs e) => CellAt(e.GetPosition(this));
 
-    private (int Row, int Column) CellAt(Point at) => PointerTracker.Cell(at.X, at.Y, cell.Width, cell.Height);
+    protected (int Row, int Column) CellAt(Point at) => PointerTracker.Cell(at.X, at.Y, cell.Width, cell.Height);
 
     private static string? ButtonId(MouseButton button) => button switch
     {
@@ -483,7 +467,7 @@ public sealed class CanvasView : FrameworkElement
         _ => null,
     };
 
-    private static IReadOnlyList<string> PointerModifiers()
+    protected static IReadOnlyList<string> PointerModifiers()
     {
         var held = Keyboard.Modifiers;
         return PointerTracker.Modifiers(
@@ -558,43 +542,6 @@ public sealed class CanvasView : FrameworkElement
         if (committed > 0)
         {
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, Clear);
-        }
-    }
-
-    /// <summary>The parts of a run from <paramref name="column"/> on <paramref name="row"/> in cells a control does not cover, with their first column.</summary>
-    private IEnumerable<(int Column, string Text)> Stretches(int row, int column, string text)
-    {
-        if (covered.Count == 0)
-        {
-            yield return (column, text);
-            yield break;
-        }
-
-        var elements = StringInfo.GetTextElementEnumerator(text);
-        var start = -1;
-        var builder = new System.Text.StringBuilder();
-        for (var at = column; elements.MoveNext(); at += Characters.Cells(elements.GetTextElement()))
-        {
-            if (Draws(row, at))
-            {
-                if (start < 0)
-                {
-                    start = at;
-                }
-
-                builder.Append(elements.GetTextElement());
-            }
-            else if (start >= 0)
-            {
-                yield return (start, builder.ToString());
-                builder.Clear();
-                start = -1;
-            }
-        }
-
-        if (start >= 0)
-        {
-            yield return (start, builder.ToString());
         }
     }
 

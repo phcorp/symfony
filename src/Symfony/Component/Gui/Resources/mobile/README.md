@@ -1,6 +1,6 @@
 # Mobile hosts and embedded PHP
 
-Gui runs its widget tree and HTML canvases in a UIKit iOS app or an Android
+Gui runs its widget tree and HTML documents in a UIKit iOS app or an Android
 Activity. PHP is linked into the application and runs on one worker thread.
 The host and PHP exchange the same authenticated loopback frames as the desktop
 hosts. Foreground/background callbacks pause PHP at a VM safe point; native UI
@@ -56,8 +56,8 @@ platform's writable data directories for persistent application data and PHP's
 
 Mobile hosts advertise `touch`, `pointer`, `appearance`, `clipboard` and the
 native controls they implement. Touch maps to coarse pointer/non-hovering CSS
-media queries. Vertical canvas swipes scroll, horizontal drags reach the
-canvas, and native controls keep their own gestures. Desktop menus, desktop
+media media queries. Vertical swipes scroll, horizontal drags reach the
+canvas or the document, and native controls keep their own gestures. Desktop menus, desktop
 notifications and desktop file associations stay with the desktop hosts.
 
 ## Validation
@@ -68,9 +68,6 @@ python3 mobile/tests/prepare-test.py
 swift test --package-path macos
 php /path/to/symfony/phpunit /path/to/symfony/src/Symfony/Component/Gui/Tests/Protocol
 ```
-
-Only a build with `GUI_HOST_TESTS=1` reads the extras of these modes on Android:
-any application can start an exported activity with some.
 
 Create a small real Symfony demo from a checkout, then use the normal builder:
 
@@ -88,6 +85,11 @@ They write `HOST_TESTS=0` to `tests.txt` in private app storage. Android's same
 mode also tests native composition, Unicode limits, secure password input,
 disabled controls, single selection, stepping and touch release/leave events, writing `CONTROLS_TESTS=0` to
 `controls-tests.txt`. iOS runs its native controls and touch sequence checks with `--controls-test`.
+
+Android's mode also checks the controls placed over an HTML document, what its
+operations draw and what a finger sends, writing `SURFACE_TESTS=0` to
+`surface-tests.txt`. Only a build with `GUI_HOST_TESTS=1` reads these extras:
+any application can start an exported activity with some.
 
 The real native demo accepts `--ez uitest true` on Android or `--ui-test` on
 iOS. The HTML demo accepts `--ez htmltest true` or `--html-test`. They type Ada

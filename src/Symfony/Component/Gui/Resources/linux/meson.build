@@ -12,7 +12,7 @@ core = static_library('gui-core', 'src/core.c', dependencies: [glib, json, math]
 executable('gui-manifest', 'src/manifest_tool.c', link_with: core, dependencies: [glib, json, math])
 
 if get_option('app')
-  executable('gui-host', 'src/main.c', 'src/stack_layout.c',
+  executable('gui-host', 'src/main.c', 'src/stack_layout.c', 'src/surface.c',
     link_with: core,
     dependencies: [
       glib,
@@ -24,6 +24,11 @@ if get_option('app')
     c_args: ['-DG_LOG_DOMAIN="gui"'],
     install: true,
   )
+
+  test('surface', executable('test-surface', 'tests/test_surface.c', 'src/surface.c',
+    dependencies: [glib, dependency('gtk4', version: '>=4.10'), json, math],
+    c_args: ['-DCONTRACT_DIR="' + meson.project_source_root() / '..' / 'contract' + '"'],
+  ))
 endif
 
 test('core', executable('test-core', 'tests/test_core.c',

@@ -21,7 +21,7 @@ def ignore(directory, names):
             excluded.add('bin')
     return excluded
 
-for component in ['Tui', 'Gui', 'TuiHtml', 'EventDispatcher', 'String']:
+for component in ['Tui', 'Gui', 'HtmlRenderer', 'EventDispatcher', 'String']:
     shutil.copytree(source / 'src/Symfony/Component' / component, output / 'src/Symfony/Component' / component, dirs_exist_ok=True, ignore=ignore)
 shutil.copytree(source / 'src/Symfony/Contracts', output / 'src/Symfony/Contracts', dirs_exist_ok=True, ignore=ignore)
 for package in ['revolt/event-loop', 'psr/log', 'psr/event-dispatcher', 'symfony/polyfill-intl-normalizer', 'symfony/polyfill-intl-grapheme', 'symfony/polyfill-mbstring', 'symfony/polyfill-ctype']:
@@ -76,35 +76,50 @@ $app->run();
 (output / 'bin/html.php').write_text(r'''<?php
 require __DIR__.'/../vendor/autoload.php';
 use Symfony\Component\Gui\Application;
-use Symfony\Component\TuiHtml\Html\HtmlBuilder;
-use Symfony\Component\TuiHtml\Render\Renderer;
-use Symfony\Component\TuiHtml\Event\FormSubmitEvent;
+use Symfony\Component\Gui\Event\FormSubmitEvent;
+use Symfony\Component\Gui\Html\HtmlWidget;
 if (['-d', 'precision=3'] !== array_slice($argv, 1)) { throw new RuntimeException('Application arguments were not preserved.'); }
 if ('12' !== ini_get('precision') || 'Mobile é🙂' !== ini_get('user_agent') || function_exists('exec')) { throw new RuntimeException('Startup INI settings were not applied.'); }
-$app = new Application(null, [], null, new Renderer());
-$view = (new HtmlBuilder())->build(<<<'HTML'
-<style>h1 { color: #00ff00 } form { display: grid; grid-template-columns: 9ch 1fr; gap: 1ch } input, select, textarea, button { min-height: 2ch }</style>
+$app = new Application();
+$page = HtmlWidget::fromString(<<<'HTML'
+<!DOCTYPE html>
+<style>
+:root { color-scheme: light dark }
+body { font: 16px/1.4 system-ui; margin: 16px }
+h1 { font-size: 26px; margin: 0 0 12px }
+.card { padding: 12px 16px; border-radius: 12px; background: linear-gradient(135deg, #6d28d9, #db2777); color: white; box-shadow: 0 4px 14px #0005; margin-bottom: 16px }
+form { display: grid; grid-template-columns: max-content 1fr; gap: 12px; align-items: center }
+label { display: block }
+input:not([type=checkbox], [type=radio]), select, textarea, button { box-sizing: border-box; width: 100%; min-height: 34px; font-size: 16px }
+.log { border: 2px dashed #d97706; border-radius: 10px; padding: 10px; margin: 16px 0 }
+</style>
 <h1 id="heading">Mobile HTML</h1>
-<form id="form">
+<div class="card">Laid out by PHP, drawn by the <b>phone</b>: <i>native</i> text and graphics.</div>
+<form id="form" method="post" action="/greet">
 <label for="name">Name</label><input id="name" name="name" maxlength="40" aria-label="Name">
 <label for="secret">Password</label><input id="secret" type="password" name="secret" maxlength="8" aria-label="Password">
 <label for="count">Count</label><input id="count" name="count" type="number" min="0" max="10" step="0.5" value="1" aria-label="Count">
 <label for="level">Level</label><input id="level" name="level" type="range" value="25" aria-label="Level">
 <label for="size">Size</label><select id="size" name="size" aria-label="Size"><option>Small</option><option selected>Medium</option><option>Large</option></select>
-<label for="news">News</label><input id="news" name="news" type="checkbox" checked aria-label="News">
+<label for="news">News</label><div><input id="news" name="news" type="checkbox" checked aria-label="News"> <input name="often" type="radio" value="d" checked aria-label="Daily"> <input name="often" type="radio" value="w" aria-label="Weekly"></div>
 <label for="notes">Notes</label><textarea id="notes" name="notes" rows="2" aria-label="Notes"></textarea>
-<span></span><button id="submit">Greet</button>
-</form><p>Touch, type, rotate and submit.</p>
-HTML)->mount($app->getTui());
-$view->getById('form')->onSubmit(static function (FormSubmitEvent $event) use ($view): void {
+<label></label><button id="submit">Greet</button>
+</form>
+<div class="log">Touch, type, rotate and submit. <a href="https://symfony.com/">A link</a>.</div>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+HTML);
+$page->on(FormSubmitEvent::class, static function (FormSubmitEvent $event) use ($page): void {
     $values = $event->getValues();
-    $view->getById('heading')->setText('Hello '.($values['name'] ?? '').'!');
+    $page->getSession()->getDocument()->getElementById('heading')->textContent = 'Hello '.($values['name'] ?? '').'!';
+    $page->getSession()->invalidate();
     file_put_contents(sys_get_temp_dir().'/html-submitted.txt', json_encode($values, JSON_THROW_ON_ERROR));
 });
+$app->getTui()->add($page);
 $app->run();
 ''')
 records=[]
-paths=[source/'src/Symfony/Component'/name for name in ['Tui','Gui','TuiHtml','EventDispatcher','String']]
+paths=[source/'src/Symfony/Component'/name for name in ['Tui','Gui','HtmlRenderer','EventDispatcher','String']]
 paths += [source/'src/Symfony/Contracts']
 paths += [source/'vendor'/name for name in ['revolt/event-loop','psr/log','psr/event-dispatcher','symfony/polyfill-intl-normalizer','symfony/polyfill-intl-grapheme','symfony/polyfill-mbstring','symfony/polyfill-ctype']]
 for path in paths:

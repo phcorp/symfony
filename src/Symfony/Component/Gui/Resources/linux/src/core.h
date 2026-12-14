@@ -48,9 +48,13 @@ typedef enum {
     GUI_MSG_CONTEXTMENU,
     GUI_MSG_CONTEXTMENU_SELECT,
     GUI_MSG_CLIPBOARD,
+    GUI_MSG_RESOURCE,
+    GUI_MSG_MEASURE,
+    GUI_MSG_METRICS,
+    GUI_MSG_SURFACE,
 } GuiMessageType;
 
-typedef enum { GUI_OP_CREATE, GUI_OP_UPDATE, GUI_OP_MOVE, GUI_OP_REMOVE } GuiOpKind;
+typedef enum { GUI_OP_CREATE, GUI_OP_UPDATE, GUI_OP_MOVE, GUI_OP_REMOVE, GUI_OP_SPLICE } GuiOpKind;
 
 typedef struct {
     GuiOpKind op;
@@ -59,6 +63,8 @@ typedef struct {
     gint64 parent;    /* create, move; 0 is null (the root) */
     gint64 index;     /* create, move */
     JsonObject *props; /* create, update */
+    gint64 from, remove; /* splice: the `ops` of a surface that go */
+    JsonArray *insert;   /* splice: those that come in their place */
 } GuiOp;
 
 typedef struct {
@@ -139,6 +145,19 @@ typedef struct {
     char **modifiers;      /* ctrl, shift, alt, super */
     gboolean has_scroll;   /* rows and columns, with wheel only */
     gint64 scroll_rows, scroll_columns;
+    gboolean has_point;    /* on a surface: the pixels from its corner, and with wheel, those to scroll by */
+    double x, y, dx, dy;
+    /* resource (id): an image of the surfaces */
+    char *mime;
+    char *data;            /* base64; NULL is null: drawn no more */
+    /* measure (request, font, texts), metrics (request, metrics, widths) */
+    gint64 request;
+    JsonObject *font;
+    char **texts;
+    double metrics[4];     /* ascent, descent, line gap, height of capitals */
+    GArray *widths;        /* double */
+    /* surface (node): its size in pixels */
+    double width, height;
     /* cursor (node: the canvas): a CSS cursor keyword of the contract, "default" for one it does not list */
     char *shape;
 } GuiMessage;

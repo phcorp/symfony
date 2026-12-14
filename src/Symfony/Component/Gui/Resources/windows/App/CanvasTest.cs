@@ -21,7 +21,7 @@ namespace GuiHost;
 
 /// <summary>
 /// --canvas-test (HOSTS.md): with tools/fake-app.php and FAKE_APP_CANVAS=1, checks the native controls
-/// placed over canvas node 21, drives them as a user would, hands Tab to the application, composes and
+/// placed over surface node 22, drives them as a user would, hands Tab to the application, composes and
 /// commits text through the input method path of the canvas, widens the window and waits for the rects,
 /// then closes. Each step waits up to 5 s for label node 2 to read what the application got. Exit 0 once
 /// the application sent bye and exited; 1, saying why, on any failure or after 60 s (as on macOS and Linux).
@@ -41,7 +41,7 @@ public sealed class CanvasTest
     private readonly Application application;
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly DispatcherTimer deadline = new() { Interval = Overall };
-    private string step = "waiting for the controls of canvas node 21";
+    private string step = "waiting for the controls of surface node 22";
     private bool started;
     private bool checkedAll;
     private bool done;
@@ -67,7 +67,7 @@ public sealed class CanvasTest
 
     private void Patched()
     {
-        if (started || !Controls.All(id => window.Views.Views.ContainsKey(id)) || !window.Views.Views.ContainsKey(21))
+        if (started || !Controls.All(id => window.Views.Views.ContainsKey(id)) || !window.Views.Views.ContainsKey(22))
         {
             return;
         }
@@ -102,10 +102,10 @@ public sealed class CanvasTest
         // 1. The controls, placed and clipped
         step = "waiting for \"canvas ready\"";
         await Label("canvas ready");
-        Check(HostWindow.Capabilities.Contains("canvas-controls"), "hello does not list canvas-controls");
+        Check(HostWindow.Capabilities.Contains("surface"), "hello does not list surface");
         window.Activate();
         window.UpdateLayout();
-        var canvas = window.Views.Views[21];
+        var canvas = window.Views.Views[22];
         var surface = (Grid)canvas.Host.Child;
         Check(surface.Children.IndexOf(canvas.Overlay!) > surface.Children.IndexOf(canvas.Canvas!), "the controls are not above the canvas surface");
         var cell = window.Cell;
@@ -116,22 +116,22 @@ public sealed class CanvasTest
             step = $"checking where node {id} is";
             var view = window.Views.Views[id];
             Check(view.Control is not null && VisualTreeHelper.GetParent(view.Host) == canvas.Overlay, $"node {id} has no native control over the canvas");
-            var place = Ints(window.Tree.Find(id)!.Prop("place"));
             // The overlay is the surface's sibling, at its corner: not its ancestor
             var bounds = view.Host.TransformToVisual(canvas.Canvas!).TransformBounds(new Rect(view.Host.RenderSize));
-            var expected = new Rect(place[1] * cell.Width, place[0] * cell.Height, place[2] * cell.Width, place[3] * cell.Height);
+            var expected = Frame(id);
             Check(Near(bounds, expected), $"node {id} is at {bounds}, not at {expected}");
             // What a click at the middle of what is shown of it reaches: its control
-            var shown = window.Tree.Find(id)!.Prop("clip") is JsonArray ? Ints(window.Tree.Find(id)!.Prop("clip")) : place;
-            var middle = canvas.Canvas!.TranslatePoint(new Point((shown[1] + shown[2] / 2.0) * cell.Width, (shown[0] + shown[3] / 2.0) * cell.Height), canvas.Host);
+            var shown = Frame(id, "clip") is { IsEmpty: false } cut ? cut : expected;
+            var middle = canvas.Canvas!.TranslatePoint(new Point(shown.X + shown.Width / 2, shown.Y + shown.Height / 2), canvas.Host);
             var hit = VisualTreeHelper.HitTest(canvas.Host, middle)?.VisualHit;
             Check(window.Views.NodeOf(hit) == id, $"a click at the middle of node {id} reaches {(hit is null ? "nothing" : $"node {window.Views.NodeOf(hit)?.ToString() ?? "none"} ({hit.GetType().Name})")}");
         }
 
         var clip = (window.Views.Views[35].Host.Clip as RectangleGeometry)?.Rect;
-        Check(clip is { } c && Near(c, new Rect(0, 0, 30 * cell.Width, cell.Height)), $"node 35 is clipped to {clip?.ToString() ?? "nothing"}, not to its first row");
-        Say("the controls are over the canvas at their place, node 35 clipped to its first row: " + string.Join(", ", placed.Select(id => $"{id}={window.Views.Views[id].Control!.GetType().Name}")));
+        Check(clip is { } c && Near(c, new Rect(0, 0, 240, 17)), $"node 35 is clipped to {clip?.ToString() ?? "nothing"}, not to its first line");
+        Say("the controls are over the canvas at their place, node 35 clipped to its first line: " + string.Join(", ", placed.Select(id => $"{id}={window.Views.Views[id].Control!.GetType().Name}")));
         PlacedControlsFit(canvas);
+        DrawsTheOperations();
         ListBoxOfAnotherTemplate();
 
         // 2. The controls, as a user acts on them
@@ -205,7 +205,7 @@ public sealed class CanvasTest
             await CaptureInputs();
         }
 
-        await FocusChain(canvas);
+        FocusChain(canvas);
 
         // 4. Tab, handed to the application, which moves the focus; not while an input method composes in node 30
         step = "pressing Tab while composing in node 30";
@@ -242,10 +242,14 @@ public sealed class CanvasTest
         var entry = surfaceView.Entry;
         entry.Focus();
         Check(entry.IsKeyboardFocused, "the canvas does not take the keyboard focus");
-        var (row, column) = surfaceView.PreeditCell;
+        // The caret of a field the document draws
+        var caret = new Rect(20, 30, 1, 20);
+        var ops = (JsonArray)window.Tree.Find(22)!.Prop("ops")!;
+        Splice(ops.Count, 0, new JsonObject { ["o"] = "fill", ["rect"] = new JsonArray(caret.X, caret.Y, caret.Width, caret.Height), ["color"] = new JsonArray(0, 0, 0, 1), ["caret"] = true });
+        window.UpdateLayout();
         var at = entry.TransformToVisual(surfaceView).Transform(new Point(0, 0));
-        Check(Near(new Rect(at, new Size(cell.Width, entry.ActualHeight)), new Rect(column * cell.Width, row * cell.Height, cell.Width, cell.Height)), $"the canvas's entry is at {at}, {entry.ActualHeight} high, not over the cell {row},{column}");
-        Say($"the canvas's entry is over the cursor cell {row},{column}, where an input method asks for the composition's place");
+        Check(Near(new Rect(at, new Size(1, entry.ActualHeight)), caret), $"the canvas's entry is at {at}, {entry.ActualHeight} high, not over the caret, {caret}");
+        Say($"the canvas's entry is over the caret, {caret}, where an input method asks for the composition's place");
         // A dead key: the composition says it, nothing is in the TextBox
         entry.RaiseEvent(new TextCompositionEventArgs(Keyboard.PrimaryDevice, new Composing(entry, "´")) { RoutedEvent = TextCompositionManager.PreviewTextInputStartEvent });
         Check(surfaceView.Preedit == "´", $"the canvas shows \"{surfaceView.Preedit}\" as composed, not \"´\"");
@@ -294,12 +298,11 @@ public sealed class CanvasTest
         await Task.Delay(300);
         Check(Text() == "typed é日本a漢", $"the commit went out twice, or the composition: node 2 reads \"{Text()}\"");
         Check(entry.Text == "漢じ" && surfaceView.Preedit == "じ", $"the composition after the commit is gone: the canvas's entry has \"{entry.Text}\", the canvas shows \"{surfaceView.Preedit}\"");
-        // The input method opens its candidate list at the composition in the TextBox: at the cell, not after the commit
+        // The input method opens its candidate list at the composition in the TextBox: at the caret, not after the commit
         window.UpdateLayout();
-        var (preeditRow, preeditColumn) = surfaceView.PreeditCell;
         var origin = surfaceView.CompositionOrigin;
-        Check(Math.Abs(origin.X - preeditColumn * cell.Width) <= 1.5 && Math.Abs(origin.Y - preeditRow * cell.Height) <= 1.5, $"the composition after the commit of 漢 starts at {origin} in the canvas's entry, not at its cell ({preeditColumn * cell.Width}, {preeditRow * cell.Height})");
-        Say($"the composition after the commit starts at {origin.X:0.#}, {origin.Y:0.#}: the cell's corner");
+        Check(Math.Abs(origin.X - caret.X) <= 1.5 && Math.Abs(origin.Y - caret.Y) <= 1.5, $"the composition after the commit of 漢 starts at {origin} in the canvas's entry, not at the caret ({caret})");
+        Say($"the composition after the commit starts at {origin.X:0.#}, {origin.Y:0.#}: the caret");
         // Taken back (Escape): the commit goes too
         entry.Text = "漢";
         await Until(() => entry.Text.Length == 0, $"the canvas's entry keeps \"{entry.Text}\" once the composition was taken back");
@@ -317,9 +320,9 @@ public sealed class CanvasTest
         window.Width += 10 * cell.Width;
         window.UpdateLayout();
         var after = Width(canvas);
-        Check(after > before, $"node 21 is {after} cells wide after the window widened, {before} before");
+        Check(after > before, $"node 22 is {after} cells wide after the window widened, {before} before");
         await Label($"rects {after}");
-        Say($"node 21 went from {before} to {after} cells, and the rects said so");
+        Say($"node 22 went from {before} to {after} cells, and the rects said so");
 
         await DpiChangeWhileOpen(canvas);
 
@@ -473,47 +476,33 @@ public sealed class CanvasTest
     /// <summary>
     /// The focus chain: button 34 moved above the others and popup 33 clipped to nothing, as a patch would, Tab
     /// (WPF's own move, as the canvas hands the Tab key to the application) goes from the canvas through its controls
-    /// in node order, skipping 33, then out of the canvas; Shift+Tab the other way. The canvas leaves the cells of the
-    /// controls undrawn, and draws again those 34 left. Then they are put back.
+    /// in node order, skipping 33, then out of the canvas; Shift+Tab the other way. Then they are put
+    /// back.
     /// </summary>
-    private async Task FocusChain(NodeView canvas)
+    private void FocusChain(NodeView canvas)
     {
-        step = "walking the focus chain of canvas 21";
-        var surface = canvas.Canvas!;
-        Check(!surface.Draws(7, 12) && surface.Draws(1, 3), "the canvas draws under button 34 at its place, or not where nothing is");
-        var lines = window.Tree.Find(21)!.Prop("lines")?.DeepClone();
-        var rule = new JsonArray(Enumerable.Range(0, 12).Select(_ => (JsonNode)new JsonArray(new JsonObject { ["t"] = new string('─', 60) })).ToArray());
-        Update(21, new JsonObject { ["lines"] = rule });
-        Capture("covered.png");
-        Update(34, new JsonObject { ["place"] = new JsonArray(1, 0, 8, 1) });
-        Update(33, new JsonObject { ["clip"] = new JsonArray(5, 10, 0, 1) });
+        step = "walking the focus chain of surface 22";
+        Update(34, new JsonObject { ["frame"] = new JsonArray(80, 80, 70, 22) });
+        Update(33, new JsonObject { ["clip"] = new JsonArray(80, 190, 0, 22) });
         window.UpdateLayout();
-        // Drawn on the screen before the capture
-        await Task.Delay(300);
-        Check(surface.Draws(7, 12) && !surface.Draws(1, 3) && surface.Draws(5, 12), "the canvas does not draw the cells button 34 left, or draws under its new place, or not under 33 clipped to nothing");
-        Capture("covered-moved.png");
         var expected = NativeInputs ? new[] { 30, 31, 32, 34, 35, 36, 37, 38, 39 } : new[] { 30, 31, 32, 34, 35 };
         try
         {
             var forward = Walk(canvas.Canvas!.Entry, FocusNavigationDirection.Next, out var after);
-            Check(forward.SequenceEqual(expected) && after is > 0 and not 21 and not (>= 30 and <= 39), $"Tab from the canvas went through nodes {string.Join(" ", forward)}, then {(after == 0 ? "the menu bar" : after?.ToString() ?? "nothing")}, not {string.Join(" ", expected)}, then out of the canvas to the next node (around to the first, the canvas being the last; not the menu bar)");
+            Check(forward.SequenceEqual(expected) && after is > 0 and not 22 and not (>= 30 and <= 39), $"Tab from the canvas went through nodes {string.Join(" ", forward)}, then {(after == 0 ? "the menu bar" : after?.ToString() ?? "nothing")}, not {string.Join(" ", expected)}, then out of the canvas to the next node (around to the first, the canvas being the last; not the menu bar)");
             var backward = Walk(window.Views.Views[expected[^1]].FocusTarget, FocusNavigationDirection.Previous, out var before);
-            Check(backward.SequenceEqual(expected.Reverse().Skip(1)) && before == 21, $"Shift+Tab from node {expected[^1]} went through nodes {string.Join(" ", backward)}, then {before?.ToString() ?? "nothing"}, not the other way, then to the canvas");
+            Check(backward.SequenceEqual(expected.Reverse().Skip(1)) && before == 22, $"Shift+Tab from node {expected[^1]} went through nodes {string.Join(" ", backward)}, then {before?.ToString() ?? "nothing"}, not the other way, then to the canvas");
             Say($"Tab from the canvas went through nodes {string.Join(" ", forward)} in node order, skipping 33 clipped to nothing, then out to node {after} (around to the first); Shift+Tab back to the canvas");
         }
         finally
         {
-            Update(34, new JsonObject { ["place"] = new JsonArray(7, 10, 8, 1) });
+            Update(34, new JsonObject { ["frame"] = new JsonArray(80, 220, 70, 22) });
             Update(33, new JsonObject { ["clip"] = null });
-            Update(21, new JsonObject { ["lines"] = lines });
         }
 
-        Check(!surface.Draws(7, 12) && surface.Draws(1, 3), "the canvas did not leave button 34's cells undrawn once it was back");
-        Say("the canvas leaves the cells of its controls undrawn, and drew again those button 34 left");
-
-        // A place of no columns, no clip: nothing of it is shown either, skipped too; back in once it has its columns
-        step = "walking the focus chain of canvas 21 with checkbox 32 placed on no columns";
-        Update(32, new JsonObject { ["place"] = new JsonArray(4, 10, 0, 1) });
+        // A frame of no width, no clip: nothing of it is shown either, skipped too; back in once it has its width
+        step = "walking the focus chain of surface 22 with checkbox 32 placed on no width";
+        Update(32, new JsonObject { ["frame"] = new JsonArray(80, 170, 0, 14) });
         List<int> narrow;
         try
         {
@@ -521,12 +510,12 @@ public sealed class CanvasTest
         }
         finally
         {
-            Update(32, new JsonObject { ["place"] = new JsonArray(4, 10, 9, 1) });
+            Update(32, new JsonObject { ["frame"] = new JsonArray(80, 170, 14, 14) });
         }
 
         var back = Walk(canvas.Canvas!.Entry, FocusNavigationDirection.Next, out _);
-        Check(!narrow.Contains(32) && narrow.Contains(31) && back.Contains(32), $"Tab from the canvas went through nodes {string.Join(" ", narrow)} with 32 placed on no columns (32 skipped expected), then {string.Join(" ", back)} once it had 9 again");
-        Say($"Tab skipped checkbox 32 placed on no columns ({string.Join(" ", narrow)}), and went to it again once it had its 9 columns");
+        Check(!narrow.Contains(32) && narrow.Contains(31) && back.Contains(32), $"Tab from the canvas went through nodes {string.Join(" ", narrow)} with 32 placed on no width (32 skipped expected), then {string.Join(" ", back)} once it had its 14 again");
+        Say($"Tab skipped checkbox 32 placed on no width ({string.Join(" ", narrow)}), and went to it again once it had its 14 pixels");
     }
 
     /// <summary>Moves the focus from an element that way until it leaves the canvas's controls: the nodes it went through, once each, and where it went.</summary>
@@ -564,7 +553,7 @@ public sealed class CanvasTest
 
     /// <summary>A patch from the application, as if it sent it: the node's props updated, its control too.</summary>
     /// <summary>
-    /// 6. The mouse on canvas 21, through Windows (the cursor moved and the buttons and the wheel sent as input, WPF
+    /// 6. The mouse on surface 22, through Windows (the cursor moved and the buttons and the wheel sent as input, WPF
     /// hit-testing where they go, as for a user; a routed event raised by hand would carry the cursor's real position,
     /// not its own): a click, a drag, the wheel, a move, then a click on text field 30, which is the field's.
     /// </summary>
@@ -584,12 +573,12 @@ public sealed class CanvasTest
                 // last rows off
                 var inWindow = surface.TranslatePoint(new Point((column + 0.5) * cell.Width, (row + 0.5) * cell.Height), window);
                 var under = window.Views.NodeOf(window.InputHitTest(inWindow) as DependencyObject);
-                Check(under is 21 || (under is { } node && (Controls.Contains(node) || Inputs.Contains(node))), $"cell ({row}, {column}) of node 21 is not shown in the window ({(under is null ? "nothing" : $"node {under}")} is there, at {inWindow.X:0.#}, {inWindow.Y:0.#} of a {window.ActualWidth:0.#}x{window.ActualHeight:0.#} window): the window is too small for its content at this scale");
+                Check(under is 22 || (under is { } node && (Controls.Contains(node) || Inputs.Contains(node))), $"cell ({row}, {column}) of node 22 is not shown in the window ({(under is null ? "nothing" : $"node {under}")} is there, at {inWindow.X:0.#}, {inWindow.Y:0.#} of a {window.ActualWidth:0.#}x{window.ActualHeight:0.#} window): the window is too small for its content at this scale");
                 var at = Screen(row, column);
                 int x = (int)Math.Round(at.X), y = (int)Math.Round(at.Y);
-                Check(Native.SetCursorPos(x, y), $"the cursor could not be moved to cell ({row}, {column}) of node 21");
+                Check(Native.SetCursorPos(x, y), $"the cursor could not be moved to cell ({row}, {column}) of node 22");
                 // SetCursorPos keeps the cursor on the screens: a cell off them would be clicked at its edge
-                Check(Native.CursorPosition() == (x, y), $"the cursor is at {Native.CursorPosition()}, not at cell ({row}, {column}) of node 21, {x}, {y}: off the screen?");
+                Check(Native.CursorPosition() == (x, y), $"the cursor is at {Native.CursorPosition()}, not at cell ({row}, {column}) of node 22, {x}, {y}: off the screen?");
                 await Task.Delay(150);
             }
 
@@ -599,13 +588,13 @@ public sealed class CanvasTest
                 await Task.Delay(150);
             }
 
-            string Of(IEnumerable<PointerMessage> messages) => string.Join(", ", messages.Select(m => $"{m.Action} {m.Row} {m.Column} {m.Button ?? "-"}{(m.Action == "wheel" ? $" {m.Rows.Value} {m.Columns.Value}" : "")}"));
+            string Of(IEnumerable<PointerMessage> messages) => string.Join(", ", messages.Select(m => $"{m.Action} {m.Row} {m.Column} {m.Button ?? "-"}{(m.Action == "wheel" ? $" {m.Dy.Value} {m.Dx.Value}" : "")}"));
 
             await FitOnScreen(canvas);
             Check(window.IsActive, "the window is not the active one: the mouse cannot be tested");
             // As the mouse finds it: InputHitTest leaves out what is not hit-test visible (the input method's TextBox)
             var hit = canvas.Host.InputHitTest(surface.TranslatePoint(new Point(1.5 * cell.Width, 0.5 * cell.Height), canvas.Host));
-            Check(hit == surface, $"cell (0, 1) of node 21 is not its surface for the mouse, but {hit?.GetType().Name ?? "nothing"}");
+            Check(hit == surface, $"cell (0, 1) of node 22 is not its surface for the mouse, but {hit?.GetType().Name ?? "nothing"}");
             await To(0, 1);
             var before = sent.Count;
             await Input(Native.LeftDown);
@@ -622,32 +611,36 @@ public sealed class CanvasTest
             await To(1, 3.3);
             await Input(Native.LeftUp);
             await Label("pointer release 1 3 left");
-            Check(Of(sent.Skip(before)) == "press 0 1 left, move 1 3 left, release 1 3 left", $"a drag from (0, 1) to (1, 3) sent {Of(sent.Skip(before))}");
-            Say($"a drag sent one move for its cell: {Of(sent.Skip(before))}");
+            Check(Of(sent.Skip(before)) == "press 0 1 left, move 1 3 left, move 1 3 left, release 1 3 left", $"a drag from (0, 1) to (1, 3) sent {Of(sent.Skip(before))}");
+            Say($"a drag sent a move for each point, also in one cell: {Of(sent.Skip(before))}");
 
             step = "turning the wheel over the canvas";
             before = sent.Count;
             await Input(Native.Wheel, -3 * PointerTracker.Notch);
-            await Label("pointer wheel 1 3 3 0");
+            var notch = PointerTracker.SurfaceNotch(SystemParameters.WheelScrollLines, surface.ActualHeight);
+            await Label($"pointer wheel 1 3 {3 * notch} 0");
             await Input(Native.HorizontalWheel, PointerTracker.Notch);
-            await Label("pointer wheel 1 3 0 1");
-            Check(Of(sent.Skip(before)) == "wheel 1 3 - 3 0, wheel 1 3 - 0 1", $"3 notches down, then 1 right, sent {Of(sent.Skip(before))}");
-            Say("3 notches of the wheel down: 3 rows; one of a horizontal wheel to the right: a column");
+            await Label("pointer wheel 1 3 0 100");
+            Check(Of(sent.Skip(before)) == $"wheel 1 3 - {3 * notch} 0, wheel 1 3 - 0 100", $"3 notches down, then 1 right, sent {Of(sent.Skip(before))}");
+            Say($"3 notches of the wheel down: {3 * notch} pixels; one of a horizontal wheel to the right: 100");
 
             step = "moving the mouse over the canvas";
             before = sent.Count;
             await To(2, 4);
             await Label("pointer move 2 4");
             Check(Of(sent.Skip(before)) == "move 2 4 -", $"a move to (2, 4) sent {Of(sent.Skip(before))}");
-            Say("a move with no button held, sent once for its cell");
+            Say("a move with no button held, sent once");
 
             step = "clicking text field 30 over the canvas";
-            var place = Ints(window.Tree.Find(30)!.Prop("place"));
+            var frame = Frame(30);
+            // Its middle, in cells of the surface, as To() takes it
+            var middle = ((frame.Y + frame.Height / 2) / cell.Height - 0.5, (frame.X + frame.Width / 2) / cell.Width - 0.5);
+            (int Row, int Column) CellOf((double Row, double Column) cells) => ((int)Math.Floor(cells.Row + 0.5), (int)Math.Floor(cells.Column + 0.5));
             var field = window.Views.Views[30].Field!;
             before = sent.Count;
-            var over = canvas.Host.InputHitTest(canvas.Canvas!.TranslatePoint(new Point((place[1] + place[2] / 2.0) * cell.Width, (place[0] + 0.5) * cell.Height), canvas.Host)) as DependencyObject;
+            var over = canvas.Host.InputHitTest(canvas.Canvas!.TranslatePoint(new Point(frame.X + frame.Width / 2, frame.Y + frame.Height / 2), canvas.Host)) as DependencyObject;
             Check(window.Views.NodeOf(over) == 30, $"the middle of text field 30 is {over?.GetType().Name ?? "nothing"} for the mouse");
-            await To(place[0], place[1] + place[2] / 2.0);
+            await To(middle.Item1, middle.Item2);
             await Input(Native.LeftDown);
             await Input(Native.LeftUp);
             await Until(() => field.IsKeyboardFocused, "the click on text field 30 did not focus it");
@@ -664,19 +657,25 @@ public sealed class CanvasTest
             before = sent.Count;
             await Input(Native.LeftDown);
             await To(2, 8);
-            await To(place[0], place[1] + 5);
+            var target = (Row: middle.Item1, Column: middle.Item2 - 4);
+            await To(target.Row, target.Column);
+            var (targetRow, targetColumn) = CellOf(target);
             await Input(Native.LeftUp);
-            var expected = $"press 2 4 left, move 2 8 left, move {place[0]} {place[1] + 5} left, release {place[0]} {place[1] + 5} left, leave {place[0]} {place[1] + 5} -";
+            var expected = $"press 2 4 left, move 2 8 left, move {targetRow} {targetColumn} left, release {targetRow} {targetColumn} left, leave {targetRow} {targetColumn} -";
             await Until(() => sent.Skip(before).Any(m => m.Action == "leave"), $"a release over text field 30 sent no leave: {Of(sent.Skip(before))}");
             await Task.Delay(300);
             Check(Of(sent.Skip(before)) == expected, $"a drag onto text field 30 released there sent {Of(sent.Skip(before))}, not {expected}");
             before = sent.Count;
-            await To(place[0], place[1] + 12);
-            await To(place[0], place[1] + 2);
-            await Input(Native.Wheel, -PointerTracker.Notch);
-            await Task.Delay(300);
+            await To(target.Row, target.Column + 2);
+            await To(target.Row, target.Column - 1);
             Check(sent.Count == before, $"over text field 30 with no button held, the canvas sent {Of(sent.Skip(before))}");
-            Say($"a drag onto text field 30 released there: {Of(sent.Skip(sent.Count - 5))}; then over the field, moves and the wheel sent nothing");
+            // The wheel, which the field has no use for, scrolls the document
+            await Input(Native.Wheel, -PointerTracker.Notch);
+            await Until(() => sent.Count > before, "a wheel turned over text field 30 sent nothing");
+            await Task.Delay(300);
+            var (wheelRow, wheelColumn) = CellOf((target.Row, target.Column - 1));
+            Check(Of(sent.Skip(before)) == $"wheel {wheelRow} {wheelColumn} - {notch} 0", $"a wheel turned over text field 30 sent {Of(sent.Skip(before))}");
+            Say($"a drag onto text field 30 released there: {Of(sent.Skip(sent.Count - 6).Take(5))}; then over the field, moves sent nothing, and the wheel {Of(sent.Skip(before))}");
 
             // A drag from the canvas released off the window: the canvas has the mouse until the release (its
             // implicit grab), which it sends at the cell past its edges, then leave, the pointer being off it
@@ -798,22 +797,22 @@ public sealed class CanvasTest
     }
 
     /// <summary>
-    /// 6b. cursor messages, handled as if the application sent them: the CanvasView of canvas 21 alone takes the
+    /// 6b. cursor messages, handled as if the application sent them: the CanvasView of surface 22 alone takes the
     /// pointer, which Windows shows over its surface, not over text field 30 placed on it nor past the canvas; none
     /// hides it, a keyword with no pointer of its own is the arrow, and a node that is not a canvas is ignored.
     /// </summary>
     private async Task CursorOverCanvas(NodeView canvas)
     {
-        step = "sending cursor pointer for canvas 21";
+        step = "sending cursor pointer for surface 22";
         var surface = canvas.Canvas!;
         var cell = window.Cell;
         var field = window.Views.Views[30].Field!;
-        var place = Ints(window.Tree.Find(30)!.Prop("place"));
+        var frame = Frame(30);
         void Send(int node, string shape) => window.Handle(MessageCodec.Parse($"{{\"type\":\"cursor\",\"node\":{node},\"shape\":\"{shape}\"}}"));
         async Task To(Point inSurface)
         {
             var at = surface.PointToScreen(inSurface);
-            Check(Native.SetCursorPos((int)Math.Round(at.X), (int)Math.Round(at.Y)), $"the cursor could not be moved to {inSurface} in node 21");
+            Check(Native.SetCursorPos((int)Math.Round(at.X), (int)Math.Round(at.Y)), $"the cursor could not be moved to {inSurface} in node 22");
             await Task.Delay(200);
         }
 
@@ -825,71 +824,68 @@ public sealed class CanvasTest
             : $"0x{shown.ToInt64():x}";
 
         var onCanvas = new Point(1.5 * cell.Width, 0.5 * cell.Height);
-        var onField = new Point((place[1] + place[2] / 2.0) * cell.Width, (place[0] + 0.5) * cell.Height);
-        // Button 34's place, put back at the end, also on a failure
-        var buttonPlace = window.Tree.Find(34)!.Prop("place")!.DeepClone();
+        var onField = new Point(frame.X + frame.Width / 2, frame.Y + frame.Height / 2);
+        // Button 34's frame, put back at the end, also on a failure
+        var buttonFrame = window.Tree.Find(34)!.Prop("frame")!.DeepClone();
         try
         {
-            Check(surface.Cursor is null, $"canvas 21 has the pointer {surface.Cursor} before any cursor message");
+            Check(surface.Cursor is null, $"surface 22 has the pointer {surface.Cursor} before any cursor message");
             var fieldCursor = field.Cursor;
             await To(onCanvas);
-            Send(21, "pointer");
-            Check(surface.Cursor == Cursors.Hand, $"cursor pointer gave canvas 21 the pointer {surface.Cursor?.ToString() ?? "none"}, not Hand");
+            Send(22, "pointer");
+            Check(surface.Cursor == Cursors.Hand, $"cursor pointer gave surface 22 the pointer {surface.Cursor?.ToString() ?? "none"}, not Hand");
             Check(field.Cursor == fieldCursor && canvas.Overlay!.Cursor is null && canvas.Host.Cursor is null, $"cursor pointer changed the pointer of text field 30 ({field.Cursor}), of the canvas's overlay ({canvas.Overlay!.Cursor}) or of its host ({canvas.Host.Cursor})");
             await Task.Delay(200);
             // Set while the mouse rests on the canvas: shown without a move
-            Check(Name(Native.ShownCursor()) == "hand", $"over cell (0, 1) of canvas 21, Windows has the {Name(Native.ShownCursor())} pointer after cursor pointer, not the hand");
-            Say("cursor pointer: canvas 21's surface has Cursors.Hand, and Windows has the hand over it, the mouse resting there");
+            Check(Name(Native.ShownCursor()) == "hand", $"over cell (0, 1) of surface 22, Windows has the {Name(Native.ShownCursor())} pointer after cursor pointer, not the hand");
+            Say("cursor pointer: surface 22 has Cursors.Hand, and Windows has the hand over it, the mouse resting there");
 
             step = "moving the mouse over text field 30 with cursor pointer";
             await To(onField);
-            Check(Name(Native.ShownCursor()) == "I-beam", $"over text field 30 on canvas 21, Windows has the {Name(Native.ShownCursor())} pointer, not the field's I-beam");
-            // Button 34, placed under the 3 rows the canvas draws, moved onto its row 1 as a patch would: a control that
-            // takes the pointer of what it is in, unlike a text field
-            Update(34, new JsonObject { ["place"] = new JsonArray(1, 40, 8, 1) });
+            Check(Name(Native.ShownCursor()) == "I-beam", $"over text field 30 on surface 22, Windows has the {Name(Native.ShownCursor())} pointer, not the field's I-beam");
+            // Button 34 moved as a patch would: a control that takes the pointer of what it is in, unlike a text field
+            Update(34, new JsonObject { ["frame"] = new JsonArray(300, 20, 70, 22) });
             window.UpdateLayout();
-            var onButton = new Point(44 * cell.Width, 1.5 * cell.Height);
-            Check(window.Views.NodeOf(window.InputHitTest(surface.TranslatePoint(onButton, window)) as DependencyObject) == 34, "the middle of button 34 moved to row 1 is not the button for the mouse");
+            var onButton = new Point(335, 31);
+            Check(window.Views.NodeOf(window.InputHitTest(surface.TranslatePoint(onButton, window)) as DependencyObject) == 34, "the middle of button 34 once moved is not the button for the mouse");
             await To(onButton);
-            Check(Name(Native.ShownCursor()) == "arrow", $"over button 34 on canvas 21, Windows has the {Name(Native.ShownCursor())} pointer, not the button's arrow");
-            Update(34, new JsonObject { ["place"] = buttonPlace.DeepClone() });
+            Check(Name(Native.ShownCursor()) == "arrow", $"over button 34 on surface 22, Windows has the {Name(Native.ShownCursor())} pointer, not the button's arrow");
+            Update(34, new JsonObject { ["frame"] = buttonFrame.DeepClone() });
             window.UpdateLayout();
             await To(onCanvas);
             Check(Name(Native.ShownCursor()) == "hand", $"back over cell (0, 1), Windows has the {Name(Native.ShownCursor())} pointer, not the hand");
-            // Past the canvas: just under the canvas's element, on the screen and in the window
-            var below = new Point(4, surface.ActualHeight + cell.Height / 2);
-            var screen = surface.PointToScreen(below);
-            var area = SystemParameters.WorkArea;
-            Check(screen.Y < area.Bottom * PresentationSource.FromVisual(window).CompositionTarget.TransformToDevice.M22 - 2, $"the point under canvas 21, {screen}, is past the bottom of the screen");
+            // Past the surface: text field 3, above it
+            var field3 = window.Views.Views[3].Field!;
+            var below = field3.TranslatePoint(new Point(field3.ActualWidth / 2, field3.ActualHeight / 2), surface);
             var there = window.InputHitTest(surface.TranslatePoint(below, window)) as DependencyObject;
-            Check(there is not null && window.Views.NodeOf(there) != 21, $"under canvas 21 is {there?.GetType().Name ?? "nothing"} of node {window.Views.NodeOf(there)?.ToString() ?? "none"}");
+            Check(window.Views.NodeOf(there) == 3, $"the middle of text field 3 is {there?.GetType().Name ?? "nothing"} of node {window.Views.NodeOf(there)?.ToString() ?? "none"}");
             await To(below);
-            Check(Name(Native.ShownCursor()) != "hand", $"past canvas 21 (over {there?.GetType().Name ?? "nothing"} of node {window.Views.NodeOf(there)}), Windows still has the hand");
+            Check(Name(Native.ShownCursor()) != "hand", $"past surface 22 (over {there?.GetType().Name ?? "nothing"} of node {window.Views.NodeOf(there)}), Windows still has the hand");
             Say($"the hand over the canvas only: the I-beam over text field 30 and the arrow over button 34 placed on it, the {Name(Native.ShownCursor())} pointer over {there?.GetType().Name ?? "nothing"} of node {window.Views.NodeOf(there)?.ToString() ?? "none"} past it");
 
             step = "sending cursor none, zoom-in, then for nodes that are not canvases";
             await To(onCanvas);
-            Send(21, "none");
-            Check(surface.Cursor == Cursors.None, $"cursor none gave canvas 21 the pointer {surface.Cursor}, not None");
+            Send(22, "none");
+            Check(surface.Cursor == Cursors.None, $"cursor none gave surface 22 the pointer {surface.Cursor}, not None");
             await Task.Delay(200);
-            Check(Native.ShownCursor() == IntPtr.Zero, $"cursor none: Windows has the {Name(Native.ShownCursor())} pointer over canvas 21");
-            Send(21, "zoom-in");
-            Check(surface.Cursor == Cursors.Arrow, $"cursor zoom-in gave canvas 21 the pointer {surface.Cursor}, not the arrow");
+            Check(Native.ShownCursor() == IntPtr.Zero, $"cursor none: Windows has the {Name(Native.ShownCursor())} pointer over surface 22");
+            Send(22, "zoom-in");
+            Check(surface.Cursor == Cursors.Arrow, $"cursor zoom-in gave surface 22 the pointer {surface.Cursor}, not the arrow");
             await Task.Delay(200);
-            Check(Name(Native.ShownCursor()) == "arrow", $"cursor zoom-in: Windows has the {Name(Native.ShownCursor())} pointer over canvas 21");
-            Send(21, "text");
+            Check(Name(Native.ShownCursor()) == "arrow", $"cursor zoom-in: Windows has the {Name(Native.ShownCursor())} pointer over surface 22");
+            Send(22, "text");
             Send(30, "pointer");
             Send(99999, "pointer");
-            Check(surface.Cursor == Cursors.IBeam && field.Cursor == fieldCursor, $"cursor for text field 30 or an unknown node changed something: canvas 21 has {surface.Cursor}, field 30 {field.Cursor}");
+            Check(surface.Cursor == Cursors.IBeam && field.Cursor == fieldCursor, $"cursor for text field 30 or an unknown node changed something: surface 22 has {surface.Cursor}, field 30 {field.Cursor}");
             Say("cursor none hides the pointer, zoom-in is the arrow, and cursor for text field 30 or node 99999 is ignored");
-            Send(21, "default");
-            Check(surface.Cursor == Cursors.Arrow, $"cursor default gave canvas 21 the pointer {surface.Cursor}");
+            Send(22, "default");
+            Check(surface.Cursor == Cursors.Arrow, $"cursor default gave surface 22 the pointer {surface.Cursor}");
         }
         finally
         {
-            if (!JsonNode.DeepEquals(window.Tree.Find(34)?.Prop("place"), buttonPlace))
+            if (!JsonNode.DeepEquals(window.Tree.Find(34)?.Prop("frame"), buttonFrame))
             {
-                Update(34, new JsonObject { ["place"] = buttonPlace.DeepClone() });
+                Update(34, new JsonObject { ["frame"] = buttonFrame.DeepClone() });
             }
 
             // Left over text field 30, as the mouse step leaves it, also on a failure: not over the canvas, which
@@ -903,7 +899,7 @@ public sealed class CanvasTest
     public const string ClipboardText = "gui canvas clipboard: ok_1";
 
     /// <summary>
-    /// 6c. contextmenu and clipboard, handled as if the application sent them. A right click on canvas 21, no menu
+    /// 6c. contextmenu and clipboard, handled as if the application sent them. A right click on surface 22, no menu
     /// coming: its press and release, and no menu of the canvas's own. The clipboard message puts its text there. A
     /// context menu at cell (1, 3) of the canvas: its items as sent (a separator, one disabled, an underscore shown as
     /// it is), at the cell; a click on an item sends contextmenu-select with its id; on the paste one, paste with the
@@ -911,7 +907,7 @@ public sealed class CanvasTest
     /// </summary>
     private async Task ContextMenuOnCanvas(NodeView canvas)
     {
-        step = "right-clicking canvas 21 with no menu coming";
+        step = "right-clicking surface 22 with no menu coming";
         var surface = canvas.Canvas!;
         var cell = window.Cell;
         Check(HostWindow.Capabilities.Contains("contextmenu") && HostWindow.Capabilities.Contains("clipboard"), "hello does not list contextmenu and clipboard");
@@ -940,9 +936,9 @@ public sealed class CanvasTest
             // A right click, which the application answers with no menu: no menu of the canvas's own either
             var before = sent.Count;
             await ClickAt(surface.PointToScreen(new Point(5.5 * cell.Width, 2.5 * cell.Height)), Native.RightDown, Native.RightUp);
-            await Until(() => sent.Skip(before).OfType<PointerMessage>().Any(p => p.Action == "release"), $"a right click on canvas 21 sent {Of(sent.Skip(before))}");
+            await Until(() => sent.Skip(before).OfType<PointerMessage>().Any(p => p.Action == "release"), $"a right click on surface 22 sent {Of(sent.Skip(before))}");
             await Task.Delay(300);
-            Check(OpenMenus().Count == 0, $"a right click on canvas 21, which sent no contextmenu, opened {OpenMenus().Count} menu(s) of the host's own");
+            Check(OpenMenus().Count == 0, $"a right click on surface 22, which sent no contextmenu, opened {OpenMenus().Count} menu(s) of the host's own");
             var clicks = sent.Skip(before).OfType<PointerMessage>().Where(p => p.Action is "press" or "release").ToList();
             Check(clicks.Count == 2 && clicks.All(p => p.Button == "right" && p.Row == 2 && p.Column == 5), $"a right click on cell (2, 5) sent {Of(sent.Skip(before))}");
             Say($"a right click on cell (2, 5) sent {Of(clicks)} and opened no menu of the host's own");
@@ -959,8 +955,8 @@ public sealed class CanvasTest
                     stray.IsOpen = false;
                 }
 
-                Check(opened.Count == 0, $"{name} on canvas 21 opened {opened.Count} menu(s) of the host's own: {string.Join(" | ", opened.SelectMany(m => m.Items.OfType<MenuItem>()).Select(i => i.Header))}");
-                Say($"{name} on canvas 21 opened no menu of the host's own; the application got: {(sent.Count > before ? Of(sent.Skip(before)) : "nothing")}");
+                Check(opened.Count == 0, $"{name} on surface 22 opened {opened.Count} menu(s) of the host's own: {string.Join(" | ", opened.SelectMany(m => m.Items.OfType<MenuItem>()).Select(i => i.Header))}");
+                Say($"{name} on surface 22 opened no menu of the host's own; the application got: {(sent.Count > before ? Of(sent.Skip(before)) : "nothing")}");
             }
 
             step = "the clipboard message";
@@ -1009,7 +1005,7 @@ public sealed class CanvasTest
                 Say($"clipboard \"older clipboard text\" sent while the clipboard was held, then \"{ClipboardText}\": the newer stays, the older was dropped");
             }
 
-            step = "a context menu at cell (1, 3) of canvas 21";
+            step = "a context menu at cell (1, 3) of surface 22";
             var items = new ContextMenuItem[]
             {
                 new("open", "Open_Link", false, default, default),
@@ -1019,9 +1015,9 @@ public sealed class CanvasTest
                 new("paste", "Paste", false, default, "paste"),
                 new("undo", "Nothing to undo", false, false, default),
             };
-            var message = new ContextMenuMessage(21, 1, 3, items);
+            var message = new ContextMenuMessage(22, 1, 3, items);
             var menu = await Show(message);
-            Check(menu.PlacementTarget == surface, $"the context menu is placed on {menu.PlacementTarget?.GetType().Name ?? "nothing"}, not canvas 21's surface");
+            Check(menu.PlacementTarget == surface, $"the context menu is placed on {menu.PlacementTarget?.GetType().Name ?? "nothing"}, not surface 22");
             var entries = menu.Items.Cast<object>().ToList();
             Check(entries.Count == 5 && entries[2] is Separator && entries.Where((_, i) => i != 2).All(e => e is MenuItem), $"the context menu has {string.Join(", ", entries.Select(e => e.GetType().Name))}, not 2 items, a separator and 2 items");
             // As drawn: the runs of the TextBlocks (an AccessText's TextBlock holds its text in runs, not in Text)
@@ -1032,7 +1028,7 @@ public sealed class CanvasTest
             Check(enabled.SequenceEqual(new[] { true, true, true, false }), $"the context menu's items are enabled {string.Join(" ", enabled)}, not true true true false");
             var corner = surface.PointToScreen(new Point(3 * cell.Width, 1 * cell.Height));
             var at = menu.PointToScreen(new Point(0, 0));
-            Check(Math.Abs(at.X - corner.X) <= 12 && Math.Abs(at.Y - corner.Y) <= 12, $"the context menu is at {at}, not at cell (1, 3) of canvas 21, {corner}");
+            Check(Math.Abs(at.X - corner.X) <= 12 && Math.Abs(at.Y - corner.Y) <= 12, $"the context menu is at {at}, not at cell (1, 3) of surface 22, {corner}");
             Capture("contextmenu.png");
             Say($"a context menu at cell (1, 3), {at.X:0}, {at.Y:0}: {string.Join(" | ", shown)}, a separator, the last one disabled");
 
@@ -1052,7 +1048,7 @@ public sealed class CanvasTest
             await ClickAt(paste.PointToScreen(new Point(paste.ActualWidth / 2, paste.ActualHeight / 2)), Native.LeftDown, Native.LeftUp);
             await Until(() => sent.Skip(before).OfType<PasteMessage>().Any(), $"a click on Paste sent {Of(sent.Skip(before))}");
             await Task.Delay(200);
-            Check(Of(sent.Skip(before).Where(m => m is not PointerMessage)) == $"paste \"{ClipboardText}\"", $"a click on Paste sent {Of(sent.Skip(before))}, not the clipboard's text alone");
+            Check(Of(sent.Skip(before).Where(m => m is not PointerMessage and not RectsMessage)) == $"paste \"{ClipboardText}\"", $"a click on Paste sent {Of(sent.Skip(before))}, not the clipboard's text alone");
             Say($"a click on Paste sent paste \"{ClipboardText}\", no contextmenu-select");
 
             // An empty clipboard: Paste sends nothing, as for no text (then the text put back, which vm/canvas.ps1 reads)
@@ -1064,7 +1060,7 @@ public sealed class CanvasTest
             paste = (MenuItem)menu.Items[3];
             await ClickAt(paste.PointToScreen(new Point(paste.ActualWidth / 2, paste.ActualHeight / 2)), Native.LeftDown, Native.LeftUp);
             await Task.Delay(500);
-            Check(!menu.IsOpen && sent.Skip(before).All(m => m is PointerMessage), $"a click on Paste, the clipboard empty, sent {Of(sent.Skip(before))}{(menu.IsOpen ? ", the menu still open" : "")}");
+            Check(!menu.IsOpen && sent.Skip(before).All(m => m is PointerMessage or RectsMessage), $"a click on Paste, the clipboard empty, sent {Of(sent.Skip(before))}{(menu.IsOpen ? ", the menu still open" : "")}");
             Say("a click on Paste, the clipboard emptied by clipboard \"\", sent nothing");
             // Ctrl+V in the canvas, the clipboard empty: nothing either
             surface.Entry.Focus();
@@ -1118,7 +1114,7 @@ public sealed class CanvasTest
             // A second menu while one is shown replaces it
             step = "a second context menu while the first is shown";
             var first = await Show(message);
-            window.Handle(new ContextMenuMessage(21, 2, 6, new ContextMenuItem[] { new("second", "Second menu", false, default, default) }));
+            window.Handle(new ContextMenuMessage(22, 2, 6, new ContextMenuItem[] { new("second", "Second menu", false, default, default) }));
             await Until(() => window.CanvasMenu != first && window.CanvasMenu is { IsOpen: true, IsLoaded: true }, "a second contextmenu opened no menu");
             await Task.Delay(300);
             var open = OpenMenus();
@@ -1156,17 +1152,16 @@ public sealed class CanvasTest
     }
 
     /// <summary>
-    /// Every control placed over canvas 21 fits its place: each element drawn for nodes 30 to 39 (the control and
+    /// Every control placed over surface 22 fits its place: each element drawn for nodes 30 to 39 (the control and
     /// the parts of its template: a text field's and a text area's box, a check box's and a radio button's mark and
     /// label, a pop-up's box and arrow, a number's arrows, a slider's track and thumb, a list box's items), its bounds
-    /// within the cells of its place, give or take half a DIP (what is drawn of it: a list's rows scrolled out of its box
+    /// within its frame, give or take half a DIP, or a pixel of a scaled display (what is drawn of it: a list's rows scrolled out of its box
     /// are cut by it; a panel or border that draws nothing is not counted, what it holds is).
     /// </summary>
     private void PlacedControlsFit(NodeView canvas)
     {
-        step = "checking the controls placed over canvas 21 fit their places";
+        step = "checking the controls placed over surface 22 fit their places";
         window.UpdateLayout();
-        var cell = window.Cell;
         var surface = canvas.Canvas!;
         var ids = NativeInputs ? Controls.Concat(Inputs).ToArray() : Controls;
         // Their edges on the window's pixels: snapped with its DPI, not a default one read before they were in it
@@ -1176,12 +1171,14 @@ public sealed class CanvasTest
             .Where(h => !(Whole(h.Left * dpi.DpiScaleX) && Whole(h.Top * dpi.DpiScaleY) && Whole((h.Left + h.Host.Width) * dpi.DpiScaleX) && Whole((h.Top + h.Host.Height) * dpi.DpiScaleY)))
             .Select(h => $"node {window.Views.NodeOf(h.Host)} at {h.Left:0.###}, {h.Top:0.###} {h.Host.Width:0.###}x{h.Host.Height:0.###}").ToList();
         Check(offGrid.Count == 0, $"{offGrid.Count} placed control(s) not on the pixels of the window's DPI {dpi.DpiScaleX}: {string.Join("; ", offGrid.Take(10))}");
+        // Half a DIP, or a pixel where it is not a DIP: layout rounding rounds each part of a control to them
+        var x = dpi.DpiScaleX == 1 ? 0.5 : 1 / dpi.DpiScaleX + 0.01;
+        var y = dpi.DpiScaleY == 1 ? 0.5 : 1 / dpi.DpiScaleY + 0.01;
         var overflows = new List<string>();
         foreach (var id in ids)
         {
             var view = window.Views.Views[id];
-            var place = Ints(window.Tree.Find(id)!.Prop("place"));
-            var cells = new Rect(place[1] * cell.Width, place[0] * cell.Height, place[2] * cell.Width, place[3] * cell.Height);
+            var frame = Frame(id);
             foreach (var element in new[] { (DependencyObject)view.Host }.Concat(Descendants(view.Host)).OfType<FrameworkElement>())
             {
                 if (!element.IsVisible || element.ActualWidth <= 0 || element.ActualHeight <= 0 || DrawsNothing(element))
@@ -1209,16 +1206,16 @@ public sealed class CanvasTest
                     continue;
                 }
 
-                if (bounds.Left < cells.Left - 0.5 || bounds.Top < cells.Top - 0.5 || bounds.Right > cells.Right + 0.5 || bounds.Bottom > cells.Bottom + 0.5)
+                if (bounds.Left < frame.Left - x || bounds.Top < frame.Top - y || bounds.Right > frame.Right + x || bounds.Bottom > frame.Bottom + y)
                 {
-                    overflows.Add($"node {id} {element.GetType().Name}{(string.IsNullOrEmpty(element.Name) ? "" : $" {element.Name}")} at {Rounded(bounds)}, its cells {Rounded(cells)}");
+                    overflows.Add($"node {id} {element.GetType().Name}{(string.IsNullOrEmpty(element.Name) ? "" : $" {element.Name}")} at {Rounded(bounds)}, its frame {Rounded(frame)}");
                 }
             }
         }
 
         Check(overflows.Count == 0, $"{overflows.Count} element(s) past their place: {string.Join("; ", overflows.Take(12))}");
 
-        Say($"every element of nodes {string.Join(", ", ids)} is within its place, give or take half a DIP, its edges on the pixels of the window's DPI {dpi.DpiScaleX}");
+        Say($"every element of nodes {string.Join(", ", ids)} is within its place, give or take {x:0.##} DIP, its edges on the pixels of the window's DPI {dpi.DpiScaleX}");
     }
 
     /// <summary>The scale a run killed during its DPI step left, put back (ScaleMarker), before the window shows.</summary>
@@ -1305,7 +1302,7 @@ public sealed class CanvasTest
 
     /// <summary>
     /// List box 39 with a template of another theme, its border not named Bd and padded by 1: placed, it still has no
-    /// border nor padding, its first row at the top of its place. Then its own template back.
+    /// padding, its first row under its border. Then its own template back.
     /// </summary>
     private void ListBoxOfAnotherTemplate()
     {
@@ -1321,13 +1318,12 @@ public sealed class CanvasTest
             window.UpdateLayout();
             var root = VisualTreeHelper.GetChildrenCount(list) > 0 ? VisualTreeHelper.GetChild(list, 0) as Border : null;
             Check(root is not null, "list box 39's template has no border at its root");
-            var place = Ints(window.Tree.Find(39)!.Prop("place"));
             var first = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(0);
-            var top = first.TransformToVisual(window.Views.Views[21].Canvas!).TransformBounds(new Rect(first.RenderSize)).Top;
-            var expected = place[0] * window.Cell.Height;
-            Check(root!.Padding == new Thickness(0) && root.BorderThickness == new Thickness(0) && Math.Abs(top - expected) <= 0.5,
-                $"with a template of another theme, list box 39's border has padding {root.Padding} and thickness {root.BorderThickness}, its first row at {top:0.#}, not {expected:0.#}");
-            Say("with a template whose border is not named Bd, list box 39 placed has no border nor padding, its first row at the top of its place");
+            var top = first.TransformToVisual(window.Views.Views[22].Canvas!).TransformBounds(new Rect(first.RenderSize)).Top;
+            var expected = Frame(39).Y + root!.BorderThickness.Top;
+            Check(root.Padding == new Thickness(0) && Math.Abs(top - expected) <= 0.5,
+                $"with a template of another theme, list box 39's border has padding {root.Padding}, its first row at {top:0.#}, not {expected:0.#}");
+            Say("with a template whose border is not named Bd, list box 39 placed has no padding, its first row under its border");
         }
         finally
         {
@@ -1385,6 +1381,8 @@ public sealed class CanvasTest
         // stock chrome's styles set their text colour); then put back
         step = "giving button 34, popup 33 and tabs 13 a style.fg";
         const string red = "#d01020";
+        // Tabs 13 of the fixtures, which the application removed for the room of the surface: here again for this step
+        Patch(new CreateOp(13, "tabs", 1, 0, (JsonObject)JsonNode.Parse("{\"tabs\":[\"One\",\"Two\"],\"active\":0}")!), new CreateOp(913, "label", 13, 0, new JsonObject { ["text"] = "One" }), new CreateOp(914, "label", 13, 1, new JsonObject { ["text"] = "Two" }));
         var ids = new[] { 34, 33, 13 };
         foreach (var id in ids)
         {
@@ -1417,12 +1415,145 @@ public sealed class CanvasTest
         }
 
         Check(Of((Control)window.Views.Views[34].Control!) != red, $"button 34 kept {red} once its style.fg went");
+        Patch(new RemoveOp(13));
+        window.UpdateLayout();
+        await Task.Delay(300);
     }
 
-    private void Update(int id, JsonObject props)
+    /// <summary>The props through JSON, as a message has them: an int made here does not read as a double.</summary>
+    private void Update(int id, JsonObject props) => Patch(new UpdateOp(id, JsonNode.Parse(props.ToJsonString())!.AsObject()));
+
+    private void Splice(int from, int remove, params JsonNode?[] insert) => Patch(new SpliceOp(22, from, remove, new JsonArray(insert)));
+
+    private void Patch(params PatchOp[] ops)
     {
-        var result = window.Tree.Apply(new PatchOp[] { new UpdateOp(id, props) });
+        var result = window.Tree.Apply(ops);
+        Check(result.Warnings.Count == 0, $"a patch of the test: {string.Join(", ", result.Warnings)}");
         window.Views.Apply(window.Tree, result);
+    }
+
+    /// <summary>What Surfaces draws, in pixels, at a scale of 1 and of 1.5: shapes, shadows, gradients, groups, images and texts.</summary>
+    private void DrawsTheOperations()
+    {
+        step = "drawing operations in a bitmap";
+        var surfaces = window.Views.Surfaces;
+        // 2 by 1 pixels: red, blue
+        surfaces.Resource("test", "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAADUlEQVR4nGP4zwAE/wEHAAH/4iOeWQAAAABJRU5ErkJggg==");
+        uint[] Draw(string ops, double scale = 1)
+        {
+            var visual = new DrawingVisual();
+            using (var context = visual.RenderOpen())
+            {
+                context.DrawRectangle(Brushes.White, null, new Rect(0, 0, 100, 100));
+                surfaces.Draw(context, (JsonArray)JsonNode.Parse(ops)!, scale);
+            }
+
+            var size = (int)(100 * scale);
+            var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(size, size, 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+            bitmap.Render(visual);
+            var pixels = new uint[size * size];
+            bitmap.CopyPixels(pixels, size * 4, 0);
+            return pixels;
+        }
+
+        void Is(string what, uint[] pixels, int x, int y, uint expected, int near = 3)
+        {
+            var got = pixels[y * (int)Math.Sqrt(pixels.Length) + x] & 0xffffff;
+            Check(Enumerable.Range(0, 3).All(i => Math.Abs((int)(got >> (8 * i) & 255) - (int)(expected >> (8 * i) & 255)) <= near), $"{what}: ({x}, {y}) is #{got:x6}, not #{expected:x6}");
+        }
+
+        foreach (var scale in new[] { 1.0, 1.5 })
+        {
+            int At(double dips) => (int)(dips * scale);
+            var shapes = Draw("[{\"o\":\"fill\",\"rect\":[10,10,40,40],\"radii\":[20,20,0,0,0,0,0,0],\"color\":[255,0,0,1]},{\"o\":\"ring\",\"rect\":[60,10,30,30],\"inner\":[65,15,20,20],\"color\":[0,0,255,1]},"
+                + "{\"o\":\"poly\",\"points\":[10,60,40,60,10,90],\"color\":[0,128,0,1]},{\"o\":\"stroke\",\"points\":[50,70,90,70],\"width\":10,\"color\":[0,0,0,1],\"dash\":[10,10]}]", scale);
+            Is("a round corner", shapes, At(12), At(12), 0xffffff);
+            Is("a sharp corner", shapes, At(48), At(12), 0xff0000);
+            Is("a ring", shapes, At(62), At(25), 0x0000ff);
+            Is("the hole of a ring", shapes, At(75), At(25), 0xffffff);
+            Is("a triangle", shapes, At(14), At(64), 0x008000);
+            Is("out of a triangle", shapes, At(36), At(86), 0xffffff);
+            Is("a dash", shapes, At(55), At(70), 0x000000);
+            Is("between dashes", shapes, At(65), At(70), 0xffffff);
+
+            var layers = Draw("[{\"o\":\"opacity\",\"opacity\":0.5},{\"o\":\"fill\",\"rect\":[0,0,40,40],\"color\":[255,0,0,1]},{\"o\":\"fill\",\"rect\":[20,0,40,40],\"color\":[255,0,0,1]},{\"o\":\"pop\"},"
+                + "{\"o\":\"clip\",\"rect\":[0,50,20,20]},{\"o\":\"fill\",\"rect\":[0,50,40,40],\"color\":[0,0,255,1]},{\"o\":\"pop\"},"
+                + "{\"o\":\"transform\",\"matrix\":[0,1,-1,0,90,50]},{\"o\":\"fill\",\"rect\":[0,0,30,10],\"color\":[0,128,0,1]},{\"o\":\"pop\"},"
+                + "{\"o\":\"transform\",\"matrix\":[0,0,0,0,0,0]},{\"o\":\"fill\",\"rect\":[0,0,100,100],\"color\":[0,0,0,1]},{\"o\":\"pop\"},{\"o\":\"pop\"}]", scale);
+            Is("a group at half opacity", layers, At(10), At(20), 0xff8080);
+            Is("two boxes of it, one over the other", layers, At(30), At(20), 0xff8080);
+            Is("a clip", layers, At(10), At(60), 0x0000ff);
+            Is("out of a clip", layers, At(30), At(60), 0xffffff);
+            Is("a turned box", layers, At(85), At(70), 0x008000);
+            Is("out of a turned box", layers, At(75), At(70), 0xffffff);
+
+            var gradients = Draw("[{\"o\":\"gradient\",\"rect\":[0,0,100,20],\"line\":[20,0,80,0],\"stops\":[[0,[255,0,0,1]],[1,[0,0,255,1]]]},"
+                + "{\"o\":\"gradient\",\"rect\":[0,30,100,60],\"ellipse\":[50,60,40,20],\"stops\":[[0,[255,0,0,1]],[0.5,[255,0,0,1]],[0.5,[0,0,255,1]],[1,[0,0,255,1]]]}]", scale);
+            Is("a gradient before its line", gradients, At(5), At(10), 0xff0000);
+            Is("the middle of a gradient", gradients, At(50), At(10), 0x800080, 6);
+            Is("a gradient past its line", gradients, At(95), At(10), 0x0000ff);
+            Is("the center of an ellipse", gradients, At(60), At(60), 0xff0000);
+            Is("an ellipse past its middle", gradients, At(50), At(75), 0x0000ff);
+            Is("past an ellipse", gradients, At(2), At(32), 0x0000ff);
+
+            var shadow = Draw("[{\"o\":\"shadow\",\"rect\":[30,30,40,40],\"hole\":[30,30,40,20],\"blur\":8,\"color\":[255,0,0,1]}]", scale);
+            Is("the hole of a shadow", shadow, At(50), At(40), 0xffffff);
+            Is("a shadow", shadow, At(50), At(58), 0xff0000, 8);
+            Is("past a shadow", shadow, At(50), At(90), 0xffffff);
+            var edge = shadow[At(70) * At(100) + At(50)] >> 8 & 255;
+            Check(edge is > 100 and < 160, $"a shadow is {edge} at its edge, not about half");
+            var inset = Draw("[{\"o\":\"shadow\",\"rect\":[20,20,60,60],\"hole\":[20,20,60,60],\"blur\":8,\"color\":[0,0,255,1],\"inset\":true}]", scale);
+            Is("out of an inset shadow", inset, At(10), At(50), 0xffffff);
+            Is("the middle of an inset shadow", inset, At(50), At(50), 0xffffff);
+            Check((inset[At(50) * At(100) + At(20) + 1] & 255) == 255 && (inset[At(50) * At(100) + At(20) + 1] >> 8 & 255) < 180, "an inset shadow has no edge");
+
+            var images = Draw("[{\"o\":\"image\",\"image\":\"test\",\"rect\":[0,0,40,20],\"pixelated\":true},{\"o\":\"tiles\",\"image\":\"test\",\"rect\":[0,40,90,20],\"tile\":[-20,40,40,20],\"step\":[50,20],\"count\":[3,1],\"pixelated\":true},"
+                + "{\"o\":\"tiles\",\"image\":\"test\",\"rect\":[0,70,100,20],\"tile\":[0,70,20,0.2],\"step\":[20,0.2],\"count\":[5,100],\"pixelated\":true},{\"o\":\"image\",\"image\":\"none\",\"rect\":[0,0,100,100]}]", scale);
+            Is("an image, left", images, At(18), At(10), 0xff0000);
+            Is("an image, right", images, At(22), At(10), 0x0000ff);
+            Is("a tile cut", images, At(10), At(50), 0x0000ff);
+            Is("between tiles", images, At(25), At(50), 0xffffff);
+            Is("the next tile", images, At(40), At(50), 0xff0000);
+            Is("past the box of the tiles", images, At(95), At(50), 0xffffff);
+            // Enough of them to be drawn as a pattern
+            var pattern = Draw("[{\"o\":\"tiles\",\"image\":\"test\",\"rect\":[0,0,100,100],\"tile\":[0,0,20,1],\"step\":[20,1],\"count\":[5,100],\"pixelated\":true}]", scale);
+            Is("a pattern of tiles", pattern, At(45), At(80), 0xff0000);
+            Is("a pattern of tiles, right", pattern, At(55), At(80), 0x0000ff);
+            // Rows thinner than a pixel: drawn, some color of the other half in each
+            Is("a pattern of thin tiles", images, At(45), At(80), 0xff0000, 24);
+            Is("a pattern of thin tiles, right", images, At(55), At(80), 0x0000ff, 24);
+
+            // As wide drawn as measured, on its baseline
+            var font = "{\"family\":[\"No such font\",\"sans-serif\"],\"size\":20,\"weight\":400}";
+            var metrics = surfaces.Measure((MeasureMessage)MessageCodec.Parse("{\"type\":\"measure\",\"id\":7,\"font\":" + font + ",\"texts\":[\"HH\",\" \",\"\",\"HH HH\",\"\u05e9\u05dc\u05d5\u05dd!\"]}"));
+            var widths = metrics.Widths;
+            Check(metrics.Id == 7 && widths[2] == 0 && widths[1] > 0 && Math.Abs(widths[3] - 2 * widths[0] - widths[1]) < 0.01 && metrics.Ascent is > 15 and < 22 && metrics.Descent is > 2 and < 8 && metrics.CapHeight.Value is > 13 and < 16,
+                $"the metrics of Arial at 20 are {MessageCodec.Serialize(metrics)}");
+            (int Left, int Right, int Top, int Bottom) Ink(uint[] pixels)
+            {
+                var size = At(100);
+                var dark = Enumerable.Range(0, pixels.Length).Where(i => (pixels[i] >> 8 & 255) < 128).ToList();
+                Check(dark.Count > 0, "a text is not drawn");
+                return (dark.Min(i => i % size), dark.Max(i => i % size), dark.Min(i => i / size), dark.Max(i => i / size));
+            }
+
+            var latin = Ink(Draw("[{\"o\":\"text\",\"x\":10,\"y\":50,\"text\":\"HH HH\",\"font\":" + font + ",\"color\":[0,0,0,1]}]", scale));
+            Check(Math.Abs(latin.Left - At(11.5)) <= 2 && Math.Abs(latin.Right - At(10 + widths[3] - 1.5)) <= 2 && Math.Abs(latin.Bottom + 1 - At(50)) <= 1 && Math.Abs(latin.Top - At(50 - metrics.CapHeight.Value)) <= 2, $"HH HH at 10, 50, {widths[3]} wide, is drawn at {latin} at a scale of {scale}");
+            // From right to left, the ! is at the left, and the whole where the measure says
+            var hebrew = Ink(Draw("[{\"o\":\"text\",\"x\":10,\"y\":50,\"text\":\"\u05e9\u05dc\u05d5\u05dd!\",\"font\":" + font + ",\"color\":[0,0,0,1],\"rtl\":true}]", scale));
+            Check(Math.Abs(hebrew.Left - At(11.5)) <= 3 && Math.Abs(hebrew.Right - At(10 + widths[4] - 1.5)) <= 3, $"a Hebrew word at 10, {widths[4]} wide, is drawn at {hebrew} at a scale of {scale}");
+            var spaced = Ink(Draw("[{\"o\":\"text\",\"x\":10,\"y\":50,\"text\":\"HH\",\"font\":" + font + ",\"color\":[0,0,0,1],\"letterSpacing\":10}]", scale));
+            Check(Math.Abs(spaced.Right - At(20 + widths[0] - 1.5)) <= 2, $"HH with its letters 10 apart is drawn at {spaced} at a scale of {scale}");
+        }
+
+        // Nothing it cannot read stops it
+        Draw("[1,null,{},{\"o\":\"pop\"},{\"o\":\"future\"},{\"o\":\"fill\"},{\"o\":\"text\",\"text\":\"a\"},{\"o\":\"clip\"},{\"o\":\"opacity\"},{\"o\":\"stroke\",\"points\":[1],\"color\":[0,0,0,1]},{\"o\":\"shadow\",\"rect\":[0,0,1e300,1e300],\"hole\":[0,0,1,1],\"blur\":1e300,\"color\":[0,0,0,1]},"
+            + "{\"o\":\"tiles\",\"image\":\"test\",\"rect\":[0,0,1,1],\"tile\":[0,0,1,1],\"step\":[2,2],\"count\":[1000000000,1000000000]}]");
+        surfaces.Resource("test", "bm90IGFuIGltYWdl");
+        Draw("[{\"o\":\"image\",\"image\":\"test\",\"rect\":[0,0,40,20]}]");
+        surfaces.Resource("test", "!");
+        surfaces.Resource("test", null);
+        Say("shapes, groups, clips, gradients, shadows, images, tiles and texts are drawn where the operations say, at scales of 1 and 1.5, and texts as wide as measured");
     }
 
     /// <summary>The password field 36: typed, then pasted past its maxLength 8. Its value is never printed.</summary>
@@ -1470,7 +1601,7 @@ public sealed class CanvasTest
         Press(number, Key.Down);
         await Label("event 37 change \"0.5\"");
         step = "clicking the up arrow of node 37";
-        var up = ((DockPanel)view.Host.Child).Children.OfType<Grid>().Single().Children.OfType<RepeatButton>().First();
+        var up = ((DockPanel)view.Host.Child).Children.OfType<Grid>().SelectMany(g => g.Children.OfType<RepeatButton>()).First();
         (UIElementAutomationPeer.CreatePeerForElement(up)?.GetPattern(PatternInterface.Invoke) as IInvokeProvider ?? throw new InvalidOperationException("the arrow of node 37 has no Invoke pattern")).Invoke();
         await Label("event 37 change \"1\"");
         step = "typing an invalid number into node 37";
@@ -1553,7 +1684,7 @@ public sealed class CanvasTest
         var collapsed = new List<(UIElement Host, Visibility Was)>();
         if (bottom > ((FrameworkElement)window.Content).ActualHeight)
         {
-            foreach (var child in window.Tree.Root!.Children.Where(c => c.Id is not (2 or 21) && window.Views.Views.ContainsKey(c.Id)))
+            foreach (var child in window.Tree.Root!.Children.Where(c => c.Id is not (2 or 22) && window.Views.Views.ContainsKey(c.Id)))
             {
                 var host = window.Views.Views[child.Id].Host;
                 collapsed.Add((host, host.Visibility));
@@ -1640,7 +1771,9 @@ public sealed class CanvasTest
         UIElementAutomationPeer.CreatePeerForElement(view.Control!)?.GetPattern(pattern) as T
         ?? throw new InvalidOperationException($"node {view.Id} has no {pattern} pattern");
 
-    private static int[] Ints(JsonNode? node) => (node as JsonArray)?.Select(v => v?.GetValue<int>() ?? 0).ToArray() is { Length: 4 } values ? values : new int[4];
+    /// <summary>The frame of a control over the surface, or its clip, empty when it has none.</summary>
+    private Rect Frame(int id, string prop = "frame") =>
+        DrawingOp.Box(window.Tree.Find(id)!.Props, prop) is { } box ? new Rect(box[0], box[1], box[2], box[3]) : Rect.Empty;
 
     private static bool Near(Rect a, Rect b) =>
         Math.Abs(a.X - b.X) <= 1 && Math.Abs(a.Y - b.Y) <= 1 && Math.Abs(a.Width - b.Width) <= 1 && Math.Abs(a.Height - b.Height) <= 1;

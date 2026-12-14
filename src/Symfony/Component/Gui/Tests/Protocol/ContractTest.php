@@ -154,7 +154,7 @@ class ContractTest extends TestCase
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(__DIR__.'/../../Mapper', \FilesystemIterator::SKIP_DOTS));
         foreach ($files as $file) {
             $class = 'Symfony\\Component\\Gui\\Mapper\\'.str_replace('/', '\\', substr($file->getPathname(), \strlen(__DIR__.'/../../Mapper/'), -4));
-            if (!is_subclass_of($class, WidgetMapperInterface::class)) {
+            if (interface_exists($class) || !is_subclass_of($class, WidgetMapperInterface::class)) {
                 continue;
             }
             ++$mappers;

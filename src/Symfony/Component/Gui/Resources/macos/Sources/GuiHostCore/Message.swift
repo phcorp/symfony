@@ -41,6 +41,8 @@ public enum PatchOp: Sendable, Equatable {
     case update(id: Int, props: [String: JSON])
     case move(id: Int, parent: Int, index: Int)
     case remove(id: Int)
+    /// Some of the `ops` of a surface replaced by others.
+    case splice(id: Int, from: Int, remove: Int, insert: [JSON])
 }
 
 public struct MenuItem: Sendable, Equatable {
@@ -123,6 +125,13 @@ public enum Message: Sendable, Equatable {
     /// The CSS cursor keyword to show over a canvas, kept as sent: see CursorShape.
     case cursor(node: Int, shape: String)
     case rects([Int: [Int]])
+    /// An image the surfaces draw, its bytes in base64; nil data: they draw it no more.
+    case resource(id: String, mime: String?, data: String?)
+    /// Texts to measure in a font, answered with metrics.
+    case measure(id: Int, font: FontSpec, texts: [String])
+    case metrics(id: Int, FontMetrics, widths: [Double])
+    /// The size of a surface, in points.
+    case surface(node: Int, width: Double, height: Double)
     /// A menu to show at a cell of a canvas, with the `contextmenu` capability.
     case contextMenu(node: Int, row: Int, column: Int, items: [ContextMenuItem])
     case contextMenuSelect(id: String)
@@ -160,6 +169,10 @@ public enum Message: Sendable, Equatable {
         case .pointer: return "pointer"
         case .cursor: return "cursor"
         case .rects: return "rects"
+        case .resource: return "resource"
+        case .measure: return "measure"
+        case .metrics: return "metrics"
+        case .surface: return "surface"
         case .menuSelect: return "menu-select"
         case .contextMenu: return "contextmenu"
         case .contextMenuSelect: return "contextmenu-select"
@@ -253,7 +266,8 @@ public enum Message: Sendable, Equatable {
             return .pointer(node: try r.int("node"), Pointer(
                 action: try r.string("action"), row: try r.int("row"), column: try r.int("column"), button: button,
                 modifiers: try o["modifiers"].map { try strings($0, "modifiers", r.type) } ?? [],
-                rows: o["rows"]?.intValue, columns: o["columns"]?.intValue
+                rows: o["rows"]?.intValue, columns: o["columns"]?.intValue,
+                x: o["x"]?.doubleValue, y: o["y"]?.doubleValue, dx: o["dx"]?.doubleValue, dy: o["dy"]?.doubleValue
             ))
         case "cursor":
             return .cursor(node: try r.int("node"), shape: try r.string("shape"))
@@ -267,6 +281,17 @@ public enum Message: Sendable, Equatable {
                 out[id] = cells
             }
             return .rects(out)
+        case "resource":
+            return .resource(id: try r.string("id"), mime: o["mime"]?.stringValue, data: o["data"]?.stringValue)
+        case "measure":
+            guard let texts = o["texts"] else { throw DecodeError.missing("texts", in: r.type) }
+            return .measure(id: try r.int("id"), font: FontSpec(o["font"]), texts: try strings(texts, "texts", r.type))
+        case "metrics":
+            return .metrics(id: try r.int("id"), FontMetrics(
+                ascent: try r.double("ascent"), descent: try r.double("descent"), lineGap: try r.double("lineGap"), capHeight: o["capHeight"]?.doubleValue ?? 0
+            ), widths: o["widths"]?.arrayValue?.compactMap(\.doubleValue) ?? [])
+        case "surface":
+            return .surface(node: try r.int("node"), width: try r.double("width"), height: try r.double("height"))
         case "menu-select":
             return .menuSelect(id: try r.string("id"))
         case "contextmenu":
@@ -309,6 +334,12 @@ public enum Message: Sendable, Equatable {
             return int
         }
 
+        func double(_ key: String) throws -> Double {
+            guard let value = o[key] else { throw DecodeError.missing(key, in: type) }
+            guard let double = value.doubleValue else { throw DecodeError.invalid(key, in: type) }
+            return double
+        }
+
         func bool(_ key: String) throws -> Bool {
             guard let value = o[key] else { throw DecodeError.missing(key, in: type) }
             guard let bool = value.boolValue else { throw DecodeError.invalid(key, in: type) }
@@ -348,6 +379,9 @@ public enum Message: Sendable, Equatable {
             return .move(id: id, parent: parent, index: o["index"]?.intValue ?? 0)
         case "remove":
             return .remove(id: id)
+        case "splice":
+            guard let from = o["from"]?.intValue, let remove = o["remove"]?.intValue, let insert = o["insert"]?.arrayValue else { throw DecodeError.missing("insert", in: "patch") }
+            return .splice(id: id, from: from, remove: remove, insert: insert)
         default:
             throw DecodeError.invalid("op \(name)", in: "patch")
         }
@@ -392,6 +426,8 @@ public enum Message: Sendable, Equatable {
                     return ["op": "move", "id": .int(Int64(id)), "parent": .int(Int64(parent)), "index": .int(Int64(index))]
                 case let .remove(id):
                     return ["op": "remove", "id": .int(Int64(id))]
+                case let .splice(id, from, remove, insert):
+                    return ["op": "splice", "id": .int(Int64(id)), "from": .int(Int64(from)), "remove": .int(Int64(remove)), "insert": .array(insert)]
                 }
             })
         case let .focus(node):
@@ -458,11 +494,34 @@ public enum Message: Sendable, Equatable {
             o["modifiers"] = .array(pointer.modifiers.map(JSON.string))
             if let rows = pointer.rows { o["rows"] = .int(Int64(rows)) }
             if let columns = pointer.columns { o["columns"] = .int(Int64(columns)) }
+            if let x = pointer.x { o["x"] = .double(x) }
+            if let y = pointer.y { o["y"] = .double(y) }
+            if let dx = pointer.dx { o["dx"] = .double(dx) }
+            if let dy = pointer.dy { o["dy"] = .double(dy) }
         case let .cursor(node, shape):
             o["node"] = .int(Int64(node))
             o["shape"] = .string(shape)
         case let .rects(rects):
             o["rects"] = .object(Dictionary(uniqueKeysWithValues: rects.map { (String($0.key), JSON.array($0.value.map { .int(Int64($0)) })) }))
+        case let .resource(id, mime, data):
+            o["id"] = .string(id)
+            if let mime { o["mime"] = .string(mime) }
+            o["data"] = data.map(JSON.string) ?? .null
+        case let .measure(id, font, texts):
+            o["id"] = .int(Int64(id))
+            o["font"] = font.json
+            o["texts"] = .array(texts.map(JSON.string))
+        case let .metrics(id, metrics, widths):
+            o["id"] = .int(Int64(id))
+            o["ascent"] = .double(metrics.ascent)
+            o["descent"] = .double(metrics.descent)
+            o["lineGap"] = .double(metrics.lineGap)
+            o["capHeight"] = .double(metrics.capHeight)
+            o["widths"] = .array(widths.map(JSON.double))
+        case let .surface(node, width, height):
+            o["node"] = .int(Int64(node))
+            o["width"] = .double(width)
+            o["height"] = .double(height)
         case let .menuSelect(id), let .contextMenuSelect(id):
             o["id"] = .string(id)
         case let .contextMenu(node, row, column, items):

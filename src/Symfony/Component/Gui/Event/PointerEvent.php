@@ -38,6 +38,8 @@ final class PointerEvent extends Event
         private readonly array $modifiers = [],
         private readonly int $rows = 0,
         private readonly int $columns = 0,
+        private readonly ?float $x = null,
+        private readonly ?float $y = null,
     ) {
     }
 
@@ -71,6 +73,22 @@ final class PointerEvent extends Event
     public function getColumn(): int
     {
         return $this->column;
+    }
+
+    /**
+     * The pixels from the left of an HTML document to the pointer, or null on a canvas.
+     */
+    public function getX(): ?float
+    {
+        return $this->x;
+    }
+
+    /**
+     * The pixels from the top of an HTML document to the pointer, or null on a canvas.
+     */
+    public function getY(): ?float
+    {
+        return $this->y;
     }
 
     /**

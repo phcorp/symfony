@@ -68,6 +68,9 @@ public sealed class NodeTree
                 case UpdateOp update:
                     Update(update, result);
                     break;
+                case SpliceOp splice:
+                    Splice(splice, result);
+                    break;
                 case MoveOp move:
                     Move(move, result);
                     break;
@@ -154,6 +157,29 @@ public sealed class NodeTree
             }
         }
 
+        result.Updated.Add(op.Id);
+    }
+
+    private void Splice(SpliceOp op, PatchResult result)
+    {
+        if (!nodes.TryGetValue(op.Id, out var node))
+        {
+            result.Warnings.Add($"splice: no node {op.Id}");
+            return;
+        }
+
+        var ops = node.Prop("ops") as JsonArray ?? new JsonArray();
+        if (op.From < 0 || op.Remove < 0 || op.From > ops.Count || op.Remove > ops.Count - op.From)
+        {
+            result.Warnings.Add($"splice {op.Id}: {op.Remove} ops from {op.From}, of {ops.Count}");
+            return;
+        }
+
+        // Taken out of their arrays, which a JsonNode must be to go in another
+        var kept = ops.ToList();
+        var added = op.Insert.Select(drawing => drawing?.DeepClone());
+        ops.Clear();
+        node.Props["ops"] = new JsonArray(kept.Take(op.From).Concat(added).Concat(kept.Skip(op.From + op.Remove)).ToArray());
         result.Updated.Add(op.Id);
     }
 

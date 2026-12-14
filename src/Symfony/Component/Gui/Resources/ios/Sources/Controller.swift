@@ -9,6 +9,9 @@ final class HostController: UIViewController {
   lazy var cell = CellSize(
     width: ("M" as NSString).size(withAttributes: [.font: font]).width,
     height: max(34, ceil(font.lineHeight)))
+  let fonts = SurfaceFonts()
+  let images = SurfaceImages()
+  lazy var painter = SurfacePainter(fonts: fonts, images: images)
   let content = UIView()
   let scroll = UIScrollView()
   var rootConstraints = [NSLayoutConstraint]()
@@ -90,9 +93,8 @@ final class HostController: UIViewController {
       scale: Double(view.window?.screen.scale ?? traitCollection.displayScale),
       appearance: appearance,
       capabilities: [
-        "appearance", "canvas-controls", "pointer", "touch", "clipboard", "password", "number",
+        "appearance", "surface", "pointer", "touch", "clipboard", "password", "number",
         "slider",
-        "listbox",
       ], os: "ios")
     let session = MobileSession(hello: hello)
     self.session = session
@@ -151,6 +153,11 @@ final class HostController: UIViewController {
       render(changed: Set(changed.created).union(changed.updated).union(changed.restructured))
     case .focus(let node):
       if let node { _ = views[node]?.becomeFirstResponder() } else { view.endEditing(false) }
+    case .measure(let id, let font, let texts):
+      session?.send(
+        .metrics(id: id, fonts.metrics(font), widths: texts.map { fonts.width($0, font) }))
+    case .resource(let id, let mime, let data):
+      images.receive(id: id, mime: mime, data: data.flatMap { Data(base64Encoded: $0) })
     case .clipboard(let text): UIPasteboard.general.string = text
     case .window(let title, _): if case .value(let value) = title { self.title = value }
     case .closeReply(let accept):
@@ -206,6 +213,18 @@ final class HostController: UIViewController {
     label.font = .systemFont(ofSize: 14)
     return label
   }
+  /// Whether it is a control over a surface, which fills its `frame`.
+  func placed(_ node: Node) -> Bool {
+    node.parent.flatMap { tree[$0]?.kind } == "surface"
+  }
+  func controlFont(_ node: Node) -> UIFont? {
+    guard placed(node), let font = node.props["font"] else { return nil }
+    return fonts.font(FontSpec(font)) as UIFont
+  }
+  func box(_ value: JSON?) -> CGRect? {
+    guard let box = value?.arrayValue?.compactMap(\.doubleValue), box.count == 4 else { return nil }
+    return CGRect(x: box[0], y: box[1], width: max(0, box[2]), height: max(0, box[3]))
+  }
   func make(_ node: Node) -> UIView {
     let id = node.id
     switch node.kind {
@@ -225,6 +244,10 @@ final class HostController: UIViewController {
       editor.action = { [weak self] name, value in self?.event(id, name, value.map(JSON.string)) }
       return editor
     case "button": return button("") { [weak self] in self?.event(id, "press") }
+    case "checkbox" where placed(node):
+      let check = MobileCheck()
+      check.action = { [weak self] value in self?.event(id, "toggle", .bool(value)) }
+      return check
     case "checkbox":
       let toggle = ActionSwitch()
       toggle.action = { [weak self] value in self?.event(id, "toggle", .bool(value)) }
@@ -245,8 +268,14 @@ final class HostController: UIViewController {
       let popup = button("") {}
       popup.showsMenuAsPrimaryAction = true
       return popup
-    case "canvas":
-      let canvas = MobileCanvas(cell: cell, font: font)
+    case "canvas", "surface":
+      let canvas = MobileCanvas(cell: cell, font: font, painter: painter)
+      if node.kind == "surface" {
+        canvas.ops = []
+        canvas.resized = { [weak self] size in
+          self?.session?.send(.surface(node: id, width: size.width, height: size.height))
+        }
+      }
       canvas.pointer = { [weak self] pointer in
         guard let self, self.enabled(id) else { return }
         self.session?.send(.pointer(node: id, pointer))
@@ -319,7 +348,7 @@ final class HostController: UIViewController {
         }
       }
       if tree.orderedIds.compactMap({ tree[$0] }).contains(where: {
-        $0.kind == "canvas" && JSON.object($0.props).text.contains("Hello Ada!")
+        $0.kind == "surface" && JSON.object($0.props).text.contains("Hello Ada!")
       }) {
         receipt("html-test.txt", "HTML_TEST=0\n")
       }
@@ -339,10 +368,25 @@ final class HostController: UIViewController {
     let id = node.id
     if let field = control as? MobileField {
       field.update(p)
+      if let font = controlFont(node) { field.compact(font) }
     } else if let number = control as? MobileNumber {
       number.update(p)
+      if let font = controlFont(node) {
+        // A stepper is larger than a field of a document: its keyboard has the digits
+        number.field.compact(font)
+        number.stepper.isHidden = true
+      }
     } else if let editor = control as? MobileEditor {
       editor.update(p)
+      if let font = controlFont(node) {
+        editor.font = font
+        editor.textContainerInset = UIEdgeInsets(top: 2, left: 0, bottom: 2, right: 0)
+        editor.layer.borderWidth = 1
+        editor.layer.borderColor = UIColor.systemGray3.cgColor
+        editor.layer.cornerRadius = 4
+      }
+    } else if let check = control as? MobileCheck {
+      check.update(p)
     } else if let text = control as? UILabel {
       if let runs = p["runs"]?.arrayValue {
         text.attributedText = mobileRuns(
@@ -371,8 +415,12 @@ final class HostController: UIViewController {
       slider.value = Float(p["value"]?.doubleValue ?? 0)
     } else if let canvas = control as? MobileCanvas {
       canvas.props = p
-      canvas.invalidateIntrinsicContentSize()
-      canvas.setNeedsDisplay()
+      if node.kind == "surface" {
+        canvas.ops = (p["ops"]?.arrayValue ?? []).compactMap(SurfaceOp.init)
+        canvas.updateKeyboard()
+      } else {
+        canvas.invalidateIntrinsicContentSize()
+      }
       canvas.setNeedsLayout()
       canvas.setNeedsDisplay()
     } else if let button = control as? ActionButton {
@@ -391,6 +439,22 @@ final class HostController: UIViewController {
           })
       } else {
         button.setTitle(p["text"]?.stringValue ?? "", for: .normal)
+      }
+      if let font = controlFont(node) {
+        button.titleLabel?.font = font
+        button.backgroundColor = .secondarySystemFill
+        button.layer.cornerRadius = 6
+        button.contentHorizontalAlignment = node.kind == "popup" ? .left : .center
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 8)
+        if node.kind == "popup" {
+          button.setImage(
+            UIImage(
+              systemName: "chevron.up.chevron.down",
+              withConfiguration: UIImage.SymbolConfiguration(pointSize: font.pointSize * 0.7)),
+            for: .normal)
+          button.semanticContentAttribute = .forceRightToLeft
+          button.titleLabel?.lineBreakMode = .byTruncatingTail
+        }
       }
     } else if let container = control as? UIStackView {
       if node.kind == "stack" {
@@ -587,15 +651,14 @@ final class HostController: UIViewController {
     if let canvas = parent as? MobileCanvas {
       canvas.placements.removeAll()
       for id in node.children {
-        guard let node = tree[id], let child = views[id],
-          let place = node.props["place"]?.arrayValue?.compactMap(\.intValue), place.count == 4
+        guard let node = tree[id], let child = views[id], let frame = box(node.props["frame"])
         else { continue }
         if child.superview !== canvas {
           child.removeFromSuperview()
           child.translatesAutoresizingMaskIntoConstraints = true
           canvas.addSubview(child)
         }
-        canvas.placements[id] = (place, node.props["clip"]?.arrayValue?.compactMap(\.intValue))
+        canvas.placements[id] = (frame, box(node.props["clip"]))
       }
       canvas.setNeedsLayout()
       canvas.setNeedsDisplay()
@@ -687,7 +750,7 @@ final class HostController: UIViewController {
     try check(
       tree[6]?.props["rows"]?.arrayValue?.first?["value"]?.stringValue == "Original",
       "Read-only setting accepted a pending edit")
-    let canvas = MobileCanvas(cell: cell, font: font)
+    let canvas = MobileCanvas(cell: cell, font: font, painter: painter)
     var actions = [String]()
     canvas.pointer = { actions.append($0.action) }
     canvas.tapped(UITapGestureRecognizer())
@@ -712,6 +775,34 @@ final class HostController: UIViewController {
       rows.count == 3 && rows[2].title(for: .normal) == "OK", "A list has no button to confirm")
     rows[1].action?()
     try check(tree[7]?.props["checked"]?.arrayValue?.count == 2, "Checking a row did not reach model")
+    let directory = Bundle.main.resourceURL!.appendingPathComponent("fixtures")
+    let fixtures =
+      try JSON.parse(Data(contentsOf: directory.appendingPathComponent("messages.json"))).arrayValue
+      ?? []
+    for name in ["resource", "patch-surface"] {
+      guard let message = fixtures.first(where: { $0["name"]?.stringValue == name })?["message"]
+      else { throw MobileSession.SessionError.invalid("Missing fixture \(name)") }
+      receive(try Message.decode(message))
+    }
+    view.layoutIfNeeded()
+    guard let surface = views[22] as? MobileCanvas, let name = views[30] as? MobileField else {
+      throw MobileSession.SessionError.invalid("Missing surface or its field")
+    }
+    surface.layoutIfNeeded()
+    try check(surface.ops?.count == 19, "Operations of the surface: \(surface.ops?.count ?? 0)")
+    try check(
+      name.superview === surface && name.frame == CGRect(x: 80, y: 120.5, width: 160, height: 22),
+      "Field placed at \(name.frame)")
+    try check(views[31] is MobileCheck, "The check box of a document is a switch")
+    surface.sentSize = .zero
+    var size = CGSize.zero
+    surface.resized = { size = $0 }
+    surface.setNeedsLayout()
+    surface.layoutIfNeeded()
+    try check(size == surface.bounds.size && size.width > 0, "Size sent: \(size)")
+    UIGraphicsImageRenderer(bounds: surface.bounds).image { _ in surface.draw(surface.bounds) }
+      .pngData().map { receipt("surface.txt", "SURFACE=\($0.count)\n") }
+    receive(.patch([.remove(id: 22)]))
     _ = field.becomeFirstResponder()
     field.setMarkedText("日本", selectedRange: NSRange(location: 2, length: 0))
     field.changed()

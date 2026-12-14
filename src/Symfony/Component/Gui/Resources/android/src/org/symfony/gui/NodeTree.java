@@ -45,6 +45,17 @@ final class NodeTree {
       } else if (action.equals("update") && node != null) {
         update(node.props, properties(op));
         changed.add(id);
+      } else if (action.equals("splice") && node != null) {
+        JSONArray old = node.props.optJSONArray("ops"), next = new JSONArray();
+        if (old == null) old = new JSONArray();
+        int from = Math.max(0, Math.min(op.getInt("from"), old.length())),
+            to = Math.max(from, Math.min(from + op.getInt("remove"), old.length()));
+        JSONArray insert = op.getJSONArray("insert");
+        for (int j = 0; j < from; ++j) next.put(old.get(j));
+        for (int j = 0; j < insert.length(); ++j) next.put(insert.get(j));
+        for (int j = to; j < old.length(); ++j) next.put(old.get(j));
+        node.props.put("ops", next);
+        changed.add(id);
       } else if (action.equals("remove")) remove(id, changed);
       else if (action.equals("move") && node != null) {
         int parent = op.getInt("parent");
