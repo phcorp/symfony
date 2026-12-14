@@ -26,6 +26,9 @@ CHANGELOG
  * Add `CursorShape::SteadyBlock`, `CursorShape::SteadyUnderline`, `CursorShape::SteadyBar` and `CursorShape::steady()`, and the `$color` argument of `AnsiUtils::cursorMarker()`
  * Draw bidirectional text in visual order when the intl extension is available, the terminal set to its explicit BiDi mode while the TUI runs: the lines of widgets as left-to-right paragraphs, those of `InputWidget` and `EditorWidget` in the direction of their value; add `Bidi::isAvailable()` and `Bidi::setEnabled()` to check and override it, and `VisualOrderInterface` for widgets that reorder their lines themselves
  * Add `AnsiUtils::splitAround()` and the `$hyphen` argument of `TextWrapper::wrapTextWithAnsi()`
+ * Add `InputWidget::getPrompt()`, `SelectListWidget::getVisibleItems()`, `SelectListWidget::getSelectedIndex()`, `SelectListWidget::isMultiselect()`, `SettingsListWidget::getItems()` and `TabsWidget::getPosition()`, for renderers that draw widgets with other controls
+ * Make `AbstractWidget::dispatch()` public, to dispatch events on a widget from a renderer
+ * Add `AnsiCodeTracker::isBold()`, `isDim()`, `isItalic()`, `isUnderline()` and `isStrikethrough()`, and keep the colors set with colon sub-parameters, like `38:2::255:0:0`, across wrapped lines
 
 8.2
 ---

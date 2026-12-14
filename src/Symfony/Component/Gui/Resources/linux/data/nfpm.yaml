@@ -1,0 +1,9 @@
+# package.sh fills the @...@ fields and appends the depends, scripts and contents.
+name: "@NAME@"
+arch: "@ARCH@"
+platform: linux
+version: "@VERSION@"
+section: misc
+maintainer: "@PUBLISHER@"
+description: "@SUMMARY@, a Symfony Gui application"
+overrides:

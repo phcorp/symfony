@@ -1,0 +1,12 @@
+services:
+    test_gui_config:
+        alias: gui.config
+        public: true
+framework:
+    gui:
+        app:
+            name: Acme Notes
+            id: com.acme.notes
+            version: '%env(GUI_VERSION)%'
+        runtime:
+            mode: system
