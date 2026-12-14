@@ -1,7 +1,7 @@
 import XCTest
 @testable import GuiHostCore
 
-/// Number fields and sliders step as HTML does, and as TuiHtml does in a terminal.
+/// Number fields and sliders step as HTML does.
 final class SteppingTests: XCTestCase {
     func testUpAndDownGoToTheNextStepWithinTheBounds() {
         XCTAssertEqual(Stepping.step("1", by: 1, min: 0, max: 10, step: 0.5), "1.5")

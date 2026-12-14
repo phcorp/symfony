@@ -26,7 +26,7 @@ final class Reconciler {
         case "disclosure": return DisclosureNodeView(id: id, kind: kind, host: host)
         case "progress": return ProgressNodeView(id: id, kind: kind, host: host)
         case "spinner": return SpinnerNodeView(id: id, kind: kind, host: host)
-        case "canvas": return CanvasNodeView(id: id, kind: kind, host: host)
+        case "canvas", "surface": return CanvasNodeView(id: id, kind: kind, host: host)
         case "button": return ButtonNodeView(id: id, kind: kind, host: host)
         case "checkbox": return CheckboxNodeView(id: id, kind: kind, host: host)
         case "popup": return PopupNodeView(id: id, kind: kind, host: host)

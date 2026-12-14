@@ -10,20 +10,20 @@
  */
 
 use Symfony\Component\Gui\Application;
-use Symfony\Component\TuiHtml\Event\LinkEvent;
-use Symfony\Component\TuiHtml\Html\HtmlBuilder;
-use Symfony\Component\TuiHtml\Render\Renderer as HtmlRenderer;
+use Symfony\Component\Gui\Event\LinkEvent;
+use Symfony\Component\Gui\Html\HtmlWidget;
 
 require $argv[1] ?? (getenv('LINK_APP_AUTOLOAD') ?: exit("usage: php link-app.php <autoload.php>\n"));
 
 const LINK = 'https://example.com/docs';
 $log = getenv('LINK_APP_LOG') ?: 'php://stderr';
-$words = implode(' ', array_fill(0, 400, 'link'));
+$words = implode(' ', array_fill(0, 2000, 'link'));
 $html = '<p><a href="'.LINK.'">'.$words.'</a></p>';
 
-$app = new Application(renderer: new HtmlRenderer());
-(new HtmlBuilder())->build($html)->mount($app->getTui());
-$app->getTui()->getEventDispatcher()->addListener(LinkEvent::class, static function (LinkEvent $event) use ($log): void {
+$app = new Application();
+$page = HtmlWidget::fromString($html);
+$page->on(LinkEvent::class, static function (LinkEvent $event) use ($log): void {
     file_put_contents($log, 'followed '.$event->getHref()."\n", \FILE_APPEND);
 });
+$app->getTui()->add($page);
 $app->run();

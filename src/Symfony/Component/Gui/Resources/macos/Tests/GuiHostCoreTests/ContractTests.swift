@@ -79,7 +79,7 @@ final class ContractTests: XCTestCase {
         let protocolJSON = try Fixtures.json("contract/protocol.json")
         let defs = try XCTUnwrap(protocolJSON["$defs"]?.objectValue)
         let types = defs.values.compactMap { $0["properties"]?["type"]?["const"]?.stringValue }
-        XCTAssertEqual(types.count, 24)
+        XCTAssertEqual(types.count, 28)
         let covered = Set(try Fixtures.messages().compactMap { $0.message["type"]?.stringValue })
         XCTAssertEqual(Set(types).subtracting(covered), [])
     }
@@ -113,7 +113,7 @@ final class ContractTests: XCTestCase {
     func testTheSessionGivesTheExpectedTrees() throws {
         let session = try Fixtures.json("contract/fixtures/session.json")
         let steps = try XCTUnwrap(session["steps"]?.arrayValue)
-        XCTAssertEqual(steps.count, 4)
+        XCTAssertEqual(steps.count, 5)
         var tree = NodeTree()
         for step in steps {
             let name = try XCTUnwrap(step["patch"]?.stringValue)

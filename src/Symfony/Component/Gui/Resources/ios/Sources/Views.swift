@@ -112,7 +112,7 @@ final class MobileField: UITextField, UITextFieldDelegate {
       programmatic = false
     }
     committed = value
-    placeholder = props["prompt"]?.stringValue
+    placeholder = props["placeholder"]?.stringValue ?? props["prompt"]?.stringValue
     accessibilityLabel = props["label"]?.stringValue ?? placeholder
   }
   override func setMarkedText(_ markedText: String?, selectedRange: NSRange) {
@@ -123,6 +123,18 @@ final class MobileField: UITextField, UITextFieldDelegate {
     super.unmarkText()
     composing = false
     changed()
+  }
+  /// Over a document: its font, in the height it gives.
+  func compact(_ font: UIFont) {
+    self.font = font
+    borderStyle = .none
+    backgroundColor = .secondarySystemBackground
+    layer.borderWidth = 1
+    layer.borderColor = UIColor.systemGray3.cgColor
+    layer.cornerRadius = 4
+    let padding = UIView(frame: CGRect(x: 0, y: 0, width: 5, height: 1))
+    leftView = padding
+    leftViewMode = .always
   }
   @objc func began() { action?("focus", nil) }
   @objc func finished() {
@@ -309,13 +321,30 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
   var pasteText: ((String) -> Void)?
   var onFocused: (() -> Void)?
   var panScroll: Bool?
-  var placements = [Int: ([Int], [Int]?)]()
+  /// Where the controls of a surface are, and what is seen of them, in points from its corner.
+  var placements = [Int: (frame: CGRect, clip: CGRect?)]()
+  let painter: SurfacePainter
+  /// What a `surface` draws; nil for a canvas.
+  var ops: [SurfaceOp]?
+  var resized: ((CGSize) -> Void)?
+  var sentSize = CGSize.zero
+  /// Scrolls on once the finger left, slower and slower.
+  var momentum: CADisplayLink?
+  var velocity = CGPoint.zero
+  var momentumPoint = CGPoint.zero
+  /// Where the input method composes on a surface.
+  var caret: CGRect? {
+    for case .fill(let rect, _, _, let caret) in ops ?? [] where caret { return rect }
+    return nil
+  }
   let input = CanvasInput()
-  init(cell: CellSize, font: UIFont) {
+  init(cell: CellSize, font: UIFont, painter: SurfacePainter) {
     self.cell = cell
     self.font = font
+    self.painter = painter
     super.init(frame: .zero)
     backgroundColor = .systemBackground
+    contentMode = .redraw
     clipsToBounds = true
     input.delegate = self
     input.font = font
@@ -376,41 +405,61 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
   override func becomeFirstResponder() -> Bool {
     guard canBecomeFirstResponder else { return false }
     onFocused?()
+    updateKeyboard()
     return input.becomeFirstResponder()
   }
+  /// The keyboard on screen is for a field of the document: without one, only hardware keys are read.
+  func updateKeyboard() {
+    guard ops != nil else { return }
+    input.tintColor = .clear
+    guard (input.inputView == nil) != (caret != nil) else { return }
+    input.inputView = caret == nil ? UIView() : nil
+    if input.isFirstResponder { input.reloadInputViews() }
+  }
   override var intrinsicContentSize: CGSize {
-    CGSize(
+    // A surface takes the room its parent has
+    if ops != nil { return CGSize(width: UIView.noIntrinsicMetric, height: 120) }
+    return CGSize(
       width: Double(props["columns"]?.intValue ?? 40) * cell.width,
       height: Double(max(1, props["lines"]?.arrayValue?.count ?? 1)) * cell.height)
   }
   override func layoutSubviews() {
     super.layoutSubviews()
+    if ops != nil, sentSize != bounds.size, bounds.width > 0, bounds.height > 0 {
+      sentSize = bounds.size
+      resized?(bounds.size)
+    }
     for view in subviews where view !== input {
-      guard let (place, clip) = placements[view.tag], place.count == 4 else { continue }
-      view.frame = CGRect(
-        x: Double(place[1]) * cell.width, y: Double(place[0]) * cell.height,
-        width: Double(place[2]) * cell.width, height: Double(place[3]) * cell.height)
-      if let clip, clip.count == 4 {
+      guard let (frame, clip) = placements[view.tag] else { continue }
+      view.frame = frame
+      if let clip {
         let mask = CAShapeLayer()
-        mask.path =
-          UIBezierPath(
-            rect: CGRect(
-              x: Double(clip[1] - place[1]) * cell.width,
-              y: Double(clip[0] - place[0]) * cell.height, width: Double(clip[2]) * cell.width,
-              height: Double(clip[3]) * cell.height)
-          ).cgPath
+        mask.path = UIBezierPath(rect: clip.offsetBy(dx: -frame.minX, dy: -frame.minY)).cgPath
         view.layer.mask = mask
       } else {
         view.layer.mask = nil
       }
     }
     let spoken = UIAccessibilityElement(accessibilityContainer: self)
-    spoken.accessibilityLabel = (props["lines"]?.arrayValue ?? []).map { line in
-      (line.arrayValue ?? []).compactMap { $0["t"]?.stringValue }.joined()
-    }.joined(separator: "\n")
+    spoken.accessibilityLabel =
+      ops.map { ops in
+        ops.compactMap { op -> String? in
+          if case .text(_, let text, _, _, _, _, _) = op { return text }
+          return nil
+        }.joined(separator: " ")
+      }
+      ?? (props["lines"]?.arrayValue ?? []).map { line in
+        (line.arrayValue ?? []).compactMap { $0["t"]?.stringValue }.joined()
+      }.joined(separator: "\n")
     spoken.accessibilityTraits = .staticText
     spoken.accessibilityFrameInContainerSpace = bounds
     accessibilityElements = [spoken] + subviews.filter { $0 !== input }
+    if ops != nil {
+      input.frame = CGRect(
+        x: caret?.minX ?? 0, y: caret?.minY ?? 0, width: max(100, bounds.width / 2),
+        height: max(20, caret?.height ?? 0))
+      return
+    }
     let cursor = props["cursor"]?.arrayValue?.compactMap(\.intValue) ?? [0, 0]
     input.frame = CGRect(
       x: Double(cursor.count > 1 ? cursor[1] : 0) * cell.width,
@@ -418,26 +467,19 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
       height: cell.height * 2)
   }
   override func draw(_ rect: CGRect) {
+    if let ops, let context = UIGraphicsGetCurrentContext() {
+      painter.draw(ops, in: context, scale: Double(traitCollection.displayScale))
+      drawMarked()
+      return
+    }
     guard let lines = props["lines"]?.arrayValue else { return }
     for (row, line) in lines.enumerated() {
       mobileRuns(line.arrayValue ?? [], font: font).draw(
         at: CGPoint(x: 0, y: Double(row) * cell.height))
     }
-    UIColor.systemBackground.setFill()
-    for (_, placement) in placements {
-      let (place, clip) = placement
-      guard place.count == 4 else { continue }
-      var area = CGRect(
-        x: Double(place[1]) * cell.width, y: Double(place[0]) * cell.height,
-        width: Double(place[2]) * cell.width, height: Double(place[3]) * cell.height)
-      if let clip, clip.count == 4 {
-        area = area.intersection(
-          CGRect(
-            x: Double(clip[1]) * cell.width, y: Double(clip[0]) * cell.height,
-            width: Double(clip[2]) * cell.width, height: Double(clip[3]) * cell.height))
-      }
-      UIRectFill(area)
-    }
+    drawMarked()
+  }
+  func drawMarked() {
     if let marked = input.markedTextRange, let text = input.text(in: marked), !text.isEmpty {
       NSAttributedString(
         string: text,
@@ -449,24 +491,41 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
     }
   }
   func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
-    touch.view === self
+    momentum?.invalidate()
+    momentum = nil
+    if touch.view === self { return true }
+    // A document scrolls from its controls too, but those a finger drags
+    guard ops != nil, gesture is UIPanGestureRecognizer else { return false }
+    var view = touch.view
+    while let next = view, next !== self {
+      if next is UISlider || next is UITextView { return false }
+      view = next.superview
+    }
+    return view === self
+  }
+  /// What happens at a point: its cell, and on a surface the point itself.
+  private func send(
+    _ action: String, _ point: CGPoint, button: String? = nil, rows: Int? = nil,
+    columns: Int? = nil, delta: CGPoint? = nil
+  ) {
+    var value = Pointer(
+      action: action, row: Int(floor(point.y / cell.height)),
+      column: Int(floor(point.x / cell.width)), button: button, rows: rows, columns: columns)
+    if ops != nil {
+      value.x = Double(point.x)
+      value.y = Double(point.y)
+      value.dx = delta.map { Double($0.x) }
+      value.dy = delta.map { Double($0.y) }
+    }
+    pointer?(value)
   }
   @objc func tapped(_ gesture: UITapGestureRecognizer) {
     let point = gesture.location(in: self)
     if canBecomeFirstResponder { onFocused?() }
-    pointer?(
-      Pointer(
-        action: "press", row: Int(floor(point.y / cell.height)),
-        column: Int(floor(point.x / cell.width)), button: "left"))
-    pointer?(
-      Pointer(
-        action: "release", row: Int(floor(point.y / cell.height)),
-        column: Int(floor(point.x / cell.width)), button: "left"))
-    pointer?(
-      Pointer(
-        action: "leave", row: Int(floor(point.y / cell.height)),
-        column: Int(floor(point.x / cell.width))))
-    if props["cursor"]?.arrayValue != nil { _ = becomeFirstResponder() }
+    send("press", point, button: "left")
+    send("release", point, button: "left")
+    send("leave", point)
+    if ops != nil || props["cursor"]?.arrayValue != nil { _ = becomeFirstResponder() }
   }
   @objc func panned(_ gesture: UIPanGestureRecognizer) {
     let point = gesture.location(in: self)
@@ -475,38 +534,57 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
       panScroll = abs(translation.y) >= abs(translation.x)
       if panScroll == false {
         if canBecomeFirstResponder { onFocused?() }
-        pointer?(
-          Pointer(
-            action: "press", row: Int(floor((point.y - translation.y) / cell.height)),
-            column: Int(floor((point.x - translation.x) / cell.width)), button: "left"))
+        send(
+          "press", CGPoint(x: point.x - translation.x, y: point.y - translation.y), button: "left")
       }
     }
     if panScroll == false {
-      pointer?(
-        Pointer(
-          action: gesture.state == .ended
-            ? "release" : gesture.state == .cancelled ? "leave" : "move",
-          row: Int(floor(point.y / cell.height)), column: Int(floor(point.x / cell.width)),
-          button: gesture.state == .cancelled ? nil : "left"))
+      send(
+        gesture.state == .ended ? "release" : gesture.state == .cancelled ? "leave" : "move", point,
+        button: gesture.state == .cancelled ? nil : "left")
+    } else if ops != nil {
+      let delta = CGPoint(
+        x: gesture.numberOfTouches > 1 ? -translation.x : 0, y: -translation.y)
+      if delta != .zero {
+        send("wheel", point, rows: 0, columns: 0, delta: delta)
+        gesture.setTranslation(.zero, in: self)
+      }
+      let speed = gesture.velocity(in: self)
+      if gesture.state == .ended, abs(speed.y) > 100 {
+        velocity = CGPoint(x: 0, y: -speed.y)
+        momentumPoint = point
+        let link = CADisplayLink(target: WeakTarget(self), selector: #selector(WeakTarget.step(_:)))
+        link.add(to: .main, forMode: .common)
+        momentum = link
+        panScroll = nil
+        return
+      }
     } else {
       let rows = Int((-translation.y / cell.height).rounded(.towardZero))
       let columns =
         gesture.numberOfTouches > 1 ? Int((-translation.x / cell.width).rounded(.towardZero)) : 0
       if rows != 0 || columns != 0 {
-        pointer?(
-          Pointer(
-            action: "wheel", row: Int(floor(point.y / cell.height)),
-            column: Int(floor(point.x / cell.width)), rows: rows, columns: columns))
+        send("wheel", point, rows: rows, columns: columns)
         gesture.setTranslation(.zero, in: self)
       }
     }
     if gesture.state == .ended || (gesture.state == .cancelled && panScroll != false) {
-      pointer?(
-        Pointer(
-          action: "leave", row: Int(floor(point.y / cell.height)),
-          column: Int(floor(point.x / cell.width))))
+      send("leave", point)
     }
     if gesture.state == .ended || gesture.state == .cancelled { panScroll = nil }
+  }
+  func scrollOn(_ link: CADisplayLink) {
+    let elapsed = min(0.1, link.targetTimestamp - link.timestamp)
+    send(
+      "wheel", momentumPoint, rows: 0, columns: 0,
+      delta: CGPoint(x: 0, y: velocity.y * elapsed))
+    // As UIScrollView's normal deceleration: 0.998 a millisecond
+    velocity.y *= pow(0.998, elapsed * 1000)
+    if abs(velocity.y) < 20 || window == nil {
+      link.invalidate()
+      momentum = nil
+      send("leave", momentumPoint)
+    }
   }
   func textView(
     _ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String
@@ -531,4 +609,42 @@ final class MobileCanvas: UIView, UITextViewDelegate, UIGestureRecognizerDelegat
     }
     setNeedsDisplay()
   }
+}
+/// A display link keeps its target: this one does not keep the canvas.
+final class WeakTarget: NSObject {
+  weak var canvas: MobileCanvas?
+  init(_ canvas: MobileCanvas) { self.canvas = canvas }
+  @objc func step(_ link: CADisplayLink) {
+    if let canvas { canvas.scrollOn(link) } else { link.invalidate() }
+  }
+}
+/// A check box or a radio button of a document: a switch has no room in one.
+final class MobileCheck: UIButton {
+  var action: ((Bool) -> Void)?
+  var checked = false
+  init() {
+    super.init(frame: .zero)
+    imageView?.contentMode = .scaleAspectFit
+    contentHorizontalAlignment = .fill
+    contentVerticalAlignment = .fill
+    addTarget(self, action: #selector(pressed), for: .touchUpInside)
+  }
+  required init?(coder: NSCoder) { fatalError() }
+  func update(_ props: [String: JSON]) {
+    checked = props["checked"]?.boolValue == true
+    let radio = props["group"]?.stringValue != nil
+    let name =
+      radio
+      ? (checked ? "largecircle.fill.circle" : "circle")
+      : (checked ? "checkmark.square.fill" : "square")
+    setImage(UIImage(systemName: name), for: .normal)
+    tintColor = checked ? .systemBlue : .systemGray
+    accessibilityLabel = props["label"]?.stringValue
+    accessibilityTraits = checked ? [.button, .selected] : .button
+  }
+  /// A finger is larger than the box.
+  override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+    bounds.insetBy(dx: -10, dy: -10).contains(point)
+  }
+  @objc func pressed() { action?(!checked) }
 }

@@ -311,6 +311,59 @@ static void test_contextmenu_and_clipboard_messages(void)
     g_assert_cmpstr(blank->text, ==, "");
 }
 
+/* What only surfaces use: the metrics the host answers, its size, the pixels of the pointer, operations spliced */
+static void test_surface_messages(void)
+{
+    g_autoptr(GuiMessage) measure = fixture_message("measure");
+    g_assert_cmpint(measure->type, ==, GUI_MSG_MEASURE);
+    g_assert_nonnull(measure->font);
+    g_assert_nonnull(measure->texts[0]);
+
+    g_autoptr(GuiMessage) metrics = gui_message_new(GUI_MSG_METRICS);
+    double width = 12.5;
+    metrics->request = 7;
+    metrics->metrics[0] = 14.5;
+    metrics->metrics[1] = 3.25;
+    metrics->widths = g_array_new(FALSE, FALSE, sizeof(double));
+    g_array_append_val(metrics->widths, width);
+    g_autofree char *json = gui_message_to_json(metrics);
+    g_assert_cmpstr(json, ==, "{\"type\":\"metrics\",\"id\":7,\"ascent\":14.5,\"descent\":3.25,\"lineGap\":0.0,\"capHeight\":0.0,\"widths\":[12.5]}");
+
+    g_autoptr(GuiMessage) gone = gui_message_parse("{\"type\":\"resource\",\"id\":\"a\",\"data\":null}", -1, NULL);
+    g_assert_nonnull(gone);
+    g_assert_null(gone->data);
+    g_assert_null(gui_message_parse("{\"type\":\"resource\",\"id\":\"a\"}", -1, NULL));
+    g_assert_null(gui_message_parse("{\"type\":\"measure\",\"id\":1,\"font\":{}}", -1, NULL));
+
+    GuiTree *tree = gui_tree_new();
+    static const char *const patches[] = {
+        "{\"type\":\"patch\",\"ops\":[{\"op\":\"create\",\"id\":1,\"kind\":\"surface\",\"parent\":null,\"index\":0,\"props\":{\"ops\":[1,2,3,4]}}]}",
+        "{\"type\":\"patch\",\"ops\":[{\"op\":\"splice\",\"id\":1,\"from\":1,\"remove\":2,\"insert\":[7,8,9]}]}",
+        "{\"type\":\"patch\",\"ops\":[{\"op\":\"splice\",\"id\":1,\"from\":5,\"remove\":0,\"insert\":[5]}]}",
+    };
+    for (guint i = 0; i < G_N_ELEMENTS(patches); i++) {
+        g_autoptr(GuiMessage) patch = gui_message_parse(patches[i], -1, NULL);
+        g_assert_nonnull(patch);
+        g_assert_true(gui_tree_apply(tree, patch, NULL, NULL));
+    }
+    JsonArray *ops = gui_prop_array(gui_tree_get(tree, 1)->props, "ops");
+    static const int expected[] = {1, 7, 8, 9, 4, 5};
+    g_assert_cmpuint(json_array_get_length(ops), ==, G_N_ELEMENTS(expected));
+    for (guint i = 0; i < G_N_ELEMENTS(expected); i++) {
+        g_assert_cmpint(json_array_get_int_element(ops, i), ==, expected[i]);
+    }
+    static const char *const wrong[] = {"\"from\":7,\"remove\":0", "\"from\":5,\"remove\":2", "\"from\":-1,\"remove\":1", "\"from\":1,\"remove\":-1",
+        "\"from\":1,\"remove\":9007199254740991"};
+    for (guint i = 0; i < G_N_ELEMENTS(wrong); i++) {
+        g_autofree char *splice = g_strdup_printf("{\"type\":\"patch\",\"ops\":[{\"op\":\"splice\",\"id\":1,%s,\"insert\":[]}]}", wrong[i]);
+        g_autoptr(GuiMessage) patch = gui_message_parse(splice, -1, NULL);
+        g_assert_nonnull(patch);
+        g_assert_false(gui_tree_apply(tree, patch, NULL, NULL));
+    }
+    g_assert_cmpuint(json_array_get_length(gui_prop_array(gui_tree_get(tree, 1)->props, "ops")), ==, G_N_ELEMENTS(expected));
+    gui_tree_free(tree);
+}
+
 /* ---- session.json ---- */
 
 static void test_session_trees(void)
@@ -951,6 +1004,7 @@ int main(int argc, char **argv)
     g_test_add_func("/messages/pointer", test_pointer_messages);
     g_test_add_func("/messages/cursor", test_cursor_messages);
     g_test_add_func("/messages/contextmenu-clipboard", test_contextmenu_and_clipboard_messages);
+    g_test_add_func("/messages/surface", test_surface_messages);
     g_test_add_func("/session/trees", test_session_trees);
     g_test_add_func("/session/remove-descendants", test_removing_a_node_removes_its_descendants);
     g_test_add_func("/session/move-and-null", test_moves_keep_the_index_and_null_resets_a_prop);

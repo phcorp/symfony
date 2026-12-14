@@ -14,8 +14,14 @@ public struct Pointer: Sendable, Equatable {
     /// wheel only: rows down and columns right to scroll by.
     public var rows: Int?
     public var columns: Int?
+    /// On a surface: the points from its top-left corner, and, for wheel, those to scroll by (right and down).
+    public var x: Double?
+    public var y: Double?
+    public var dx: Double?
+    public var dy: Double?
 
-    public init(action: String, row: Int, column: Int, button: String? = nil, modifiers: [String] = [], rows: Int? = nil, columns: Int? = nil) {
+    public init(action: String, row: Int, column: Int, button: String? = nil, modifiers: [String] = [], rows: Int? = nil, columns: Int? = nil,
+                x: Double? = nil, y: Double? = nil, dx: Double? = nil, dy: Double? = nil) {
         self.action = action
         self.row = row
         self.column = column
@@ -23,6 +29,10 @@ public struct Pointer: Sendable, Equatable {
         self.modifiers = modifiers
         self.rows = rows
         self.columns = columns
+        self.x = x
+        self.y = y
+        self.dx = dx
+        self.dy = dy
     }
 
     /// The modifier ids of a key-modifier set, in the protocol's order.

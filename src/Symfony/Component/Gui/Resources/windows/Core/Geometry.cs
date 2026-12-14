@@ -17,16 +17,12 @@ public static class Cells
         (int)Math.Ceiling(height / cellHeight - Epsilon),
     };
 
-    /// <summary>
-    /// Cells <paramref name="start"/> to <paramref name="start"/> + <paramref name="count"/> of a size, as DIPs whose
-    /// edges are on the device pixels nearest the cells' at a scale: the start and the size between the snapped edges
-    /// (layout rounding would round the start and the size each, the far edge past the cells').
-    /// </summary>
-    public static (double Start, double Size) Snap(int start, int count, double cell, double scale)
+    /// <summary>A length from a start, both in DIPs, with its edges on the nearest device pixels.</summary>
+    public static (double Start, double Size) Snap(double start, double length, double scale)
     {
         double Edge(double dips) => Math.Round(dips * scale) / scale;
-        var first = Edge(start * cell);
-        return (first, Math.Max(0, Edge((start + Math.Max(0, count)) * cell) - first));
+        var first = Edge(start);
+        return (first, Math.Max(0, Edge(start + Math.Max(0, length)) - first));
     }
 
     /// <summary>How many whole cells fit, at least one.</summary>

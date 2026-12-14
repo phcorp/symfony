@@ -60,10 +60,19 @@ function drive(string $autoload, string $work, ?string $tracer): array
         $json = json_encode($message, \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR);
         fwrite($peer, pack('N', strlen($json)).$json);
     };
-    // Messages until one of a type comes, null after the time given
-    $until = static function (string $type, float $seconds) use ($read): ?array {
+    // Messages, the measures the application waits for answered: every character is 8 px wide
+    $next = static function (float $seconds) use ($read, $send): ?array {
         $deadline = microtime(true) + $seconds;
-        while (null !== $message = $read(max(0.01, $deadline - microtime(true)))) {
+        while (null !== ($message = $read(max(0.01, $deadline - microtime(true)))) && 'measure' === $message['type']) {
+            $send(['type' => 'metrics', 'id' => $message['id'], 'ascent' => 12, 'descent' => 4, 'lineGap' => 0, 'capHeight' => 9, 'widths' => array_map(static fn (string $text): int => 8 * mb_strlen($text), $message['texts'])]);
+        }
+
+        return $message;
+    };
+    // Messages until one of a type comes, null after the time given
+    $until = static function (string $type, float $seconds) use ($next): ?array {
+        $deadline = microtime(true) + $seconds;
+        while (null !== $message = $next(max(0.01, $deadline - microtime(true)))) {
             if ($type === $message['type']) {
                 return $message;
             }
@@ -77,21 +86,25 @@ function drive(string $autoload, string $work, ?string $tracer): array
         exit("link-kit: no auth from link-app.php:\n".@file_get_contents("$work/app.err"));
     }
     $send(['type' => 'hello', 'protocol' => 1, 'os' => 'windows', 'columns' => 80, 'rows' => 25, 'cell' => ['width' => 8.0, 'height' => 16.0], 'scale' => 1.0, 'appearance' => 'light',
-        'capabilities' => ['menu', 'notify', 'progress', 'beep', 'appearance', 'open', 'canvas-controls', 'password', 'number', 'slider', 'listbox', 'pointer', 'contextmenu', 'clipboard']]);
-    $canvas = null;
+        'capabilities' => ['menu', 'notify', 'progress', 'beep', 'appearance', 'open', 'surface', 'password', 'number', 'slider', 'listbox', 'pointer', 'contextmenu', 'clipboard']]);
+    $surface = null;
     $deadline = microtime(true) + 20;
-    while (null === $canvas && microtime(true) < $deadline && null !== $message = $read(5)) {
+    while (null === $surface && microtime(true) < $deadline && null !== $message = $next(5)) {
         foreach ('patch' === $message['type'] ? $message['ops'] : [] as $op) {
-            if ('create' === $op['op'] && 'canvas' === $op['kind']) {
-                $canvas = $op['id'];
+            if ('create' === $op['op'] && 'surface' === $op['kind']) {
+                $surface = $op['id'];
             }
         }
     }
-    null !== $canvas || exit("link-kit: link-app.php drew no canvas:\n".@file_get_contents("$work/app.err"));
+    null !== $surface || exit("link-kit: link-app.php drew no surface:\n".@file_get_contents("$work/app.err"));
 
-    $choose = static function (string $label) use ($send, $until, $canvas): void {
+    // The page is laid out once its size is known
+    $send(['type' => 'surface', 'node' => $surface, 'width' => 640, 'height' => 400]);
+    $until('patch', 10) ?? exit("link-kit: no page after the size of the surface\n");
+
+    $choose = static function (string $label) use ($send, $until, $surface): void {
         foreach (['press', 'release'] as $action) {
-            $send(['type' => 'pointer', 'node' => $canvas, 'action' => $action, 'row' => 2, 'column' => 3, 'button' => 'right', 'modifiers' => []]);
+            $send(['type' => 'pointer', 'node' => $surface, 'action' => $action, 'row' => 2, 'column' => 3, 'x' => 28, 'y' => 40, 'button' => 'right', 'modifiers' => []]);
         }
         $menu = $until('contextmenu', 10) ?? exit("link-kit: no contextmenu after a right click on the link\n");
         $ids = array_column(array_filter($menu['items'], static fn ($item) => isset($item['label'])), 'id', 'label');
@@ -179,7 +192,7 @@ foreach ([...glob("$checkout/src/Symfony/{Component,Contracts}/*/composer.json",
         $packages[$name] ??= substr(dirname($composer), strlen($checkout) + 1);
     }
 }
-$wanted = ['symfony/tui', 'symfony/gui', 'symfony/gui-html'];
+$wanted = ['symfony/tui', 'symfony/gui', 'symfony/html-renderer'];
 for ($i = 0; $i < count($wanted); ++$i) {
     if (null === $dir = $packages[$wanted[$i]] ?? null) {
         continue;

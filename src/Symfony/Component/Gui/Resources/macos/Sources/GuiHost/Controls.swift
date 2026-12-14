@@ -22,17 +22,20 @@ final class FocusablePopUpButton: NSPopUpButton {
     override var canBecomeKeyView: Bool { isEnabled && !refusesFirstResponder && !isHiddenOrHasHiddenAncestor }
 }
 
-/// The control size that fits a height: a placed control is a row of cells high. A check box is
-/// smaller than a button of the same size.
+/// Gives a control the largest size that fits a height: a placed control has the one the document gives it,
+/// and how high each size is changes with the version of macOS the host is built for.
 @MainActor
-private func controlSize(for height: CGFloat, box: Bool = false) -> NSControl.ControlSize {
-    let height = box ? height + 5 : height
-    return height >= 24 ? .regular : height >= 19 ? .small : .mini
+private func fitSize(_ control: NSButton, height: CGFloat) {
+    for size in [NSControl.ControlSize.large, .regular, .small, .mini] {
+        control.controlSize = size
+        control.font = .systemFont(ofSize: NSFont.systemFontSize(for: size))
+        if control.alignmentRect(forFrame: NSRect(origin: .zero, size: control.fittingSize)).height <= height + 0.5 { return }
+    }
 }
 
 /// Frames `control` at `rect`, then narrows it by what its own views draw past its edges (the
 /// label of a check box runs past its right one), so that none of it leaves the rect: a control
-/// placed on a canvas stays in its cells.
+/// placed on a surface stays in its frame.
 @MainActor
 func fit(_ control: NSView, in rect: NSRect) {
     control.frame = rect
@@ -78,9 +81,10 @@ final class ButtonNodeView: NodeView {
     }
 
     override func layoutContent(_ rect: NSRect) {
-        button.controlSize = controlSize(for: rect.height)
-        button.font = .systemFont(ofSize: NSFont.systemFontSize(for: button.controlSize))
-        button.frame = rect
+        fitSize(button, height: rect.height)
+        if placed, props["font"] != nil { button.font = controlFont }
+        // What is seen of a placed button is its box in the document: its shadow is around it
+        button.frame = placed ? button.frame(forAlignmentRect: rect) : rect
     }
 }
 
@@ -126,9 +130,13 @@ final class CheckboxNodeView: NodeView {
     }
 
     override func layoutContent(_ rect: NSRect) {
-        box.controlSize = controlSize(for: rect.height, box: true)
-        box.font = .systemFont(ofSize: NSFont.systemFontSize(for: box.controlSize))
-        // Without a title, the box alone, in the middle of its cells, where the canvas drew its mark
+        fitSize(box, height: rect.height)
+        if placed, box.title.isEmpty {
+            let size = box.alignmentRect(forFrame: NSRect(origin: .zero, size: box.fittingSize)).size
+            box.frame = box.frame(forAlignmentRect: NSRect(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2, width: size.width, height: size.height))
+            return
+        }
+        // Without a title, the box alone, in the middle of its frame
         let width = box.title.isEmpty ? min(rect.width, box.fittingSize.width) : rect.width
         fit(box, in: NSRect(x: rect.midX - width / 2, y: rect.minY, width: width, height: rect.height))
     }
@@ -172,8 +180,8 @@ final class PopupNodeView: NodeView {
     }
 
     override func layoutContent(_ rect: NSRect) {
-        popup.controlSize = controlSize(for: rect.height)
-        popup.font = .systemFont(ofSize: NSFont.systemFontSize(for: popup.controlSize))
-        popup.frame = rect
+        fitSize(popup, height: rect.height)
+        if placed, props["font"] != nil { popup.font = controlFont }
+        popup.frame = placed ? popup.frame(forAlignmentRect: rect) : rect
     }
 }

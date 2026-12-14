@@ -34,12 +34,14 @@
         "symfony/console": "^7.4|^8.0",
         "symfony/dependency-injection": "^8.1",
         "symfony/filesystem": "^7.4|^8.0",
+        "symfony/html-renderer": "^8.3",
         "symfony/process": "^7.4|^8.0",
         "symfony/string": "^7.4|^8.0",
         "symfony/yaml": "^7.4|^8.0"
     },
     "conflict": {
-        "symfony/dependency-injection": "<8.1"
+        "symfony/dependency-injection": "<8.1",
+        "symfony/html-renderer": "<8.3"
     },
     "suggest": {
         "psr/log": "To build the desktop application",
@@ -47,6 +49,7 @@
         "symfony/console": "To build the desktop application with the gui:build command",
         "symfony/dependency-injection": "To configure the desktop application under gui in a Symfony application",
         "symfony/filesystem": "To configure and build the desktop application",
+        "symfony/html-renderer": "To draw HTML documents in the window",
         "symfony/process": "To build the desktop application",
         "symfony/string": "To name the desktop application from a name that is not ASCII",
         "symfony/yaml": "To write the configuration in YAML"

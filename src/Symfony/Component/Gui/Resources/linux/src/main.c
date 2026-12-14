@@ -2,6 +2,7 @@
  * tree of the application it starts as native widgets. See HOSTS.md. */
 #include "core.h"
 #include "stack_layout.h"
+#include "surface.h"
 
 #include <errno.h>
 #include <glib/gstdio.h>
@@ -76,6 +77,8 @@ typedef struct {
     int suppress;      /* >0 while the host itself changes controls, or moves the focus */
     int setting;       /* >0 while the host sets the text of a text field, a password or a text area */
     GtkCssProvider *node_css;
+    char *node_css_text;
+    GuiSurfaces *surfaces; /* what draws the surfaces, see surfaces() */
 
     /* Cells */
     PangoFontDescription *font;
@@ -139,6 +142,7 @@ typedef struct {
     gboolean ct_passed;
     GString *ct_focus; /* the nodes that took the focus, in order */
     int ct_keys;       /* the key messages sent */
+    gboolean ct_menus;  /* the focus a closed menu gives back is not in ct_events */
     GString *ct_events; /* the events sent, "<node> <name> <value as JSON>; " (no value for the password field 36) */
 
     int status; /* the process exit status */
@@ -154,13 +158,16 @@ struct View {
     GtkWidget *content; /* where children go, if any */
     GtkWidget *part[3]; /* kind-specific parts */
     View *holder;       /* the parent view; NULL in the content area */
-    GtkWidget *placer;  /* over a canvas: the box, cut to clip, that places the control */
+    GtkWidget *placer;  /* over a surface: the box, cut to clip, that places the control */
+    float dx, dy;       /* where the frame is in the placer */
     GtkIMContext *im;   /* a canvas's input method */
     char *preedit;      /* what the input method is composing in a canvas */
     gboolean im_resetting; /* resetting it after a commit: what it commits again is dropped, see canvas_commit() */
-    /* A canvas's mouse (pointer): where it is, the cell last sent, the button held, the wheel not yet sent */
+    double sent_width, sent_height; /* a surface: the size last sent */
+    /* A canvas's mouse (pointer): where it is, the point and the cell last sent, the button held, the wheel not yet sent */
     gboolean has_pointer, has_pointer_cell;
     double pointer_x, pointer_y;
+    double sent_x, sent_y;
     double drag_x, drag_y; /* where the button held was pressed */
     gboolean leave_held;   /* the pointer left the drawing while a button was held: leave goes after the release */
     gint64 pointer_row, pointer_column;
@@ -267,7 +274,7 @@ static void send_message(GuiMessage *message)
     /* G_MESSAGES_DEBUG=gui (linux/contextmenu.sh): what a script driving a real application waits for, never the
      * text of a key or an event (a password) */
     if (GUI_MSG_POINTER == message->type) {
-        g_debug("sent pointer %s %" G_GINT64_FORMAT " %" G_GINT64_FORMAT, message->action, message->row, message->column);
+        g_debug("sent pointer %s %" G_GINT64_FORMAT " %" G_GINT64_FORMAT " at %d,%d", message->action, message->row, message->column, (int) message->x, (int) message->y);
     } else if (GUI_MSG_CONTEXTMENU_SELECT == message->type) {
         g_debug("sent contextmenu-select %s", message->id);
     } else if (GUI_MSG_PASTE == message->type) {
@@ -284,7 +291,7 @@ static void send_event_now(gint64 node, const char *name, JsonNode *value)
 {
     /* The control shows it, and the application takes it: an update of its other props keeps it */
     gui_tree_acknowledge(H.tree, node, name, value);
-    if (NULL != H.ct_events) {
+    if (NULL != H.ct_events && !(H.ct_menus && 0 == strcmp(name, "focus"))) {
         g_autofree char *json = NULL != value && 36 != node ? json_to_string(value, FALSE) : NULL;
         g_string_append_printf(H.ct_events, "%" G_GINT64_FORMAT " %s%s%s; ", node, name, NULL != json ? " " : "", NULL != json ? json : "");
     }
@@ -452,7 +459,7 @@ static void send_rects(void)
             continue; /* hidden, or in a tab that is not shown */
         }
         if (NULL != view->placer) {
-            /* Over a canvas: its place cut to its clip (the placer), not a control taller than its cells and centred on them */
+            /* Over a surface: its frame cut to its clip (the placer), not a control taller than it and centred on it */
             graphene_rect_t clip;
             int width;
             int height;
@@ -460,8 +467,7 @@ static void send_rects(void)
                 continue;
             }
             gtk_widget_get_size_request(view->outer, &width, &height);
-            graphene_rect_t place = GRAPHENE_RECT_INIT(clip.origin.x + GPOINTER_TO_INT(g_object_get_data(G_OBJECT(view->placer), "gui-dx")),
-                clip.origin.y + GPOINTER_TO_INT(g_object_get_data(G_OBJECT(view->placer), "gui-dy")), (float) MAX(0, width), (float) MAX(0, height));
+            graphene_rect_t place = GRAPHENE_RECT_INIT(clip.origin.x + view->dx, clip.origin.y + view->dy, (float) MAX(0, width), (float) MAX(0, height));
             if (!graphene_rect_intersection(&clip, &place, &bounds)) {
                 continue;
             }
@@ -507,7 +513,7 @@ static const char *base_css = ".gui-border { border: 1px solid alpha(currentColo
                               ".gui-list row { padding: 4px 8px; }\n"
                               ".gui-unknown { min-height: 4px; }\n"
                               ".gui-content { padding: 6px 8px 8px 8px; }\n"
-                              /* Controls over a canvas fill their cells: no room kept around them. */
+                              /* Controls over a surface fill their frames: no room kept around them. */
                               /* outer is the control itself but for a text field, a box around its entry. */
                               ".gui-placed, .gui-placed entry, button.gui-placed, checkbutton.gui-placed, dropdown.gui-placed,"
                               " dropdown.gui-placed > button, scrolledwindow.gui-placed, entry.gui-placed, spinbutton.gui-placed,"
@@ -516,11 +522,23 @@ static const char *base_css = ".gui-border { border: 1px solid alpha(currentColo
                               ".gui-placed entry, button.gui-placed, dropdown.gui-placed > button, entry.gui-placed, spinbutton.gui-placed > button, spinbutton.gui-placed > text,"
                               " scale.gui-placed, .gui-placed.gui-listbox row { padding-top: 0; padding-bottom: 0; }\n"
                               "checkbutton.gui-placed { padding: 0; }\n"
-                              /* A text field, a password or a number field one cell high: its text is, its frame's top and bottom
-                               * lines would take it past its cells, out of the row it is placed on */
-                              ".gui-one-row entry, entry.gui-one-row, spinbutton.gui-one-row, scrolledwindow.gui-one-row { border-top-width: 0; border-bottom-width: 0; }\n"
-                              /* On the canvas colour, over the canvas text the control stands for. */
-                              ".gui-placer { background-color: @theme_bg_color; }\n";
+                              ".gui-placed.gui-listbox { border: 1px solid alpha(currentColor, 0.3); }\n"
+                              "dropdown.gui-placed > button { padding-left: 4px; padding-right: 4px; }\n"
+                              "button.gui-placed, entry.gui-placed, .gui-placed entry { padding-left: 4px; padding-right: 4px; }\n"
+                              /* Too low for its text and its frame: the text is in it, the frame's top and bottom lines are not */
+                              ".gui-low entry, entry.gui-low, spinbutton.gui-low, scrolledwindow.gui-low { border-top-width: 0; border-bottom-width: 0; }\n";
+
+/* What draws the surfaces, with the interface's font for system-ui */
+static GuiSurfaces *surfaces(void)
+{
+    if (NULL == H.surfaces) {
+        g_autofree char *name = NULL;
+        g_object_get(gtk_settings_get_default(), "gtk-font-name", &name, NULL);
+        g_autoptr(PangoFontDescription) font = pango_font_description_from_string(NULL != name ? name : "Sans");
+        H.surfaces = gui_surfaces_new(pango_font_description_get_family(font));
+    }
+    return H.surfaces;
+}
 
 static void load_css(GtkCssProvider *provider, const char *css)
 {
@@ -549,28 +567,27 @@ static void refresh_node_css(void)
                 (int) round(json_array_get_int_element(padding, 0) * H.cell_height), (int) round(json_array_get_int_element(padding, 1) * H.cell_width),
                 (int) round(json_array_get_int_element(padding, 2) * H.cell_height), (int) round(json_array_get_int_element(padding, 3) * H.cell_width));
         }
-    }
-    /* The placers of the controls over a canvas with its own background: on it. */
-    g_hash_table_iter_init(&iter, H.tree->nodes);
-    while (g_hash_table_iter_next(&iter, NULL, &value)) {
-        GuiNode *node = value;
-        const char *bg = gui_prop_string(gui_prop_object(node->props, "style"), "bg", NULL);
-        double rgb[3];
-        if (0 == g_strcmp0(node->kind, "canvas") && gui_color_parse(bg, rgb)) {
-            g_string_append_printf(css, ".gui-n%" G_GINT64_FORMAT " > overlay > .gui-placer { background-color: rgb(%d, %d, %d); }\n", node->id,
-                (int) round(rgb[0] * 255), (int) round(rgb[1] * 255), (int) round(rgb[2] * 255));
+        /* Over a surface, a checkbox or a radio button is as large as its frame: the mark, and the line around it */
+        JsonArray *frame = 0 == g_strcmp0(node->kind, "checkbox") ? gui_prop_array(node->props, "frame") : NULL;
+        if (NULL != frame && 4 == json_array_get_length(frame)) {
+            int size = (int) CLAMP(floor(MIN(json_array_get_double_element(frame, 2), json_array_get_double_element(frame, 3))) - 2, 4, 200);
+            g_string_append_printf(css, ".gui-n%1$" G_GINT64_FORMAT ".gui-placed check, .gui-n%1$" G_GINT64_FORMAT
+                ".gui-placed radio { min-width: %2$dpx; min-height: %2$dpx; padding: 0; margin: 0; -gtk-icon-size: %2$dpx; }\n", node->id, size);
+        }
+        /* Over a surface, the text of a control is in the font of the document */
+        JsonObject *font = gui_prop_object(node->props, "font");
+        if (NULL != font) {
+            g_autofree char *rules = gui_surfaces_font_css(surfaces(), font);
+            g_string_append_printf(css, ".gui-n%1$" G_GINT64_FORMAT ".gui-placed, .gui-n%1$" G_GINT64_FORMAT ".gui-placed entry, .gui-n%1$" G_GINT64_FORMAT
+                ".gui-placed textview, .gui-n%1$" G_GINT64_FORMAT ".gui-placed label { %2$s }\n", node->id, rules);
         }
     }
-    /* Text over a canvas is in the canvas font. */
-    if (NULL != H.font) {
-        const char *family = pango_font_description_get_family(H.font);
-        char size[G_ASCII_DTOSTR_BUF_SIZE];
-        /* Whatever the locale's decimal separator */
-        g_ascii_formatd(size, sizeof size, "%g", (double) pango_font_description_get_size(H.font) / PANGO_SCALE);
-        g_string_append_printf(css, ".gui-placed entry, .gui-placed textview, entry.gui-placed, spinbutton.gui-placed, .gui-placed.gui-listbox row label { font-family: \"%s\"; font-size: %spt; }\n",
-            NULL != family && NULL == strpbrk(family, "\"\\") ? family : "Monospace", size);
+    /* Read again by GTK, it styles every widget again: only when it is another one */
+    if (0 != g_strcmp0(css->str, H.node_css_text)) {
+        load_css(H.node_css, css->str);
+        g_free(H.node_css_text);
+        H.node_css_text = g_strdup(css->str);
     }
-    load_css(H.node_css, css->str);
     g_string_free(css, TRUE);
 }
 
@@ -602,7 +619,7 @@ static void detach_view(View *view)
     GtkWidget *parent = gtk_widget_get_parent(view->outer);
 
     if (NULL != view->placer) {
-        /* Over a canvas: out of its placer, and the placer off the canvas. */
+        /* Over a surface: out of its placer, and the placer off it. */
         GtkWidget *overlay = gtk_widget_get_parent(view->placer);
         if (parent == view->placer) {
             gtk_box_remove(GTK_BOX(view->placer), view->outer);
@@ -611,17 +628,13 @@ static void detach_view(View *view)
             gtk_overlay_remove_overlay(GTK_OVERLAY(overlay), view->placer);
         }
         g_clear_object(&view->placer);
-        /* Its cells, left undrawn under it (canvas_covered_cells), drawn again */
-        if (NULL != view->holder) {
-            gtk_widget_queue_draw(view->holder->control);
-        }
         gtk_widget_remove_css_class(view->outer, "gui-placed");
-        gtk_widget_remove_css_class(view->outer, "gui-one-row");
+        gtk_widget_remove_css_class(view->outer, "gui-low");
         if (GTK_IS_SPIN_BUTTON(view->control)) {
-            gtk_editable_set_width_chars(GTK_EDITABLE(view->control), -1); /* as wide as GTK makes it, not its place */
+            gtk_editable_set_width_chars(GTK_EDITABLE(view->control), -1); /* as wide as GTK makes it, not its frame */
         }
         if (0 == g_strcmp0(view->kind, "textarea")) {
-            /* Its scrollbar, which a place one row high took away */
+            /* Its scrollbar, which a low frame took away */
             gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(view->outer), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
         }
         /* Laid out again by its new parent; apply_props() shows its prompt and grows it again. */
@@ -632,10 +645,12 @@ static void detach_view(View *view)
         return;
     }
 
-    if (NULL != view->holder && GTK_IS_NOTEBOOK(view->holder->content)) {
-        int page = gtk_notebook_page_num(GTK_NOTEBOOK(view->holder->content), view->outer);
+    /* Not through the holder, which is forgotten once the patch removes it */
+    GtkWidget *notebook = NULL != parent && GTK_IS_STACK(parent) ? gtk_widget_get_ancestor(parent, GTK_TYPE_NOTEBOOK) : NULL;
+    if (NULL != notebook) {
+        int page = gtk_notebook_page_num(GTK_NOTEBOOK(notebook), view->outer);
         if (page >= 0) {
-            gtk_notebook_remove_page(GTK_NOTEBOOK(view->holder->content), page);
+            gtk_notebook_remove_page(GTK_NOTEBOOK(notebook), page);
         }
     } else if (NULL != parent && GTK_IS_BOX(parent)) {
         gtk_box_remove(GTK_BOX(parent), view->outer);
@@ -1800,12 +1815,23 @@ static void context_menu_mapped(GtkWidget *popover, gpointer data)
     }
 }
 
+static gboolean is_surface(View *view)
+{
+    return 0 == g_strcmp0(view->kind, "surface");
+}
+
+/* A canvas or a surface: what they are drawn with differs, what the keyboard and the mouse do on them does not */
+static gboolean is_canvas(View *view)
+{
+    return is_surface(view) || 0 == g_strcmp0(view->kind, "canvas");
+}
+
 /* contextmenu: a GtkPopoverMenu at the cell of the canvas, its items in order, separators as sections, an item with
  * enabled false greyed out (its action disabled); it replaces one shown */
 static void show_context_menu(const GuiMessage *message)
 {
     View *view = view_get(message->node);
-    if (NULL == view || 0 != g_strcmp0(view->kind, "canvas") || NULL == view->control || !gtk_widget_get_mapped(view->control)) {
+    if (NULL == view || !is_canvas(view) || NULL == view->control || !gtk_widget_get_mapped(view->control)) {
         return; /* an unknown node, not a canvas, or not shown */
     }
     context_menu_close();
@@ -2053,10 +2079,28 @@ static gboolean canvas_retrieve_surrounding(GtkIMContext *context, gpointer data
     return TRUE;
 }
 
+/* Where the input method composes on a surface: its caret, or its corner when none is drawn. */
+static void surface_caret(View *view, double box[4])
+{
+    GuiNode *node = node_of(view);
+    if (NULL == node || !gui_surface_caret(gui_prop_array(node->props, "ops"), box)) {
+        box[0] = box[1] = 0;
+        box[2] = 1;
+        box[3] = 16;
+    }
+}
+
 /* Where the input method composes, for its candidate window: the cursor cell, or the first one. */
 static void canvas_im_location(View *view)
 {
     GuiNode *node = node_of(view);
+    if (is_surface(view)) {
+        double box[4];
+        surface_caret(view, box);
+        GdkRectangle caret = {(int) round(CLAMP(box[0], -1e6, 1e6)), (int) round(CLAMP(box[1], -1e6, 1e6)), 1, (int) CLAMP(ceil(box[3]), 1, 1000)};
+        gtk_im_context_set_cursor_location(view->im, &caret);
+        return;
+    }
     JsonArray *cursor = NULL != node ? gui_prop_array(node->props, "cursor") : NULL;
     gboolean has = NULL != cursor && 2 == json_array_get_length(cursor);
     GdkRectangle area = {
@@ -2076,7 +2120,7 @@ static void canvas_im_location(View *view)
  * past its edges). The controls placed over it are siblings of the drawing in its overlay: what the mouse does on
  * them is theirs, not the canvas's. */
 static void send_pointer(View *view, const char *action, double x, double y, const char *button, GdkModifierType state, gboolean wheel,
-    gint64 rows, gint64 columns)
+    gint64 rows, gint64 columns, double dx, double dy)
 {
     GuiMessage *message = gui_message_new(GUI_MSG_POINTER);
     GPtrArray *modifiers = g_ptr_array_new();
@@ -2103,6 +2147,11 @@ static void send_pointer(View *view, const char *action, double x, double y, con
     message->has_scroll = wheel;
     message->scroll_rows = rows;
     message->scroll_columns = columns;
+    message->has_point = is_surface(view);
+    message->x = view->sent_x = x;
+    message->y = view->sent_y = y;
+    message->dx = dx;
+    message->dy = dy;
     view->has_pointer_cell = TRUE;
     view->pointer_row = message->row;
     view->pointer_column = message->column;
@@ -2110,14 +2159,14 @@ static void send_pointer(View *view, const char *action, double x, double y, con
         g_string_append_printf(H.ct_events, "%" G_GINT64_FORMAT " pointer %s %" G_GINT64_FORMAT " %" G_GINT64_FORMAT "%s%s", view->id, action, message->row,
             message->column, NULL != button ? " " : "", NULL != button ? button : "");
         if (wheel) {
-            g_string_append_printf(H.ct_events, " %" G_GINT64_FORMAT " %" G_GINT64_FORMAT, rows, columns);
+            g_string_append_printf(H.ct_events, " %" G_GINT64_FORMAT " %" G_GINT64_FORMAT, is_surface(view) ? (gint64) dy : rows, is_surface(view) ? (gint64) dx : columns);
         }
         g_string_append(H.ct_events, "; ");
     }
     send_message(message);
 }
 
-/* A move to another cell; within the cell last sent, nothing */
+/* A move to another cell, or on a surface to another point; within the one last sent, nothing */
 static void canvas_pointer_move(View *view, GtkEventController *controller, double x, double y, const char *button)
 {
     gint64 row, column;
@@ -2125,10 +2174,10 @@ static void canvas_pointer_move(View *view, GtkEventController *controller, doub
     view->pointer_x = x;
     view->pointer_y = y;
     gui_pointer_cell(x, y, H.cell_width, H.cell_height, &row, &column);
-    if (view->has_pointer_cell && view->pointer_row == row && view->pointer_column == column) {
+    if (view->has_pointer_cell && (is_surface(view) ? view->sent_x == x && view->sent_y == y : view->pointer_row == row && view->pointer_column == column)) {
         return;
     }
-    send_pointer(view, "move", x, y, button, gtk_event_controller_get_current_event_state(controller), FALSE, 0, 0);
+    send_pointer(view, "move", x, y, button, gtk_event_controller_get_current_event_state(controller), FALSE, 0, 0, 0, 0);
 }
 
 static const char *canvas_button(GtkGestureDrag *gesture)
@@ -2165,7 +2214,7 @@ static void canvas_drag_begin(GtkGestureDrag *gesture, double x, double y, gpoin
     view->has_pointer = TRUE;
     view->pointer_x = view->drag_x = x;
     view->pointer_y = view->drag_y = y;
-    send_pointer(view, "press", x, y, button, gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(gesture)), FALSE, 0, 0);
+    send_pointer(view, "press", x, y, button, gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(gesture)), FALSE, 0, 0, 0, 0);
 }
 
 static void canvas_drag_update(GtkGestureDrag *gesture, double dx, double dy, gpointer data)
@@ -2187,12 +2236,12 @@ static void canvas_release(View *view, GtkEventController *controller, double x,
     view->pointer_button = NULL;
     view->pointer_x = x;
     view->pointer_y = y;
-    send_pointer(view, "release", x, y, button, state, FALSE, 0, 0);
+    send_pointer(view, "release", x, y, button, state, FALSE, 0, 0, 0, 0);
     /* Released away from the drawing (past its edges, or where GTK told of a leave the drag held back): it left */
     if (view->leave_held || x < 0 || y < 0 || x >= gtk_widget_get_width(widget) || y >= gtk_widget_get_height(widget)) {
         view->leave_held = FALSE;
         view->has_pointer = FALSE;
-        send_pointer(view, "leave", x, y, NULL, state, FALSE, 0, 0);
+        send_pointer(view, "leave", x, y, NULL, state, FALSE, 0, 0, 0, 0);
         view->has_pointer_cell = FALSE;
     }
 }
@@ -2240,7 +2289,7 @@ static void canvas_motion(GtkEventControllerMotion *controller, double x, double
     canvas_pointer_move(view, GTK_EVENT_CONTROLLER(controller), x, y, NULL);
 }
 
-/* Out of the drawing (also onto a control placed over it) with no button held: at the cell last sent */
+/* Out of the drawing (also onto a control placed over it) with no button held: at the point last sent */
 static void canvas_motion_leave(GtkEventControllerMotion *controller, gpointer data)
 {
     View *view = data;
@@ -2252,8 +2301,7 @@ static void canvas_motion_leave(GtkEventControllerMotion *controller, gpointer d
     if (!view->has_pointer_cell) {
         return;
     }
-    send_pointer(view, "leave", (view->pointer_column + 0.5) * H.cell_width, (view->pointer_row + 0.5) * H.cell_height, NULL,
-        gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(controller)), FALSE, 0, 0);
+    send_pointer(view, "leave", view->sent_x, view->sent_y, NULL, gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(controller)), FALSE, 0, 0, 0, 0);
     view->has_pointer_cell = FALSE;
 }
 
@@ -2266,14 +2314,23 @@ static void canvas_scroll_begin(GtkEventControllerScroll *controller, gpointer d
     view->wheel_columns = 0;
 }
 
+/* A notch of a wheel on a surface, in pixels */
+#define SURFACE_NOTCH 48
+
 /* The wheel where the mouse is: a notch is a row (or a column); pixels (a touchpad) are added up per cell, and sent once
- * they make whole cells, the rest kept. GDK's deltas are positive down and right, natural scrolling applied. */
+ * they make whole cells, the rest kept. A surface has them as they are, and a notch is SURFACE_NOTCH. GDK's deltas are positive down and right, natural scrolling applied. */
 static gboolean canvas_scroll(GtkEventControllerScroll *controller, double dx, double dy, gpointer data)
 {
     View *view = data;
     gboolean notches = GDK_SCROLL_UNIT_WHEEL == gtk_event_controller_scroll_get_unit(controller);
-    gint64 rows, columns;
-    if (!gui_wheel_add(&view->wheel_rows, &view->wheel_columns, dx, dy, notches, H.cell_width, H.cell_height, &rows, &columns)) {
+    gint64 rows = 0, columns = 0;
+    if (is_surface(view)) {
+        dx *= notches ? SURFACE_NOTCH : 1;
+        dy *= notches ? SURFACE_NOTCH : 1;
+        if (0 == dx && 0 == dy) {
+            return TRUE;
+        }
+    } else if (!gui_wheel_add(&view->wheel_rows, &view->wheel_columns, dx, dy, notches, H.cell_width, H.cell_height, &rows, &columns)) {
         return TRUE;
     }
     double x = view->pointer_x, y = view->pointer_y;
@@ -2296,43 +2353,8 @@ static gboolean canvas_scroll(GtkEventControllerScroll *controller, double dx, d
         x = in_area.x;
         y = in_area.y;
     }
-    send_pointer(view, "wheel", x, y, NULL, gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(controller)), TRUE, rows, columns);
+    send_pointer(view, "wheel", x, y, NULL, gtk_event_controller_get_current_event_state(GTK_EVENT_CONTROLLER(controller)), TRUE, rows, columns, dx, dy);
     return TRUE;
-}
-
-/* The cells of the controls shown over a canvas, [row, column, columns, rows] (their clip, else their place), where
- * it draws no characters: a glyph like ─ or → reaches past its cell, into the one before the control, where the
- * control's opaque box does not hide it (dots at the left edge of the control). */
-static GArray *canvas_covered_cells(View *view, GuiNode *node)
-{
-    GArray *boxes = g_array_new(FALSE, FALSE, sizeof(gint64[4]));
-    for (guint i = 0; NULL != node && i < node->children->len; i++) {
-        GuiNode *child_node = node->children->pdata[i];
-        View *child = view_get(child_node->id);
-        JsonArray *box = gui_prop_array(child_node->props, "clip");
-        box = NULL != box ? box : gui_prop_array(child_node->props, "place");
-        if (NULL == child || NULL == child->placer || gtk_widget_get_parent(child->placer) != view->content || !gtk_widget_get_visible(child->placer)
-            || NULL == box || 4 != json_array_get_length(box)) {
-            continue;
-        }
-        gint64 cells[4];
-        for (guint j = 0; j < 4; j++) {
-            cells[j] = json_array_get_int_element(box, j);
-        }
-        g_array_append_val(boxes, cells);
-    }
-    return boxes;
-}
-
-static gboolean canvas_covered(GArray *boxes, gint64 row, gint64 column)
-{
-    for (guint i = 0; i < boxes->len; i++) {
-        const gint64 *box = (const gint64 *) (void *) boxes->data + 4 * i;
-        if (row >= box[0] && row < box[0] + box[3] && column >= box[1] && column < box[1] + box[2]) {
-            return TRUE;
-        }
-    }
-    return FALSE;
 }
 
 static void canvas_draw(GtkDrawingArea *area, cairo_t *cr, int width, int height, gpointer data)
@@ -2354,7 +2376,6 @@ static void canvas_draw(GtkDrawingArea *area, cairo_t *cr, int width, int height
     color_hex(GTK_WIDGET(area), fg_hex);
     g_strlcpy(bg_hex, H.dark ? "#1e1e1e" : "#ffffff", sizeof bg_hex);
     pango_layout_set_font_description(layout, H.font);
-    g_autoptr(GArray) covered = canvas_covered_cells(view, node);
     for (guint row = 0; NULL != lines && row < json_array_get_length(lines); row++) {
         JsonNode *line_node = json_array_get_element(lines, row);
         JsonArray *runs = JSON_NODE_ARRAY == json_node_get_node_type(line_node) ? json_node_get_array(line_node) : NULL;
@@ -2410,11 +2431,6 @@ static void canvas_draw(GtkDrawingArea *area, cairo_t *cr, int width, int height
             for (const char *c = text; '\0' != *c;) {
                 int width_of;
                 const char *next = gui_next_character(c, &width_of);
-                if (canvas_covered(covered, (gint64) row, at)) {
-                    at += width_of;
-                    c = next;
-                    continue;
-                }
                 pango_layout_set_text(layout, c, (int) (next - c));
                 cairo_move_to(cr, at * H.cell_width, y);
                 pango_cairo_show_layout(cr, layout);
@@ -2465,6 +2481,61 @@ static void canvas_draw(GtkDrawingArea *area, cairo_t *cr, int width, int height
     }
 }
 
+/* A surface: what the application draws, then what the input method composes, underlined, from the caret */
+static void surface_draw(GtkDrawingArea *area, cairo_t *cr, int width, int height, gpointer data)
+{
+    View *view = data;
+    GuiNode *node = node_of(view);
+    (void) width;
+    (void) height;
+    if (NULL == node) {
+        return;
+    }
+    gui_surfaces_draw(surfaces(), cr, gui_prop_array(node->props, "ops"), gtk_widget_get_scale_factor(GTK_WIDGET(area)));
+    if (NULL != view->preedit) {
+        double box[4];
+        GdkRGBA fg = {0, 0, 0, 1};
+        double background = H.dark ? 0x1e / 255.0 : 1;
+        int composed;
+        g_autoptr(PangoLayout) layout = gtk_widget_create_pango_layout(GTK_WIDGET(area), view->preedit);
+        g_autoptr(PangoFontDescription) font = pango_font_description_new();
+        PangoAttrList *attributes = pango_attr_list_new();
+        surface_caret(view, box);
+        pango_font_description_set_absolute_size(font, CLAMP(box[3] * 0.8, 8, 500) * PANGO_SCALE);
+        pango_layout_set_font_description(layout, font);
+        pango_attr_list_insert(attributes, pango_attr_underline_new(PANGO_UNDERLINE_SINGLE));
+        pango_layout_set_attributes(layout, attributes);
+        pango_attr_list_unref(attributes);
+        pango_layout_get_pixel_size(layout, &composed, NULL);
+#if GTK_CHECK_VERSION(4, 10, 0)
+        gtk_widget_get_color(GTK_WIDGET(area), &fg);
+#endif
+        cairo_set_source_rgb(cr, background, background, background);
+        cairo_rectangle(cr, box[0], box[1], composed, box[3]);
+        cairo_fill(cr);
+        cairo_set_source_rgba(cr, fg.red, fg.green, fg.blue, fg.alpha);
+        cairo_move_to(cr, box[0], box[1]);
+        pango_cairo_show_layout(cr, layout);
+    }
+}
+
+/* The size the application lays the document out in */
+static void surface_resized(GtkDrawingArea *area, int width, int height, gpointer data)
+{
+    View *view = data;
+    (void) area;
+    if (width < 1 || height < 1 || (view->sent_width == width && view->sent_height == height)) {
+        return;
+    }
+    view->sent_width = width;
+    view->sent_height = height;
+    GuiMessage *message = gui_message_new(GUI_MSG_SURFACE);
+    message->node = view->id;
+    message->width = width;
+    message->height = height;
+    send_message(message);
+}
+
 static void canvas_focus_in(GtkEventControllerFocus *controller, gpointer data)
 {
     View *view = data;
@@ -2477,6 +2548,37 @@ static void canvas_focus_out(GtkEventControllerFocus *controller, gpointer data)
 {
     (void) data;
     gtk_widget_queue_draw(gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(controller)));
+}
+
+/* What a popup shows of its choice is cut when it is narrower, as a browser does; GTK's own label never is. The list keeps
+ * GTK's, with its check mark. */
+static void popup_item_setup(GtkSignalListItemFactory *factory, GtkListItem *item, gpointer data)
+{
+    GtkWidget *label = gtk_label_new(NULL);
+    (void) factory;
+    (void) data;
+    gtk_label_set_xalign(GTK_LABEL(label), 0);
+    gtk_label_set_ellipsize(GTK_LABEL(label), PANGO_ELLIPSIZE_END);
+    gtk_widget_set_hexpand(label, TRUE);
+    gtk_list_item_set_child(item, label);
+}
+
+static void popup_item_bind(GtkSignalListItemFactory *factory, GtkListItem *item, gpointer data)
+{
+    GtkStringObject *string = gtk_list_item_get_item(item);
+    (void) factory;
+    (void) data;
+    gtk_label_set_text(GTK_LABEL(gtk_list_item_get_child(item)), NULL != string ? gtk_string_object_get_string(string) : "");
+}
+
+static void popup_shrinks(GtkDropDown *dropdown)
+{
+    g_autoptr(GtkListItemFactory) list = g_object_ref(gtk_drop_down_get_factory(dropdown));
+    g_autoptr(GtkListItemFactory) shown = gtk_signal_list_item_factory_new();
+    g_signal_connect(shown, "setup", G_CALLBACK(popup_item_setup), NULL);
+    g_signal_connect(shown, "bind", G_CALLBACK(popup_item_bind), NULL);
+    gtk_drop_down_set_list_factory(dropdown, list);
+    gtk_drop_down_set_factory(dropdown, shown);
 }
 
 /* ---- building ---- */
@@ -2594,8 +2696,8 @@ static View *create_view(GuiNode *node)
         view->control = spinner;
         view->part[0] = label;
         view->part[1] = cancel;
-    } else if (0 == strcmp(kind, "canvas")) {
-        /* The drawing, and the native controls placed over it (canvas-controls). */
+    } else if (is_canvas(view)) {
+        /* The drawing, and over a surface, the native controls placed there. */
         GtkWidget *overlay = gtk_overlay_new();
         GtkWidget *area = gtk_drawing_area_new();
         GtkEventController *keys = gtk_event_controller_key_new();
@@ -2605,7 +2707,13 @@ static View *create_view(GuiNode *node)
         GtkEventController *motion = gtk_event_controller_motion_new();
         GtkEventController *scroll = gtk_event_controller_scroll_new(GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES);
         gtk_overlay_set_child(GTK_OVERLAY(overlay), area);
-        gtk_drawing_area_set_draw_func(GTK_DRAWING_AREA(area), canvas_draw, view, NULL);
+        gtk_drawing_area_set_draw_func(GTK_DRAWING_AREA(area), is_surface(view) ? surface_draw : canvas_draw, view, NULL);
+        if (is_surface(view)) {
+            /* As large as its parent lets it; a control goes past its edges no more than the drawing */
+            gtk_drawing_area_set_content_height(GTK_DRAWING_AREA(area), 120);
+            gtk_widget_set_overflow(overlay, GTK_OVERFLOW_HIDDEN);
+            g_signal_connect(area, "resize", G_CALLBACK(surface_resized), view);
+        }
         /* Input methods (dead keys, Ctrl+Shift+U, CJK, IBus emoji): what they commit is typed, the keys they do not use go out. */
         view->im = gtk_im_multicontext_new();
         gtk_im_context_set_client_widget(view->im, area);
@@ -2635,7 +2743,8 @@ static View *create_view(GuiNode *node)
         gtk_widget_add_controller(area, motion);
         g_signal_connect(scroll, "scroll-begin", G_CALLBACK(canvas_scroll_begin), view);
         g_signal_connect(scroll, "scroll", G_CALLBACK(canvas_scroll), view);
-        gtk_widget_add_controller(area, scroll);
+        /* A wheel that a control over a surface has no use for scrolls the document */
+        gtk_widget_add_controller(is_surface(view) ? overlay : area, scroll);
         gtk_widget_add_css_class(area, "gui-canvas");
         watch_focus(view, area);
         view->outer = g_object_new(GUI_TYPE_CANVAS_BOX, NULL);
@@ -2652,6 +2761,7 @@ static View *create_view(GuiNode *node)
         view->outer = view->control = check;
     } else if (0 == strcmp(kind, "popup")) {
         GtkWidget *dropdown = gtk_drop_down_new_from_strings((const char *const[]) {NULL});
+        popup_shrinks(GTK_DROP_DOWN(dropdown));
         g_signal_connect(dropdown, "notify::selected", G_CALLBACK(popup_selected), id);
         view->outer = view->control = dropdown;
     } else if (0 == strcmp(kind, "password")) {
@@ -2738,8 +2848,8 @@ static int textarea_line_height(GtkWidget *text)
     return height;
 }
 
-/* The placer of a control over a canvas: exactly as big as its size request (the clip), the control at its
- * offset (the place), as big as the place or, when it cannot be that small, centered on it and cut. */
+/* The placer of a control over a surface: exactly as big as its size request (the clip), the control at its
+ * offset (the frame), as big as the frame or, when it cannot be that small, centered on it and cut. */
 static void placer_measure(GtkWidget *widget, GtkOrientation orientation, int for_size, int *minimum, int *natural, int *minimum_baseline,
     int *natural_baseline)
 {
@@ -2754,10 +2864,11 @@ static void placer_measure(GtkWidget *widget, GtkOrientation orientation, int fo
 static void placer_allocate(GtkWidget *widget, int width, int height, int baseline)
 {
     GtkWidget *child = gtk_widget_get_first_child(widget);
+    View *view = NULL != child ? view_get(view_id(child)) : NULL;
     (void) width;
     (void) height;
     (void) baseline;
-    if (NULL == child || !gtk_widget_should_layout(child)) {
+    if (NULL == view || !gtk_widget_should_layout(child)) {
         return;
     }
     int place_width;
@@ -2769,8 +2880,8 @@ static void placer_allocate(GtkWidget *widget, int width, int height, int baseli
     gtk_widget_measure(child, GTK_ORIENTATION_VERTICAL, MAX(place_width, minimum_width), &minimum_height, NULL, NULL, NULL);
     int child_width = MAX(place_width, minimum_width);
     int child_height = MAX(place_height, minimum_height);
-    float x = (float) GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "gui-dx")) - (float) (child_width - place_width) / 2;
-    float y = (float) GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "gui-dy")) - (float) (child_height - place_height) / 2;
+    float x = view->dx - (float) (child_width - place_width) / 2;
+    float y = view->dy - (float) (child_height - place_height) / 2;
     gtk_widget_allocate(child, child_width, child_height, -1, gsk_transform_translate(NULL, &GRAPHENE_POINT_INIT(x, y)));
 }
 
@@ -2785,62 +2896,69 @@ static GtkWidget *placer_new(void)
     return placer;
 }
 
-/* A control over a canvas: at `place`, cut to `clip`, in cells of the canvas. */
+static gboolean box_prop(JsonObject *props, const char *name, double box[4])
+{
+    JsonArray *array = gui_prop_array(props, name);
+    if (NULL == array || 4 != json_array_get_length(array)) {
+        return FALSE;
+    }
+    for (guint i = 0; i < 4; i++) {
+        box[i] = CLAMP(json_array_get_double_element(array, i), -1e6, 1e6);
+    }
+    return TRUE;
+}
+
+/* A control over a surface: in `frame`, cut to `clip`, in pixels of the surface. */
 static void place_child(View *view, JsonObject *props)
 {
-    JsonArray *place = gui_prop_array(props, "place");
-    JsonArray *clip = gui_prop_array(props, "clip");
-    gint64 p[4] = {0, 0, 0, 0};
-    gint64 c[4];
+    double frame[4];
+    double clip[4];
 
-    if (NULL == place || 4 != json_array_get_length(place)) {
+    if (!box_prop(props, "frame", frame)) {
         gtk_widget_set_visible(view->placer, FALSE);
         return;
     }
-    for (guint i = 0; i < 4; i++) {
-        p[i] = json_array_get_int_element(place, i);
-        c[i] = NULL != clip && 4 == json_array_get_length(clip) ? json_array_get_int_element(clip, i) : p[i];
+    if (!box_prop(props, "clip", clip)) {
+        memcpy(clip, frame, sizeof clip);
     }
-    /* Cells to pixels on the grid of the canvas: the edges of cells, so that neighbours meet. */
-    int x = (int) round(p[1] * H.cell_width);
-    int y = (int) round(p[0] * H.cell_height);
-    int width = (int) round((p[1] + p[2]) * H.cell_width) - x;
-    int height = (int) round((p[0] + p[3]) * H.cell_height) - y;
-    int cx = (int) round(c[1] * H.cell_width);
-    int cy = (int) round(c[0] * H.cell_height);
-    int cwidth = (int) round((c[1] + c[2]) * H.cell_width) - cx;
-    int cheight = (int) round((c[0] + c[3]) * H.cell_height) - cy;
+    /* GTK lays out in whole pixels, of the screen's scale */
+    int width = (int) round(frame[2]);
+    int height = (int) round(frame[3]);
+    int cx = (int) round(clip[0]);
+    int cy = (int) round(clip[1]);
+    int cwidth = (int) round(clip[0] + clip[2]) - cx;
+    int cheight = (int) round(clip[1] + clip[3]) - cy;
+    /* A margin is never negative: what is past the corner of the surface is cut */
+    int left = MIN(0, cx);
+    int top = MIN(0, cy);
 
-    gtk_widget_set_margin_start(view->placer, cx);
-    gtk_widget_set_margin_top(view->placer, cy);
-    gtk_widget_set_size_request(view->placer, MAX(0, cwidth), MAX(0, cheight));
+    gtk_widget_set_margin_start(view->placer, cx - left);
+    gtk_widget_set_margin_top(view->placer, cy - top);
+    gtk_widget_set_size_request(view->placer, MAX(0, cwidth + left), MAX(0, cheight + top));
     gtk_widget_set_size_request(view->outer, MAX(0, width), MAX(0, height));
-    /* One row high (place_child's own class): see the stylesheet */
-    if (1 == p[3]) {
-        gtk_widget_add_css_class(view->outer, "gui-one-row");
+    view->dx = (float) (round(frame[0]) - (cx - left));
+    view->dy = (float) (round(frame[1]) - (cy - top));
+    /* A frame with no room for the text and the lines around it: see the stylesheet */
+    int line = textarea_line_height(view->control);
+    if (height < line + 2) {
+        gtk_widget_add_css_class(view->outer, "gui-low");
     } else {
-        gtk_widget_remove_css_class(view->outer, "gui-one-row");
+        gtk_widget_remove_css_class(view->outer, "gui-low");
     }
     if (0 == g_strcmp0(view->kind, "textarea")) {
-        /* Its cells, not minLines (3 lines by default), make its height; it scrolls in them. One row high, with no
-         * scrollbar, whose own height (46 px) would take it past its cell: it scrolls as its cursor moves. */
+        /* Its frame, not minLines (3 lines by default), makes its height; it scrolls in it. Without a scrollbar, whose
+         * own height (46 px) would take it past a low frame: it scrolls as its cursor moves. */
         gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(view->outer), -1);
-        gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(view->outer), GTK_POLICY_NEVER, 1 == p[3] ? GTK_POLICY_EXTERNAL : GTK_POLICY_AUTOMATIC);
+        gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(view->outer), GTK_POLICY_NEVER, height < 48 ? GTK_POLICY_EXTERNAL : GTK_POLICY_AUTOMATIC);
     }
     if (GTK_IS_SPIN_BUTTON(view->control)) {
         /* Its text as narrow as one character, not as wide as GTK would make it (122 px): with its two buttons it fits
-         * its cells, both arrows on them, where a click is the field's and not the canvas's (HOSTS.md) */
+         * its frame, both arrows on it, where a click is the field's and not the surface's (HOSTS.md) */
         gtk_editable_set_width_chars(GTK_EDITABLE(view->control), 1);
     }
-    g_object_set_data(G_OBJECT(view->placer), "gui-dx", GINT_TO_POINTER(x - cx));
-    g_object_set_data(G_OBJECT(view->placer), "gui-dy", GINT_TO_POINTER(y - cy));
     gtk_widget_queue_allocate(view->placer);
-    gtk_widget_set_visible(view->placer, cwidth > 0 && cheight > 0 && !gui_prop_bool(props, "hidden", FALSE));
-    /* Which leaves its cells undrawn, or drawn again (canvas_covered_cells) */
-    if (NULL != view->holder) {
-        gtk_widget_queue_draw(view->holder->control);
-    }
-    /* Its own size only: it does not make the canvas grow. */
+    gtk_widget_set_visible(view->placer, cwidth + left > 0 && cheight + top > 0 && !gui_prop_bool(props, "hidden", FALSE));
+    /* Its own size only: it does not make the surface grow. */
     gtk_widget_set_hexpand(view->outer, FALSE);
     gtk_widget_set_vexpand(view->outer, FALSE);
 }
@@ -3072,6 +3190,24 @@ static void apply_props(View *view)
         gtk_spinner_set_spinning(GTK_SPINNER(view->control), running);
         gtk_label_set_text(GTK_LABEL(view->part[0]), gui_prop_string(props, "text", ""));
         gtk_widget_set_visible(view->part[1], gui_prop_bool(props, "cancellable", FALSE));
+    } else if (is_surface(view)) {
+        JsonArray *ops = gui_prop_array(props, "ops");
+        gtk_widget_set_hexpand(view->outer, TRUE);
+        gtk_widget_set_focusable(view->control, focusable);
+        gtk_widget_set_focus_on_click(view->control, focusable);
+        gtk_widget_queue_draw(view->control);
+        canvas_im_location(view);
+        /* Its texts are all a screen reader has of it */
+        g_autofree char *text = gui_surface_text(ops);
+        gtk_accessible_update_property(GTK_ACCESSIBLE(view->control), GTK_ACCESSIBLE_PROPERTY_DESCRIPTION, text, -1);
+        /* Where they are, which may be secrets: in a test run only (GUI_TEST=1, linux/contextmenu.sh) */
+        for (guint i = 0; debug_enabled() && 0 == g_strcmp0(g_getenv("GUI_TEST"), "1") && NULL != ops && i < json_array_get_length(ops); i++) {
+            JsonObject *op = json_array_get_object_element(ops, i);
+            if (0 == g_strcmp0(gui_prop_string(op, "o", NULL), "text")) {
+                g_debug("surface %" G_GINT64_FORMAT " text at %d,%d: %s", view->id, (int) json_object_get_double_member(op, "x"), (int) json_object_get_double_member(op, "y"),
+                    gui_prop_string(op, "text", ""));
+            }
+        }
     } else if (0 == strcmp(kind, "canvas")) {
         JsonArray *lines = gui_prop_array(props, "lines");
         gint64 columns = gui_prop_int(props, "columns", 0);
@@ -3139,7 +3275,7 @@ static void sync_children(View *view)
         }
         tabs_refresh(view);
     } else if (GTK_IS_OVERLAY(view->content)) {
-        /* Over a canvas: each control in a placer above the drawing, in order, for the focus and what is on top. */
+        /* Over a surface: each control in a placer above the drawing, in order, for the focus and what is on top. */
         GtkWidget *previous = view->control;
         for (guint i = 0; i < node->children->len; i++) {
             View *child = view_get(((GuiNode *) node->children->pdata[i])->id);
@@ -3229,6 +3365,8 @@ static void apply_patch(GuiMessage *message)
         }
     }
     g_hash_table_unref(going);
+    /* Tabs that lose their pages one by one switch: the user did not */
+    H.suppress++;
     for (guint i = 0; i < changes.removed->len; i++) {
         gint64 id = g_array_index(changes.removed, gint64, i);
         g_hash_table_remove(H.views, &id);
@@ -3240,6 +3378,7 @@ static void apply_patch(GuiMessage *message)
             create_view(node);
         }
     }
+    H.suppress--;
     /* Children before props: tabs label pages that exist. */
     for (guint i = 0; i < changes.relinked->len; i++) {
         View *view = view_get(g_array_index(changes.relinked, gint64, i));
@@ -3761,7 +3900,7 @@ static gboolean close_requested(GtkWindow *window, gpointer data)
 static void set_canvas_cursor(gint64 id, const char *shape)
 {
     View *view = view_get(id);
-    if (NULL == view || 0 != g_strcmp0(view->kind, "canvas") || NULL == view->control) {
+    if (NULL == view || !is_canvas(view) || NULL == view->control) {
         return; /* an unknown node, or not a canvas */
     }
     if (!gui_cursor_shape_known(shape)) {
@@ -3785,6 +3924,22 @@ static void received(GuiMessage *message)
         break;
     case GUI_MSG_CONTEXTMENU:
         show_context_menu(message);
+        break;
+    case GUI_MSG_MEASURE: {
+        /* The application waits for it */
+        GuiMessage *metrics = gui_message_new(GUI_MSG_METRICS);
+        metrics->request = message->request;
+        metrics->widths = g_array_new(FALSE, FALSE, sizeof(double));
+        gui_surfaces_metrics(surfaces(), message->font, metrics->metrics);
+        for (guint i = 0; NULL != message->texts[i]; i++) {
+            double width = gui_surfaces_width(surfaces(), message->font, message->texts[i]);
+            g_array_append_val(metrics->widths, width);
+        }
+        send_message(metrics);
+        break;
+    }
+    case GUI_MSG_RESOURCE:
+        gui_surfaces_resource(surfaces(), message->id, message->mime, message->data);
         break;
     case GUI_MSG_CLIPBOARD:
         set_clipboard(message->text);
@@ -3840,8 +3995,8 @@ static void send_hello(void)
     hello->scale = gtk_widget_get_scale_factor(GTK_WIDGET(H.window));
     hello->appearance = g_strdup(H.dark ? "dark" : "light");
     hello->has_capabilities = TRUE;
-    const char *capabilities[] = {"menu", "notify", "beep", "progress", "open", "appearance", "canvas-controls", "password", "number", "slider", "listbox",
-        "pointer", "contextmenu", "clipboard", NULL};
+    const char *capabilities[] = {"menu", "notify", "beep", "progress", "open", "appearance", "surface", "password", "number", "slider", "listbox",
+        "pointer", "contextmenu", "clipboard", gui_surfaces_svg() ? "svg" : NULL, NULL};
     hello->capabilities = g_strdupv((char **) capabilities);
     send_message(hello);
 }
@@ -4920,7 +5075,7 @@ static void ct_capture(GtkWidget *widget, const char *name)
     }
 }
 
-/* The mouse away from canvas 21: over text field 3, above it */
+/* The mouse away from surface 22: over text field 3, above it */
 static gboolean ct_mouse_at(GtkWidget *widget, double x, double y, const char *const *then);
 
 static void ct_park_mouse(void)
@@ -5042,13 +5197,15 @@ static void ct_check_controls(void);
 
 static void ct_laid_out(void)
 {
+    /* A virtual display starts with it in its middle, which is on the surface */
+    ct_park_mouse();
     ct_after(300, ct_check_controls);
 }
 
 static void ct_check_controls(void)
 {
-    H.ct_stage = "checking the controls over canvas 21";
-    View *canvas = ct_view(21, "canvas");
+    H.ct_stage = "checking the controls over surface 22";
+    View *canvas = ct_view(22, "surface");
     static const struct {
         gint64 id;
         const char *kind;
@@ -5065,35 +5222,39 @@ static void ct_check_controls(void)
             ct_fail("node %" G_GINT64_FORMAT " has no native control over the canvas", children[i].id);
             return;
         }
-        JsonArray *place = gui_prop_array(node_of(child)->props, "place");
+        double frame[4];
+        if (!box_prop(node_of(child)->props, "frame", frame)) {
+            ct_fail("node %" G_GINT64_FORMAT " has no frame", children[i].id);
+            return;
+        }
         graphene_rect_t bounds;
         if (!gtk_widget_get_mapped(child->outer) || !gtk_widget_compute_bounds(child->outer, canvas->control, &bounds)) {
             ct_fail("node %" G_GINT64_FORMAT " is not shown", children[i].id);
             return;
         }
-        double x = json_array_get_int_element(place, 1) * H.cell_width;
-        double y = json_array_get_int_element(place, 0) * H.cell_height;
-        double width = json_array_get_int_element(place, 2) * H.cell_width;
-        double height = json_array_get_int_element(place, 3) * H.cell_height;
-        /* A control that cannot be as low as its cells is centered on them */
+        double x = round(frame[0]);
+        double y = round(frame[1]);
+        double width = frame[2];
+        double height = frame[3];
+        /* A control that cannot be as low as its frame is centered on it */
         double top = bounds.origin.y + (bounds.size.height - height) / 2;
         if (fabs(bounds.origin.x - x) > 1 || fabs(top - y) > 1 || fabs(bounds.size.width - width) > 1) {
-            ct_fail("node %" G_GINT64_FORMAT " is at %.0f,%.0f, %.0f px wide, not at its place %.0f,%.0f, %.0f px wide", children[i].id, bounds.origin.x,
+            ct_fail("node %" G_GINT64_FORMAT " is at %.0f,%.0f, %.0f px wide, not in its frame at %.0f,%.0f, %.0f px wide", children[i].id, bounds.origin.x,
                 bounds.origin.y, bounds.size.width, x, y, width);
             return;
         }
         ct_say("node %" G_GINT64_FORMAT " (%s) is a %s over the canvas at %.0f,%.0f, %.0fx%.0f px", children[i].id, children[i].kind,
             G_OBJECT_TYPE_NAME(child->control), bounds.origin.x, bounds.origin.y, bounds.size.width, bounds.size.height);
     }
-    /* Textarea 35 is 3 rows high and clipped to its first one. */
+    /* Textarea 35 is 50 px high, its clip 17 px. */
     View *area = view_get(35);
     graphene_rect_t shown;
-    if (!gtk_widget_compute_bounds(area->placer, canvas->control, &shown) || fabs(shown.size.height - round(9 * H.cell_height) + round(8 * H.cell_height)) > 1
-        || gtk_widget_get_overflow(area->placer) != GTK_OVERFLOW_HIDDEN || gtk_widget_get_height(area->outer) < 2 * H.cell_height) {
-        ct_fail("node 35 is not cut to its first row (shown %.0f px high, control %d px high)", shown.size.height, gtk_widget_get_height(area->outer));
+    if (!gtk_widget_compute_bounds(area->placer, canvas->control, &shown) || fabs(shown.size.height - 17) > 1
+        || gtk_widget_get_overflow(area->placer) != GTK_OVERFLOW_HIDDEN || gtk_widget_get_height(area->outer) < 48) {
+        ct_fail("node 35 is not cut to its clip (shown %.0f px high, control %d px high)", shown.size.height, gtk_widget_get_height(area->outer));
         return;
     }
-    ct_say("node 35 is %d px high, shown on its first row only (%.0f px)", gtk_widget_get_height(area->outer), shown.size.height);
+    ct_say("node 35 is %d px high, of which its clip shows %.0f px", gtk_widget_get_height(area->outer), shown.size.height);
     H.ct_stage = "typing into node 30";
     /* As a user would, through the toolkit: its value is Ada already, so it is cleared first. */
     gtk_editable_set_text(GTK_EDITABLE(view_get(30)->control), "");
@@ -5120,16 +5281,16 @@ static void ct_key_loop_walk(void);
 
 static void ct_key_loop(void)
 {
-    H.ct_stage = "walking the focus chain of canvas 21";
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":34,\"props\":{\"place\":[1,0,8,1]}},"
-             "{\"op\":\"update\",\"id\":33,\"props\":{\"clip\":[5,10,0,1]}}]}");
+    H.ct_stage = "walking the focus chain of surface 22";
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":34,\"props\":{\"frame\":[0,20,70,22]}},"
+             "{\"op\":\"update\",\"id\":33,\"props\":{\"clip\":[80,190,0,22]}}]}");
     ct_after(300, ct_key_loop_walk);
 }
 
-/* The nodes over canvas 21 that Tab goes through from it, as GtkWindow does with Tab, and the node it leaves to */
+/* The nodes over surface 22 that Tab goes through from it, as GtkWindow does with Tab, and the node it leaves to */
 static char *ct_walk(gint64 *left)
 {
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     GString *walked = g_string_new(NULL);
     gint64 last = 0;
     *left = 0;
@@ -5164,9 +5325,9 @@ static void ct_key_loop_walk(void)
 {
     gint64 left = 0;
     g_autofree char *walked = ct_walk(&left);
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":34,\"props\":{\"place\":[7,10,8,1]}},"
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":34,\"props\":{\"frame\":[80,220,70,22]}},"
              "{\"op\":\"update\",\"id\":33,\"props\":{\"clip\":null}}]}");
-    if (0 != strcmp(walked, " 30 31 32 34 35 36 37 38 39") || 0 == left || 21 == left) {
+    if (0 != strcmp(walked, " 30 31 32 34 35 36 37 38 39") || 0 == left || 22 == left) {
         ct_fail("Tab from the canvas went through nodes%s, then %" G_GINT64_FORMAT ", not 30 31 32 34 35 36 37 38 39, then out of the canvas", walked, left);
         return;
     }
@@ -5174,13 +5335,13 @@ static void ct_key_loop_walk(void)
         walked, left);
     /* focusable false keeps the password field and the number field out of it: their GtkText, which takes the focus,
      * too */
-    H.ct_stage = "walking the focus chain of canvas 21, 36 and 37 not focusable";
+    H.ct_stage = "walking the focus chain of surface 22, 36 and 37 not focusable";
     ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":36,\"props\":{\"focusable\":false}},"
              "{\"op\":\"update\",\"id\":37,\"props\":{\"focusable\":false}}]}");
     ct_after(300, ct_key_loop_unfocusable);
 }
 
-static void ct_covered(void);
+static void ct_moved(void);
 
 static void ct_key_loop_unfocusable(void)
 {
@@ -5188,56 +5349,11 @@ static void ct_key_loop_unfocusable(void)
     g_autofree char *walked = ct_walk(&left);
     ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":36,\"props\":{\"focusable\":true}},"
              "{\"op\":\"update\",\"id\":37,\"props\":{\"focusable\":true}}]}");
-    if (0 != strcmp(walked, " 30 31 32 33 34 35 38 39") || 0 == left || 21 == left) {
+    if (0 != strcmp(walked, " 30 31 32 33 34 35 38 39") || 0 == left || 22 == left) {
         ct_fail("Tab from the canvas went through nodes%s, then %" G_GINT64_FORMAT ", not 30 31 32 33 34 35 38 39 (36 and 37 not focusable), then out of the canvas", walked, left);
         return;
     }
     ct_say("with focusable false on 36 and 37, Tab from the canvas went through nodes%s", walked);
-    ct_covered();
-}
-
-/* 3f. The canvas draws no characters in the cells of the controls shown over it: ─ reaches past its cell, into the
- * one before the control. Canvas 21 drawn into an image, with ─ all along row 2, where text field 30 is (columns 10
- * to 29): ink in columns 0 to 8, none in 10 to 29. */
-static gboolean ct_ink(cairo_surface_t *surface, double x0, double x1, double y0, double y1)
-{
-    unsigned char *data = cairo_image_surface_get_data(surface);
-    int stride = cairo_image_surface_get_stride(surface);
-    for (int y = (int) ceil(y0); y < (int) floor(y1); y++) {
-        for (int x = (int) ceil(x0); x < (int) floor(x1); x++) {
-            if (0 != ((guint32 *) (void *) (data + y * stride))[x] >> 24) {
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
-}
-
-static void ct_moved(void);
-
-static void ct_covered(void)
-{
-    View *canvas = view_get(21);
-    H.ct_stage = "drawing canvas 21 with a line under text field 30";
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":21,\"props\":{\"lines\":[[],[],[{\"t\":\"────────────────────────────────────────\"}]]}}]}");
-    int width = (int) ceil(40 * H.cell_width);
-    int height = (int) ceil(3 * H.cell_height);
-    cairo_surface_t *surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, width, height);
-    cairo_t *cr = cairo_create(surface);
-    canvas_draw(GTK_DRAWING_AREA(canvas->control), cr, width, height, canvas);
-    cairo_destroy(cr);
-    cairo_surface_flush(surface);
-    gboolean before = ct_ink(surface, 0, 9 * H.cell_width, 2 * H.cell_height, 3 * H.cell_height);
-    gboolean under = ct_ink(surface, 10 * H.cell_width + 1, 30 * H.cell_width - 1, 2 * H.cell_height + 1, 3 * H.cell_height - 1);
-    gboolean other = ct_ink(surface, 0, width, 0, 2 * H.cell_height - 1);
-    cairo_surface_destroy(surface);
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":21,\"props\":{\"lines\":"
-             "[[{\"t\":\"# Title\",\"fg\":\"#ffaa00\",\"b\":true}],[],[{\"t\":\"• \"},{\"t\":\"item\",\"i\":true}]]}}]}");
-    if (!before || under || other) {
-        ct_fail("canvas 21 drew ─ %s before text field 30, %s under it, and %s on the rows above", before ? "ink" : "nothing", under ? "ink" : "nothing", other ? "ink" : "nothing");
-        return;
-    }
-    ct_say("canvas 21 draws ─ up to text field 30, and nothing in its cells");
     ct_moved();
 }
 
@@ -5249,10 +5365,10 @@ static void ct_moved_back(void);
 
 static void ct_moved(void)
 {
-    H.ct_stage = "moving text field 3 into canvas 21";
+    H.ct_stage = "moving text field 3 into surface 22";
     /* Its place first, then the move alone: no update of its props comes with it */
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":3,\"props\":{\"place\":[0,20,10,1]}}]}");
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":3,\"parent\":21,\"index\":0}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":3,\"props\":{\"frame\":[300,0,80,22]}}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":3,\"parent\":22,\"index\":0}]}");
     ct_after(300, ct_moved_in);
 }
 
@@ -5260,11 +5376,11 @@ static void ct_moved_in(void)
 {
     View *field = view_get(3);
     if (NULL == field->placer || gtk_widget_get_visible(field->part[0])) {
-        ct_fail("text field 3 moved into canvas 21 %s, its prompt %s", NULL != field->placer ? "is over it" : "is not over it",
+        ct_fail("text field 3 moved into surface 22 %s, its prompt %s", NULL != field->placer ? "is over it" : "is not over it",
             gtk_widget_get_visible(field->part[0]) ? "shown" : "hidden");
         return;
     }
-    H.ct_stage = "moving text field 3 back out of canvas 21";
+    H.ct_stage = "moving text field 3 back out of surface 22";
     ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":3,\"parent\":1,\"index\":1}]}");
     ct_after(300, ct_moved_back);
 }
@@ -5275,19 +5391,19 @@ static void ct_moved_back(void)
 {
     View *field = view_get(3);
     if (NULL != field->placer || !gtk_widget_get_visible(field->part[0]) || 0 != strcmp(gtk_label_get_text(GTK_LABEL(field->part[0])), "> ")) {
-        ct_fail("text field 3 moved out of canvas 21 does not show its prompt \"> \"");
+        ct_fail("text field 3 moved out of surface 22 does not show its prompt \"> \"");
         return;
     }
-    ct_say("text field 3 lost its prompt moved into canvas 21, and showed it again moved out");
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":3,\"props\":{\"place\":null}}]}");
+    ct_say("text field 3 lost its prompt moved into surface 22, and showed it again moved out");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":3,\"props\":{\"frame\":null}}]}");
     H.ct_stage = "moving nodes out of containers the same patch removes";
     ct_patch("{\"type\":\"patch\",\"ops\":["
              "{\"op\":\"create\",\"id\":900,\"kind\":\"stack\",\"parent\":1,\"index\":0,\"props\":{}},"
              "{\"op\":\"create\",\"id\":901,\"kind\":\"label\",\"parent\":900,\"index\":0,\"props\":{\"text\":\"out of a stack\"}},"
              "{\"op\":\"create\",\"id\":902,\"kind\":\"tabs\",\"parent\":1,\"index\":0,\"props\":{\"tabs\":[\"a\"]}},"
              "{\"op\":\"create\",\"id\":903,\"kind\":\"label\",\"parent\":902,\"index\":0,\"props\":{\"text\":\"out of tabs\"}},"
-             "{\"op\":\"create\",\"id\":904,\"kind\":\"canvas\",\"parent\":1,\"index\":0,\"props\":{\"lines\":[[{\"t\":\"canvas\"}]]}},"
-             "{\"op\":\"create\",\"id\":905,\"kind\":\"textfield\",\"parent\":904,\"index\":0,\"props\":{\"value\":\"x\",\"place\":[0,0,5,1]}}]}");
+             "{\"op\":\"create\",\"id\":904,\"kind\":\"surface\",\"parent\":1,\"index\":0,\"props\":{\"ops\":[]}},"
+             "{\"op\":\"create\",\"id\":905,\"kind\":\"textfield\",\"parent\":904,\"index\":0,\"props\":{\"value\":\"x\",\"frame\":[0,0,50,22]}}]}");
     ct_patch("{\"type\":\"patch\",\"ops\":["
              "{\"op\":\"move\",\"id\":901,\"parent\":1,\"index\":0},{\"op\":\"remove\",\"id\":900},"
              "{\"op\":\"move\",\"id\":903,\"parent\":1,\"index\":0},{\"op\":\"remove\",\"id\":902},"
@@ -5489,8 +5605,8 @@ static void ct_listbox_selected(void);
 static void ct_listbox_moved(void);
 static void ct_form(void);
 
-/* Every control placed over canvas 21 (30 to 39) fits its place: its widget's bounds within its cells, as GTK
- * allocates it (a control that cannot be that small is centred on them and cut, its edges, an arrow say, over the
+/* Every control placed over surface 22 (30 to 39) fits its frame: its widget's bounds within it, as GTK
+ * allocates it (a control that cannot be that small is centred on it and cut, its edges, an arrow say, over the
  * canvas, where a click is the canvas's) */
 static gboolean ct_controls_fit(void)
 {
@@ -5507,8 +5623,8 @@ static gboolean ct_controls_fit(void)
             continue;
         }
         gtk_widget_get_size_request(view->outer, &width, &height);
-        float x = clip.origin.x + GPOINTER_TO_INT(g_object_get_data(G_OBJECT(view->placer), "gui-dx"));
-        float y = clip.origin.y + GPOINTER_TO_INT(g_object_get_data(G_OBJECT(view->placer), "gui-dy"));
+        float x = clip.origin.x + view->dx;
+        float y = clip.origin.y + view->dy;
         if (bounds.origin.x < x - 0.5f || bounds.origin.y < y - 0.5f || bounds.origin.x + bounds.size.width > x + width + 0.5f
             || bounds.origin.y + bounds.size.height > y + height + 0.5f) {
             g_string_append_printf(over, "%s%" G_GINT64_FORMAT " (%s) %.0fx%.0f at %.0f,%.0f over its %dx%d at %.0f,%.0f", 0 == over->len ? "" : "; ", id, view->kind,
@@ -5519,9 +5635,9 @@ static gboolean ct_controls_fit(void)
     }
     gboolean ok = 0 == over->len;
     if (ok) {
-        ct_say("the placed controls%s fit their cells", fit->str);
+        ct_say("the placed controls%s fit their frames", fit->str);
     } else {
-        ct_fail("placed controls not in their cells: %s", over->str);
+        ct_fail("placed controls not in their frames: %s", over->str);
     }
     g_string_free(over, TRUE);
     g_string_free(fit, TRUE);
@@ -5538,72 +5654,72 @@ static int ct_entry_border(void)
     return border.top + border.bottom;
 }
 
-static void ct_two_rows(void);
-static void ct_one_row_again(void);
+static void ct_low_frame(void);
+static void ct_frame_again(void);
 
-/* Only a text field one row high loses its frame's top and bottom lines: two rows high, it keeps them */
+/* Only a text field too low for its text loses the top and bottom lines around it */
 static void ct_native_inputs_start(void)
 {
     if (!ct_controls_fit()) {
         return;
     }
-    H.ct_stage = "placing text field 30 on two rows";
-    if (0 != ct_entry_border()) {
-        ct_fail("text field 30, one row high, has a top and bottom border of %d px", ct_entry_border());
+    H.ct_stage = "placing text field 30 in a frame 12 px high";
+    if (ct_entry_border() < 2) {
+        ct_fail("text field 30, 22 px high, has a top and bottom border of %d px, not its own", ct_entry_border());
         return;
     }
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":30,\"props\":{\"place\":[2,10,20,2]}}]}");
-    ct_after(300, ct_two_rows);
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":30,\"props\":{\"frame\":[80,120.5,160,12]}}]}");
+    ct_after(300, ct_low_frame);
 }
 
-static void ct_two_rows(void)
+static void ct_low_frame(void)
 {
-    if (ct_entry_border() < 2) {
-        ct_fail("text field 30, two rows high, has a top and bottom border of %d px, not its frame's", ct_entry_border());
+    if (0 != ct_entry_border()) {
+        ct_fail("text field 30, 12 px high, has a top and bottom border of %d px", ct_entry_border());
         return;
     }
-    ct_say("text field 30 two rows high keeps the top and bottom border of its frame, %d px", ct_entry_border());
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":30,\"props\":{\"place\":[2,10,20,1]}}]}");
-    ct_after(300, ct_one_row_again);
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":30,\"props\":{\"frame\":[80,120.5,160,22]}}]}");
+    ct_after(300, ct_frame_again);
 }
 
 static void ct_native_inputs(void);
 
-static void ct_textarea_one_row(void);
-static void ct_textarea_three_rows(void);
+static void ct_textarea_low(void);
+static void ct_textarea_high(void);
 
-static void ct_one_row_again(void)
+static void ct_frame_again(void)
 {
-    if (0 != ct_entry_border()) {
-        ct_fail("text field 30 back on one row has a top and bottom border of %d px", ct_entry_border());
+    if (ct_entry_border() < 2) {
+        ct_fail("text field 30 back to 22 px has a top and bottom border of %d px", ct_entry_border());
         return;
     }
-    /* A text area one row high fits it too: no scrollbar's height (46 px) past its cell */
-    H.ct_stage = "placing text area 35 on one row";
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"place\":[8,10,30,1]}}]}");
-    ct_after(300, ct_textarea_one_row);
+    ct_say("text field 30 has the top and bottom lines around it, %d px, but for when it is too low for them", ct_entry_border());
+    /* A low text area fits its frame too: no scrollbar's height (46 px) past it */
+    H.ct_stage = "placing text area 35 in a frame 20 px high";
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"frame\":[80,250,240,20]}}]}");
+    ct_after(300, ct_textarea_low);
 }
 
-static void ct_textarea_one_row(void)
+static void ct_textarea_low(void)
 {
     if (!ct_controls_fit()) {
         return;
     }
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"place\":[8,10,30,3]}}]}");
-    ct_after(300, ct_textarea_three_rows);
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"frame\":[80,250,240,50]}}]}");
+    ct_after(300, ct_textarea_high);
 }
 
-static void ct_textarea_three_rows(void)
+static void ct_textarea_high(void)
 {
     GtkScrolledWindow *scrolled = GTK_SCROLLED_WINDOW(view_get(35)->outer);
     GtkPolicyType vertical = GTK_POLICY_NEVER;
     gtk_scrolled_window_get_policy(scrolled, NULL, &vertical);
-    /* Three rows high again, its scrollbar back */
+    /* High again, its scrollbar back */
     if (GTK_POLICY_AUTOMATIC != vertical) {
-        ct_fail("text area 35, three rows high again, has no scrollbar when it needs one (policy %d)", vertical);
+        ct_fail("text area 35, 50 px high again, has no scrollbar when it needs one (policy %d)", vertical);
         return;
     }
-    ct_say("text area 35 one row high fits its cell, and three rows high has its scrollbar again");
+    ct_say("text area 35 20 px high fits its frame, and 50 px high has its scrollbar again");
     ct_native_inputs();
 }
 
@@ -5879,8 +5995,8 @@ static void ct_number_off_click(void);
 
 static void ct_number_off_typed(void)
 {
-    /* Its row is below the window until the window grows (6.): up to row 1, as a patch would, for the click */
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"place\":[1,14,12,1]}}]}");
+    /* It may be below the window until the window grows (6.): up, as a patch would, for the click */
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"frame\":[300,20,96,22]}}]}");
     ct_after(300, ct_number_off_click);
 }
 
@@ -5919,7 +6035,7 @@ static void ct_number_off_down(void)
 {
     /* The mouse off the canvas again: once 37 moves, it would be over the canvas (pointer) */
     ct_park_mouse();
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"place\":[13,10,12,1]}}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"frame\":[80,340,96,22]}}]}");
     if (!ct_events_are("37 change \"2.5\"; ", "the down arrow at 2.7 in node 37")) {
         return;
     }
@@ -6012,7 +6128,7 @@ static void ct_number_hold(void)
 static void ct_number_hold_start(void)
 {
     g_autofree char *patch = g_strdup_printf("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"step\":3,\"max\":%s,"
-        "\"value\":\"0\",\"place\":[1,14,12,1]}}]}", ct_hold_max);
+        "\"value\":\"0\",\"frame\":[300,20,96,22]}}]}", ct_hold_max);
     H.ct_stage = "holding Up in node 37";
     ct_patch(patch);
     gtk_widget_grab_focus(view_get(37)->control);
@@ -6047,7 +6163,7 @@ static void ct_number_hold_key_counted(void)
 }
 
 /* The arrow of node 37 ("up" or "down"); its middle in the window's X coordinates; NULL (failed) when it is not
- * inside the cells of the field's place, where a click goes to the canvas instead */
+ * inside the field's frame, where a click goes to the canvas instead */
 static GtkWidget *ct_number_arrow(const char *which, char **x, char **y)
 {
     View *view = view_get(37);
@@ -6070,7 +6186,7 @@ static GtkWidget *ct_number_arrow(const char *which, char **x, char **y)
     if (bounds.origin.x < cells.origin.x - 0.5f || bounds.origin.y < cells.origin.y - 0.5f
         || bounds.origin.x + bounds.size.width > cells.origin.x + cells.size.width + 0.5f
         || bounds.origin.y + bounds.size.height > cells.origin.y + cells.size.height + 0.5f) {
-        ct_fail("the %s arrow of node 37, at %.0f,%.0f %.0fx%.0f, is not inside its place, %.0f,%.0f %.0fx%.0f", which, bounds.origin.x, bounds.origin.y,
+        ct_fail("the %s arrow of node 37, at %.0f,%.0f %.0fx%.0f, is not inside its frame, %.0f,%.0f %.0fx%.0f", which, bounds.origin.x, bounds.origin.y,
             bounds.size.width, bounds.size.height, cells.origin.x, cells.origin.y, cells.size.width, cells.size.height);
         return NULL;
     }
@@ -6082,7 +6198,7 @@ static GtkWidget *ct_number_arrow(const char *which, char **x, char **y)
 
 static void ct_number_hold_clicked(void);
 
-/* Both arrows inside the place; a real click on the up one steps up, from 60 to 63 */
+/* Both arrows inside the frame; a real click on the up one steps up, from 60 to 63 */
 static void ct_number_hold_arrow(void)
 {
     g_autofree char *x = NULL;
@@ -6133,7 +6249,7 @@ static void ct_number_hold_arrow_done(void)
             NULL != arrow_off ? ", one off the steps: " : "", NULL != arrow_off ? arrow_off : "");
         return;
     }
-    ct_say("with max %s, %s the steps, Up held 1 s sent %u changes; both arrows inside the place, a click on the up one 63, the down one held 1 s %u changes, all on the steps", ct_hold_max,
+    ct_say("with max %s, %s the steps, Up held 1 s sent %u changes; both arrows inside the frame, a click on the up one 63, the down one held 1 s %u changes, all on the steps", ct_hold_max,
         0 == strcmp(ct_hold_max, "100") ? "off" : "on", ct_hold_key_changes, arrow);
     ct_park_mouse();
     if (0 == strcmp(ct_hold_max, "100")) {
@@ -6141,12 +6257,12 @@ static void ct_number_hold_arrow_done(void)
         ct_number_hold_start();
         return;
     }
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"step\":0.5,\"max\":10,\"value\":\"1\",\"place\":[13,10,12,1]}}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"step\":0.5,\"max\":10,\"value\":\"1\",\"frame\":[80,340,96,22]}}]}");
     ct_number_moved_out();
 }
 
 /* Moved off the canvas into stack 1, node 37 is as wide as GTK makes a number field again, not one character; put
- * back, it fits its cells again */
+ * back, it fits its frame again */
 static void ct_number_moved_check(void);
 static void ct_number_moved_back(void);
 
@@ -6172,12 +6288,12 @@ static void ct_number_moved_check(void)
     }
     gtk_widget_measure(GTK_WIDGET(gtk_editable_get_delegate(GTK_EDITABLE(view->control))), GTK_ORIENTATION_HORIZONTAL, -1, &width, NULL, NULL, NULL);
     if (-1 != gtk_editable_get_width_chars(GTK_EDITABLE(view->control)) || width <= ct_number_placed_width) {
-        ct_fail("node 37 in stack 1 keeps the width of its place: %d characters, its text at least %d px (%d px placed)", gtk_editable_get_width_chars(GTK_EDITABLE(view->control)),
+        ct_fail("node 37 in stack 1 keeps the width of its frame: %d characters, its text at least %d px (%d px placed)", gtk_editable_get_width_chars(GTK_EDITABLE(view->control)),
             width, ct_number_placed_width);
         return;
     }
     ct_say("node 37 moved into stack 1 is as wide as GTK makes it, its text at least %d px, not %d px as placed", width, ct_number_placed_width);
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":37,\"parent\":21,\"index\":7}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":37,\"parent\":22,\"index\":7}]}");
     ct_after(300, ct_number_moved_back);
 }
 
@@ -6185,32 +6301,32 @@ static void ct_number_moved_back(void)
 {
     if (NULL == view_get(37)->placer || !ct_controls_fit()) {
         if (NULL == view_get(37)->placer) {
-            ct_fail("node 37 moved back onto canvas 21 is not placed");
+            ct_fail("node 37 moved back onto surface 22 is not placed");
         }
         return;
     }
     ct_textarea_moved_out();
 }
 
-/* Text area 35 placed one row high (no scrollbar), then moved into stack 1: its scrollbar back, as GTK shows it when
- * its text is taller than it; put back, three rows high, it fits again */
+/* Text area 35 placed 20 px high (no scrollbar), then moved into stack 1: its scrollbar back, as GTK shows it when
+ * its text is taller than it; put back, 50 px high, it fits again */
 static void ct_textarea_moved_check(void);
 static void ct_textarea_moved_back(void);
-static void ct_textarea_one_row_placed(void);
+static void ct_textarea_low_placed(void);
 
 static void ct_textarea_moved_out(void)
 {
-    H.ct_stage = "moving text area 35, one row high, off the canvas into stack 1";
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"place\":[8,10,30,1]}}]}");
-    ct_after(300, ct_textarea_one_row_placed);
+    H.ct_stage = "moving text area 35, 20 px high, off the canvas into stack 1";
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":35,\"props\":{\"frame\":[80,250,240,20]}}]}");
+    ct_after(300, ct_textarea_low_placed);
 }
 
-static void ct_textarea_one_row_placed(void)
+static void ct_textarea_low_placed(void)
 {
     GtkPolicyType vertical = GTK_POLICY_AUTOMATIC;
     gtk_scrolled_window_get_policy(GTK_SCROLLED_WINDOW(view_get(35)->outer), NULL, &vertical);
     if (GTK_POLICY_AUTOMATIC == vertical) {
-        ct_fail("text area 35 one row high has a vertical scrollbar");
+        ct_fail("text area 35 20 px high has a vertical scrollbar");
         return;
     }
     ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":35,\"parent\":1,\"index\":11}]}");
@@ -6226,13 +6342,13 @@ static void ct_textarea_moved_check(void)
         return;
     }
     gtk_scrolled_window_get_policy(GTK_SCROLLED_WINDOW(view->outer), NULL, &vertical);
-    if (GTK_POLICY_AUTOMATIC != vertical || gtk_widget_has_css_class(view->outer, "gui-one-row")) {
-        ct_fail("text area 35 in stack 1 keeps what its one-row place gave it: vertical scrollbar policy %d, one-row class %s", vertical,
-            gtk_widget_has_css_class(view->outer, "gui-one-row") ? "kept" : "dropped");
+    if (GTK_POLICY_AUTOMATIC != vertical || gtk_widget_has_css_class(view->outer, "gui-low")) {
+        ct_fail("text area 35 in stack 1 keeps what its low frame gave it: vertical scrollbar policy %d, its class %s", vertical,
+            gtk_widget_has_css_class(view->outer, "gui-low") ? "kept" : "dropped");
         return;
     }
-    ct_say("text area 35, one row high, moved into stack 1, has its scrollbar again");
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":35,\"parent\":21,\"index\":5},{\"op\":\"update\",\"id\":35,\"props\":{\"place\":[8,10,30,3]}}]}");
+    ct_say("text area 35, 20 px high, moved into stack 1, has its scrollbar again");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"move\",\"id\":35,\"parent\":22,\"index\":5},{\"op\":\"update\",\"id\":35,\"props\":{\"frame\":[80,250,240,50]}}]}");
     ct_after(300, ct_textarea_moved_back);
 }
 
@@ -6240,7 +6356,7 @@ static void ct_textarea_moved_back(void)
 {
     if (NULL == view_get(35)->placer || !ct_controls_fit()) {
         if (NULL == view_get(35)->placer) {
-            ct_fail("text area 35 moved back onto canvas 21 is not placed");
+            ct_fail("text area 35 moved back onto surface 22 is not placed");
         }
         return;
     }
@@ -6300,12 +6416,24 @@ static void ct_listbox_moved(void)
 }
 
 /* 3e. An edit in a form's entry, committed as the focus leaves it, is sent also when the application moves the
- * focus (`focus`): form 12 of the fixtures, its row "name" (Ada) */
+ * focus (`focus`): form 12, as in the fixtures, its row "name" (Ada); the fake application removed it for the room the surface takes */
 static void ct_form_left(void);
+static void ct_form_shown(void);
+static void ct_form_removed(void);
 static gboolean ct_form_typed(gpointer data);
 static gint64 ct_form_until;
 
 static void ct_form(void)
+{
+    H.ct_stage = "showing form 12";
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"create\",\"id\":12,\"kind\":\"form\",\"parent\":1,\"index\":2,\"props\":{\"rows\":["
+             "{\"id\":\"theme\",\"label\":\"Theme\",\"value\":\"dark\",\"choices\":[\"light\",\"dark\"]},"
+             "{\"id\":\"name\",\"label\":\"Name\",\"value\":\"Ada\",\"description\":\"Your name\",\"choices\":null},"
+             "{\"id\":\"plugins\",\"label\":\"Plugins\",\"value\":\"3 installed\",\"choices\":null,\"readOnly\":true}]}}]}");
+    ct_after(300, ct_form_shown);
+}
+
+static void ct_form_shown(void)
 {
     View *form = ct_view(12, "form");
     GtkWidget *entry = NULL != form ? gtk_grid_get_child_at(GTK_GRID(form->control), 1, 1) : NULL;
@@ -6354,7 +6482,13 @@ static void ct_form_left(void)
         return;
     }
     focus_node(34);
-    ct_wait_label("event 12 setting {\"id\":\"name\",\"value\":\"Adax\"}", ct_key_loop);
+    ct_wait_label("event 12 setting {\"id\":\"name\",\"value\":\"Adax\"}", ct_form_removed);
+}
+
+static void ct_form_removed(void)
+{
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"remove\",\"id\":12}]}");
+    ct_after(300, ct_key_loop);
 }
 
 /* 4. Tab in the text field goes to the application, which moves the focus. */
@@ -6522,7 +6656,7 @@ static void ct_wait_for_condition(CtCondition condition, FeatureStep then)
 
 static gboolean ct_canvas_composed(void)
 {
-    const char *preedit = view_get(21)->preedit;
+    const char *preedit = view_get(22)->preedit;
     return NULL != preedit && g_str_has_prefix(preedit, ct_real_ime()->preedit) && g_utf8_strlen(preedit, -1) >= g_utf8_strlen(ct_real_ime()->preedit, -1) + (0 == strcmp(ct_real_ime()->name, "mozc") ? 1 : 0);
 }
 
@@ -6556,7 +6690,7 @@ static void ct_real_ime_type(void)
 static void ct_real_ime_composing(void)
 {
     const CtRealIme *ime = ct_real_ime();
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     if (NULL == canvas->preedit || !g_str_has_prefix(canvas->preedit, ime->preedit)) {
         ct_fail("the %s input method shows the preedit \"%s\" in the canvas, not one starting with \"%s\"", ime->name, NULL != canvas->preedit ? canvas->preedit : "", ime->preedit);
         return;
@@ -6582,8 +6716,8 @@ static void ct_real_ime_committed(void)
 static void ct_real_ime_once(void)
 {
     glong characters = g_utf8_strlen(ct_real_ime()->committed, -1);
-    if (NULL != view_get(21)->preedit) {
-        ct_fail("the preedit \"%s\" stays after the commit", view_get(21)->preedit);
+    if (NULL != view_get(22)->preedit) {
+        ct_fail("the preedit \"%s\" stays after the commit", view_get(22)->preedit);
         return;
     }
     if (0 != g_strcmp0(ft_label(), ct_expected) || H.ct_keys - ct_keys_before != characters) {
@@ -6714,7 +6848,7 @@ static void ct_real_ime_number(void)
 static void ct_real_ime_number_cleared(void)
 {
     /* Its row is below the window until the window grows: up to row 1, as a patch would */
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"place\":[1,14,12,1]}}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"frame\":[300,20,96,22]}}]}");
     gtk_widget_grab_focus(view_get(37)->control);
     ct_after(1000, ct_real_ime_number_type);
 }
@@ -6743,7 +6877,7 @@ static void ct_real_ime_number_sent(void)
 {
     const char *text = gtk_editable_get_text(GTK_EDITABLE(view_get(37)->control));
     g_autofree char *sent = g_strdup_printf("event 37 change \"%s\"", text);
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"place\":[13,10,12,1]}}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"update\",\"id\":37,\"props\":{\"frame\":[80,340,96,22]}}]}");
     if ('\0' == *text || 0 != g_strcmp0(ft_label(), sent)) {
         ct_fail("%s: node 37 has \"%s\" once the application moved the focus, but node 2 reads \"%s\" (sent: %s)", ct_real_ime()->name, text, ft_label(),
             H.ct_events->str + ct_events_mark);
@@ -6758,15 +6892,15 @@ static void ct_real_ime_number_sent(void)
 static void ct_ime(void)
 {
     H.ct_stage = "composing é in the canvas";
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     if (!gui_prop_bool(node_of(canvas)->props, "focusable", TRUE)) {
         /* The fixture's canvas says focusable: false; keys reach a canvas only with the focus. */
-        ct_say("canvas 21 is focusable: false in the fixtures; the test lets it take the focus");
+        ct_say("surface 22 is focusable: false in the fixtures; the test lets it take the focus");
         gtk_widget_set_focusable(canvas->control, TRUE);
     }
     gtk_widget_grab_focus(canvas->control);
     if (!gtk_widget_has_focus(canvas->control)) {
-        ct_fail("canvas 21 does not take the focus");
+        ct_fail("surface 22 does not take the focus");
         return;
     }
     if (NULL != ct_real_ime()) {
@@ -6784,7 +6918,7 @@ static void ct_ime(void)
 
 static void ct_ime_composing(void)
 {
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     if (NULL == canvas->preedit) {
         ct_fail("Ctrl+Shift+U shows no preedit in the canvas");
         return;
@@ -6808,7 +6942,7 @@ static void ct_ime_composing(void)
 
 static void ct_ime_tab(void)
 {
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     if (H.ct_keys != ct_keys_then || !gtk_widget_has_focus(canvas->control) || NULL == canvas->preedit) {
         ct_fail("Tab while composing in the canvas sent %d keys (the canvas has the focus: %d, preedit: %s)", H.ct_keys - ct_keys_then,
             gtk_widget_has_focus(canvas->control), NULL != canvas->preedit ? canvas->preedit : "none");
@@ -6826,8 +6960,8 @@ static void ct_ime_commit(void)
 
 static void ct_ime_committed(void)
 {
-    if (NULL != view_get(21)->preedit) {
-        ct_fail("the preedit \"%s\" stays after the commit", view_get(21)->preedit);
+    if (NULL != view_get(22)->preedit) {
+        ct_fail("the preedit \"%s\" stays after the commit", view_get(22)->preedit);
         return;
     }
     if (0 == strcmp(ct_composed_label, "key tab")) {
@@ -6879,11 +7013,11 @@ static int ct_super_keys;
 
 static void ct_super(void)
 {
-    View *canvas = view_get(21);
-    H.ct_stage = "pressing Super+A in canvas 21";
+    View *canvas = view_get(22);
+    H.ct_stage = "pressing Super+A in surface 22";
     gtk_widget_grab_focus(canvas->control);
     if (!gtk_widget_has_focus(canvas->control)) {
-        ct_fail("canvas 21 does not take the focus for Super+A");
+        ct_fail("surface 22 does not take the focus for Super+A");
         return;
     }
     ct_super_keys = H.ct_keys;
@@ -6898,15 +7032,15 @@ static void ct_super_sent(void)
 
 static void ct_super_once(void)
 {
-    if (0 != g_strcmp0(ft_label(), "key super+a") || 1 != H.ct_keys - ct_super_keys || !gtk_widget_has_focus(view_get(21)->control)) {
-        ct_fail("Super+A in canvas 21 sent %d keys; node 2 reads \"%s\"", H.ct_keys - ct_super_keys, ft_label());
+    if (0 != g_strcmp0(ft_label(), "key super+a") || 1 != H.ct_keys - ct_super_keys || !gtk_widget_has_focus(view_get(22)->control)) {
+        ct_fail("Super+A in surface 22 sent %d keys; node 2 reads \"%s\"", H.ct_keys - ct_super_keys, ft_label());
         return;
     }
-    ct_say("Super+A in canvas 21, which has the focus, went out once as the key super+a, no text");
+    ct_say("Super+A in surface 22, which has the focus, went out once as the key super+a, no text");
     ct_context_menu();
 }
 
-/* contextmenu and clipboard: a menu at cell (1, 2) of canvas 21 as the application sends it after a right press, its
+/* contextmenu and clipboard: a menu at cell (1, 2) of surface 22 as the application sends it after a right press, its
  * items activated through their actions as the menu's buttons do; the clipboard set and read through the X server
  * by xclip, another client */
 static void ct_receive(const char *json)
@@ -6921,7 +7055,7 @@ static void ct_receive(const char *json)
 }
 
 #define CT_CONTEXT_MENU                                                                                                                                       \
-    "{\"type\":\"contextmenu\",\"node\":21,\"row\":1,\"column\":2,\"items\":[{\"id\":\"open\",\"label\":\"Open_Link\"},{\"id\":\"copy\",\"label\":" \
+    "{\"type\":\"contextmenu\",\"node\":22,\"row\":1,\"column\":2,\"items\":[{\"id\":\"open\",\"label\":\"Open_Link\"},{\"id\":\"copy\",\"label\":" \
     "\"Copy Link Address\"},{\"separator\":true},{\"id\":\"paste\",\"label\":\"Paste\",\"role\":\"paste\"},{\"id\":\"undo\",\"label\":"            \
     "\"Nothing to undo\",\"enabled\":false}]}"
 
@@ -6974,7 +7108,8 @@ static void ct_context_menu_dismiss(void);
 
 static void ct_context_menu(void)
 {
-    H.ct_stage = "showing a context menu at cell (1, 2) of canvas 21";
+    H.ct_stage = "showing a context menu at cell (1, 2) of surface 22";
+    H.ct_menus = TRUE;
     ct_events_from_here();
     ct_receive(CT_CONTEXT_MENU);
     ct_after(300, ct_context_menu_shown);
@@ -7029,10 +7164,10 @@ static void ct_menu_labels(GtkWidget *menu, GString *out)
 static void ct_context_menu_shown(void)
 {
     GtkWidget *menu = H.context_menu;
-    GtkWidget *canvas = view_get(21)->control;
+    GtkWidget *canvas = view_get(22)->control;
     GdkRectangle at = {0};
     if (NULL == menu || !gtk_widget_get_mapped(menu) || gtk_widget_get_parent(menu) != canvas || !gtk_popover_get_pointing_to(GTK_POPOVER(menu), &at)) {
-        ct_fail("no context menu is shown over canvas 21");
+        ct_fail("no context menu is shown over surface 22");
         return;
     }
     if (at.x != (int) floor(2 * H.cell_width) || at.y != (int) floor(H.cell_height) || at.width < 1 || at.height < 1) {
@@ -7056,7 +7191,7 @@ static void ct_context_menu_shown(void)
     if (!ct_events_are("", "showing the context menu")) {
         return;
     }
-    ct_say("contextmenu showed a menu at cell (1, 2) of canvas 21: Open_Link, Copy Link Address | Paste, Nothing to undo (greyed out)");
+    ct_say("contextmenu showed a menu at cell (1, 2) of surface 22: Open_Link, Copy Link Address | Paste, Nothing to undo (greyed out)");
     H.ct_stage = "choosing Copy Link Address in the context menu";
     if (ct_activate(1)) {
         gtk_popover_popdown(GTK_POPOVER(menu)); /* as the menu does once an item is chosen */
@@ -7195,7 +7330,7 @@ static void ct_context_menu_dismissed(void)
     H.ct_stage = "sending a second context menu over the first";
     ct_receive(CT_CONTEXT_MENU);
     ct_menus_shown = H.context_menus_shown;
-    ct_receive("{\"type\":\"contextmenu\",\"node\":21,\"row\":0,\"column\":0,\"items\":[{\"id\":\"only\",\"label\":\"Only\"}]}");
+    ct_receive("{\"type\":\"contextmenu\",\"node\":22,\"row\":0,\"column\":0,\"items\":[{\"id\":\"only\",\"label\":\"Only\"}]}");
     ct_after(300, ct_context_menu_replaced);
 }
 
@@ -7323,13 +7458,13 @@ static void ct_menu_escaped(void)
 
 static void ct_menu_outside_shown(void)
 {
-    /* Cell (0, 60) of canvas 21, far from the menu at (1, 2) */
+    /* Cell (0, 60) of surface 22, far from the menu at (1, 2) */
     graphene_point_t at;
     double dx = 0;
     double dy = 0;
     g_autofree char *xid = ct_xid();
     if (NULL == H.context_menu
-        || !gtk_widget_compute_point(view_get(21)->control, GTK_WIDGET(H.window), &GRAPHENE_POINT_INIT(60.5f * (float) H.cell_width, 0.5f * (float) H.cell_height), &at)) {
+        || !gtk_widget_compute_point(view_get(22)->control, GTK_WIDGET(H.window), &GRAPHENE_POINT_INIT(60.5f * (float) H.cell_width, 0.5f * (float) H.cell_height), &at)) {
         ct_fail("no context menu is shown to click outside of");
         return;
     }
@@ -7345,13 +7480,13 @@ static void ct_menu_outside_shown(void)
 static void ct_menu_outside(void)
 {
     /* Closed, the click taken by the menu: no pointer press on the canvas under it */
-    if (NULL != H.context_menu || !ct_events_are("", "a click outside the context menu, on cell (0, 60) of canvas 21,")) {
+    if (NULL != H.context_menu || !ct_events_are("", "a click outside the context menu, on cell (0, 60) of surface 22,")) {
         if (NULL != H.context_menu) {
             ct_fail("a click outside the context menu left it open");
         }
         return;
     }
-    ct_say("a click outside the context menu, on canvas 21, closed it and sent nothing, not even the click");
+    ct_say("a click outside the context menu, on surface 22, closed it and sent nothing, not even the click");
     ct_park_mouse();
     ct_ime_done();
 }
@@ -7360,12 +7495,12 @@ static void ct_context_menu_replaced(void)
 {
     GtkWidget *menu = H.context_menu;
     guint popovers = 0;
-    for (GtkWidget *child = gtk_widget_get_first_child(view_get(21)->control); NULL != child; child = gtk_widget_get_next_sibling(child)) {
+    for (GtkWidget *child = gtk_widget_get_first_child(view_get(22)->control); NULL != child; child = gtk_widget_get_next_sibling(child)) {
         popovers += GTK_IS_POPOVER(child) ? 1 : 0;
     }
     /* The second one shown, the only one on the canvas */
     if (NULL == menu || ct_menus_shown + 1 != H.context_menus_shown || 1 != popovers || !gtk_widget_get_mapped(menu)) {
-        ct_fail("a second context menu did not replace the first: %u shown since, %u on canvas 21", H.context_menus_shown - ct_menus_shown, popovers);
+        ct_fail("a second context menu did not replace the first: %u shown since, %u on surface 22", H.context_menus_shown - ct_menus_shown, popovers);
         return;
     }
     if (ct_activate(0)) {
@@ -7382,7 +7517,7 @@ static void ct_ime_done(void)
     ct_pointer();
 }
 
-/* 6. The mouse on canvas 21, real X pointer events (XTEST, through xdotool) that GTK hands to the canvas's gesture
+/* 6. The mouse on surface 22, real X pointer events (XTEST, through xdotool) that GTK hands to the canvas's gesture
  * and controllers: a click, a drag, the wheel and a move are sent as `pointer`; a click on a control placed over it
  * is the control's. */
 static gboolean ct_mouse_at(GtkWidget *widget, double x, double y, const char *const *then)
@@ -7414,10 +7549,10 @@ static gboolean ct_mouse_at(GtkWidget *widget, double x, double y, const char *c
     return done;
 }
 
-/* The middle of a cell of canvas 21, a pixel to the right with `nudge` */
+/* The middle of a cell of surface 22, a pixel to the right with `nudge` */
 static gboolean ct_mouse_cell(gint64 row, gint64 column, int nudge, const char *const *then)
 {
-    return ct_mouse_at(view_get(21)->control, (column + 0.5) * H.cell_width + nudge, (row + 0.5) * H.cell_height, then);
+    return ct_mouse_at(view_get(22)->control, (column + 0.5) * H.cell_width + nudge, (row + 0.5) * H.cell_height, then);
 }
 
 static gboolean ct_canvas_events(const char *expected, const char *what)
@@ -7444,7 +7579,7 @@ static void ct_pointer_hovered(void)
 {
     /* The click focuses the canvas, which another control has: its event focus first */
     gtk_widget_grab_focus(view_get(34)->control);
-    H.ct_stage = "clicking cell (0, 1) of canvas 21";
+    H.ct_stage = "clicking cell (0, 1) of surface 22";
     ct_events_from_here();
     ct_xdotool((const char *const[]) {"click", "1", NULL});
     ct_wait_label("pointer release 0 1 left", ct_pointer_clicked);
@@ -7452,7 +7587,8 @@ static void ct_pointer_hovered(void)
 
 static void ct_pointer(void)
 {
-    H.ct_stage = "moving the mouse to cell (0, 1) of canvas 21";
+    H.ct_menus = FALSE;
+    H.ct_stage = "moving the mouse to cell (0, 1) of surface 22";
     if (!ct_mouse_cell(0, 1, 0, NULL)) {
         return;
     }
@@ -7461,16 +7597,16 @@ static void ct_pointer(void)
 
 static void ct_pointer_clicked(void)
 {
-    if (!ct_canvas_events("21 focus; 21 pointer press 0 1 left; 21 pointer release 0 1 left; ", "a click on cell (0, 1), the canvas focused first,")) {
+    if (!ct_canvas_events("22 focus; 22 pointer press 0 1 left; 22 pointer release 0 1 left; ", "a click on cell (0, 1), the canvas focused first,")) {
         return;
     }
-    if (!gtk_widget_has_focus(view_get(21)->control)) {
-        ct_fail("the click did not focus canvas 21");
+    if (!gtk_widget_has_focus(view_get(22)->control)) {
+        ct_fail("the click did not focus surface 22");
         return;
     }
-    H.ct_stage = "dragging in canvas 21";
+    H.ct_stage = "dragging in surface 22";
     ct_events_from_here();
-    /* Twice in cell (1, 3): one move. ct_xdotool fails the test when xdotool fails; the button is let go then. */
+    /* Twice in cell (1, 3), a pixel apart: two moves. ct_xdotool fails the test when xdotool fails; the button is let go then. */
     if (!ct_xdotool((const char *const[]) {"mousedown", "1", NULL}) || !ct_mouse_cell(1, 3, 0, NULL)
         || !ct_mouse_cell(1, 3, 1, (const char *const[]) {"mouseup", "1", NULL})) {
         g_spawn_command_line_sync("xdotool mouseup 1", NULL, NULL, NULL, NULL);
@@ -7479,17 +7615,17 @@ static void ct_pointer_clicked(void)
     ct_wait_label("pointer release 1 3 left", ct_pointer_dragged);
 }
 
-/* The rows of the wheel sent from the mark, at cell (1, 3) where the mouse is; -1 for anything else sent */
-static gint64 ct_wheel_rows(void)
+/* The pixels down the wheel sent from the mark, at cell (1, 3) where the mouse is; -1 for anything else sent */
+static gint64 ct_wheel_pixels(void)
 {
     g_auto(GStrv) sent = g_strsplit(H.ct_events->str + MIN(ct_events_mark, H.ct_events->len), "; ", -1);
     gint64 rows = 0;
     for (guint i = 0; NULL != sent[i] && '\0' != sent[i][0]; i++) {
         gint64 notch = 0;
-        if (!g_str_has_prefix(sent[i], "21 pointer wheel 1 3 ") || !g_str_has_suffix(sent[i], " 0")) {
+        if (!g_str_has_prefix(sent[i], "22 pointer wheel 1 3 ") || !g_str_has_suffix(sent[i], " 0")) {
             return -1;
         }
-        notch = g_ascii_strtoll(sent[i] + strlen("21 pointer wheel 1 3 "), NULL, 10);
+        notch = g_ascii_strtoll(sent[i] + strlen("22 pointer wheel 1 3 "), NULL, 10);
         if (notch <= 0) {
             return -1;
         }
@@ -7500,16 +7636,21 @@ static gint64 ct_wheel_rows(void)
 
 static gboolean ct_pointer_wheel_done(void)
 {
-    gint64 rows = ct_wheel_rows();
-    return rows < 0 || rows >= 3;
+    gint64 rows = ct_wheel_pixels();
+    return rows < 0 || rows >= 3 * SURFACE_NOTCH;
 }
 
 static void ct_pointer_dragged(void)
 {
-    if (!ct_canvas_events("21 pointer press 0 1 left; 21 pointer move 1 3 left; 21 pointer release 1 3 left; ", "a drag from (0, 1) to (1, 3) and twice in it")) {
+    /* GDK may merge the two moves into one, when they come in one frame */
+    const char *expected = "22 pointer press 0 1 left; 22 pointer move 1 3 left; 22 pointer move 1 3 left; 22 pointer release 1 3 left; ";
+    if (NULL == strstr(H.ct_events->str + MIN(ct_events_mark, H.ct_events->len), "left; 22 pointer move 1 3 left; 22 pointer move")) {
+        expected = "22 pointer press 0 1 left; 22 pointer move 1 3 left; 22 pointer release 1 3 left; ";
+    }
+    if (!ct_canvas_events(expected, "a drag from (0, 1) to (1, 3) and twice in it")) {
         return;
     }
-    H.ct_stage = "turning the mouse wheel down over canvas 21";
+    H.ct_stage = "turning the mouse wheel down over surface 22";
     ct_events_from_here();
     ct_xdotool((const char *const[]) {"click", "--repeat", "3", "--delay", "1", "5", NULL});
     ct_wait_for_condition(ct_pointer_wheel_done, ct_pointer_wheel_counted);
@@ -7517,16 +7658,16 @@ static void ct_pointer_dragged(void)
 
 static void ct_pointer_wheel_settled(void)
 {
-    gint64 rows = ct_wheel_rows();
+    gint64 rows = ct_wheel_pixels();
     const char *sent = H.ct_events->str + MIN(ct_events_mark, H.ct_events->len);
-    const char *last = g_strrstr(H.ct_events->str, "21 pointer wheel ");
-    g_autofree char *label = NULL != last ? g_strndup(last + strlen("21 "), strcspn(last, ";") - strlen("21 ")) : NULL;
-    if (3 != rows) {
-        ct_fail("3 notches of the wheel down at cell (1, 3) sent \"%s\", not 3 rows there", sent);
+    const char *last = g_strrstr(H.ct_events->str, "22 pointer wheel ");
+    g_autofree char *label = NULL != last ? g_strndup(last + strlen("22 "), strcspn(last, ";") - strlen("22 ")) : NULL;
+    if (3 * SURFACE_NOTCH != rows) {
+        ct_fail("3 notches of the wheel down at cell (1, 3) sent \"%s\", not %d px there", sent, 3 * SURFACE_NOTCH);
         return;
     }
-    /* X sends a notch at a time (buttons 4 and 5): a row each, unless GDK merged them */
-    ct_say("3 notches of the wheel down, where the mouse is, sent 3 rows at cell (1, 3): %s", sent);
+    /* X sends a notch at a time (buttons 4 and 5), unless GDK merged them */
+    ct_say("3 notches of the wheel down, where the mouse is, sent %d px at cell (1, 3): %s", 3 * SURFACE_NOTCH, sent);
     ct_wait_label(label, ct_pointer_wheeled);
 }
 
@@ -7538,7 +7679,7 @@ static void ct_pointer_wheel_counted(void)
 
 static void ct_pointer_wheeled(void)
 {
-    H.ct_stage = "moving the mouse to cell (2, 4) of canvas 21";
+    H.ct_stage = "moving the mouse to cell (2, 4) of surface 22";
     ct_events_from_here();
     if (ct_mouse_cell(2, 4, 0, NULL)) {
         ct_wait_label("pointer move 2 4", ct_pointer_moved);
@@ -7547,7 +7688,7 @@ static void ct_pointer_wheeled(void)
 
 static void ct_pointer_moved(void)
 {
-    if (!ct_canvas_events("21 pointer move 2 4; ", "a move with no button to (2, 4)")) {
+    if (!ct_canvas_events("22 pointer move 2 4; ", "a move with no button to (2, 4)")) {
         return;
     }
     /* Onto text field 30, placed over the canvas: the mouse leaves the drawing, at the cell last sent */
@@ -7561,10 +7702,10 @@ static void ct_pointer_moved(void)
 
 static void ct_pointer_left(void)
 {
-    if (!ct_canvas_events("21 pointer leave 2 4; ", "the mouse onto text field 30")) {
+    if (!ct_canvas_events("22 pointer leave 2 4; ", "the mouse onto text field 30")) {
         return;
     }
-    H.ct_stage = "clicking text field 30 over canvas 21";
+    H.ct_stage = "clicking text field 30 over surface 22";
     ct_events_from_here();
     ct_xdotool((const char *const[]) {"click", "1", NULL});
     ct_wait_for_condition(ct_pointer_field_focused, ct_pointer_field_clicked);
@@ -7591,7 +7732,7 @@ static void ct_pointer_field_settled(void)
  * grab) up to the release, which is over the field, so the canvas sends leave after it (contract $defs.pointer); then
  * nothing while the mouse moves over the field with no button held. */
 static double ct_field_x, ct_field_y;
-static char *ct_field_cell; /* "<row> <column>" of canvas 21 under the middle of text field 30 */
+static char *ct_field_cell; /* "<row> <column>" of surface 22 under the middle of text field 30 */
 static char *ct_field_leave;
 
 static void ct_release_on_field_dragged(void);
@@ -7601,7 +7742,7 @@ static void ct_release_on_field_held(void);
 
 static void ct_release_on_field(void)
 {
-    H.ct_stage = "moving the mouse to cell (0, 1) of canvas 21, from text field 30";
+    H.ct_stage = "moving the mouse to cell (0, 1) of surface 22, from text field 30";
     if (ct_mouse_cell(0, 1, 0, NULL)) {
         ct_wait_label("pointer move 0 1", ct_release_on_field_hovered);
     }
@@ -7615,8 +7756,8 @@ static void ct_release_on_field_hovered(void)
     ct_field_x = gtk_widget_get_width(field) / 2.0;
     ct_field_y = gtk_widget_get_height(field) / 2.0;
     middle = GRAPHENE_POINT_INIT((float) ct_field_x, (float) ct_field_y);
-    if (!gtk_widget_compute_point(field, view_get(21)->control, &middle, &in_canvas)) {
-        ct_fail("text field 30 has no point in canvas 21");
+    if (!gtk_widget_compute_point(field, view_get(22)->control, &middle, &in_canvas)) {
+        ct_fail("text field 30 has no point in surface 22");
         return;
     }
     gui_pointer_cell(in_canvas.x, in_canvas.y, H.cell_width, H.cell_height, &row, &column);
@@ -7624,7 +7765,7 @@ static void ct_release_on_field_hovered(void)
     ct_field_cell = g_strdup_printf("%" G_GINT64_FORMAT " %" G_GINT64_FORMAT, row, column);
     g_free(ct_field_leave);
     ct_field_leave = g_strdup_printf("pointer leave %s", ct_field_cell);
-    H.ct_stage = "dragging from cell (0, 1) of canvas 21 onto text field 30 and releasing there";
+    H.ct_stage = "dragging from cell (0, 1) of surface 22 onto text field 30 and releasing there";
     ct_events_from_here();
     /* To (1, 3) first, and onto the field once that move went out: GDK merges the moves of a frame */
     if (!ct_xdotool((const char *const[]) {"mousedown", "1", NULL}) || !ct_mouse_cell(1, 3, 0, NULL)) {
@@ -7645,8 +7786,8 @@ static void ct_release_on_field_held(void)
 
 static void ct_release_on_field_dragged(void)
 {
-    g_autofree char *expected = g_strdup_printf("21 focus; 21 pointer press 0 1 left; 21 pointer move 1 3 left; 21 pointer move %s left; "
-                                                "21 pointer release %s left; 21 pointer leave %s; ", ct_field_cell, ct_field_cell, ct_field_cell);
+    g_autofree char *expected = g_strdup_printf("22 focus; 22 pointer press 0 1 left; 22 pointer move 1 3 left; 22 pointer move %s left; "
+                                                "22 pointer release %s left; 22 pointer leave %s; ", ct_field_cell, ct_field_cell, ct_field_cell);
     if (!ct_canvas_events(expected, "a drag from (0, 1) onto text field 30, released there,")) {
         return;
     }
@@ -7694,26 +7835,26 @@ static const char *ct_cursor_name(GtkWidget *widget, gboolean inherited)
 
 static gboolean ct_cursor_is(const char *sent, const char *expected)
 {
-    const char *canvas = ct_cursor_name(view_get(21)->control, TRUE);
+    const char *canvas = ct_cursor_name(view_get(22)->control, TRUE);
     const char *field = ct_cursor_name(view_get(30)->control, TRUE);
     if (0 != g_strcmp0(canvas, expected)) {
-        ct_fail("after %s, canvas 21 shows the cursor %s, not %s", sent, NULL != canvas ? canvas : "(the arrow)", NULL != expected ? expected : "(the arrow)");
+        ct_fail("after %s, surface 22 shows the cursor %s, not %s", sent, NULL != canvas ? canvas : "(the arrow)", NULL != expected ? expected : "(the arrow)");
         return FALSE;
     }
     /* Text field 30, placed over the canvas, keeps its own: GTK's, none set on it or on what holds it */
     if (NULL != field) {
-        ct_fail("after %s, text field 30 over canvas 21 shows the cursor %s", sent, field);
+        ct_fail("after %s, text field 30 over surface 22 shows the cursor %s", sent, field);
         return FALSE;
     }
     return TRUE;
 }
 
-/* The cursor the application sends for canvas 21: on its drawing, not on text field 30 placed over it; the closest
+/* The cursor the application sends for surface 22: on its drawing, not on text field 30 placed over it; the closest
  * for a keyword, the arrow for none; ignored for a node that is not a canvas or not there. */
 static void ct_cursor(void)
 {
-    H.ct_stage = "sending cursor messages for canvas 21";
-    ct_cursor_message(21, "pointer");
+    H.ct_stage = "sending cursor messages for surface 22";
+    ct_cursor_message(22, "pointer");
     if (!ct_cursor_is("cursor pointer", "pointer")) {
         return;
     }
@@ -7726,27 +7867,27 @@ static void ct_cursor(void)
     if (!ct_cursor_is("cursor text for field 30 and wait for node 999", "pointer")) {
         return;
     }
-    ct_cursor_message(21, "none");
+    ct_cursor_message(22, "none");
     if (!ct_cursor_is("cursor none", "none")) {
         return;
     }
-    ct_cursor_message(21, "hand2"); /* not a CSS keyword: the arrow */
+    ct_cursor_message(22, "hand2"); /* not a CSS keyword: the arrow */
     if (!ct_cursor_is("cursor hand2", NULL)) {
         return;
     }
-    ct_cursor_message(21, "text");
+    ct_cursor_message(22, "text");
     if (!ct_cursor_is("cursor text", "text")) {
         return;
     }
-    ct_cursor_message(21, "default");
+    ct_cursor_message(22, "default");
     if (!ct_cursor_is("cursor default", NULL)) {
         return;
     }
-    ct_cursor_message(21, "pointer");
+    ct_cursor_message(22, "pointer");
     if (!ct_cursor_is("cursor pointer", "pointer")) {
         return;
     }
-    ct_say("cursor messages: canvas 21 shows pointer, none, the arrow for hand2 and default, text; text field 30 over it none of "
+    ct_say("cursor messages: surface 22 shows pointer, none, the arrow for hand2 and default, text; text field 30 over it none of "
            "them; field 30 and node 999 ignored");
     ct_release_on_field();
 }
@@ -7765,7 +7906,7 @@ static gint64 ct_columns(void)
 {
     graphene_rect_t bounds;
     gint64 rect[4] = {0, 0, 0, 0};
-    View *canvas = view_get(21);
+    View *canvas = view_get(22);
     if (!gtk_widget_compute_bounds(canvas->outer, H.holder, &bounds)) {
         return -1;
     }
@@ -7776,7 +7917,7 @@ static gint64 ct_columns(void)
 static gint64 ct_old_columns;
 static char *ct_expected_rects;
 
-/* The window once resized, canvas 21 in it: before the last steps remove it */
+/* The window once resized, surface 22 in it: before the last steps remove it */
 static void ct_resized_drawn(void)
 {
     ct_capture(GTK_WIDGET(H.window), "canvas-resized.png");
@@ -7787,7 +7928,7 @@ static void ct_resized(void)
 {
     gint64 columns = ct_columns();
     if (columns <= ct_old_columns) {
-        ct_fail("canvas 21 is %" G_GINT64_FORMAT " cells wide after the resize, %" G_GINT64_FORMAT " before", columns, ct_old_columns);
+        ct_fail("surface 22 is %" G_GINT64_FORMAT " cells wide after the resize, %" G_GINT64_FORMAT " before", columns, ct_old_columns);
         return;
     }
     g_free(ct_expected_rects);
@@ -7804,13 +7945,13 @@ static void ct_resize(void)
     g_autofree char *height = g_strdup_printf("%d", gtk_widget_get_height(GTK_WIDGET(H.window)) + 260);
     g_autofree char *xid = ct_xid();
     if (ct_xdotool((const char *const[]) {"windowsize", "--sync", NULL != xid ? xid : "", width, height, NULL})) {
-        ct_say("the window is now %s px wide (canvas 21 was %" G_GINT64_FORMAT " cells)", width, ct_old_columns);
+        ct_say("the window is now %s px wide (surface 22 was %" G_GINT64_FORMAT " cells)", width, ct_old_columns);
         ct_after(500, ct_resized);
     }
 }
 
 /* 8. Closing. */
-/* Last, as canvas 21 goes: an item of a context menu chosen, then the canvas removed in the same turn, before the
+/* Last, as surface 22 goes: an item of a context menu chosen, then the canvas removed in the same turn, before the
  * menu, closed, lets go of it (built with AddressSanitizer, smoke.sh, a read of the freed canvas aborts) */
 static void ct_menu_canvas_gone(void);
 
@@ -7882,21 +8023,21 @@ static void ct_menu_open_gone(void)
 
 static void ct_menu_canvas_removed(void)
 {
-    H.ct_stage = "choosing an item of a context menu, then removing canvas 21 in the same turn";
+    H.ct_stage = "choosing an item of a context menu, then removing surface 22 in the same turn";
     ct_receive(CT_CONTEXT_MENU);
     GActionGroup *actions = NULL != H.context_menu ? g_object_get_data(G_OBJECT(H.context_menu), "gui-actions") : NULL;
     if (NULL == actions) {
-        ct_fail("no context menu is shown over canvas 21");
+        ct_fail("no context menu is shown over surface 22");
         return;
     }
     g_autoptr(GtkWidget) menu = g_object_ref(H.context_menu);
     ct_events_from_here();
     g_action_group_activate_action(actions, "i1", NULL);
     gtk_popover_popdown(GTK_POPOVER(menu));
-    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"remove\",\"id\":21}]}");
+    ct_patch("{\"type\":\"patch\",\"ops\":[{\"op\":\"remove\",\"id\":22}]}");
     /* Off the canvas as it goes, not on a freed parent until the idle that lets go of it */
     if (NULL != gtk_widget_get_parent(menu)) {
-        ct_fail("the closed context menu is still on canvas 21 once the canvas is removed");
+        ct_fail("the closed context menu is still on surface 22 once the canvas is removed");
         return;
     }
     ct_after(500, ct_menu_canvas_gone);
@@ -7906,12 +8047,12 @@ static void ct_menu_canvas_gone(void)
 {
     /* Then, what removing its controls sends (the list box's selection, the focus) */
     const char *sent = H.ct_events->str + MIN(ct_events_mark, H.ct_events->len);
-    if (NULL != view_get(21) || NULL != H.context_menu || !g_str_has_prefix(sent, "contextmenu-select copy; ") || NULL != strstr(sent + 1, "contextmenu-select")) {
-        ct_fail("canvas 21 removed as Copy Link Address was chosen: canvas %s, menu %s, sent \"%s\"", NULL != view_get(21) ? "still there" : "gone",
+    if (NULL != view_get(22) || NULL != H.context_menu || !g_str_has_prefix(sent, "contextmenu-select copy; ") || NULL != strstr(sent + 1, "contextmenu-select")) {
+        ct_fail("surface 22 removed as Copy Link Address was chosen: canvas %s, menu %s, sent \"%s\"", NULL != view_get(22) ? "still there" : "gone",
             NULL != H.context_menu ? "still there" : "gone", sent);
         return;
     }
-    ct_say("an item of a context menu chosen, then canvas 21 removed in the same turn: contextmenu-select copy, and the menu let go");
+    ct_say("an item of a context menu chosen, then surface 22 removed in the same turn: contextmenu-select copy, and the menu let go");
     ct_close();
 }
 
@@ -7929,7 +8070,7 @@ static void ct_patch_drawn(void)
     H.ct_focus = g_string_new(NULL);
     H.ct_events = g_string_new(NULL);
     H.ct_stage = "waiting for \"canvas ready\"";
-    ct_say("hello listed canvas-controls");
+    ct_say("hello listed surface");
     ct_wait_label("canvas ready", ct_laid_out);
 }
 

@@ -13,6 +13,7 @@ namespace Symfony\Component\Gui\Render;
 
 use Symfony\Component\Gui\Application;
 use Symfony\Component\Gui\Exception\LogicException;
+use Symfony\Component\Gui\Mapper\ChildControlsMapperInterface;
 use Symfony\Component\Gui\Mapper\HostEvent;
 use Symfony\Component\Gui\Mapper\MapContext;
 use Symfony\Component\Gui\Mapper\MapperRegistry;
@@ -245,7 +246,14 @@ final class NativeRenderer implements RendererInterface, FocusPolicyInterface
     {
         $id = $message['node'] ?? null;
         $name = $message['name'] ?? null;
-        if (!\is_int($id) || !\is_string($name) || null === $widget = $this->tree->getWidget($id)) {
+        if (!\is_int($id) || !\is_string($name)) {
+            return;
+        }
+        if (null === $widget = $this->tree->getWidget($id)) {
+            if (null !== $owner = $this->tree->getOwner($id)) {
+                $this->onChildEvent($id, $owner[0], $owner[1], new HostEvent($name, $message['value'] ?? null));
+            }
+
             return;
         }
 
@@ -253,6 +261,10 @@ final class NativeRenderer implements RendererInterface, FocusPolicyInterface
             $this->hostFocus = $id;
             if ($widget instanceof FocusableInterface) {
                 $widget->getContext()?->getFocusManager()->setFocus($widget);
+            }
+            // Which of its controls has the focus is up to the widget: here, none
+            if (($mapper = $this->tree->getMapper($id)) instanceof ChildControlsMapperInterface) {
+                $mapper->handle($widget, new HostEvent($name));
             }
         } else {
             $event = new HostEvent($name, $message['value'] ?? null);
@@ -262,6 +274,31 @@ final class NativeRenderer implements RendererInterface, FocusPolicyInterface
             if ($acknowledged = HostControlState::acknowledge($this->tree->getKind($id), $this->tree->getProps($id), $event) + $event->getAcknowledged()) {
                 $this->tree->acknowledge($id, $acknowledged);
             }
+        }
+
+        $widget->getContext()?->requestRender();
+    }
+
+    /**
+     * Applies a host event on a control that stands for no widget, with the mapper of the widget it is drawn with.
+     */
+    private function onChildEvent(int $id, AbstractWidget $widget, string $key, HostEvent $event): void
+    {
+        $mapper = $this->tree->getMapper($this->tree->getId($widget) ?? 0);
+        if (!$mapper instanceof ChildControlsMapperInterface) {
+            return;
+        }
+        if ('focus' === $event->name) {
+            $this->hostFocus = $id;
+            if ($widget instanceof FocusableInterface) {
+                $widget->getContext()?->getFocusManager()->setFocus($widget);
+            }
+        }
+        if (!$widget instanceof FocusableInterface || !$widget->isDisabled()) {
+            $mapper->handleChild($widget, $key, $event);
+        }
+        if ($acknowledged = HostControlState::acknowledge($this->tree->getKind($id) ?? '', $this->tree->getProps($id), $event) + $event->getAcknowledged()) {
+            $this->tree->acknowledge($id, $acknowledged);
         }
 
         $widget->getContext()?->requestRender();
@@ -333,6 +370,12 @@ final class NativeRenderer implements RendererInterface, FocusPolicyInterface
     {
         $focused = $root->getContext()?->getFocusManager()->getFocus();
 
-        return null === $focused ? null : $this->tree->getId($focused);
+        if (null === $focused || null === $id = $this->tree->getId($focused)) {
+            return null;
+        }
+        $mapper = $this->tree->getMapper($id);
+        $key = $mapper instanceof ChildControlsMapperInterface ? $mapper->getFocusedChild($focused) : null;
+
+        return null === $key ? $id : $this->tree->getChildId($focused, $key) ?? $id;
     }
 }

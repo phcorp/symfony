@@ -55,17 +55,26 @@ final class CanvasTest {
 
     // MARK: Stages
 
-    private var canvas: CanvasNodeView? { controller?.reconciler.views[21] as? CanvasNodeView }
+    private var canvas: CanvasNodeView? { controller?.reconciler.views[22] as? CanvasNodeView }
 
     private func view<T: NodeView>(_ id: Int, _ type: T.Type) -> T? {
         controller?.reconciler.views[id] as? T
     }
 
+    /// Where a control placed on the surface is, in points from its corner.
+    private func place(_ node: Node?) -> NSRect? {
+        guard let frame = node?.props["frame"]?.arrayValue?.compactMap(\.doubleValue), frame.count == 4 else { return nil }
+        return NSRect(x: frame[0], y: frame[1], width: frame[2], height: frame[3])
+    }
+
+    private func frame(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> JSON {
+        .array([.double(x), .double(y), .double(width), .double(height)])
+    }
+
     /// Every control is above the surface, at its place, and node 35 shows its first row only.
     private func checkPlacement() {
         stage = "checking the placement of the controls"
-        guard let controller, let canvas else { return fail("node 21 is not a canvas") }
-        let cell = controller.cell
+        guard let controller, let canvas else { return fail("node 22 is not a surface") }
         let kinds: [Int: NodeView.Type] = [30: TextFieldNodeView.self, 31: CheckboxNodeView.self, 32: CheckboxNodeView.self, 33: PopupNodeView.self, 34: ButtonNodeView.self, 35: TextAreaNodeView.self]
         let surfaceIndex = canvas.subviews.firstIndex { $0 === canvas.surface } ?? Int.max
         for id in kinds.keys.sorted() {
@@ -78,16 +87,15 @@ final class CanvasTest {
             guard view.placed, !view.isHiddenOrHasHiddenAncestor, view.nativeView.window != nil else {
                 return fail("node \(id) is not shown as a placed control")
             }
-            let place = node.props["place"]?.arrayValue?.compactMap(\.intValue) ?? []
-            let expected = NSRect(x: CGFloat(place[1]) * cell.width, y: CGFloat(place[0]) * cell.height, width: CGFloat(place[2]) * cell.width, height: CGFloat(place[3]) * cell.height)
+            guard let expected = place(node) else { return fail("node \(id) has no frame") }
             let frame = view.convert(view.bounds, to: canvas.surface)
             guard abs(frame.minX - expected.minX) <= 1, abs(frame.minY - expected.minY) <= 1, abs(frame.width - expected.width) <= 1, abs(frame.height - expected.height) <= 1 else {
-                return fail("node \(id) is at \(frame), not at \(expected) (place \(place))")
+                return fail("node \(id) is at \(frame), not at \(expected)")
             }
             let shown = clip.layer?.masksToBounds == true ? clip.frame.height : frame.height
-            say("node \(id): \(String(describing: type(of: view.nativeView))) at place \(place), \(Int(frame.width))×\(Int(frame.height)) pt\(id == 35 ? ", \(Int(shown)) pt shown" : "")")
+            say("node \(id): \(String(describing: type(of: view.nativeView))) at \(Int(frame.minX)),\(Int(frame.minY)), \(Int(frame.width))×\(Int(frame.height)) pt\(id == 35 ? ", \(Int(shown)) pt shown" : "")")
         }
-        guard let clip = view(35, TextAreaNodeView.self)?.superview, clip.layer?.masksToBounds == true, abs(clip.frame.height - CGFloat(cell.height)) <= 1 else {
+        guard let clip = view(35, TextAreaNodeView.self)?.superview, clip.layer?.masksToBounds == true, abs(clip.frame.height - 17) <= 1 else {
             return fail("node 35 is not cut to its first row")
         }
         say("node 35 is cut to its first row")
@@ -98,9 +106,9 @@ final class CanvasTest {
     /// test moves button 34 above the others and clips popup 33 to nothing, as a patch would, walks the
     /// loop with Tab from the canvas, then puts them back.
     private func keyViewLoop() {
-        stage = "walking the key-view loop of canvas 21"
+        stage = "walking the key-view loop of surface 22"
         guard let controller, let canvas, let window = controller.window else { return }
-        controller.applyForTest([.update(id: 34, props: ["place": .array([.int(1), .int(0), .int(8), .int(1)])]), .update(id: 33, props: ["clip": .array([.int(5), .int(10), .int(0), .int(1)])])])
+        controller.applyForTest([.update(id: 34, props: ["frame": frame(0, 20, 70, 22)]), .update(id: 33, props: ["clip": frame(80, 190, 0, 22)])])
         let children = (30...39).compactMap { controller.reconciler.views[$0] }
         let expected = children.filter { $0.id != 33 && $0.focusTarget?.canBecomeKeyView == true }.map(\.id)
         guard window.makeFirstResponder(canvas.surface) else { return fail("the canvas does not take the focus") }
@@ -114,41 +122,40 @@ final class CanvasTest {
             walked.append(id)
         }
         let left = controller.reconciler.view(for: window.firstResponder)?.id
-        controller.applyForTest([.update(id: 34, props: ["place": .array([.int(7), .int(10), .int(8), .int(1)])]), .update(id: 33, props: ["clip": .null])])
-        guard walked == expected, left != 21 else {
+        controller.applyForTest([.update(id: 34, props: ["frame": frame(80, 220, 70, 22)]), .update(id: 33, props: ["clip": .null])])
+        guard walked == expected, left != 22 else {
             return fail("Tab from the canvas went through nodes \(walked), then \(left.map(String.init) ?? "nothing"), not \(expected) in order, then out of the canvas")
         }
         say("Tab from the canvas went through nodes \(walked) in node order, skipping 33 clipped to nothing, then out of the canvas to node \(left.map(String.init) ?? "none")")
         typeIntoField()
     }
 
-    /// Every control placed on canvas 21 (30 to 39) fits the cells of its `place`, to within half a
-    /// point: the node view, its native control and every view in it (a stepper's arrows, a scroll
+    /// Every control placed on surface 22 (30 to 39) fits its `frame`, to within half a point, a bezel's shadow aside: the node view, its native control and every view in it (a stepper's arrows, a scroll
     /// view's scrollers), down to the clip view of a scroll view, whose content scrolls.
     private func overflowing() -> String? {
         stage = "checking that the controls fit their places"
         guard let controller, let canvas else { return "no canvas" }
-        let cell = controller.cell
         var out: [String] = []
         for id in 30...39 {
-            guard let view = controller.reconciler.views[id], let place = controller.tree[id]?.props["place"]?.arrayValue?.compactMap(\.intValue), place.count == 4 else {
+            guard let view = controller.reconciler.views[id], let rect = place(controller.tree[id]) else {
                 out.append("node \(id): missing")
                 continue
             }
-            let rect = NSRect(x: CGFloat(place[1]) * cell.width, y: CGFloat(place[0]) * cell.height, width: CGFloat(place[2]) * cell.width, height: CGFloat(place[3]) * cell.height)
             func check(_ v: NSView, _ path: String) {
                 guard !v.isHidden else { return }
-                let frame = v.convert(v.bounds, to: canvas.surface)
-                if frame.minX < rect.minX - 0.5 || frame.minY < rect.minY - 0.5 || frame.maxX > rect.maxX + 0.5 || frame.maxY > rect.maxY + 0.5 {
-                    out.append("node \(id) \(path) at \(frame) is out of its place \(rect) (\(place))")
+                // A button's bezel has a shadow around the box it is aligned by
+                let bezel = v is NSButton && v.superview != nil
+                let frame = bezel ? v.superview!.convert(v.alignmentRect(forFrame: v.frame), to: canvas.surface) : v.convert(v.bounds, to: canvas.surface)
+                if !rect.insetBy(dx: -0.5, dy: -0.5).contains(frame) {
+                    out.append("node \(id) \(path) at \(frame) is out of its place \(rect)")
                 }
-                if v is NSClipView { return }
+                if bezel || v is NSClipView { return }
                 for sub in v.subviews { check(sub, path + "/" + String(describing: type(of: sub))) }
             }
             check(view, String(describing: type(of: view)))
         }
         if !out.isEmpty { return "controls out of their places:\n" + out.joined(separator: "\n") }
-        say("nodes 30 to 39 and every view in them fit their places to within half a point")
+        say("nodes 30 to 39 and every view in them fit their places, a bezel's shadow aside")
         return nil
     }
 
@@ -311,7 +318,7 @@ final class CanvasTest {
                   let clip = view.superview as? ClipView, clip.superview === canvas, view.placed, !view.isHiddenOrHasHiddenAncestor else {
                 return fail("node \(id) is not a placed \(kinds[id].map { String(describing: $0.1) } ?? "?") over the canvas")
             }
-            say("node \(id): \(String(describing: type(of: view.nativeView))) at place \(controller.tree[id]?.props["place"]?.arrayValue?.compactMap(\.intValue) ?? [])")
+            say("node \(id): \(String(describing: type(of: view.nativeView))) at \(place(controller.tree[id]) ?? .zero)")
         }
         if let why = overflowing() { return fail(why) }
         guard let secret = view(36, TextFieldNodeView.self)?.field, window.makeFirstResponder(secret), let editor = secret.currentEditor() as? NSTextView else {
@@ -350,8 +357,8 @@ final class CanvasTest {
                 guard let controller = self.controller, let canvas = self.canvas, let content = window.contentView, let superview = stepper.superview else { return self.fail("node 37 has no stepper in the window") }
                 // Placed under the rows the canvas draws, it is not in the window: moved onto row 0 as a
                 // patch would, then put back
-                let place = controller.tree[37]?.props["place"] ?? .null
-                controller.applyForTest([.update(id: 37, props: ["place": .array([.int(0), .int(50), .int(12), .int(1)])])])
+                let place = controller.tree[37]?.props["frame"] ?? .null
+                controller.applyForTest([.update(id: 37, props: ["frame": self.frame(420, 0, 100, 22)])])
                 canvas.scrollToVisible(canvas.bounds)
                 // Where its arrows are drawn (the view AppKit draws them in, through the scaled bounds)
                 // fills its frame, so that the points clicked are on the arrows seen
@@ -383,7 +390,7 @@ final class CanvasTest {
                 self.waitForLabel("event 37 change \"0.5\"") {
                 if let why = click(up, "up") { return self.fail(why) }
                 self.waitForLabel("event 37 change \"1\"") {
-                    controller.applyForTest([.update(id: 37, props: ["place": place])])
+                    controller.applyForTest([.update(id: 37, props: ["frame": place])])
                     self.stage = "typing an invalid number into node 37"
                     guard let editor = number.field.currentEditor() as? NSTextView else { return self.fail("node 37 has no field editor") }
                     editor.setSelectedRange(NSRange(location: (editor.string as NSString).length, length: 0))
@@ -568,13 +575,15 @@ final class CanvasTest {
             return target
         }
         let before = pointersSent.count
-        guard mouse(.leftMouseDown, point(0, 1)) === surface else { return fail("cell (0, 1) of node 21 is not its surface under the mouse") }
+        guard mouse(.leftMouseDown, point(0, 1)) === surface else { return fail("cell (0, 1) of node 22 is not its surface under the mouse") }
         mouse(.leftMouseUp, point(0, 1))
         waitForLabel("pointer release 0 1 left") { [weak self] in
             guard let self else { return }
             let sent = self.pointersSent[before...].map { "\($0.action) \($0.row) \($0.column) \($0.button ?? "-")" }
             guard sent == ["press 0 1 left", "release 0 1 left"] else { return self.fail("a click sent \(sent)") }
             guard window.firstResponder === surface else { return self.fail("the click did not focus the canvas") }
+            let at = self.pointersSent[before]
+            guard abs((at.x ?? -1) - 1.5 * cell.width) <= 1, abs((at.y ?? -1) - 0.5 * cell.height) <= 1 else { return self.fail("the press was sent at \(String(describing: at.x)), \(String(describing: at.y))") }
             self.say("a click on cell (0, 1) sent press and release there, and focused the canvas")
             self.stage = "dragging in the canvas"
             let before = self.pointersSent.count
@@ -585,7 +594,7 @@ final class CanvasTest {
             self.waitForLabel("pointer release 1 3 left") {
                 let sent = self.pointersSent[before...].map { "\($0.action) \($0.row) \($0.column) \($0.button ?? "-")" }
                 guard sent == ["press 0 1 left", "move 1 3 left", "release 1 3 left"] else { return self.fail("a drag sent \(sent)") }
-                self.say("a drag sent one move per cell: \(sent)")
+                self.say("a drag sent one move for a point it stays at: \(sent)")
                 self.stage = "turning the wheel over the canvas"
                 guard let cg = CGEvent(scrollWheelEvent2Source: nil, units: .line, wheelCount: 2, wheel1: -3, wheel2: 0, wheel3: 0), let wheel = NSEvent(cgEvent: cg) else {
                     return self.fail("no wheel event")
@@ -594,18 +603,19 @@ final class CanvasTest {
                 // At the mouse, wherever it is: the cell it falls in
                 let at = surface.convert(wheel.locationInWindow, from: nil)
                 let under = Pointer.cell(x: Double(at.x), y: Double(at.y), cellWidth: cell.width, cellHeight: cell.height)
-                self.waitForLabel("pointer wheel \(under.row) \(under.column) 3 0") {
-                    self.say("3 lines of the wheel down: 3 rows")
+                self.waitForLabel("pointer wheel \(under.row) \(under.column) 120 0") {
+                    self.say("3 lines of the wheel down: 120 points")
                     self.stage = "moving the mouse over the canvas"
-                    guard mouse(.mouseMoved, point(2, 4)) === surface else { return self.fail("cell (2, 4) of node 21 is not its surface under the mouse") }
+                    guard mouse(.mouseMoved, point(2, 4)) === surface else { return self.fail("cell (2, 4) of node 22 is not its surface under the mouse") }
                     self.waitForLabel("pointer move 2 4") {
                         self.say("a move with no button held, sent once for its cell")
                         // Text field 30, over the rows the canvas draws (the controls under its last row are not over it)
-                        guard let place = controller.tree[30]?.props["place"]?.arrayValue?.compactMap(\.intValue), place.count == 4,
+                        guard let place = self.place(controller.tree[30]),
                               let field = self.view(30, TextFieldNodeView.self)?.field else { return self.fail("no text field 30") }
-                        let at = point(place[0], place[1] + place[2] / 2)
+                        let over = (row: Int(place.midY / cell.height), column: Int(place.midX / cell.width))
+                        let at = point(over.row, over.column)
                         if let why = self.cursor(surface, inside: point(2, 4), overField: at, mouse: { mouse($0, $1) }) { return self.fail(why) }
-                        self.overControl(surface, inside: point(2, 3), field: (place[0], place[1] + place[2] / 2), point: point, mouse: { mouse($0, $1) }) {
+                        self.overControl(surface, inside: point(2, 3), field: over, point: point, mouse: { mouse($0, $1) }) {
                         self.controlClick(surface, at: point(1, 2)) {
                         self.contextMenu(surface) {
                         self.swallowedRelease(surface, point: point) {
@@ -635,14 +645,14 @@ final class CanvasTest {
     }
 
     /// `cursor` messages, handed to the host as if the application sent them (the fake application
-    /// sends none), with the mouse at `inside`, on the surface of canvas 21. What is checked is the
+    /// sends none), with the mouse at `inside`, on the surface of surface 22. What is checked is the
     /// NSCursor the surface set and the application's current one (NSCursor.current); what the
     /// window server draws on the screen, and the cursor rects and cursorUpdate AppKit drives from
     /// the real mouse, are not seen. Over a control (`overField`, text field 30), AppKit still hands
     /// the moves to the surface, which owns the tracking area; the I-beam the field sets with its
     /// cursor rect then is not seen either.
     private func cursor(_ surface: CanvasSurface, inside: NSPoint, overField: NSPoint, mouse: (NSEvent.EventType, NSPoint) -> NSView?) -> String? {
-        stage = "showing the cursor of canvas 21"
+        stage = "showing the cursor of surface 22"
         guard let controller, let window = controller.window else { return "no window" }
         func send(_ node: Int, _ shape: String) { controller.receiveForTest(.cursor(node: node, shape: shape)) }
         func event(_ type: NSEvent.EventType, _ at: NSPoint) -> NSEvent? {
@@ -672,21 +682,21 @@ final class CanvasTest {
         }
 
         guard surface.pointerOver else { return "the mouse moved to (2, 4) is not over the surface" }
-        send(21, "pointer")
+        send(22, "pointer")
         if let why = check(.pointingHand, "cursor pointer: the pointing hand") { return why }
         send(2, "text")
         send(999, "text")
-        guard surface.cursorShape == .pointingHand else { return "a cursor for label 2 or for no node changed canvas 21 to \(surface.cursorShape)" }
+        guard surface.cursorShape == .pointingHand else { return "a cursor for label 2 or for no node changed surface 22 to \(surface.cursorShape)" }
         if let why = check(.pointingHand, "cursor for label 2 and node 999: ignored") { return why }
-        send(21, "none")
+        send(22, "none")
         if let why = check(CanvasSurface.blankCursor, "cursor none: a cursor with nothing drawn") { return why }
-        send(21, "col-resize")
+        send(22, "col-resize")
         if #available(macOS 15, *) {
             if let why = check(.columnResize, "cursor col-resize: the column resize cursor of macOS 15") { return why }
         }
-        send(21, "help")
+        send(22, "help")
         if let why = check(.arrow, "cursor help: the arrow, AppKit has none") { return why }
-        send(21, "text")
+        send(22, "text")
         if let why = check(.iBeam, "cursor text: the I-beam") { return why }
 
         guard let overField = event(.mouseMoved, overField) else { return "no event" }
@@ -698,21 +708,21 @@ final class CanvasTest {
 
         guard let exited = event(.mouseExited, inside) else { return "no event" }
         surface.mouseExited(with: exited)
-        if let why = check(nil, "out of canvas 21: the arrow") { return why }
-        send(21, "grab")
+        if let why = check(nil, "out of surface 22: the arrow") { return why }
+        send(22, "grab")
         if let why = check(nil, "cursor grab while out: kept, not shown") { return why }
         guard let entered = event(.mouseEntered, inside) else { return "no event" }
         surface.mouseEntered(with: entered)
-        if let why = check(.openHand, "back into canvas 21 with no new cursor: the open hand it kept") { return why }
-        send(21, "default")
+        if let why = check(.openHand, "back into surface 22 with no new cursor: the open hand it kept") { return why }
+        send(22, "default")
         if let why = check(.arrow, "cursor default: the arrow") { return why }
 
         // Nothing says the mouse left: the window no longer the key one, the surface hidden
-        send(21, "pointer")
+        send(22, "pointer")
         if let why = check(.pointingHand, "cursor pointer again") { return why }
         NotificationCenter.default.post(name: NSWindow.didResignKeyNotification, object: window)
         if let why = check(nil, "the window no longer the key one: the surface lets go of its cursor") { return why }
-        send(21, "crosshair")
+        send(22, "crosshair")
         if let why = check(nil, "cursor crosshair then: kept, not shown") { return why }
         guard mouse(.mouseMoved, inside) === surface else { return "(2, 4) is not the surface" }
         if let why = check(.crosshair, "the mouse moving on the surface again: the crosshair") { return why }
@@ -721,13 +731,13 @@ final class CanvasTest {
         surface.isHidden = false
         if let hidden { return hidden }
         guard mouse(.mouseMoved, inside) === surface else { return "(2, 4) is not the surface once shown again" }
-        send(21, "default")
+        send(22, "default")
         return check(.arrow, "cursor default: the arrow")
     }
 
-    /// The mouse over text field 30, placed on canvas 21: the tracking area of the surface still
+    /// The mouse over text field 30, placed on surface 22: the tracking area of the surface still
     /// hands it the moves, which are the field's, so moving onto it sends `leave` once and no
-    /// move; the wheel there goes to the field and up its superviews, not to the surface; a drag
+    /// move; the wheel there, which the field does not use, scrolls the document; a drag
     /// from the surface onto it goes on (no `leave`) and its release there leaves the canvas;
     /// back on the surface, the moves are sent again.
     private func overControl(_ surface: CanvasSurface, inside: NSPoint, field: (row: Int, column: Int), point: (Int, Int) -> NSPoint,
@@ -758,10 +768,10 @@ final class CanvasTest {
         let cell = "\(field.row) \(field.column)"
         waitForLabel("pointer move 2 3") { [weak self] in
             guard let self else { return }
-            let sent = self.pointersSent[before...].map { "\($0.action) \($0.row) \($0.column)\($0.button.map { " \($0)" } ?? "")" }
-            let expected = ["move 2 5", "leave 2 5", "press 2 4 left", "move \(cell) left", "release \(cell) left", "leave \(cell)", "move 2 3"]
+            let sent = self.pointersSent[before...].map { $0.action == "wheel" ? "wheel \(Int($0.dy ?? 0))" : "\($0.action) \($0.row) \($0.column)\($0.button.map { " \($0)" } ?? "")" }
+            let expected = ["move 2 5", "leave 2 5", "wheel 120", "press 2 4 left", "move \(cell) left", "release \(cell) left", "leave \(cell)", "move 2 3"]
             guard sent == expected else { return self.fail("over text field 30 the canvas sent \(sent), not \(expected)") }
-            self.say("onto text field 30: leave once, no move nor wheel; a drag onto it: no leave until the release; back: \(sent)")
+            self.say("onto text field 30: leave once, no move, the wheel for the document; a drag onto it: no leave until the release; back: \(sent)")
             then()
         }
     }
@@ -793,13 +803,13 @@ final class CanvasTest {
     /// its items checked and chosen with performActionForItem while it tracks, then cancelled.
     /// The user's pasteboard is saved first and put back after (also on a failure).
     private func contextMenu(_ surface: CanvasSurface, then: @escaping @MainActor () -> Void) {
-        stage = "showing a context menu over canvas 21"
+        stage = "showing a context menu over surface 22"
         guard let controller else { return }
         let items: [ContextMenuItem] = [
             ContextMenuItem(id: "1", label: "Open Link"), ContextMenuItem(id: "1:2", label: "Copy Link Address"), .separator,
             ContextMenuItem(id: "3", label: "Paste", role: "paste"), ContextMenuItem(id: "4", label: "Nothing to undo", enabled: false),
         ]
-        func show(_ node: Int = 21, _ items: [ContextMenuItem] = items) {
+        func show(_ node: Int = 22, _ items: [ContextMenuItem] = items) {
             controller.receiveForTest(.contextMenu(node: node, row: 1, column: 2, items: items))
         }
         let pasteboard = NSPasteboard.general
@@ -830,7 +840,7 @@ final class CanvasTest {
         let before = menuSent.count
         show()
         // While it is shown, another menu, and one for label 2: ignored
-        show(21, [ContextMenuItem(id: "9", label: "Another")])
+        show(22, [ContextMenuItem(id: "9", label: "Another")])
         show(2)
         whenMenuOpen(surface, "the first menu") { [weak self] menu in
             guard let self else { return }
@@ -921,7 +931,7 @@ final class CanvasTest {
             let before = pointersSent.count
             surface.mouseLocationForTest = mouseAt
             press()
-            controller.receiveForTest(.contextMenu(node: 21, row: 1, column: 2, items: [ContextMenuItem(id: "1", label: "Open Link")]))
+            controller.receiveForTest(.contextMenu(node: 22, row: 1, column: 2, items: [ContextMenuItem(id: "1", label: "Open Link")]))
             beforeOpen()
             whenMenuOpen(surface, what) { [weak self] menu in
                 menu.cancelTracking()
@@ -982,7 +992,7 @@ final class CanvasTest {
 
     /// `GUI_CANVAS_REAL_INPUT=1`: events posted at the HID level (CGEvent, which needs the
     /// Accessibility permission), as a user's mouse and keyboard, through the window server: the
-    /// cursor shown over canvas 21 (NSCursor.currentSystem), a real right-click opening a context
+    /// cursor shown over surface 22 (NSCursor.currentSystem), a real right-click opening a context
     /// menu, a real click on an item, Escape closing one. Before each click, the window under the
     /// point must be the host's: nothing is clicked elsewhere. The mouse is put back after.
     private func realInput(then: @escaping @MainActor () -> Void) {
@@ -990,7 +1000,7 @@ final class CanvasTest {
         stage = "real input"
         guard CGPreflightPostEventAccess() else { return fail("posting events needs the Accessibility permission, which this process does not have") }
         guard let controller else { return fail("real input: the host's window controller is gone") }
-        guard let canvas else { return fail("real input: node 21 is not a canvas") }
+        guard let canvas else { return fail("real input: node 22 is not a surface") }
         guard let window = controller.window else { return fail("real input: the host has no window") }
         guard let label = controller.reconciler.views[2] else { return fail("real input: there is no label node 2 to move the mouse onto") }
         savedMouse = CGEvent(source: nil)?.location
@@ -1012,12 +1022,12 @@ final class CanvasTest {
             guard self.ownsScreenPoint(inside), self.ownsScreenPoint(outside) else {
                 return self.fail("another window is over the host's at \(inside) or \(outside): no real input there")
             }
-            self.stage = "real input: the cursor over canvas 21"
+            self.stage = "real input: the cursor over surface 22"
             let moved = self.pointersSent.count
             self.post(.mouseMoved, at: CGPoint(x: inside.x + 1, y: inside.y))
             self.post(.mouseMoved, at: inside)
             self.poll("a real move to (1, 2)", seconds: 3, { sent(moved).last == "move 1 2 -" }) {
-                controller.receiveForTest(.cursor(node: 21, shape: "pointer"))
+                controller.receiveForTest(.cursor(node: 22, shape: "pointer"))
                 self.poll("the pointing hand on screen", seconds: 3, { self.systemCursor(is: .pointingHand) }) {
                     self.say("a real move to (1, 2), then cursor pointer: the pointing hand on screen (NSCursor.currentSystem)")
                     let left = self.pointersSent.count
@@ -1028,7 +1038,7 @@ final class CanvasTest {
                         self.post(.mouseMoved, at: inside)
                         self.poll("the pointing hand again", seconds: 3, { self.systemCursor(is: .pointingHand) }) {
                             self.say("a real move back to (1, 2): the pointing hand again, with no new cursor message")
-                            controller.receiveForTest(.cursor(node: 21, shape: "default"))
+                            controller.receiveForTest(.cursor(node: 22, shape: "default"))
                             self.realMenu(surface, inside: inside, outside: outside, sent: sent, then: then)
                         }
                     }
@@ -1050,7 +1060,7 @@ final class CanvasTest {
             post(.rightMouseUp, at: inside, button: .right)
             poll("the real right-click at (1, 2)", seconds: 3, { sent(before).contains("release 1 2 right") }) {
                 self.say("a real right-click at (1, 2): \(sent(before))")
-                controller.receiveForTest(.contextMenu(node: 21, row: 1, column: 2, items: items))
+                controller.receiveForTest(.contextMenu(node: 22, row: 1, column: 2, items: items))
                 self.whenMenuOpen(surface, what) { _ in
                     guard let frame = self.menuWindowFrame() else {
                         surface.contextMenu?.menu.cancelTracking()
@@ -1232,7 +1242,7 @@ final class CanvasTest {
         let before = Int(ceil(columns() - 0.001))
         window.setContentSize(NSSize(width: content.frame.width + CGFloat(cell.width) * 10, height: content.frame.height))
         let after = Int(ceil(columns() - 0.001))
-        guard after == before + 10 else { return fail("node 21 went from \(before) to \(after) columns") }
+        guard after == before + 10 else { return fail("node 22 went from \(before) to \(after) columns") }
         waitForLabel("rects \(after)") { [weak self] in
             guard let self else { return }
             self.stage = "closing"

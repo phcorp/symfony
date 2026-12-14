@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A real input method in the Windows host, in the Windows VM, from the Mac: the Microsoft IME (ja-JP) types
-# "nihonn", Space, Space (the candidate list), Enter, into text field 3 and into the canvas (node 21) of the
+# "nihonn", Space, Space (the candidate list), Enter, into text field 3 and into the canvas (node 22) of the
 # host on the stand-in app (tools/fake-app.php, FAKE_APP_CANVAS=1). Each must send nothing while composing
 # and the commit once: change "日本" (or the candidate chosen) for the field, one key per kanji for the canvas;
 # the candidate list must open next to the focused element. Then text field 30 (maxLength 40) with 39

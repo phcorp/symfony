@@ -26,6 +26,9 @@ final class HostSession {
   private static native int execute(String entry, String address, String token, String temporary);
 
   final NodeTree tree = new NodeTree();
+  /** Those of the thread that reads, which answers `measure`. */
+  private final SurfaceFonts fonts = new SurfaceFonts();
+  final SurfacePainter.Images images = new SurfacePainter.Images();
   final Handler main = new Handler(Looper.getMainLooper());
   final ExecutorService writes = Executors.newSingleThreadExecutor();
   final AtomicInteger queued = new AtomicInteger();
@@ -203,18 +206,27 @@ final class HostSession {
                             new JSONArray(
                                 new String[] {
                                   "appearance",
-                                  "canvas-controls",
+                                  "surface",
                                   "pointer",
                                   "touch",
                                   "clipboard",
                                   "password",
                                   "number",
-                                  "slider",
-                                  "listbox"
+                                  "slider"
                                 })));
                 if (!foreground) setForeground(false);
                 while (!peer.isClosed()) {
                   JSONObject message = Frames.read(peer.getInputStream());
+                  // Answered here: the application waits for it, also while the interface is busy
+                  if ("measure".equals(message.optString("type"))) {
+                    send(fonts.measure(message));
+                    continue;
+                  }
+                  if ("resource".equals(message.optString("type"))) {
+                    android.graphics.Bitmap image = SurfacePainter.Images.decode(message);
+                    main.post(() -> images.put(message.optString("id"), image));
+                    continue;
+                  }
                   main.post(
                       () -> {
                         try {

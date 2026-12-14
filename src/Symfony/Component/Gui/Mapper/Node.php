@@ -29,11 +29,13 @@ final class Node
     /**
      * @param array<string, mixed>      $props
      * @param list<AbstractWidget|self> $children
+     * @param string|null               $key      What tells a node that stands for no widget from its siblings, to keep it when they change; its position when null
      */
     public function __construct(
         public readonly string $kind,
         public readonly array $props = [],
         public readonly array $children = [],
+        public readonly ?string $key = null,
     ) {
     }
 }

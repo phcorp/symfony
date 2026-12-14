@@ -83,6 +83,46 @@ class HostConnectionTest extends TestCase
         $this->assertSame([1, 2], $got);
     }
 
+    public function testARequestReturnsItsAnswerAndKeepsWhatCameBefore()
+    {
+        [$connection, $host] = $this->pair();
+        $got = [];
+        $connection->on('beep', static function (array $message) use (&$got): void {
+            $got[] = $message['n'];
+        });
+        fwrite($host, FrameCodec::encode(['type' => 'beep', 'n' => 1]).FrameCodec::encode(['type' => 'metrics', 'id' => 6]).FrameCodec::encode(['type' => 'metrics', 'id' => 7, 'ascent' => 3]).FrameCodec::encode(['type' => 'beep', 'n' => 2]));
+
+        $this->assertSame(3, $connection->request(['type' => 'measure', 'id' => 7], 'metrics')['ascent']);
+        $this->assertSame([], $got, 'No listener runs while the application draws');
+
+        fwrite($host, FrameCodec::encode(['type' => 'beep', 'n' => 3]));
+        $connection->read();
+        $this->assertSame([1, 2, 3], $got, 'In the order they came');
+    }
+
+    public function testARequestWithoutAnAnswerFails()
+    {
+        [$connection, $host] = $this->pair();
+        $this->expectException(ProtocolException::class);
+        $this->expectExceptionMessage('did not answer "measure"');
+
+        $connection->request(['type' => 'measure', 'id' => 1], 'metrics', 0.2);
+    }
+
+    public function testARequestToAHostThatLeavesFailsAndTellsTheListeners()
+    {
+        [$connection, $host] = $this->pair();
+        fclose($host);
+
+        try {
+            $connection->request(['type' => 'measure', 'id' => 1], 'metrics');
+            $this->fail('There is no answer.');
+        } catch (ProtocolException $e) {
+            $this->assertStringContainsString('closed the connection', $e->getMessage());
+        }
+        $this->assertTrue($connection->isClosed());
+    }
+
     public function testAListenerOfAnyCallableIsRemoved()
     {
         [$connection, $host] = $this->pair();
@@ -130,6 +170,33 @@ class HostConnectionTest extends TestCase
         $this->assertTrue($host->connection->isClosed());
         $this->assertTrue($disconnected);
         $this->assertLessThan(1700, $i, 'The buffer holds about 16 MiB.');
+    }
+
+    public function testAHostThatReadsSlowlyGetsEverything()
+    {
+        $code = <<<'PHP'
+            $server = stream_socket_server('tcp://127.0.0.1:0');
+            echo stream_socket_get_name($server, false), "\n";
+            $client = stream_socket_accept($server, 10);
+            usleep(300_000);
+            $read = 0;
+            while (!in_array($bytes = fread($client, 1 << 20), ['', false], true)) {
+                $read += strlen($bytes);
+            }
+            echo $read, "\n";
+            PHP;
+        $process = proc_open([\PHP_BINARY, '-r', $code], [1 => ['pipe', 'w']], $pipes);
+        $connection = HostConnection::fromStream(stream_socket_client('tcp://'.trim(fgets($pipes[1]))), HostStub::HELLO);
+        $message = ['type' => 'resource', 'id' => 'a', 'mime' => 'image/png', 'data' => str_repeat('x', 9 * 1024 * 1024)];
+
+        for ($i = 0; $i < 4; ++$i) {
+            $connection->send($message);
+        }
+        (new \ReflectionMethod($connection, 'drain'))->invoke($connection);
+        $connection->close();
+
+        $this->assertSame(4 * \strlen(FrameCodec::encode($message)), (int) fgets($pipes[1]));
+        proc_close($process);
     }
 
     public function testClosingReleasesBufferedOutput()
@@ -184,7 +251,7 @@ class HostConnectionTest extends TestCase
 
         $this->assertTrue($host->connection->hasCapability('pointer'));
         $this->assertTrue($host->connection->hasCapability('menu'));
-        $this->assertFalse($host->connection->hasCapability('canvas-controls'));
+        $this->assertFalse($host->connection->hasCapability('surface'));
         $this->assertSame(['pointer', 'menu'], $host->connection->getCapabilities());
         $this->assertFalse((new HostStub(['capabilities' => 'pointer'] + HostStub::HELLO))->connection->hasCapability('pointer'));
     }

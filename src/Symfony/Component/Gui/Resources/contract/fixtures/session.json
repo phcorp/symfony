@@ -438,7 +438,7 @@
             }
         },
         {
-            "patch": "patch-canvas-controls",
+            "patch": "patch-surface",
             "tree": {
                 "id": 1,
                 "kind": "stack",
@@ -606,10 +606,6 @@
                         "props": {
                             "columns": 12,
                             "focusable": false,
-                            "keys": [
-                                "tab",
-                                "shift+tab"
-                            ],
                             "lines": [
                                 [
                                     {
@@ -630,19 +626,422 @@
                                 ]
                             ]
                         },
+                        "children": []
+                    },
+                    {
+                        "id": 22,
+                        "kind": "surface",
+                        "props": {
+                            "focusable": true,
+                            "grow": 1,
+                            "keys": [
+                                "tab",
+                                "shift+tab"
+                            ],
+                            "ops": [
+                                {
+                                    "o": "fill",
+                                    "rect": [
+                                        0,
+                                        0,
+                                        400,
+                                        300
+                                    ],
+                                    "color": [
+                                        255,
+                                        255,
+                                        255,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "shadow",
+                                    "rect": [
+                                        10,
+                                        12,
+                                        200,
+                                        60
+                                    ],
+                                    "radii": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8
+                                    ],
+                                    "hole": [
+                                        10,
+                                        10,
+                                        200,
+                                        60
+                                    ],
+                                    "holeRadii": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8
+                                    ],
+                                    "blur": 6,
+                                    "color": [
+                                        0,
+                                        0,
+                                        0,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "o": "shadow",
+                                    "rect": [
+                                        14,
+                                        14,
+                                        192,
+                                        52
+                                    ],
+                                    "hole": [
+                                        10,
+                                        10,
+                                        200,
+                                        60
+                                    ],
+                                    "blur": 4,
+                                    "color": [
+                                        0,
+                                        0,
+                                        255,
+                                        1
+                                    ],
+                                    "inset": true
+                                },
+                                {
+                                    "o": "clip",
+                                    "rect": [
+                                        10,
+                                        10,
+                                        200,
+                                        60
+                                    ],
+                                    "radii": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8
+                                    ]
+                                },
+                                {
+                                    "o": "gradient",
+                                    "rect": [
+                                        10,
+                                        10,
+                                        200,
+                                        60
+                                    ],
+                                    "line": [
+                                        10,
+                                        10,
+                                        210,
+                                        10
+                                    ],
+                                    "stops": [
+                                        [
+                                            0,
+                                            [
+                                                255,
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                        ],
+                                        [
+                                            1,
+                                            [
+                                                0,
+                                                0,
+                                                255,
+                                                0.5
+                                            ]
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "o": "gradient",
+                                    "rect": [
+                                        10,
+                                        10,
+                                        20,
+                                        20
+                                    ],
+                                    "ellipse": [
+                                        20,
+                                        20,
+                                        10,
+                                        5
+                                    ],
+                                    "stops": [
+                                        [
+                                            0,
+                                            [
+                                                255,
+                                                255,
+                                                255,
+                                                1
+                                            ]
+                                        ],
+                                        [
+                                            0.5,
+                                            [
+                                                0,
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                        ],
+                                        [
+                                            1,
+                                            [
+                                                255,
+                                                255,
+                                                255,
+                                                1
+                                            ]
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "o": "pop"
+                                },
+                                {
+                                    "o": "ring",
+                                    "rect": [
+                                        10,
+                                        10,
+                                        200,
+                                        60
+                                    ],
+                                    "radii": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8
+                                    ],
+                                    "inner": [
+                                        12,
+                                        12,
+                                        196,
+                                        56
+                                    ],
+                                    "innerRadii": [
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        6
+                                    ],
+                                    "color": [
+                                        34,
+                                        34,
+                                        34,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "poly",
+                                    "points": [
+                                        10,
+                                        80,
+                                        20,
+                                        80,
+                                        15,
+                                        90
+                                    ],
+                                    "color": [
+                                        0,
+                                        128,
+                                        0,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "stroke",
+                                    "points": [
+                                        10,
+                                        100,
+                                        210,
+                                        100
+                                    ],
+                                    "width": 2,
+                                    "color": [
+                                        0,
+                                        0,
+                                        0,
+                                        1
+                                    ],
+                                    "dash": [
+                                        4,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "o": "stroke",
+                                    "points": [
+                                        10,
+                                        110,
+                                        210,
+                                        110
+                                    ],
+                                    "width": 2,
+                                    "color": [
+                                        0,
+                                        0,
+                                        0,
+                                        1
+                                    ],
+                                    "dash": [
+                                        0,
+                                        4
+                                    ],
+                                    "round": true
+                                },
+                                {
+                                    "o": "text",
+                                    "x": 20,
+                                    "y": 45.5,
+                                    "text": "Héllo",
+                                    "font": {
+                                        "family": [
+                                            "Inter",
+                                            "sans-serif"
+                                        ],
+                                        "size": 16,
+                                        "weight": 400
+                                    },
+                                    "color": [
+                                        34,
+                                        34,
+                                        34,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "text",
+                                    "x": 20,
+                                    "y": 65.5,
+                                    "text": "שלום",
+                                    "font": {
+                                        "family": [
+                                            "serif"
+                                        ],
+                                        "size": 13.33,
+                                        "weight": 700,
+                                        "italic": true,
+                                        "smallCaps": true
+                                    },
+                                    "color": [
+                                        34,
+                                        34,
+                                        34,
+                                        0.5
+                                    ],
+                                    "rtl": true,
+                                    "letterSpacing": 1.5,
+                                    "wordSpacing": 2
+                                },
+                                {
+                                    "o": "transform",
+                                    "matrix": [
+                                        0,
+                                        1,
+                                        -1,
+                                        0,
+                                        300,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "o": "opacity",
+                                    "opacity": 0.5
+                                },
+                                {
+                                    "o": "image",
+                                    "image": "a1b2",
+                                    "rect": [
+                                        0,
+                                        0,
+                                        16,
+                                        16
+                                    ],
+                                    "pixelated": true
+                                },
+                                {
+                                    "o": "tiles",
+                                    "image": "a1b2",
+                                    "rect": [
+                                        0,
+                                        20,
+                                        40,
+                                        8
+                                    ],
+                                    "tile": [
+                                        0,
+                                        20,
+                                        8,
+                                        8
+                                    ],
+                                    "step": [
+                                        8,
+                                        8
+                                    ],
+                                    "count": [
+                                        5,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "pop"
+                                },
+                                {
+                                    "o": "pop"
+                                }
+                            ]
+                        },
                         "children": [
                             {
                                 "id": 30,
                                 "kind": "textfield",
                                 "props": {
+                                    "font": {
+                                        "family": [
+                                            "Inter",
+                                            "sans-serif"
+                                        ],
+                                        "size": 16,
+                                        "weight": 400
+                                    },
+                                    "frame": [
+                                        80,
+                                        120.5,
+                                        160,
+                                        22
+                                    ],
                                     "label": "Name",
                                     "maxLength": 40,
-                                    "place": [
-                                        2,
-                                        10,
-                                        20,
-                                        1
-                                    ],
                                     "value": "Ada"
                                 },
                                 "children": []
@@ -652,13 +1051,13 @@
                                 "kind": "checkbox",
                                 "props": {
                                     "checked": true,
-                                    "place": [
-                                        3,
-                                        10,
-                                        13,
-                                        1
+                                    "frame": [
+                                        80,
+                                        150,
+                                        14,
+                                        14
                                     ],
-                                    "text": "Subscribe"
+                                    "label": "Subscribe"
                                 },
                                 "children": []
                             },
@@ -667,14 +1066,14 @@
                                 "kind": "checkbox",
                                 "props": {
                                     "checked": false,
-                                    "group": "theme",
-                                    "place": [
-                                        4,
-                                        10,
-                                        9,
-                                        1
+                                    "frame": [
+                                        80,
+                                        170,
+                                        14,
+                                        14
                                     ],
-                                    "text": "Light"
+                                    "group": "theme",
+                                    "label": "Light"
                                 },
                                 "children": []
                             },
@@ -687,11 +1086,11 @@
                                         "Medium",
                                         "Large"
                                     ],
-                                    "place": [
-                                        5,
-                                        10,
-                                        10,
-                                        1
+                                    "frame": [
+                                        80,
+                                        190,
+                                        90,
+                                        22
                                     ],
                                     "selected": 1
                                 },
@@ -701,11 +1100,11 @@
                                 "id": 34,
                                 "kind": "button",
                                 "props": {
-                                    "place": [
-                                        7,
-                                        10,
-                                        8,
-                                        1
+                                    "frame": [
+                                        80,
+                                        220,
+                                        70,
+                                        22
                                     ],
                                     "text": "Create"
                                 },
@@ -715,11 +1114,358 @@
                                 "id": 35,
                                 "kind": "textarea",
                                 "props": {
-                                    "place": [
-                                        8,
-                                        10,
-                                        30,
-                                        3
+                                    "frame": [
+                                        80,
+                                        250,
+                                        240,
+                                        50
+                                    ],
+                                    "value": "Notes"
+                                },
+                                "children": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "patch": "patch-splice",
+            "tree": {
+                "id": 1,
+                "kind": "stack",
+                "props": {
+                    "direction": "vertical",
+                    "gap": 1,
+                    "grow": 1
+                },
+                "children": [
+                    {
+                        "id": 2,
+                        "kind": "label",
+                        "props": {
+                            "text": "Hello Ada!"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 10,
+                        "kind": "textarea",
+                        "props": {
+                            "maxLines": 10,
+                            "minLines": 3,
+                            "value": "line 1\nline 2"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 11,
+                        "kind": "list",
+                        "props": {
+                            "checked": [],
+                            "items": [
+                                {
+                                    "label": "Library",
+                                    "description": "A reusable package"
+                                },
+                                {
+                                    "label": "Application",
+                                    "description": null
+                                }
+                            ],
+                            "multiple": false,
+                            "selected": 0
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 12,
+                        "kind": "form",
+                        "props": {
+                            "rows": [
+                                {
+                                    "id": "theme",
+                                    "label": "Theme",
+                                    "value": "dark",
+                                    "choices": [
+                                        "light",
+                                        "dark"
+                                    ]
+                                },
+                                {
+                                    "id": "name",
+                                    "label": "Name",
+                                    "value": "Ada",
+                                    "description": "Your name",
+                                    "choices": null
+                                },
+                                {
+                                    "id": "plugins",
+                                    "label": "Plugins",
+                                    "value": "3 installed",
+                                    "choices": null,
+                                    "readOnly": true
+                                }
+                            ]
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 13,
+                        "kind": "tabs",
+                        "props": {
+                            "active": 0,
+                            "position": "top",
+                            "tabs": [
+                                "General",
+                                "Advanced"
+                            ]
+                        },
+                        "children": [
+                            {
+                                "id": 14,
+                                "kind": "stack",
+                                "props": {},
+                                "children": []
+                            },
+                            {
+                                "id": 15,
+                                "kind": "stack",
+                                "props": {},
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "id": 16,
+                        "kind": "disclosure",
+                        "props": {
+                            "expanded": false,
+                            "summary": "Details"
+                        },
+                        "children": [
+                            {
+                                "id": 17,
+                                "kind": "label",
+                                "props": {
+                                    "runs": [
+                                        {
+                                            "t": "plain "
+                                        },
+                                        {
+                                            "t": "bold",
+                                            "b": true
+                                        },
+                                        {
+                                            "t": " red",
+                                            "fg": "#ff0000",
+                                            "u": true
+                                        }
+                                    ]
+                                },
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "id": 18,
+                        "kind": "progress",
+                        "props": {
+                            "progress": 0.25,
+                            "text": "Copying 1 of 4"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 19,
+                        "kind": "progress",
+                        "props": {},
+                        "children": []
+                    },
+                    {
+                        "id": 20,
+                        "kind": "spinner",
+                        "props": {
+                            "cancellable": true,
+                            "running": true,
+                            "text": "Loading…"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 21,
+                        "kind": "canvas",
+                        "props": {
+                            "columns": 12,
+                            "focusable": false,
+                            "lines": [
+                                [
+                                    {
+                                        "t": "# Title",
+                                        "fg": "#ffaa00",
+                                        "b": true
+                                    }
+                                ],
+                                [],
+                                [
+                                    {
+                                        "t": "• "
+                                    },
+                                    {
+                                        "t": "item",
+                                        "i": true
+                                    }
+                                ]
+                            ]
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": 22,
+                        "kind": "surface",
+                        "props": {
+                            "focusable": true,
+                            "grow": 1,
+                            "keys": [
+                                "tab",
+                                "shift+tab"
+                            ],
+                            "ops": [
+                                {
+                                    "o": "fill",
+                                    "rect": [
+                                        0,
+                                        0,
+                                        400,
+                                        300
+                                    ],
+                                    "color": [
+                                        255,
+                                        255,
+                                        255,
+                                        1
+                                    ]
+                                },
+                                {
+                                    "o": "text",
+                                    "x": 20,
+                                    "y": 45.5,
+                                    "text": "Changed",
+                                    "font": {
+                                        "family": [
+                                            "Inter",
+                                            "sans-serif"
+                                        ],
+                                        "size": 16,
+                                        "weight": 400
+                                    },
+                                    "color": [
+                                        34,
+                                        34,
+                                        34,
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "children": [
+                            {
+                                "id": 30,
+                                "kind": "textfield",
+                                "props": {
+                                    "font": {
+                                        "family": [
+                                            "Inter",
+                                            "sans-serif"
+                                        ],
+                                        "size": 16,
+                                        "weight": 400
+                                    },
+                                    "frame": [
+                                        80,
+                                        120.5,
+                                        160,
+                                        22
+                                    ],
+                                    "label": "Name",
+                                    "maxLength": 40,
+                                    "value": "Ada"
+                                },
+                                "children": []
+                            },
+                            {
+                                "id": 31,
+                                "kind": "checkbox",
+                                "props": {
+                                    "checked": true,
+                                    "frame": [
+                                        80,
+                                        150,
+                                        14,
+                                        14
+                                    ],
+                                    "label": "Subscribe"
+                                },
+                                "children": []
+                            },
+                            {
+                                "id": 32,
+                                "kind": "checkbox",
+                                "props": {
+                                    "checked": false,
+                                    "frame": [
+                                        80,
+                                        170,
+                                        14,
+                                        14
+                                    ],
+                                    "group": "theme",
+                                    "label": "Light"
+                                },
+                                "children": []
+                            },
+                            {
+                                "id": 33,
+                                "kind": "popup",
+                                "props": {
+                                    "choices": [
+                                        "Small",
+                                        "Medium",
+                                        "Large"
+                                    ],
+                                    "frame": [
+                                        80,
+                                        190,
+                                        90,
+                                        22
+                                    ],
+                                    "selected": 1
+                                },
+                                "children": []
+                            },
+                            {
+                                "id": 34,
+                                "kind": "button",
+                                "props": {
+                                    "frame": [
+                                        80,
+                                        220,
+                                        70,
+                                        22
+                                    ],
+                                    "text": "Create"
+                                },
+                                "children": []
+                            },
+                            {
+                                "id": 35,
+                                "kind": "textarea",
+                                "props": {
+                                    "frame": [
+                                        80,
+                                        250,
+                                        240,
+                                        50
                                     ],
                                     "value": "Notes"
                                 },

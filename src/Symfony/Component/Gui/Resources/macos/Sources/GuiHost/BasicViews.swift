@@ -158,24 +158,20 @@ final class TextFieldNodeView: NodeView, NSTextFieldDelegate {
     override var focusTarget: NSView? { field }
 
     override func placedChanged() {
-        // In the cells of the canvas: its font, no bezel taller than a row
-        field.font = placed ? host?.canvasFont : nil
-        field.isBezeled = !placed
-        field.isBordered = false
-        field.drawsBackground = placed
-        field.backgroundColor = .textBackgroundColor
         apply(old: props)
     }
 
     override func apply(old: [String: JSON]) {
         prompt.stringValue = placed || kind == "password" ? "" : props["prompt"]?.stringValue ?? ""
         prompt.isHidden = prompt.stringValue.isEmpty
+        if placed { field.font = controlFont }
         let value = props["value"]?.stringValue ?? ""
         // The application echoes what was typed: leave the text, and the caret, alone then.
         if value != field.stringValue, value != old["value"]?.stringValue || field.currentEditor() == nil {
             field.stringValue = value
         }
-        field.placeholderString = props["label"]?.stringValue
+        // Over a document, its label is by the field: only its own hint goes in it
+        field.placeholderString = props["placeholder"]?.stringValue ?? (placed ? nil : props["label"]?.stringValue)
         field.isEnabled = !isDisabled
         if let fg = Style.color(style["fg"]) { field.textColor = fg }
     }
@@ -306,10 +302,11 @@ final class TextAreaNodeView: NodeView, NSTextViewDelegate {
     override var stretches: Bool { true }
 
     override func placedChanged() {
-        scroll.borderType = placed ? .noBorder : .bezelBorder
-        text.font = placed ? host?.canvasFont : .systemFont(ofSize: NSFont.systemFontSize)
-        text.textContainerInset = placed ? .zero : NSSize(width: 2, height: 3)
-        text.textContainer?.lineFragmentPadding = placed ? 0 : 5
+        // The padding the document gives a text area
+        scroll.borderType = placed ? .lineBorder : .bezelBorder
+        text.textContainerInset = placed ? NSSize(width: 0, height: 2) : NSSize(width: 2, height: 3)
+        text.textContainer?.lineFragmentPadding = placed ? 3 : 5
+        apply(old: props)
     }
 
     override func apply(old: [String: JSON]) {
@@ -317,6 +314,7 @@ final class TextAreaNodeView: NodeView, NSTextViewDelegate {
         if value != text.string, value != old["value"]?.stringValue || window?.firstResponder !== text {
             text.string = value
         }
+        if placed, text.font != controlFont { text.font = controlFont }
         text.isEditable = !isDisabled
         text.isSelectable = !isDisabled
         text.textColor = Style.color(style["fg"]) ?? .textColor

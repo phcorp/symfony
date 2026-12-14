@@ -1,6 +1,7 @@
 #!/bin/sh
 # The host on a virtual display, end to end: smoke.sh <meson build dir>.
-# Run under: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24' ./smoke.sh <build>
+# Run under: dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24 -noreset' ./smoke.sh <build>
+# (-noreset: Xvfb starts over once its last client left, and refuses the next host meanwhile)
 #  1. --self-test --dev -- php ../tools/fake-app.php, then --canvas-test with FAKE_APP_CANVAS=1
 #     (CANVAS_CAPTURE=<dir> keeps what it drew), then again built with AddressSanitizer, which aborts on a read of
 #     freed memory (SMOKE_ASAN=0 skips it)

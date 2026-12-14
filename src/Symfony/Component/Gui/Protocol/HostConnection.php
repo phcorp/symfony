@@ -43,8 +43,10 @@ final class HostConnection
     private ?string $writeWatcher = null;
     /** @var array<string, list<\Closure(array<string, mixed>): void>> */
     private array $listeners = [];
-    /** @var list<array<string, mixed>> */
+    /** @var list<array<string, mixed>> Messages read and not dispatched yet */
     private array $early = [];
+    private bool $earlyQueued = false;
+    private bool $listening = false;
 
     /**
      * @param resource             $stream
@@ -217,14 +219,13 @@ final class HostConnection
         if (null !== $this->readWatcher || null === $this->stream) {
             return;
         }
+        $this->listening = true;
 
         $this->readWatcher = EventLoop::onReadable($this->stream, function (): void {
             $this->read();
         });
 
-        $early = $this->early;
-        $this->early = [];
-        $this->dispatchAll($early);
+        $this->dispatchEarly();
     }
 
     /**
@@ -232,6 +233,11 @@ final class HostConnection
      */
     public function read(): void
     {
+        if (null === $this->stream) {
+            return;
+        }
+
+        $this->dispatchEarly();
         if (null === $this->stream) {
             return;
         }
@@ -259,6 +265,10 @@ final class HostConnection
         }
 
         $frame = FrameCodec::encode($message);
+        if (\strlen($this->writeBuffer) + \strlen($frame) > self::MAX_WRITE_BUFFER_BYTES) {
+            // Large images in a row: the host reads them, not as fast as they come
+            $this->drain();
+        }
         if ('' !== $this->writeBuffer && \strlen($this->writeBuffer) + \strlen($frame) > self::MAX_WRITE_BUFFER_BYTES) {
             $this->close();
             $this->dispatch(['type' => 'disconnect']);
@@ -266,8 +276,72 @@ final class HostConnection
             throw new ProtocolException(\sprintf('The host does not read what the application sends: more than %d bytes are waiting.', self::MAX_WRITE_BUFFER_BYTES));
         }
 
+        if (null === $this->stream) {
+            return;
+        }
+
         $this->writeBuffer .= $frame;
         $this->flush();
+    }
+
+    /**
+     * Sends a message and waits for its answer: the first message of that type with the same id.
+     *
+     * The messages that come meanwhile are dispatched from the event loop later, in their order: a listener never runs
+     * in the middle of what asked. Only the time spent waiting counts for the timeout, as a phone may pause the
+     * application in the background.
+     *
+     * @param array{type: string, id: int|string, ...} $message
+     *
+     * @return array<string, mixed>
+     *
+     * @throws ProtocolException When the host does not answer, or closes the connection
+     */
+    public function request(array $message, string $answer, float $timeout = 10.0): array
+    {
+        $this->send($message);
+
+        $waited = 0.0;
+        while (null !== $this->stream) {
+            $read = [$this->stream];
+            $write = '' !== $this->writeBuffer ? [$this->stream] : null;
+            $except = null;
+            $ready = @stream_select($read, $write, $except, 0, 100000);
+            if (0 === $ready && ($waited += 0.1) >= $timeout) {
+                throw new ProtocolException(\sprintf('The host did not answer "%s" within %g seconds.', $message['type'], $timeout));
+            }
+            if (!$ready) {
+                continue;
+            }
+            if ($write) {
+                $this->flush();
+            }
+            if (null === $this->stream || !\in_array($this->stream, $read, true)) {
+                continue;
+            }
+
+            $bytes = @fread($this->stream, 65536);
+            if (false === $bytes || '' === $bytes && feof($this->stream)) {
+                $this->close();
+                $this->later([['type' => 'disconnect']]);
+                break;
+            }
+            $found = null;
+            $others = [];
+            foreach ('' === $bytes ? [] : $this->codec->decode($bytes) as $received) {
+                if (null === $found && $answer === $received['type'] && $message['id'] === ($received['id'] ?? null)) {
+                    $found = $received;
+                } else {
+                    $others[] = $received;
+                }
+            }
+            $this->later($others);
+            if (null !== $found) {
+                return $found;
+            }
+        }
+
+        throw new ProtocolException(\sprintf('The host closed the connection without answering "%s".', $message['type']));
     }
 
     /**
@@ -308,6 +382,33 @@ final class HostConnection
     public function isClosed(): bool
     {
         return null === $this->stream;
+    }
+
+    /**
+     * Keeps messages read while waiting for an answer for the event loop.
+     *
+     * @param list<array<string, mixed>> $messages
+     */
+    private function later(array $messages): void
+    {
+        if (!$messages) {
+            return;
+        }
+        array_push($this->early, ...$messages);
+        if ($this->listening && !$this->earlyQueued) {
+            $this->earlyQueued = true;
+            EventLoop::defer(function (): void {
+                $this->dispatchEarly();
+            });
+        }
+    }
+
+    private function dispatchEarly(): void
+    {
+        $this->earlyQueued = false;
+        $early = $this->early;
+        $this->early = [];
+        $this->dispatchAll($early);
     }
 
     private function flush(): void

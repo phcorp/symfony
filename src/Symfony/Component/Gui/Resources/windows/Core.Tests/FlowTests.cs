@@ -102,7 +102,7 @@ public class FlowTests
     [InlineData(1.5, 101.333333, 102)]
     public void SnapsToThePixelsOfTheScaleGiven(double scale, double start, double size)
     {
-        var (snappedStart, snappedSize) = Cells.Snap(10, 10, 10.15625, scale);
+        var (snappedStart, snappedSize) = Cells.Snap(101.5625, 101.5625, scale);
         Assert.Equal(start, snappedStart, 5);
         Assert.Equal(size, snappedSize, 5);
         // Whole pixels at that scale, the far edge within half a pixel of the cells'

@@ -20,7 +20,7 @@ public final class HostActivity extends Activity {
   ScrollView scroll;
   final Map<Integer, View> views = new LinkedHashMap<>();
   final Map<String, SettingRow> settingRows = new LinkedHashMap<>();
-  float cw, ch, canvasSize;
+  float cw, ch, canvasSize, density;
   boolean applying;
   boolean testedInput;
   Boolean forcedDark;
@@ -36,12 +36,10 @@ public final class HostActivity extends Activity {
     } catch (Exception ignored) {
       launchManifest = new JSONObject();
     }
-    setTheme(
-        dark()
-            ? android.R.style.Theme_Material_NoActionBar
-            : android.R.style.Theme_Material_Light_NoActionBar);
+    theme();
     super.onCreate(state);
     getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    density = getResources().getDisplayMetrics().density;
     Paint font = new Paint();
     font.setTypeface(Typeface.MONOSPACE);
     JSONObject window = launchManifest.optJSONObject("window"),
@@ -71,13 +69,7 @@ public final class HostActivity extends Activity {
             v.setPadding(safe.left, safe.top, safe.right, Math.max(safe.bottom, keyboard.bottom));
             return insets;
           });
-      android.view.WindowInsetsController controller = getWindow().getInsetsController();
-      if (controller != null) {
-        int mask =
-            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-        controller.setSystemBarsAppearance(dark() ? 0 : mask, mask);
-      }
+      systemBars();
     }
     if (testing("selftest")) {
       try {
@@ -98,9 +90,10 @@ public final class HostActivity extends Activity {
             .getDeclaredMethod("runControls", HostActivity.class)
             .invoke(null, this);
       } catch (Throwable failure) {
-        receipt(
-            "controls-tests.txt",
-            (failure.getCause() == null ? failure : failure.getCause()).toString());
+        StringWriter trace = new StringWriter();
+        (failure.getCause() == null ? failure : failure.getCause())
+            .printStackTrace(new PrintWriter(trace));
+        receipt("controls-tests.txt", trace.toString());
       }
       return;
     }
@@ -159,8 +152,20 @@ public final class HostActivity extends Activity {
   public void onConfigurationChanged(Configuration configuration) {
     super.onConfigurationChanged(configuration);
     if (session != null) {
-      session.appearance = dark() ? "dark" : "light";
-      send(object("type", "appearance", "value", session.appearance));
+      String appearance = dark() ? "dark" : "light";
+      if (!appearance.equals(session.appearance)) {
+        session.appearance = appearance;
+        send(object("type", "appearance", "value", appearance));
+        // Views take their colors from the theme they are made with
+        theme();
+        for (View view : views.values()) detach(view);
+        views.clear();
+        settingRows.clear();
+        getWindow()
+            .setBackgroundDrawable(
+                new android.graphics.drawable.ColorDrawable(dark() ? 0xff303030 : 0xfffafafa));
+        systemBars();
+      }
       render(new LinkedHashSet<>(session.tree.nodes.keySet()));
     }
   }
@@ -177,6 +182,23 @@ public final class HostActivity extends Activity {
       finishAndRemoveTask();
       android.os.Process.killProcess(android.os.Process.myPid());
     }
+  }
+
+  void theme() {
+    setTheme(
+        dark()
+            ? android.R.style.Theme_Material_NoActionBar
+            : android.R.style.Theme_Material_Light_NoActionBar);
+  }
+
+  void systemBars() {
+    if (Build.VERSION.SDK_INT < 30) return;
+    android.view.WindowInsetsController controller = getWindow().getInsetsController();
+    if (controller == null) return;
+    int mask =
+        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+            | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+    controller.setSystemBarsAppearance(dark() ? 0 : mask, mask);
   }
 
   boolean dark() {
@@ -301,6 +323,30 @@ public final class HostActivity extends Activity {
     } else child.setLayoutParams(params);
   }
 
+  /** Whether it is a control over a surface, which fills its `frame`. */
+  boolean placed(NodeTree.Node node) {
+    NodeTree.Node parent = node.parent == null ? null : session.tree.nodes.get(node.parent);
+    return parent != null && parent.kind.equals("surface");
+  }
+
+  void compact(View view, PlainDrawable.Kind kind, int padding) {
+    view.setBackground(new PlainDrawable(kind, density, dark()));
+    view.setPadding((int) (padding * density), 0, (int) (padding * density), 0);
+    view.setMinimumWidth(0);
+    view.setMinimumHeight(0);
+    view.setStateListAnimator(null);
+  }
+
+  /** The font a document gives to a control over it. */
+  void font(TextView view, NodeTree.Node node) {
+    JSONObject font = node.props.optJSONObject("font");
+    if (!placed(node) || font == null) return;
+    view.setTypeface(SurfaceFonts.typeface(font));
+    view.setTextSize(
+        android.util.TypedValue.COMPLEX_UNIT_PX, SurfaceFonts.size(font) * density);
+    view.setIncludeFontPadding(false);
+  }
+
   View make(NodeTree.Node node) {
     final int id = node.id;
     switch (node.kind) {
@@ -313,19 +359,51 @@ public final class HostActivity extends Activity {
       case "textfield":
       case "password":
       case "textarea":
-        return new Input(id, node.kind);
+        {
+          Input input = new Input(id, node.kind);
+          if (placed(node)) {
+            compact(input, PlainDrawable.Kind.FIELD, 5);
+            if (node.kind.equals("textarea"))
+              input.setPadding(
+                  input.getPaddingLeft(),
+                  (int) (3 * density),
+                  input.getPaddingRight(),
+                  (int) (3 * density));
+            else input.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+          }
+          return input;
+        }
       case "number":
-        return new NumberField(id);
+        {
+          NumberField number = new NumberField(id);
+          if (placed(node)) {
+            // Its keyboard has the digits: there is no room for buttons to step
+            compact(number.input, PlainDrawable.Kind.FIELD, 5);
+            number.input.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            for (int i = 1; i < number.getChildCount(); ++i)
+              number.getChildAt(i).setVisibility(View.GONE);
+          }
+          return number;
+        }
       case "button":
         {
           Button button = new Button(this);
           button.setOnClickListener(v -> event(id, "press", null));
+          if (placed(node)) {
+            compact(button, PlainDrawable.Kind.BUTTON, 6);
+            button.setAllCaps(false);
+            button.setSingleLine();
+          }
           return button;
         }
       case "checkbox":
         {
-          CompoundButton box =
-              node.props.optString("group").isEmpty() ? new CheckBox(this) : new RadioButton(this);
+          boolean check = node.props.optString("group").isEmpty();
+          CompoundButton box = check ? new CheckBox(this) : new RadioButton(this);
+          if (placed(node)) {
+            box.setButtonDrawable(null);
+            compact(box, check ? PlainDrawable.Kind.CHECK : PlainDrawable.Kind.RADIO, 0);
+          }
           box.setOnCheckedChangeListener(
               (v, checked) -> {
                 if (!applying) {
@@ -338,6 +416,7 @@ public final class HostActivity extends Activity {
       case "popup":
         {
           Spinner spinner = new Spinner(this);
+          if (placed(node)) compact(spinner, PlainDrawable.Kind.POPUP, 0);
           spinner.setOnItemSelectedListener(
               new AdapterView.OnItemSelectedListener() {
                 public void onNothingSelected(AdapterView<?> parent) {}
@@ -356,6 +435,7 @@ public final class HostActivity extends Activity {
         {
           SeekBar bar = new SeekBar(this);
           bar.setMax(10000);
+          if (placed(node)) bar.setPadding((int) (9 * density), 0, (int) (9 * density), 0);
           bar.setOnSeekBarChangeListener(
               new SeekBar.OnSeekBarChangeListener() {
                 public void onStartTrackingTouch(SeekBar view) {}
@@ -378,6 +458,8 @@ public final class HostActivity extends Activity {
         }
       case "canvas":
         return new Surface(id);
+      case "surface":
+        return new Document(id);
       default:
         return column();
     }
@@ -454,7 +536,7 @@ public final class HostActivity extends Activity {
         }
       }
       for (NodeTree.Node node : session.tree.nodes.values())
-        if (node.kind.equals("canvas") && node.props.toString().contains("Hello Ada!"))
+        if (node.kind.equals("surface") && node.props.toString().contains("Hello Ada!"))
           receipt("html-test.txt", "HTML_TEST=0\n");
     }
     if (testing("uitest")) {
@@ -480,9 +562,12 @@ public final class HostActivity extends Activity {
 
   void update(NodeTree.Node node, View view) throws JSONException {
     JSONObject p = node.props;
+    if (view instanceof TextView) font((TextView) view, node);
     if (view instanceof Input) ((Input) view).update(p);
-    else if (view instanceof NumberField) ((NumberField) view).input.update(p);
-    else if (view instanceof CompoundButton) {
+    else if (view instanceof NumberField) {
+      font(((NumberField) view).input, node);
+      ((NumberField) view).input.update(p);
+    } else if (view instanceof CompoundButton) {
       ((CompoundButton) view).setText(p.optString("text"));
       ((CompoundButton) view).setChecked(p.optBoolean("checked"));
     } else if (view instanceof Button) ((Button) view).setText(p.optString("text"));
@@ -510,12 +595,30 @@ public final class HostActivity extends Activity {
                   ? Gravity.CENTER_HORIZONTAL
                   : p.optString("align").equals("right") ? Gravity.RIGHT : Gravity.LEFT));
     } else if (view instanceof Spinner) {
-      ArrayAdapter<String> adapter =
-          new ArrayAdapter<>(
-              this,
-              android.R.layout.simple_spinner_dropdown_item,
-              strings(p.optJSONArray("choices")));
-      ((Spinner) view).setAdapter(adapter);
+      // Set again only when they change: each move of the control comes here too
+      String choices = p.optString("choices") + p.optString("font");
+      if (!choices.equals(view.getTag(0x7f000002))) {
+        view.setTag(0x7f000002, choices);
+        ((Spinner) view)
+            .setAdapter(
+                new ArrayAdapter<String>(
+                    this,
+                    android.R.layout.simple_spinner_dropdown_item,
+                    strings(p.optJSONArray("choices"))) {
+                  @Override
+                  public View getView(int position, View old, ViewGroup parent) {
+                    if (!placed(node)) return super.getView(position, old, parent);
+                    TextView text = old instanceof TextView ? (TextView) old : label("");
+                    text.setText(getItem(position));
+                    text.setSingleLine();
+                    text.setEllipsize(TextUtils.TruncateAt.END);
+                    text.setTextColor(dark() ? Color.WHITE : Color.BLACK);
+                    text.setPadding((int) (6 * density), 0, (int) (18 * density), 0);
+                    font(text, node);
+                    return text;
+                  }
+                });
+      }
       ((Spinner) view).setSelection(Math.max(0, p.optInt("selected")), false);
     } else if (view instanceof SeekBar) {
       double min = p.optDouble("min", 0), max = p.optDouble("max", 100);
@@ -526,6 +629,7 @@ public final class HostActivity extends Activity {
                   : (int) Math.round((p.optDouble("value", min) - min) / (max - min) * 10000));
     } else if (view instanceof Surface) {
       ((Surface) view).props = p;
+      if (view instanceof Document) ((Document) view).updated();
       view.setFocusableInTouchMode(p.optBoolean("focusable"));
       view.invalidate();
     } else if (node.kind.equals("stack")) {
@@ -808,31 +912,27 @@ public final class HostActivity extends Activity {
         || !(node.kind.equals("stack")
             || node.kind.equals("tabs")
             || node.kind.equals("disclosure")
-            || node.kind.equals("canvas"))) return;
+            || node.kind.equals("surface"))) return;
     ViewGroup group = (ViewGroup) view;
     int start = node.kind.equals("tabs") || node.kind.equals("disclosure") ? 1 : 0;
     for (int i = 0; i < node.children.size(); ++i) {
       NodeTree.Node child = session.tree.nodes.get(node.children.get(i));
       View control = views.get(child.id);
       if (group instanceof Surface) {
-        JSONArray place = child.props.optJSONArray("place"),
-            clip = child.props.optJSONArray("clip");
-        if (place == null || place.length() < 4) continue;
+        RectF frame = SurfacePainter.box(child.props, "frame"),
+            clip = SurfacePainter.box(child.props, "clip");
+        if (frame == null) continue;
+        // In whole pixels, like the document laid them out
+        Rect place = pixels(frame);
         FrameLayout.LayoutParams params =
             new FrameLayout.LayoutParams(
-                Math.max(1, (int) (place.optDouble(2) * cw)),
-                Math.max(1, (int) (place.optDouble(3) * ch)));
-        params.leftMargin = (int) (place.optDouble(1) * cw);
-        params.topMargin = (int) (place.optDouble(0) * ch);
+                Math.max(1, place.width()), Math.max(1, place.height()), Gravity.TOP | Gravity.LEFT);
+        params.leftMargin = place.left;
+        params.topMargin = place.top;
         attach(group, control, i, params);
-        if (clip != null && clip.length() >= 4)
-          control.setClipBounds(
-              new Rect(
-                  (int) ((clip.optDouble(1) - place.optDouble(1)) * cw),
-                  (int) ((clip.optDouble(0) - place.optDouble(0)) * ch),
-                  (int) ((clip.optDouble(1) + clip.optDouble(2) - place.optDouble(1)) * cw),
-                  (int) ((clip.optDouble(0) + clip.optDouble(3) - place.optDouble(0)) * ch)));
-        else control.setClipBounds(null);
+        Rect seen = clip == null ? null : pixels(clip);
+        if (seen != null) seen.offset(-place.left, -place.top);
+        control.setClipBounds(seen);
       } else {
         LinearLayout stack = (LinearLayout) group;
         boolean horizontal = stack.getOrientation() == LinearLayout.HORIZONTAL;
@@ -852,6 +952,14 @@ public final class HostActivity extends Activity {
         control.setVisibility(visible ? View.VISIBLE : View.GONE);
       }
     }
+  }
+
+  Rect pixels(RectF box) {
+    return new Rect(
+        Math.round(box.left * density),
+        Math.round(box.top * density),
+        Math.round(box.right * density),
+        Math.round(box.bottom * density));
   }
 
   void rects() {
@@ -997,7 +1105,11 @@ public final class HostActivity extends Activity {
       setOnFocusChangeListener(
           (v, focus) -> {
             if (focus) event(node, "focus", null);
-            else commit();
+            else {
+              // What is being composed is kept, as it was on screen
+              BaseInputConnection.removeComposingSpans(getText());
+              commit();
+            }
           });
       setOnEditorActionListener(
           (v, action, key) -> {
@@ -1027,9 +1139,11 @@ public final class HostActivity extends Activity {
 
     void update(JSONObject props) {
       max = props.optInt("maxLength", -1);
-      setHint(props.optString("prompt"));
+      setHint(props.optString("placeholder", props.optString("prompt")));
       String value = props.optString("value");
-      if (!getText().toString().equals(value)) {
+      // The value this field sent last: what was typed since is not lost
+      boolean typed = isFocused() && value.equals(committed);
+      if (!typed && !getText().toString().equals(value)) {
         programmatic = true;
         committed = value;
         setText(value);
@@ -1100,12 +1214,13 @@ public final class HostActivity extends Activity {
     }
   }
 
-  final class Surface extends FrameLayout {
+  class Surface extends FrameLayout {
     final int node;
     JSONObject props = new JSONObject();
     final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     float lastX, lastY, startX, startY;
     boolean dragging, wheeling;
+    final Editable composing = new SpannableStringBuilder();
 
     Surface(int id) {
       super(HostActivity.this);
@@ -1125,13 +1240,34 @@ public final class HostActivity extends Activity {
       JSONArray lines = props.optJSONArray("lines");
       int desiredHeight = Math.max(1, (int) ((lines == null ? 1 : lines.length()) * ch));
       setMeasuredDimension(resolveSize(desiredWidth, width), resolveSize(desiredHeight, height));
-      for (int i = 0; i < getChildCount(); ++i) {
-        View child = getChildAt(i);
-        ViewGroup.LayoutParams p = child.getLayoutParams();
-        child.measure(
-            MeasureSpec.makeMeasureSpec(Math.max(0, p.width), MeasureSpec.EXACTLY),
-            MeasureSpec.makeMeasureSpec(Math.max(0, p.height), MeasureSpec.EXACTLY));
-      }
+    }
+
+    /** Where the input method composes, in pixels. */
+    RectF caret() {
+      JSONArray cursor = props.optJSONArray("cursor");
+      if (cursor == null) return null;
+      float x = cursor.optInt(1) * cw, y = cursor.optInt(0) * ch;
+      return new RectF(x, y, x + cw, y + ch);
+    }
+
+    /** What the input method has not committed yet, at the caret. */
+    void drawComposing(Canvas canvas) {
+      RectF caret = composing.length() == 0 ? null : caret();
+      if (caret == null) return;
+      TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+      text.setTextSize(Math.min(canvasSize * 2, caret.height() * 0.8f));
+      text.setUnderlineText(true);
+      float width = text.measureText(composing.toString());
+      float x = Math.max(0, Math.min(caret.left, getWidth() - width));
+      text.setColor(dark() ? Color.BLACK : Color.WHITE);
+      canvas.drawRect(x, caret.top, x + width, caret.bottom, text);
+      text.setColor(dark() ? Color.WHITE : Color.BLACK);
+      Paint.FontMetrics metrics = text.getFontMetrics();
+      canvas.drawText(
+          composing.toString(),
+          x,
+          caret.centerY() - (metrics.ascent + metrics.descent) / 2,
+          text);
     }
 
     @Override
@@ -1167,15 +1303,7 @@ public final class HostActivity extends Activity {
           x += width;
         }
       }
-      paint.setColor(dark() ? Color.BLACK : Color.WHITE);
-      for (int i = 0; i < getChildCount(); ++i) {
-        View child = getChildAt(i);
-        Rect visible = new Rect(0, 0, child.getWidth(), child.getHeight());
-        Rect clip = child.getClipBounds();
-        if (clip != null && !visible.intersect(clip)) continue;
-        visible.offset(child.getLeft(), child.getTop());
-        canvas.drawRect(visible, paint);
-      }
+      drawComposing(canvas);
     }
 
     @Override
@@ -1351,7 +1479,14 @@ public final class HostActivity extends Activity {
                 KeyEvent.keyCodeToString(event.getKeyCode())
                     .replace("KEYCODE_", "")
                     .toLowerCase(java.util.Locale.ROOT);
-          else return false;
+          else {
+            // Without an input method, which has these otherwise
+            int character = event.getUnicodeChar();
+            if (character < 32) return false;
+            String text = new String(Character.toChars(character));
+            send(object("type", "key", "key", character == 32 ? "space" : text, "text", text));
+            return true;
+          }
       }
       String modifiers =
           (event.isCtrlPressed() ? "ctrl+" : "")
@@ -1384,17 +1519,23 @@ public final class HostActivity extends Activity {
       info.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
       info.imeOptions = EditorInfo.IME_ACTION_DONE;
       return new BaseInputConnection(this, true) {
-        final Editable composing = new SpannableStringBuilder();
-
         @Override
         public Editable getEditable() {
           return composing;
+        }
+
+        @Override
+        public boolean setComposingText(CharSequence text, int cursor) {
+          boolean done = super.setComposingText(text, cursor);
+          invalidate();
+          return done;
         }
 
         void emit() {
           if (BaseInputConnection.getComposingSpanStart(composing) >= 0) return;
           String value = composing.toString();
           composing.clear();
+          invalidate();
           if (value.length() > 1 && (value.indexOf(10) >= 0 || value.indexOf(9) >= 0)) {
             send(object("type", "paste", "text", value));
             return;
@@ -1449,6 +1590,295 @@ public final class HostActivity extends Activity {
           return true;
         }
       };
+    }
+  }
+
+  /** What a document draws, with the controls it has over it. */
+  final class Document extends Surface implements Runnable {
+    static final int IDLE = 0, TOUCHED = 1, DRAGGING = 2, SCROLLING = 3;
+
+    final SurfacePainter painter = new SurfacePainter(new SurfaceFonts(), session.images);
+    final OverScroller scroller = new OverScroller(HostActivity.this);
+    final int slop = ViewConfiguration.get(HostActivity.this).getScaledTouchSlop();
+    VelocityTracker speed;
+    int state, flung;
+
+    /** Whether the control that was touched leaves the finger to the document. */
+    boolean free;
+
+    boolean typing;
+
+    Document(int id) {
+      super(id);
+      setBackgroundColor(dark() ? Color.BLACK : Color.WHITE);
+    }
+
+    JSONArray ops() {
+      return props.optJSONArray("ops");
+    }
+
+    @Override
+    RectF caret() {
+      RectF caret = SurfacePainter.caret(ops());
+      if (caret != null)
+        caret.set(
+            caret.left * density,
+            caret.top * density,
+            caret.right * density,
+            caret.bottom * density);
+      return caret;
+    }
+
+    /** The keyboard on screen is for a field the document draws. */
+    void updated() {
+      boolean types = SurfacePainter.caret(ops()) != null;
+      if (types == typing) return;
+      typing = types;
+      if (!isFocused()) return;
+      InputMethodManager keyboard =
+          (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+      keyboard.restartInput(this);
+      if (types) keyboard.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
+      else keyboard.hideSoftInputFromWindow(getWindowToken(), 0);
+    }
+
+    @Override
+    public boolean onCheckIsTextEditor() {
+      return typing;
+    }
+
+    @Override
+    public InputConnection onCreateInputConnection(EditorInfo info) {
+      return typing ? super.onCreateInputConnection(info) : null;
+    }
+
+    /** The room its parent has: what it draws depends on it. */
+    @Override
+    protected void onMeasure(int width, int height) {
+      setMeasuredDimension(
+          getDefaultSize((int) (320 * density), width),
+          getDefaultSize((int) (120 * density), height));
+      for (int i = 0; i < getChildCount(); ++i) {
+        View child = getChildAt(i);
+        ViewGroup.LayoutParams p = child.getLayoutParams();
+        child.measure(
+            MeasureSpec.makeMeasureSpec(Math.max(0, p.width), MeasureSpec.EXACTLY),
+            MeasureSpec.makeMeasureSpec(Math.max(0, p.height), MeasureSpec.EXACTLY));
+      }
+    }
+
+    @Override
+    protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+      super.onSizeChanged(width, height, oldWidth, oldHeight);
+      if (width <= 0 || height <= 0) return;
+      send(
+          object(
+              "type",
+              "surface",
+              "node",
+              node,
+              "width",
+              (double) (width / density),
+              "height",
+              (double) (height / density)));
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+      canvas.save();
+      canvas.scale(density, density);
+      painter.draw(canvas, ops(), density);
+      canvas.restore();
+      drawComposing(canvas);
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(
+        android.view.accessibility.AccessibilityNodeInfo info) {
+      super.onInitializeAccessibilityNodeInfo(info);
+      StringBuilder text = new StringBuilder();
+      JSONArray ops = ops();
+      for (int i = 0; ops != null && i < ops.length(); ++i) {
+        JSONObject op = ops.optJSONObject(i);
+        if (op != null && op.optString("o").equals("text"))
+          text.append(text.length() == 0 ? "" : " ").append(op.optString("text"));
+      }
+      info.setText(text);
+    }
+
+    /** x, y and the distances in pixels. */
+    void pointer(String action, float x, float y, String button, float dx, float dy) {
+      JSONObject message =
+          object(
+              "type",
+              "pointer",
+              "node",
+              node,
+              "action",
+              action,
+              "row",
+              (int) Math.floor(y / ch),
+              "column",
+              (int) Math.floor(x / cw),
+              "button",
+              button == null ? JSONObject.NULL : button,
+              "modifiers",
+              new JSONArray(),
+              "x",
+              (double) (x / density),
+              "y",
+              (double) (y / density));
+      if (action.equals("wheel")) {
+        put(message, "rows", 0);
+        put(message, "columns", 0);
+        put(message, "dx", (double) (dx / density));
+        put(message, "dy", (double) (dy / density));
+      }
+      send(message);
+    }
+
+    /** The control at a point, where it is seen; `reach` pixels around it too. */
+    View control(float x, float y, float reach) {
+      for (int i = getChildCount() - 1; i >= 0; --i) {
+        View child = getChildAt(i);
+        Rect seen = new Rect(0, 0, child.getWidth(), child.getHeight());
+        Rect clip = child.getClipBounds();
+        if (child.getVisibility() != VISIBLE || clip != null && !seen.intersect(clip)) continue;
+        RectF area = new RectF(seen);
+        area.offset(child.getLeft(), child.getTop());
+        area.inset(-reach, -reach);
+        if (area.contains(x, y)) return child;
+      }
+      return null;
+    }
+
+    void track(android.view.MotionEvent motion) {
+      if (speed == null) speed = VelocityTracker.obtain();
+      speed.addMovement(motion);
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(android.view.MotionEvent motion) {
+      if (!isEnabled()) return false;
+      float x = motion.getX(), y = motion.getY();
+      if (motion.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+        if (!scroller.isFinished()) {
+          scroller.forceFinished(true);
+          removeCallbacks(this);
+        }
+        if (speed != null) speed.clear();
+        track(motion);
+        startX = lastX = x;
+        startY = lastY = y;
+        state = TOUCHED;
+        View control = control(x, y, 0);
+        free =
+            !(control instanceof SeekBar)
+                && !(control instanceof Input
+                    && (((Input) control).getInputType() & InputType.TYPE_TEXT_FLAG_MULTI_LINE) != 0);
+        getParent().requestDisallowInterceptTouchEvent(true);
+        // Where a control is cut, it is the document that is touched
+        return control == null;
+      }
+      track(motion);
+      if (motion.getActionMasked() == android.view.MotionEvent.ACTION_MOVE
+          && state == TOUCHED
+          && free
+          && Math.abs(y - startY) > slop
+          && Math.abs(y - startY) > Math.abs(x - startX)) {
+        state = SCROLLING;
+        lastX = x;
+        lastY = y;
+        return true;
+      }
+      return false;
+    }
+
+    @Override
+    public boolean onTouchEvent(android.view.MotionEvent motion) {
+      if (!isEnabled()) return false;
+      float x = motion.getX(), y = motion.getY();
+      int action = motion.getActionMasked();
+      if (action == android.view.MotionEvent.ACTION_DOWN) return true;
+      track(motion);
+      if (action == android.view.MotionEvent.ACTION_MOVE) {
+        if (state == TOUCHED && Math.hypot(x - startX, y - startY) > slop) {
+          if (Math.abs(y - startY) >= Math.abs(x - startX)) state = SCROLLING;
+          else {
+            // A finger that goes sideways selects, or drags what the document has under it
+            state = DRAGGING;
+            if (isFocusable()) requestFocus();
+            pointer("press", startX, startY, "left", 0, 0);
+          }
+        }
+        if (state == DRAGGING) pointer("move", x, y, "left", 0, 0);
+        else if (state == SCROLLING) {
+          float dx = motion.getPointerCount() > 1 ? lastX - x : 0;
+          if (dx != 0 || y != lastY) pointer("wheel", x, y, null, dx, lastY - y);
+          lastX = x;
+          lastY = y;
+        }
+      } else if (action == android.view.MotionEvent.ACTION_UP) {
+        if (state == TOUCHED) tap(x, y);
+        else if (state == DRAGGING) {
+          pointer("release", x, y, "left", 0, 0);
+          pointer("leave", x, y, null, 0, 0);
+        } else if (state == SCROLLING) {
+          ViewConfiguration limits = ViewConfiguration.get(HostActivity.this);
+          speed.computeCurrentVelocity(1000, limits.getScaledMaximumFlingVelocity());
+          int up = (int) -speed.getYVelocity();
+          if (Math.abs(up) > limits.getScaledMinimumFlingVelocity()) {
+            flung = 0;
+            scroller.fling(0, 0, 0, up, 0, 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+            postOnAnimation(this);
+          } else pointer("leave", x, y, null, 0, 0);
+        }
+        state = IDLE;
+      } else if (action == android.view.MotionEvent.ACTION_CANCEL) {
+        if (state > TOUCHED) pointer("leave", x, y, null, 0, 0);
+        state = IDLE;
+      }
+      return true;
+    }
+
+    void tap(float x, float y) {
+      // A finger is larger than a box to check
+      View near = control(x, y, 10 * density);
+      if (near instanceof CompoundButton && near.isEnabled()) {
+        near.performClick();
+        return;
+      }
+      if (isFocusable()) requestFocus();
+      pointer("press", x, y, "left", 0, 0);
+      pointer("release", x, y, "left", 0, 0);
+      pointer("leave", x, y, null, 0, 0);
+      performClick();
+      if (typing)
+        ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+            .showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    /** Scrolls on once the finger left, slower and slower. */
+    @Override
+    public void run() {
+      boolean more = isAttachedToWindow() && scroller.computeScrollOffset();
+      if (more && scroller.getCurrY() != flung) {
+        pointer("wheel", lastX, lastY, null, 0, scroller.getCurrY() - flung);
+        flung = scroller.getCurrY();
+      }
+      if (more) postOnAnimation(this);
+      else pointer("leave", lastX, lastY, null, 0, 0);
+    }
+
+    /** The keys the application has for itself, also from the controls: Tab, whose order is its own. */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+      if (event.getKeyCode() == KeyEvent.KEYCODE_TAB
+          && props.optString("keys").contains(event.isShiftPressed() ? "\"shift+tab\"" : "\"tab\"")) {
+        key(event);
+        return true;
+      }
+      return super.dispatchKeyEvent(event);
     }
   }
 }

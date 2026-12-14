@@ -306,6 +306,10 @@ static const char *const type_names[] = {
     [GUI_MSG_CONTEXTMENU] = "contextmenu",
     [GUI_MSG_CONTEXTMENU_SELECT] = "contextmenu-select",
     [GUI_MSG_CLIPBOARD] = "clipboard",
+    [GUI_MSG_RESOURCE] = "resource",
+    [GUI_MSG_MEASURE] = "measure",
+    [GUI_MSG_METRICS] = "metrics",
+    [GUI_MSG_SURFACE] = "surface",
 };
 
 /* contract/protocol.json $defs.cursor shape */
@@ -324,7 +328,7 @@ gboolean gui_cursor_shape_known(const char *shape)
     return FALSE;
 }
 
-static const char *const op_names[] = {"create", "update", "move", "remove"};
+static const char *const op_names[] = {"create", "update", "move", "remove", "splice"};
 
 static void op_free(gpointer data)
 {
@@ -333,6 +337,7 @@ static void op_free(gpointer data)
     if (NULL != op->props) {
         json_object_unref(op->props);
     }
+    g_clear_pointer(&op->insert, json_array_unref);
     g_free(op);
 }
 
@@ -396,6 +401,11 @@ void gui_message_free(GuiMessage *message)
     g_free(message->button);
     g_strfreev(message->modifiers);
     g_free(message->shape);
+    g_free(message->mime);
+    g_free(message->data);
+    g_clear_pointer(&message->font, json_object_unref);
+    g_strfreev(message->texts);
+    g_clear_pointer(&message->widths, g_array_unref);
     if (NULL != message->items) {
         g_ptr_array_unref(message->items);
     }
@@ -440,6 +450,12 @@ static GuiOp *parse_op(JsonObject *object, GError **error)
                 && need(member_int(object, "index", &op->index), "move", "index", error);
         } else if (0 == g_strcmp0(name, "remove")) {
             op->op = GUI_OP_REMOVE;
+        } else if (0 == g_strcmp0(name, "splice")) {
+            JsonArray *insert = member_array(object, "insert");
+            op->op = GUI_OP_SPLICE;
+            ok = need(member_int(object, "from", &op->from), "splice", "from", error) && need(member_int(object, "remove", &op->remove), "splice", "remove", error)
+                && need(NULL != insert, "splice", "insert", error);
+            op->insert = NULL != insert ? json_array_ref(insert) : NULL;
         } else {
             g_set_error(error, GUI_ERROR, 2, "patch: unknown op %s", name);
             ok = FALSE;
@@ -664,6 +680,40 @@ GuiMessage *gui_message_from_node(JsonNode *root, GError **error)
         message->modifiers = string_array(member_array(object, "modifiers"));
         message->has_scroll = member_int(object, "rows", &message->scroll_rows);
         message->has_scroll = member_int(object, "columns", &message->scroll_columns) && message->has_scroll;
+        message->has_point = member_number(object, "x", &message->x) && member_number(object, "y", &message->y);
+        member_number(object, "dx", &message->dx);
+        member_number(object, "dy", &message->dy);
+        break;
+    case GUI_MSG_RESOURCE:
+        message->id = g_strdup(member_string(object, "id"));
+        message->mime = g_strdup(member_string(object, "mime"));
+        message->data = g_strdup(member_string(object, "data"));
+        ok = need(NULL != message->id, type, "id", error) && need(NULL != message->data || member_is_null(object, "data"), type, "data", error);
+        break;
+    case GUI_MSG_MEASURE: {
+        JsonObject *font = member_object(object, "font");
+        ok = need(member_int(object, "id", &message->request), type, "id", error) && need(NULL != font, type, "font", error)
+            && need(NULL != member_array(object, "texts"), type, "texts", error);
+        message->font = NULL != font ? json_object_ref(font) : NULL;
+        message->texts = string_array(member_array(object, "texts"));
+        break;
+    }
+    case GUI_MSG_METRICS: {
+        JsonArray *widths = member_array(object, "widths");
+        ok = need(member_int(object, "id", &message->request), type, "id", error) && need(member_number(object, "ascent", &message->metrics[0]), type, "ascent", error)
+            && need(member_number(object, "descent", &message->metrics[1]), type, "descent", error)
+            && need(member_number(object, "lineGap", &message->metrics[2]), type, "lineGap", error) && need(NULL != widths, type, "widths", error);
+        member_number(object, "capHeight", &message->metrics[3]);
+        message->widths = g_array_new(FALSE, TRUE, sizeof(double));
+        for (guint i = 0; ok && i < json_array_get_length(widths); i++) {
+            double width = json_array_get_double_element(widths, i);
+            g_array_append_val(message->widths, width);
+        }
+        break;
+    }
+    case GUI_MSG_SURFACE:
+        ok = need(member_int(object, "node", &message->node), type, "node", error) && need(member_number(object, "width", &message->width), type, "width", error)
+            && need(member_number(object, "height", &message->height), type, "height", error);
         break;
     case GUI_MSG_CURSOR: {
         const char *shape = member_string(object, "shape");
@@ -782,6 +832,16 @@ static void add_op(JsonBuilder *builder, const GuiOp *op)
         json_node_set_object(props, op->props);
         json_builder_set_member_name(builder, "props");
         json_builder_add_value(builder, props);
+    }
+    if (GUI_OP_SPLICE == op->op) {
+        JsonNode *insert = json_node_new(JSON_NODE_ARRAY);
+        json_node_set_array(insert, op->insert);
+        json_builder_set_member_name(builder, "from");
+        json_builder_add_int_value(builder, op->from);
+        json_builder_set_member_name(builder, "remove");
+        json_builder_add_int_value(builder, op->remove);
+        json_builder_set_member_name(builder, "insert");
+        json_builder_add_value(builder, insert);
     }
     json_builder_end_object(builder);
 }
@@ -1010,6 +1070,71 @@ JsonNode *gui_message_to_node(const GuiMessage *message)
             MEMBER("columns");
             json_builder_add_int_value(builder, message->scroll_columns);
         }
+        if (message->has_point) {
+            MEMBER("x");
+            json_builder_add_double_value(builder, message->x);
+            MEMBER("y");
+            json_builder_add_double_value(builder, message->y);
+            if (message->has_scroll) {
+                MEMBER("dx");
+                json_builder_add_double_value(builder, message->dx);
+                MEMBER("dy");
+                json_builder_add_double_value(builder, message->dy);
+            }
+        }
+        break;
+    case GUI_MSG_RESOURCE:
+        MEMBER("id");
+        json_builder_add_string_value(builder, message->id);
+        if (NULL != message->mime) {
+            MEMBER("mime");
+            json_builder_add_string_value(builder, message->mime);
+        }
+        MEMBER("data");
+        if (NULL != message->data) {
+            json_builder_add_string_value(builder, message->data);
+        } else {
+            json_builder_add_null_value(builder);
+        }
+        break;
+    case GUI_MSG_MEASURE: {
+        JsonNode *font = json_node_new(JSON_NODE_OBJECT);
+        json_node_set_object(font, message->font);
+        MEMBER("id");
+        json_builder_add_int_value(builder, message->request);
+        MEMBER("font");
+        json_builder_add_value(builder, font);
+        MEMBER("texts");
+        json_builder_begin_array(builder);
+        for (guint i = 0; NULL != message->texts && NULL != message->texts[i]; i++) {
+            json_builder_add_string_value(builder, message->texts[i]);
+        }
+        json_builder_end_array(builder);
+        break;
+    }
+    case GUI_MSG_METRICS: {
+        static const char *const names[] = {"ascent", "descent", "lineGap", "capHeight"};
+        MEMBER("id");
+        json_builder_add_int_value(builder, message->request);
+        for (guint i = 0; i < 4; i++) {
+            MEMBER(names[i]);
+            json_builder_add_double_value(builder, message->metrics[i]);
+        }
+        MEMBER("widths");
+        json_builder_begin_array(builder);
+        for (guint i = 0; NULL != message->widths && i < message->widths->len; i++) {
+            json_builder_add_double_value(builder, g_array_index(message->widths, double, i));
+        }
+        json_builder_end_array(builder);
+        break;
+    }
+    case GUI_MSG_SURFACE:
+        MEMBER("node");
+        json_builder_add_int_value(builder, message->node);
+        MEMBER("width");
+        json_builder_add_double_value(builder, message->width);
+        MEMBER("height");
+        json_builder_add_double_value(builder, message->height);
         break;
     case GUI_MSG_CURSOR:
         MEMBER("node");
@@ -1282,6 +1407,27 @@ gboolean gui_tree_apply(GuiTree *tree, const GuiMessage *patch, GuiChanges *chan
             detach(tree, node, changes);
             remove_subtree(tree, node, changes);
             break;
+        case GUI_OP_SPLICE: {
+            JsonNode *ops = NULL != node ? json_object_get_member(node->props, "ops") : NULL;
+            guint length = NULL != ops && JSON_NODE_HOLDS_ARRAY(ops) ? json_array_get_length(json_node_get_array(ops)) : 0;
+            if (NULL == ops || !JSON_NODE_HOLDS_ARRAY(ops) || op->from < 0 || op->remove < 0 || op->from > length || op->remove > length - op->from) {
+                g_string_append_printf(problems, "splice %" G_GINT64_FORMAT ": no such node or operations; ", op->id);
+                break;
+            }
+            JsonArray *old = json_node_get_array(ops);
+            JsonArray *spliced = json_array_sized_new(length);
+            for (guint j = 0; j < length + 1; j++) {
+                for (guint k = 0; j == op->from && k < json_array_get_length(op->insert); k++) {
+                    json_array_add_element(spliced, json_node_ref(json_array_get_element(op->insert, k)));
+                }
+                if (j < length && (j < op->from || j >= op->from + op->remove)) {
+                    json_array_add_element(spliced, json_node_ref(json_array_get_element(old, j)));
+                }
+            }
+            json_object_set_array_member(node->props, "ops", spliced);
+            note(NULL != changes ? changes->updated : NULL, node->id);
+            break;
+        }
         }
     }
     if (problems->len > 0) {
