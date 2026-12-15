@@ -1,0 +1,104 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "projection": "The containing width is forty terminal columns in CSS pixels; explicit line height matches the cell height. Containing widths and block-axis geometry are compared. Font-dependent inline offsets retain terminal measurement. Original source strings are retained separately.",
+  "cases": [
+    {
+      "name": "margins-1",
+      "scale": 1,
+      "source": "<style>p { margin: 5% 0 }</style><main><p>a</p><p>b</p></main>",
+      "html": "<!doctype html><style>html,body,main{margin:0;padding:0}body{width:320px;font:16px/16px monospace}p{margin:0}</style><style>p { margin: 5% 0 }</style><main><p id=\"ref\">a</p><p id=\"item\">b</p></main>",
+      "rects": [
+        [
+          0,
+          16,
+          320,
+          16
+        ],
+        [
+          0,
+          48,
+          320,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "outline-1",
+      "scale": 1,
+      "source": "<style>#box { width: 50%; margin: 10% 0 10% 1ch; outline: 1px solid }</style><p>top</p><div id=\"box\">box</div><p>end</p>",
+      "html": "<!doctype html><style>html,body,main{margin:0;padding:0}body{width:320px;font:16px/16px monospace}p{margin:0}</style><style>#ref { width: 50%; margin: 10% 0 10% 1ch; outline: 1px solid }</style><p>top</p><div id=\"ref\">box</div><p id=\"item\">end</p>",
+      "rects": [
+        [
+          9.625,
+          48,
+          160,
+          16
+        ],
+        [
+          0,
+          96,
+          320,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "margins-2",
+      "scale": 2,
+      "source": "<style>p { margin: 5% 0 }</style><main><p>a</p><p>b</p></main>",
+      "html": "<!doctype html><style>html,body,main{margin:0;padding:0}body{width:640px;font:32px/32px monospace}p{margin:0}</style><style>p { margin: 5% 0 }</style><main><p id=\"ref\">a</p><p id=\"item\">b</p></main>",
+      "rects": [
+        [
+          0,
+          32,
+          640,
+          32
+        ],
+        [
+          0,
+          96,
+          640,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "outline-2",
+      "scale": 2,
+      "source": "<style>#box { width: 50%; margin: 10% 0 10% 1ch; outline: 1px solid }</style><p>top</p><div id=\"box\">box</div><p>end</p>",
+      "html": "<!doctype html><style>html,body,main{margin:0;padding:0}body{width:640px;font:32px/32px monospace}p{margin:0}</style><style>#ref { width: 50%; margin: 10% 0 10% 1ch; outline: 1px solid }</style><p>top</p><div id=\"ref\">box</div><p id=\"item\">end</p>",
+      "rects": [
+        [
+          19.265625,
+          96,
+          320,
+          32
+        ],
+        [
+          0,
+          192,
+          640,
+          32
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

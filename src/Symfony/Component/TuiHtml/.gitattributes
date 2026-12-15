@@ -1,0 +1,5 @@
+/Tests export-ignore
+/phpunit.xml.dist export-ignore
+/.git* export-ignore
+/COMPATIBILITY.md export-ignore
+/Resources/compatibility.json export-ignore
