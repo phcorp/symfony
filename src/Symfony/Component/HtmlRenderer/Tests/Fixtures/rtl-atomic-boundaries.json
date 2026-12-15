@@ -1,0 +1,133 @@
+{
+  "transforms": [
+    {
+      "role": "atomic",
+      "property": "translate",
+      "value": "8px"
+    },
+    {
+      "role": "atomic",
+      "property": "rotate",
+      "value": "10deg"
+    },
+    {
+      "role": "atomic",
+      "property": "scale",
+      "value": "1.5"
+    },
+    {
+      "role": "atomic",
+      "property": "transform",
+      "value": "translateX(8px)"
+    },
+    {
+      "role": "carrier",
+      "property": "translate",
+      "value": "8px"
+    },
+    {
+      "role": "carrier",
+      "property": "rotate",
+      "value": "10deg"
+    },
+    {
+      "role": "carrier",
+      "property": "scale",
+      "value": "1.5"
+    },
+    {
+      "role": "carrier",
+      "property": "transform",
+      "value": "translateX(8px)"
+    }
+  ],
+  "shapedRuns": [
+    {
+      "name": "mixed-after",
+      "text": " AA \u05d0\u05d1",
+      "width": 47.9375,
+      "carets": [
+        47.9375,
+        23.9375,
+        31.9375,
+        23.9375,
+        15.9375,
+        7.96875,
+        0.0
+      ],
+      "relativeCharacterPositions": [
+        39.9375,
+        23.9375,
+        31.9375,
+        15.9375,
+        7.96875,
+        0.0
+      ],
+      "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> AA \u05d0\u05d1</p>",
+      "standaloneHtml": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;white-space:pre}</style><p id=\"p\" dir=\"rtl\"> AA \u05d0\u05d1</p>",
+      "textX": 256.0625,
+      "atoms": {
+        "a": 304
+      }
+    },
+    {
+      "name": "mixed-before",
+      "text": "AA \u05d0\u05d1 ",
+      "width": 47.9375,
+      "carets": [
+        31.9375,
+        39.9375,
+        31.9375,
+        23.9375,
+        15.96875,
+        8.0,
+        0.0
+      ],
+      "relativeCharacterPositions": [
+        31.9375,
+        39.9375,
+        23.9375,
+        15.96875,
+        8.0,
+        0.0
+      ],
+      "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px}</style><p id=\"p\" dir=\"rtl\">AA \u05d0\u05d1 <img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></p>",
+      "standaloneHtml": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;white-space:pre}</style><p id=\"p\" dir=\"rtl\">AA \u05d0\u05d1 </p>",
+      "textX": 272.0625,
+      "atoms": {
+        "a": 256.0625
+      }
+    },
+    {
+      "name": "mixed-around",
+      "text": " AA \u05d0\u05d1 ",
+      "width": 55.9375,
+      "carets": [
+        55.9375,
+        31.9375,
+        39.9375,
+        31.9375,
+        23.9375,
+        15.96875,
+        8.0,
+        0.0
+      ],
+      "relativeCharacterPositions": [
+        47.9375,
+        31.9375,
+        39.9375,
+        23.9375,
+        15.96875,
+        8.0,
+        0.0
+      ],
+      "html": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px}</style><p id=\"p\" dir=\"rtl\"><img id=\"a\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"> AA \u05d0\u05d1 <img id=\"b\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22red%22/%3E%3C/svg%3E\"></p>",
+      "standaloneHtml": "<style>body{margin:0;font:16px/16px monospace}p{margin:0;position:relative;width:320px;white-space:pre}</style><p id=\"p\" dir=\"rtl\"> AA \u05d0\u05d1 </p>",
+      "textX": 248.0625,
+      "atoms": {
+        "a": 304,
+        "b": 232.0625
+      }
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "fixture": "OriginalPopover.html",
+  "actions": [
+    "none",
+    "stopPropagation",
+    "preventDefault"
+  ],
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "records": [
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "action": "none",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "action": "stopPropagation",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": false
+        }
+      ],
+      "open": true,
+      "modal": true
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "action": "preventDefault",
+      "events": [
+        {
+          "type": "command",
+          "command": "show-modal",
+          "source": "o",
+          "target": "d",
+          "bubbles": false,
+          "cancelable": true,
+          "defaultPrevented": true
+        }
+      ],
+      "open": false,
+      "modal": false
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}
