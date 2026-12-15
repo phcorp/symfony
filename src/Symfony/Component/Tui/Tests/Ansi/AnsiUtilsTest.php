@@ -1102,6 +1102,10 @@ class AnsiUtilsTest extends TestCase
         $this->assertSame("a\x1b[0;48;5;1mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[0;48;5;1mb", $bg));
         $this->assertSame("a\x1b[38;5;0mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[38;5;0mb", $bg));
         $this->assertSame('plain', AnsiUtils::reapplyBackgroundAfterResets('plain', $bg));
+        // A colon group is one parameter, like the underline color that CellBuffer writes
+        $this->assertSame("a\x1b[0;4;58:5:1m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[0;4;58:5:1mb", $bg));
+        $this->assertSame("a\x1b[58:5:1;5;0m{$bg}b", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[58:5:1;5;0mb", $bg));
+        $this->assertSame("a\x1b[0;48:2::1:2:3mb", AnsiUtils::reapplyBackgroundAfterResets("a\x1b[0;48:2::1:2:3mb", $bg));
         // Each sequence of a line, some repeated, like those around the words of a paragraph; not one that is not SGR
         $this->assertSame("\x1b[1ma\x1b[0m{$bg} \x1b[0;48;5;1mb\x1b[0m{$bg}\x1b[2Kc\x1b[1md\x1b[0m{$bg}\x1b[22;49m{$bg}e\x1b[", AnsiUtils::reapplyBackgroundAfterResets("\x1b[1ma\x1b[0m \x1b[0;48;5;1mb\x1b[0m\x1b[2Kc\x1b[1md\x1b[0m\x1b[22;49me\x1b[", $bg));
     }

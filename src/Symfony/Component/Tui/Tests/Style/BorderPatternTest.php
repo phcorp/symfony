@@ -43,12 +43,28 @@ class BorderPatternTest extends TestCase
         yield 'normal' => [BorderPattern::NORMAL, 'normal', false];
         yield 'rounded' => [BorderPattern::ROUNDED, 'rounded', false];
         yield 'double' => [BorderPattern::DOUBLE, 'double', false];
+        yield 'heavy' => [BorderPattern::HEAVY, 'heavy', false];
+        yield 'dashed' => [BorderPattern::DASHED, 'dashed', false];
+        yield 'dotted' => [BorderPattern::DOTTED, 'dotted', false];
+        yield 'ring' => [BorderPattern::RING, null, false];
+        yield 'ring-thick' => [BorderPattern::RING_THICK, null, false];
+        yield 'ring-inset' => [BorderPattern::RING_INSET, null, false];
         yield 'tall' => [BorderPattern::TALL, 'tall', false];
         yield 'wide' => [BorderPattern::WIDE, 'wide', false];
         yield 'tall-medium' => [BorderPattern::TALL_MEDIUM, 'tallMedium', false];
         yield 'wide-medium' => [BorderPattern::WIDE_MEDIUM, 'wideMedium', false];
         yield 'tall-large' => [BorderPattern::TALL_LARGE, 'tallLarge', false];
         yield 'wide-large' => [BorderPattern::WIDE_LARGE, 'wideLarge', false];
+    }
+
+    public function testCornerJoinsTheWeightsOfTheSides()
+    {
+        $this->assertSame('┍', BorderPattern::corner(BorderPattern::heavy(), BorderPattern::normal(), 0, 0));
+        $this->assertSame('┚', BorderPattern::corner(BorderPattern::normal(), BorderPattern::heavy(), 2, 2));
+        $this->assertSame('╕', BorderPattern::corner(BorderPattern::double(), BorderPattern::dashed(), 0, 2));
+        $this->assertSame('╙', BorderPattern::corner(BorderPattern::dotted(), BorderPattern::double(), 2, 0));
+        $this->assertSame('┌', BorderPattern::corner(BorderPattern::normal(), BorderPattern::dashed(), 0, 0), 'The same weight keeps the corner.');
+        $this->assertSame('▁', BorderPattern::corner(BorderPattern::wide(), BorderPattern::heavy(), 0, 0), 'A block keeps its corner.');
     }
 
     public function testFromNameThrowsOnUnknown()

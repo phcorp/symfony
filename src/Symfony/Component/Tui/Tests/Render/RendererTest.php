@@ -725,6 +725,37 @@ class RendererTest extends TestCase
         yield 'border and padding' => [new Style(padding: new Padding(1, 3, 1, 2), border: new Border(1, 2, 1, 2))];
     }
 
+    #[DataProvider('narrowBoxWidths')]
+    public function testWidgetPositionTrackingWithChromeClampedToANarrowContainer(int $boxColumns)
+    {
+        $renderer = new Renderer();
+        $root = new ContainerWidget();
+        $root->setStyle(new Style(direction: Direction::Horizontal));
+        $markers = [];
+        foreach (['A', 'B', 'C'] as $text) {
+            // Fewer columns than 2 of border and 2 of padding: the padding, then the border, is left out to keep a column
+            // for the content
+            $box = new ContainerWidget();
+            $box->setStyle(new Style(padding: new Padding(0, 1, 0, 1), border: Border::all(1)));
+            $box->add($markers[] = new TextWidget($text));
+            $root->add($box);
+        }
+
+        $lines = $renderer->renderFrame($root, 3 * $boxColumns, 10)->toArray();
+
+        foreach ($markers as $marker) {
+            $rect = $renderer->getWidgetRect($marker);
+            $this->assertSame($marker->getText(), mb_substr(AnsiUtils::stripAnsiCodes($lines[$rect->row]), $rect->col, 1));
+        }
+    }
+
+    public static function narrowBoxWidths(): iterable
+    {
+        yield 'no padding' => [3];
+        yield 'one border' => [2];
+        yield 'no border' => [1];
+    }
+
     public function testWidgetPositionTrackingForHorizontalChildren()
     {
         $renderer = new Renderer();

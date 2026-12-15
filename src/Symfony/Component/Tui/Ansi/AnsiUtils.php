@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Ansi;
 
 use Symfony\Component\String\CodePointString;
+use Symfony\Component\Tui\Style\Color;
 use Symfony\Component\Tui\Style\CursorShape;
 
 /**
@@ -97,11 +98,12 @@ final class AnsiUtils
      * Create a cursor marker embedding the given shape.
      *
      * The returned APC sequence is zero-width. The ScreenWriter strips
-     * it, positions the hardware cursor, and sets the cursor style.
+     * it, positions the hardware cursor, and sets the cursor style, and
+     * its color when one is given.
      */
-    public static function cursorMarker(CursorShape $shape = CursorShape::Block): string
+    public static function cursorMarker(CursorShape $shape = CursorShape::Block, ?Color $color = null): string
     {
-        return self::CURSOR_MARKER_PREFIX.$shape->value."\x07";
+        return self::CURSOR_MARKER_PREFIX.$shape->value.(null === $color ? '' : ';'.$color->toHex())."\x07";
     }
 
     /**
@@ -726,7 +728,10 @@ final class AnsiUtils
     /**
      * Calculate the display width of a single grapheme in terminal columns.
      *
-     * A single code point is measured with mb_strwidth(), a fast C-level call, except the ones it gives a column that terminals do not draw, like a lone combining mark or a bidi isolate: those, and graphemes of several code points, are measured with CodePointString::width(). Malformed UTF-8 is measured with each invalid sequence replaced by a character, the way visibleWidth() does, so it never throws. Widths are cached per grapheme.
+     * A single code point is measured with mb_strwidth(), a fast C-level call, except the ones it gives a column that
+     * terminals do not draw, like a lone combining mark or a bidi isolate: those, and graphemes of several code points,
+     * are measured with CodePointString::width(). Malformed UTF-8 is measured with each invalid sequence replaced by a
+     * character, the way visibleWidth() does, so it never throws. Widths are cached per grapheme.
      * Without native mbstring, multibyte graphemes use CodePointString::width(), except C1 controls.
      */
     public static function graphemeWidth(string $grapheme): int
@@ -779,7 +784,7 @@ final class AnsiUtils
             return $text;
         }
 
-        if (!preg_match_all('/\x1b\[[\d;]*m/', $text, $matches)) {
+        if (!preg_match_all('/\x1b\[[\d;:]*m/', $text, $matches)) {
             return $text;
         }
         // Each sequence decided once, then all replaced at once: the lines of a box repeat the same few sequences, and
@@ -906,6 +911,15 @@ final class AnsiUtils
         $idx = 0;
 
         while ($idx < $count) {
+            if (str_contains($parts[$idx], ':')) {
+                // A colon group is one parameter, like 58:2::R:G:B: only a color in it, 48:5:N or 48:2:[ID:]R:G:B, sets
+                // the background
+                if (48 === (AnsiCodeTracker::colonParameters(array_map('intval', explode(':', $parts[$idx])))[0] ?? null)) {
+                    $state = true;
+                }
+                ++$idx;
+                continue;
+            }
             $n = (int) $parts[$idx];
 
             if (38 === $n || 48 === $n || 58 === $n) {

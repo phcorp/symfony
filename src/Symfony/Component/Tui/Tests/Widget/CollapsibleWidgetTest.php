@@ -17,11 +17,14 @@ use Symfony\Component\Tui\Event\ChangeEvent;
 use Symfony\Component\Tui\Event\CollapseEvent;
 use Symfony\Component\Tui\Event\ExpandEvent;
 use Symfony\Component\Tui\Render\RenderContext;
+use Symfony\Component\Tui\Style\Direction;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\StyleSheet;
+use Symfony\Component\Tui\Terminal\ScreenBuffer;
 use Symfony\Component\Tui\Terminal\VirtualTerminal;
 use Symfony\Component\Tui\Tui;
 use Symfony\Component\Tui\Widget\CollapsibleWidget;
+use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\EditorWidget;
 use Symfony\Component\Tui\Widget\InputWidget;
 use Symfony\Component\Tui\Widget\TextWidget;
@@ -248,6 +251,37 @@ final class CollapsibleWidgetTest extends TestCase
 
         $this->assertStringContainsString('New content', $plain);
         $this->assertStringNotContainsString('Old', $plain);
+    }
+
+    public function testChangeWhileCollapsedDeepInTheContentIsDrawnAfterExpand()
+    {
+        $terminal = new VirtualTerminal(40, 10);
+        $tui = new Tui(terminal: $terminal);
+        $text = new TextWidget('Old');
+        $inner = (new ContainerWidget())->setStyle(new Style(direction: Direction::Horizontal))->add(new TextWidget('B'))->add($text);
+        $row = (new ContainerWidget())->setStyle(new Style(direction: Direction::Horizontal))->add(new TextWidget('A'))->add($inner);
+        $widget = new CollapsibleWidget('Title', (new ContainerWidget())->add($row), expanded: true);
+        $tui->add($widget);
+        $screen = new ScreenBuffer(40, 10);
+        $tui->start();
+        try {
+            $tui->processRender();
+            $widget->collapse();
+            $tui->requestRender();
+            $tui->processRender();
+            // Not wired to the collapsible while it is collapsed: the containers above the text do not hear of it
+            $text->setText('New');
+            $widget->expand();
+            $tui->requestRender();
+            $tui->processRender();
+            $screen->write($terminal->consumeOutput());
+
+            $rows = implode("\n", array_map(static fn (array $row): string => rtrim(implode('', array_column($row, 'char'))), $screen->getCells()));
+            $this->assertStringContainsString('New', $rows);
+            $this->assertStringNotContainsString('Old', $rows);
+        } finally {
+            $tui->stop();
+        }
     }
 
     public function testSetContentWhileCollapsedKeepsTheReplacedContentListeners()

@@ -176,6 +176,7 @@ final class Terminal implements TerminalInterface
             $this->signalCallbackId = null;
         }
 
+        $this->popPushedTitles();
         if ($this->bidiModeSet) {
             $this->write("\x1b[8h");
             $this->bidiModeSet = false;

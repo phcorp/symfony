@@ -13,10 +13,12 @@ namespace Symfony\Component\Tui\Tests\Style;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Tui\Ansi\AnsiUtils;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
 use Symfony\Component\Tui\Style\Border;
 use Symfony\Component\Tui\Style\BorderPattern;
 use Symfony\Component\Tui\Style\Color;
+use Symfony\Component\Tui\Style\CornerShape;
 use Symfony\Component\Tui\Style\Style;
 
 class BorderTest extends TestCase
@@ -298,5 +300,60 @@ class BorderTest extends TestCase
 
         $this->assertSame(BorderPattern::rounded()->getChars(), $border->pattern->getChars());
         $this->assertSame(Color::from('#ff0000')->toRgb(), $border->color->toRgb());
+    }
+
+    public function testFromBorderInstanceKeepsWhatThePatternOrTheColorDoesNotSet()
+    {
+        $original = new Border(1, 1, 1, 1, sideColors: [0 => '#00ff00'], sidePatterns: [2 => BorderPattern::DOUBLE], cornerShapes: [CornerShape::Round]);
+        $patterned = Border::from($original, BorderPattern::ROUNDED);
+        $this->assertSame('#00ff00', $patterned->sideColors[0]?->toHex(), 'The color of a side kept.');
+        $this->assertSame([null, null, null, null], $patterned->sidePatterns, 'The pattern set for all the sides.');
+        $this->assertSame([CornerShape::Round, null, null, null], $patterned->cornerShapes);
+        $colored = Border::from($original, null, '#ff0000');
+        $this->assertSame([null, null, null, null], $colored->sideColors, 'The color set for all the sides.');
+        $this->assertSame(BorderPattern::double()->getChars(), $colored->sidePatterns[2]?->getChars(), 'The pattern of a side kept.');
+        $this->assertSame([CornerShape::Round, null, null, null], $colored->cornerShapes);
+    }
+
+    public function testSidePatternsJoinAtTheCorners()
+    {
+        $border = new Border(1, 1, 1, 1, BorderPattern::NORMAL, sidePatterns: [0 => BorderPattern::DOUBLE, 2 => BorderPattern::HEAVY]);
+        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $border->wrapLines(['ab'], 2, new Style()));
+        $this->assertSame(['╒══╕', '│ab│', '┕━━┙'], $lines);
+    }
+
+    public function testSidePatternsSurviveOtherChanges()
+    {
+        $border = new Border(1, 1, 1, 1, sidePatterns: [1 => BorderPattern::DOTTED]);
+        $this->assertSame(BorderPattern::dotted()->getChars(), $border->withWidths(1, 1, 0, 1)->withColor('red')->sidePatterns[1]?->getChars());
+        $this->assertSame([null, null, null, null], $border->withPattern(BorderPattern::DASHED)->sidePatterns, 'A pattern for the whole border replaces those of the sides.');
+    }
+
+    public function testCornerShapes()
+    {
+        $border = new Border(1, 1, 1, 1, cornerShapes: [CornerShape::Round, CornerShape::Bevel, null, CornerShape::Bevel]);
+        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $border->wrapLines(['ab'], 2, new Style()));
+        $this->assertSame(['╭──╲', '│ab│', '╲──┘'], $lines);
+        $this->assertSame([CornerShape::Round, CornerShape::Bevel, null, CornerShape::Bevel], $border->withWidths(1, 1, 1, 1)->withColor('red')->withPattern(BorderPattern::DASHED)->cornerShapes, 'The shapes survive other changes.');
+        $sides = new Border(1, 1, 1, 1, sidePatterns: [0 => BorderPattern::HEAVY], cornerShapes: [CornerShape::Round, CornerShape::Bevel, CornerShape::Round, null]);
+        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $sides->wrapLines(['ab'], 2, new Style()));
+        $this->assertSame(['┍━━╲', '│ab│', '└──╯'], $lines, 'A heavy corner is not rounded.');
+    }
+
+    public function testSidesAndCornersAreChecked()
+    {
+        foreach ([
+            static fn () => new Border(1, 1, 1, 1, sideColors: [4 => 'red']),
+            static fn () => new Border(1, 1, 1, 1, sidePatterns: ['top' => BorderPattern::DOUBLE]),
+            static fn () => new Border(1, 1, 1, 1, cornerShapes: [-1 => CornerShape::Round]),
+            static fn () => new Border(1, 1, 1, 1, cornerShapes: ['round']),
+        ] as $i => $border) {
+            try {
+                $border();
+                $this->fail(\sprintf('Case %d is refused.', $i));
+            } catch (InvalidArgumentException $e) {
+                $this->assertStringContainsString('of a border must be', $e->getMessage());
+            }
+        }
     }
 }

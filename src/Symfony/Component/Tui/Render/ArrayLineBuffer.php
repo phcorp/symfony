@@ -15,9 +15,9 @@ use Symfony\Component\Tui\Ansi\AnsiUtils;
 use Symfony\Component\Tui\Exception\OutOfBoundsException;
 
 /**
- * @experimental
+ * Lines held in a list.
  *
- * @internal
+ * @experimental
  */
 final class ArrayLineBuffer implements LineBufferInterface
 {
