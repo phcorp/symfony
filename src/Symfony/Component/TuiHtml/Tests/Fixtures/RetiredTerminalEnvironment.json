@@ -1,0 +1,16 @@
+[
+  "safe-area-inset-top",
+  "safe-area-inset-right",
+  "safe-area-inset-bottom",
+  "safe-area-inset-left",
+  "safe-area-max-inset-top",
+  "safe-area-max-inset-right",
+  "safe-area-max-inset-bottom",
+  "safe-area-max-inset-left",
+  "keyboard-inset-top",
+  "keyboard-inset-right",
+  "keyboard-inset-bottom",
+  "keyboard-inset-left",
+  "keyboard-inset-width",
+  "keyboard-inset-height"
+]
