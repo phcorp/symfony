@@ -22,6 +22,7 @@ use Symfony\Component\Tui\Event\TickEvent;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
 use Symfony\Component\Tui\Input\Key;
 use Symfony\Component\Tui\Input\Keybindings;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
 use Symfony\Component\Tui\Render\RenderContext;
 use Symfony\Component\Tui\Render\Renderer;
 use Symfony\Component\Tui\Style\Style;
@@ -38,6 +39,94 @@ use Symfony\Component\Tui\Widget\TextWidget;
 
 class TuiTest extends TestCase
 {
+    #[DataProvider('provideShutdownFailures')]
+    public function testShutdownClosesWriterAndRestoresTerminalAfterFailure(string $failure)
+    {
+        $error = new \RuntimeException('Shutdown failed.');
+        $writer = $this->createMock(FrameWriterInterface::class);
+        if ('state' === $failure) {
+            $writer->expects($this->once())->method('getState')->willThrowException($error);
+        } else {
+            $writer->expects($this->once())->method('getState')->willReturn(['cursor_row' => 0, 'line_count' => 1]);
+        }
+        $close = $writer->expects($this->once())->method('close');
+        if ('close' === $failure) {
+            $close->willThrowException($error);
+        }
+        $terminal = $this->createMock(TerminalInterface::class);
+        $terminal->method('getEventDispatcher')->willReturn(new EventDispatcher());
+        $terminal->method('write')->willReturnCallback(static function (string $output) use ($failure, $error): void {
+            if (('write' === $failure && "\r\n" === $output) || ('restore' === $failure && "\x1b[0 q" === $output)) {
+                throw $error;
+            }
+        });
+        $terminal->expects($this->once())->method('showCursor');
+        $terminal->expects($this->once())->method('stop');
+        $tui = new Tui(terminal: $terminal);
+        $tui->setFrameWriter($writer);
+
+        try {
+            $tui->stop();
+            $this->fail('The shutdown error must propagate.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame($error, $e);
+        }
+
+        $tui->stop();
+    }
+
+    public static function provideShutdownFailures(): iterable
+    {
+        yield 'reading writer state' => ['state'];
+        yield 'positioning the cursor' => ['write'];
+        yield 'closing the writer' => ['close'];
+        yield 'restoring cursor shape' => ['restore'];
+    }
+
+    public function testRendererGivenToTheConstructorGetsTheStylesheetGivenWithIt()
+    {
+        $styleSheet = new StyleSheet()->addRule('.marked', new Style()->withColor('blue'));
+        $renderer = new Renderer();
+        new Tui($styleSheet, new VirtualTerminal(20, 5), null, null, $renderer);
+
+        $widget = new TextWidget('x');
+        $widget->addStyleClass('marked');
+        $this->assertNotNull($renderer->resolveStyle($widget)->getColor());
+    }
+
+    public function testSelectedRendererGetsTheStylesheetsAddedBefore()
+    {
+        $tui = new Tui(new StyleSheet()->addRule('.first', new Style()->withColor('blue')), new VirtualTerminal(20, 5));
+        $tui->addStyleSheet(new StyleSheet()->addRule('.second', new Style()->withColor('red')));
+        $renderer = new Renderer();
+        $tui->setRenderer($renderer);
+
+        $this->assertSame($renderer, $tui->getRenderer());
+        $first = new TextWidget('x');
+        $first->addStyleClass('first');
+        $second = new TextWidget('x');
+        $second->addStyleClass('second');
+        $this->assertNotNull($renderer->resolveStyle($first)->getColor());
+        $this->assertNotNull($renderer->resolveStyle($second)->getColor());
+    }
+
+    public function testAStylesheetAddedAfterAFrameIsDrawnInTheNext()
+    {
+        $terminal = new VirtualTerminal(20, 3);
+        $tui = new Tui(null, $terminal);
+        $tui->add($text = new TextWidget('x'));
+        $text->addStyleClass('on');
+        $tui->start();
+        $tui->processRender();
+        $this->assertStringNotContainsString("\x1b[1m", $terminal->consumeOutput());
+
+        $tui->addStyleSheet(new StyleSheet(['.on' => (new Style())->withBold(true)]));
+        $tui->processRender();
+
+        $this->assertStringContainsString("\x1b[1m", $terminal->consumeOutput());
+        $tui->stop();
+    }
+
     public function testRejectsTerminalUsingDifferentEventDispatcher()
     {
         $this->expectException(InvalidArgumentException::class);

@@ -17,7 +17,7 @@ use Symfony\Component\Tui\Ansi\AnsiUtils;
 use Symfony\Component\Tui\Render\ArrayLineBuffer;
 use Symfony\Component\Tui\Render\ChromeApplier;
 use Symfony\Component\Tui\Render\RenderContext;
-use Symfony\Component\Tui\Render\WidgetRendererInterface;
+use Symfony\Component\Tui\Render\RendererInterface;
 use Symfony\Component\Tui\Style\Border;
 use Symfony\Component\Tui\Style\Padding;
 use Symfony\Component\Tui\Style\Style;
@@ -360,13 +360,24 @@ final class ChromeApplierTest extends TestCase
         $this->assertStringContainsString('Text', $result[2]);
     }
 
+    public function testClampedBorderKeepsItsSideColorsAndCornerShapes()
+    {
+        $style = new Style(border: new Border(1, 1, 1, 1, sideColors: [0 => 'red'], cornerShapes: ['round', 'round', 'round', 'round']));
+
+        // 2 columns: the borders are clamped to the left one
+        $lines = $this->createApplier()->apply(new ArrayLineBuffer(['x']), 2, $style, new TextWidget('x'))->toArray();
+
+        $this->assertStringContainsString('╭', AnsiUtils::stripAnsiCodes($lines[0]));
+        $this->assertStringContainsString("\x1b[31m", $lines[0]);
+    }
+
     // ---------------------------------------------------------------
     // helpers
     // ---------------------------------------------------------------
 
     private function createApplier(): ChromeApplier
     {
-        $renderer = $this->createStub(WidgetRendererInterface::class);
+        $renderer = $this->createStub(RendererInterface::class);
         $renderer->method('resolveStyle')->willReturn(new Style());
 
         return new ChromeApplier($renderer);

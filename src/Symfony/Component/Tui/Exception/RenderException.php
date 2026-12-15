@@ -27,8 +27,9 @@ class RenderException extends RuntimeException
         private readonly int $lineNumber = 0,
         private readonly int $lineWidth = 0,
         private readonly int $terminalWidth = 0,
+        ?\Throwable $previous = null,
     ) {
-        parent::__construct($message);
+        parent::__construct($message, 0, $previous);
     }
 
     public function getLineNumber(): int

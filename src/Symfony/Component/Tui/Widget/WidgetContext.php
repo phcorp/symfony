@@ -15,8 +15,9 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Tui\Event\AbstractEvent;
 use Symfony\Component\Tui\Focus\FocusManager;
 use Symfony\Component\Tui\Input\Keybindings;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
 use Symfony\Component\Tui\Render\RenderContext;
-use Symfony\Component\Tui\Render\Renderer;
+use Symfony\Component\Tui\Render\RendererInterface;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Terminal\TerminalInterface;
 use Symfony\Component\Tui\Tui;
@@ -41,7 +42,7 @@ final class WidgetContext
         private readonly Keybindings $keybindings,
         private readonly TerminalInterface $terminal,
         private readonly FocusManager $focusManager,
-        private readonly Renderer $renderer,
+        private RendererInterface $renderer,
         private readonly WidgetTree $widgetTree,
         private readonly EventDispatcherInterface $eventDispatcher,
     ) {
@@ -73,9 +74,41 @@ final class WidgetContext
         return $this->eventDispatcher;
     }
 
+    /**
+     * Returns the resolved style of a widget for the current frame.
+     */
+    public function resolveStyle(AbstractWidget $widget): Style
+    {
+        return $this->renderer->resolveStyle($widget);
+    }
+
     public function resolveElement(AbstractWidget $widget, string $element): Style
     {
-        return $this->renderer->getStyleSheet()->resolveElement($widget, $element);
+        return $this->renderer->resolveElement($widget, $element);
+    }
+
+    /**
+     * Returns the rendering backend of the TUI, see Tui::setRenderer().
+     */
+    public function getRenderer(): RendererInterface
+    {
+        return $this->renderer;
+    }
+
+    /**
+     * Returns the writer of the frames of the TUI, see Tui::setFrameWriter(),
+     * for a widget whose lines would hold sequences only some writers turn
+     * into terminal output.
+     */
+    public function getFrameWriter(): FrameWriterInterface
+    {
+        return $this->tui->getFrameWriter();
+    }
+
+    /** @internal */
+    public function setRenderer(RendererInterface $renderer): void
+    {
+        $this->renderer = $renderer;
     }
 
     public function getTerminalColumns(): int
@@ -132,7 +165,7 @@ final class WidgetContext
     }
 
     /**
-     * @internal
+     * Returns the focus manager of the TUI the widget is attached to.
      */
     public function getFocusManager(): FocusManager
     {
