@@ -1,0 +1,1719 @@
+{
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "points": [
+    [
+      26,
+      26
+    ],
+    [
+      90,
+      26
+    ],
+    [
+      26,
+      75
+    ]
+  ],
+  "scenes": [
+    {
+      "name": "paint",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:paint}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "layout paint",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:layout paint}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "content",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:content}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "strict",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:strict}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "layout",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:layout}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "none",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:none}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    },
+    {
+      "name": "PAINT",
+      "html": "<!doctype html><style>html,body{margin:0}body{height:100vh;background:white}#host{position:relative;left:14.5px;top:18.25px;width:40.5px;height:20.75px;padding:3.5px;border:1px solid blue;contain:PAINT}#target{position:absolute;left:0;top:0;width:100px;height:100px;background:red}</style><body id=\"page\"><div id=\"host\"><div id=\"target\"></div></div></body>"
+    }
+  ],
+  "records": [
+    {
+      "name": "paint",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "paint",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "paint",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "paint",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "paint",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "paint",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout paint",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "content",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "strict",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "layout",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "none",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "target",
+        "target"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "PAINT",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "bounds": [
+        14.5,
+        18.25,
+        49.5,
+        29.75
+      ],
+      "hits": [
+        "target",
+        "page",
+        "page"
+      ],
+      "pixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

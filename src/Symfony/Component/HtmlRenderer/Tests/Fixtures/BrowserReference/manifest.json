@@ -1,0 +1,150 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "choices": {
+    "viewports": "Explicit CSS fixture sizes, not claims about particular devices.",
+    "font": "UA defaults remain unmodified. Bootstrap explicitly selects Arial while retaining its component font sizes and line heights; solid paint has no text.",
+    "media": "screen,light color scheme,reduced motion; hidden scrollbar chrome; no touch or mobile user-agent emulation.",
+    "javascript": "No Bootstrap JavaScript is loaded; only static CSS components are covered."
+  },
+  "bootstrap": {
+    "version": "6.0.0-alpha.2",
+    "source": "https://raw.githubusercontent.com/twbs/bootstrap/v6.0.0-alpha.2/dist/css/bootstrap.css",
+    "release": "https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2",
+    "css_sha256": "4df5807d5807353e17dda52a7ee6c0acb9aabb1401553b026136a2b3e145b480",
+    "license_sha256": "bc0cd18d94c028f1c0b62ec9fdaddcb9921c1e07c29cf52dc7df8cca9daf2488"
+  },
+  "cases": [
+    {
+      "id": "bootstrap-static-mobile-dpr1",
+      "fixture": "bootstrap-static",
+      "profile": "mobile-dpr1",
+      "reference": "chrome/bootstrap-static-mobile-dpr1.json",
+      "screenshot": "chrome/bootstrap-static-mobile-dpr1.png"
+    },
+    {
+      "id": "bootstrap-static-mobile-dpr2",
+      "fixture": "bootstrap-static",
+      "profile": "mobile-dpr2",
+      "reference": "chrome/bootstrap-static-mobile-dpr2.json",
+      "screenshot": "chrome/bootstrap-static-mobile-dpr2.png"
+    },
+    {
+      "id": "bootstrap-static-tablet-dpr1",
+      "fixture": "bootstrap-static",
+      "profile": "tablet-dpr1",
+      "reference": "chrome/bootstrap-static-tablet-dpr1.json",
+      "screenshot": "chrome/bootstrap-static-tablet-dpr1.png"
+    },
+    {
+      "id": "bootstrap-static-tablet-dpr2",
+      "fixture": "bootstrap-static",
+      "profile": "tablet-dpr2",
+      "reference": "chrome/bootstrap-static-tablet-dpr2.json",
+      "screenshot": "chrome/bootstrap-static-tablet-dpr2.png"
+    },
+    {
+      "id": "bootstrap-static-desktop-dpr1",
+      "fixture": "bootstrap-static",
+      "profile": "desktop-dpr1",
+      "reference": "chrome/bootstrap-static-desktop-dpr1.json",
+      "screenshot": "chrome/bootstrap-static-desktop-dpr1.png"
+    },
+    {
+      "id": "bootstrap-static-desktop-dpr2",
+      "fixture": "bootstrap-static",
+      "profile": "desktop-dpr2",
+      "reference": "chrome/bootstrap-static-desktop-dpr2.json",
+      "screenshot": "chrome/bootstrap-static-desktop-dpr2.png"
+    },
+    {
+      "id": "ua-defaults-mobile-dpr1",
+      "fixture": "ua-defaults",
+      "profile": "mobile-dpr1",
+      "reference": "chrome/ua-defaults-mobile-dpr1.json",
+      "screenshot": "chrome/ua-defaults-mobile-dpr1.png"
+    },
+    {
+      "id": "ua-defaults-mobile-dpr2",
+      "fixture": "ua-defaults",
+      "profile": "mobile-dpr2",
+      "reference": "chrome/ua-defaults-mobile-dpr2.json",
+      "screenshot": "chrome/ua-defaults-mobile-dpr2.png"
+    },
+    {
+      "id": "ua-defaults-tablet-dpr1",
+      "fixture": "ua-defaults",
+      "profile": "tablet-dpr1",
+      "reference": "chrome/ua-defaults-tablet-dpr1.json",
+      "screenshot": "chrome/ua-defaults-tablet-dpr1.png"
+    },
+    {
+      "id": "ua-defaults-tablet-dpr2",
+      "fixture": "ua-defaults",
+      "profile": "tablet-dpr2",
+      "reference": "chrome/ua-defaults-tablet-dpr2.json",
+      "screenshot": "chrome/ua-defaults-tablet-dpr2.png"
+    },
+    {
+      "id": "ua-defaults-desktop-dpr1",
+      "fixture": "ua-defaults",
+      "profile": "desktop-dpr1",
+      "reference": "chrome/ua-defaults-desktop-dpr1.json",
+      "screenshot": "chrome/ua-defaults-desktop-dpr1.png"
+    },
+    {
+      "id": "ua-defaults-desktop-dpr2",
+      "fixture": "ua-defaults",
+      "profile": "desktop-dpr2",
+      "reference": "chrome/ua-defaults-desktop-dpr2.json",
+      "screenshot": "chrome/ua-defaults-desktop-dpr2.png"
+    },
+    {
+      "id": "solid-paint-mobile-dpr1",
+      "fixture": "solid-paint",
+      "profile": "mobile-dpr1",
+      "reference": "chrome/solid-paint-mobile-dpr1.json",
+      "screenshot": "chrome/solid-paint-mobile-dpr1.png"
+    },
+    {
+      "id": "solid-paint-mobile-dpr2",
+      "fixture": "solid-paint",
+      "profile": "mobile-dpr2",
+      "reference": "chrome/solid-paint-mobile-dpr2.json",
+      "screenshot": "chrome/solid-paint-mobile-dpr2.png"
+    },
+    {
+      "id": "solid-paint-tablet-dpr1",
+      "fixture": "solid-paint",
+      "profile": "tablet-dpr1",
+      "reference": "chrome/solid-paint-tablet-dpr1.json",
+      "screenshot": "chrome/solid-paint-tablet-dpr1.png"
+    },
+    {
+      "id": "solid-paint-tablet-dpr2",
+      "fixture": "solid-paint",
+      "profile": "tablet-dpr2",
+      "reference": "chrome/solid-paint-tablet-dpr2.json",
+      "screenshot": "chrome/solid-paint-tablet-dpr2.png"
+    },
+    {
+      "id": "solid-paint-desktop-dpr1",
+      "fixture": "solid-paint",
+      "profile": "desktop-dpr1",
+      "reference": "chrome/solid-paint-desktop-dpr1.json",
+      "screenshot": "chrome/solid-paint-desktop-dpr1.png"
+    },
+    {
+      "id": "solid-paint-desktop-dpr2",
+      "fixture": "solid-paint",
+      "profile": "desktop-dpr2",
+      "reference": "chrome/solid-paint-desktop-dpr2.json",
+      "screenshot": "chrome/solid-paint-desktop-dpr2.png"
+    }
+  ]
+}

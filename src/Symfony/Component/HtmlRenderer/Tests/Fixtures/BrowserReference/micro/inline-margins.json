@@ -1,0 +1,431 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "viewport": [
+    400,
+    300
+  ],
+  "clientWidth": 400,
+  "dpr": 1,
+  "fontCases": null,
+  "canvasControls": null,
+  "marginCases": {
+    "css": "html,body{margin:0;font:16px/24px Arial}.case{display:flow-root;width:200px;margin-bottom:16px}.label{display:inline-block}.after{display:block;width:20px;height:10px}.tall{display:inline-block;vertical-align:top;width:10px;height:60px}.float{float:left;width:100px;height:100px}",
+    "measurements": {
+      "0": [
+        8.8984375,
+        14,
+        3
+      ],
+      "": [
+        0,
+        14,
+        3
+      ],
+      "M": [
+        13.328125,
+        14,
+        3
+      ],
+      " ": [
+        4.4453125,
+        14,
+        3
+      ]
+    },
+    "cases": [
+      {
+        "id": "bottom",
+        "html": "<section id=\"bottom\" class=\"case\"><span class=\"label\" style=\"margin-bottom:8px\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          0,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          32,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "top",
+        "html": "<section id=\"top\" class=\"case\"><span class=\"label\" style=\"margin-top:8px\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          8,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          32,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "negative-bottom",
+        "html": "<section id=\"negative-bottom\" class=\"case\"><span class=\"label\" style=\"margin-bottom:-8px\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          0,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          24,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "negative-top",
+        "html": "<section id=\"negative-top\" class=\"case\"><span class=\"label\" style=\"margin-top:-8px\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          0,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          24,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "percent",
+        "html": "<section id=\"percent\" class=\"case\"><span class=\"label\" style=\"margin-top:5%;margin-bottom:10%\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          10,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          54,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "align-top",
+        "html": "<section id=\"align-top\" class=\"case\"><span class=\"label\" style=\"margin-top:8px;margin-bottom:4px;vertical-align:top\">M</span><span class=\"tall\"></span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          8,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          60,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "align-bottom",
+        "html": "<section id=\"align-bottom\" class=\"case\"><span class=\"label\" style=\"margin-top:8px;margin-bottom:4px;vertical-align:bottom\">M</span><span class=\"tall\"></span><div class=\"after\"></div></section>",
+        "label": [
+          0,
+          32,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          60,
+          20,
+          10
+        ]
+      },
+      {
+        "id": "float-percent",
+        "html": "<section id=\"float-percent\" class=\"case\"><div class=\"float\"></div><span class=\"label\" style=\"margin-bottom:10%\">M</span><div class=\"after\"></div></section>",
+        "label": [
+          100,
+          0,
+          13.328125,
+          24
+        ],
+        "after": [
+          0,
+          44,
+          20,
+          10
+        ]
+      }
+    ]
+  },
+  "shadow": null,
+  "elements": {
+    "bottom": {
+      "bounds": [
+        0,
+        0,
+        200,
+        42
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "top": {
+      "bounds": [
+        0,
+        58,
+        200,
+        42
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "negative-bottom": {
+      "bounds": [
+        0,
+        116,
+        200,
+        34
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "negative-top": {
+      "bounds": [
+        0,
+        166,
+        200,
+        34
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "percent": {
+      "bounds": [
+        0,
+        216,
+        200,
+        64
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "align-top": {
+      "bounds": [
+        0,
+        296,
+        200,
+        70
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "align-bottom": {
+      "bounds": [
+        0,
+        382,
+        200,
+        70
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "float-percent": {
+      "bounds": [
+        0,
+        468,
+        200,
+        100
+      ],
+      "display": "flow-root",
+      "fontFamily": "Arial",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "marginTop": "0px",
+      "marginBottom": "16px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "verticalAlign": "baseline",
+      "fontVariantCaps": "normal",
+      "fontVariantNumeric": "normal",
+      "fontVariantPosition": "normal",
+      "textShadow": "none",
+      "boxShadow": "none",
+      "colorScheme": "normal",
+      "platformFonts": [
+        {
+          "familyName": "Arial",
+          "postScriptName": "ArialMT",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ]
+    }
+  }
+}

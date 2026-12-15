@@ -1,0 +1,396 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\HtmlRenderer\Layout;
+
+use Symfony\Component\HtmlRenderer\Css\ComputedValues;
+use Symfony\Component\HtmlRenderer\Font\FontStyle;
+use Symfony\Component\HtmlRenderer\Font\TextMetrics;
+use Symfony\Component\HtmlRenderer\Form\ControlState;
+use Symfony\Component\HtmlRenderer\Html\Namespaces;
+
+/**
+ * @internal
+ */
+final class LineMetrics
+{
+    public function __construct(private readonly LayoutUnits $units, private readonly ?LayoutMetricsInterface $layoutMetrics, private readonly PlacementMemo $placements = new PlacementMemo())
+    {
+    }
+
+    public static function textBaseline(FontStyle $font, TextMetrics $metrics): float
+    {
+        if (null !== $metrics->lineBaseline) {
+            return $metrics->lineBaseline;
+        }
+        // Preserve the old subtraction order when the provider omits preferred normal metrics.
+        $leading = null === $metrics->normalLineHeight ? $font->lineHeight - $metrics->ascent - $metrics->descent : $font->lineHeight - $metrics->normalLineHeight;
+
+        return $leading / 2 + $metrics->ascent;
+    }
+
+    /**
+     * @param array{float, float, float}                                            $state
+     * @param array{float, float, float, string, float, float, float, float, float} $item
+     *
+     * @return array{float, float, float}
+     */
+    public static function extendLineMetrics(array $state, array $item): array
+    {
+        if (\in_array($item[3], ['top', 'bottom'], true)) {
+            $state[2] = max($state[2], $item[4] + $item[7] + $item[8]);
+        } else {
+            $state[0] = max($state[0], $item[0] + $item[2] + $item[7]);
+            $state[1] = max($state[1], $item[4] - $item[0] - $item[2] + $item[8]);
+        }
+
+        return $state;
+    }
+
+    /**
+     * The baseline of an inline-level fragment, from its top: that of its last line, or without one, as for a replaced
+     * element, its bottom margin edge, below the bottom margin given or recorded on its line (CSS 2.1 section 10.8.1).
+     */
+    public static function inlineBaselineOffset(Fragment $fragment, ?float $marginBottom = null, ?PlacementMemo $placements = null): float
+    {
+        $marginEdge = $fragment->bounds->height + ($marginBottom ?? (float) ($fragment->style['-renderer-margin-bottom'] ?? 0));
+
+        return '1' === ($fragment->style['-renderer-replaced'] ?? null) ? $marginEdge : self::lineBaselineOffset($fragment, $placements) ?? $marginEdge;
+    }
+
+    /**
+     * The baseline of the last line in an inline-level fragment, from its top, or null when it has none: the baseline of
+     * an atomic inline without in-flow lines is then its bottom margin edge. A form control without lines such as a
+     * checkbox takes the bottom of its border box.
+     *
+     * The placements of the layout, when given, keep it, so that it is found once per fragment.
+     */
+    private static function lineBaselineOffset(Fragment $fragment, ?PlacementMemo $placements = null): ?float
+    {
+        return null === $placements ? self::findLineBaselineOffset($fragment) : $placements->lineBaseline($fragment, static fn (int|false|null &$via): ?float => self::findLineBaselineOffset($fragment, $placements, $via));
+    }
+
+    /**
+     * @param int|false|null $via Set to what the baseline depends on besides the fragment, see PlacementMemo::lineBaseline()
+     */
+    private static function findLineBaselineOffset(Fragment $fragment, ?PlacementMemo $placements = null, int|false|null &$via = null): ?float
+    {
+        $via = null;
+        if (isset($fragment->style['-renderer-ruby-baseline'])) {
+            return (float) $fragment->style['-renderer-ruby-baseline'];
+        }
+        if (null !== $fragment->text) {
+            return (float) ($fragment->style['-renderer-baseline'] ?? $fragment->bounds->height);
+        }
+        if (isset($fragment->style['-renderer-baseline']) && array_all($fragment->children, static fn (Fragment $child): bool => null !== $child->topLayer || Box::isAbsolutelyPositioned($child->style))) {
+            return (float) $fragment->style['-renderer-baseline'];
+        }
+        $alignsByText = self::alignsByText($fragment);
+        if (null !== $offset = self::colorWellBaseline($fragment)) {
+            return $offset;
+        }
+        // Like Chrome, a flex or a grid container takes the baseline of its first item, although it clips its overflow
+        if (!$alignsByText && \in_array($fragment->style['display'] ?? '', ['inline-flex', 'inline-grid'], true) && null !== $item = self::firstItem($fragment)) {
+            $via = false;
+
+            return ($item->bounds->y - $fragment->bounds->y) + (('1' === ($item->style['-renderer-replaced'] ?? null) ? null : self::firstBaselineOffset($item)) ?? $item->bounds->height) - (float) ($item->style['-renderer-relative-y'] ?? 0) + (float) ($item->style['-renderer-baseline-applied'] ?? 0);
+        }
+        // Like Chrome, a button or a single-line text field keeps the baseline of its text although it clips its overflow: only a
+        // block container that does takes its bottom margin edge
+        // A fieldset and its anonymous content box, an inline box on a line of the fieldset, keep the baseline of their last
+        // block
+        $fieldset = $fragment->node instanceof \Dom\Element && 'fieldset' === $fragment->node->localName && Namespaces::HTML === $fragment->node->namespaceURI;
+        // Overflow does not apply to an inline box, which is no block container: like Chrome, it keeps the baseline of its lines
+        if ($alignsByText || self::inlineBox($fragment) || \in_array(ComputedValues::overflowAxis($fragment->style, true), ['visible', 'clip'], true)) {
+            $block = 'inline' !== ($fragment->style['display'] ?? null);
+            $container = $block && !$fieldset;
+            // Nor is the baseline of a box of an inline box aligned with the top or bottom of its line, unless no other has one
+            $aligned = false;
+            for ($pass = 0; $pass < 2 && (0 === $pass || $aligned); ++$pass) {
+                for ($index = \count($fragment->children) - 1; $index >= 0; --$index) {
+                    $child = $fragment->children[$index];
+                    // The baseline of the last line, from which a raised or lowered fragment moved; an empty line is none, nor
+                    // are the floats of a block container, nor a block without lines, such as a block-level image
+                    // Nor is the box of a forced break, which the box of its line holds
+                    if (null !== $child->topLayer || 'line-break' === ($child->style['display'] ?? null) || Box::isAbsolutelyPositioned($child->style) || $block && self::emptyInline($child) || $container && (self::floatsOnly($child) || self::blockLevelReplaced($child))) {
+                        continue;
+                    }
+                    if (0 === $pass && !$block && \in_array($child->style['vertical-align'] ?? 'baseline', ['top', 'bottom'], true)) {
+                        $aligned = true;
+                        continue;
+                    }
+                    if (null !== $offset = $container && self::blockWithLines($child) ? self::lineBaselineOffset($child, $placements) : self::inlineBaselineOffset($child, null, $placements)) {
+                        $via = $index;
+
+                        return ($child->bounds->y - $fragment->bounds->y) + $offset - (float) ($child->style['-renderer-relative-y'] ?? 0) + (float) ($child->style['-renderer-baseline-applied'] ?? 0);
+                    }
+                }
+            }
+            // An inline box that holds only a forced break has the baseline of the break
+            for ($index = \count($fragment->children) - 1; !$block && $index >= 0; --$index) {
+                if ('line-break' === ($fragment->children[$index]->style['display'] ?? null)) {
+                    $via = $index;
+
+                    return $fragment->children[$index]->bounds->y - $fragment->bounds->y + (float) $fragment->children[$index]->style['-renderer-baseline'];
+                }
+            }
+        }
+        if ($fieldset) {
+            return $fragment->bounds->height;
+        }
+        // Like Chrome, a button without lines takes the bottom of its content box
+        if ($alignsByText) {
+            return $fragment->bounds->height - (float) ($fragment->style['padding-bottom'] ?? 0) - (\in_array($fragment->style['border-bottom-style'] ?? 'none', ['none', 'hidden'], true) ? 0.0 : (float) ($fragment->style['border-bottom-width'] ?? 0));
+        }
+        if (null === $fragment->pseudoElement && $fragment->node instanceof \Dom\Element && Namespaces::HTML === $fragment->node->namespaceURI && \in_array($fragment->node->localName, ['input', 'button', 'select', 'textarea', 'meter', 'progress'], true)) {
+            // but one without its native look, as a block, its bottom margin edge
+            return 'none' === ($fragment->style['appearance'] ?? 'auto') && 'input' === $fragment->node->localName && \in_array(strtolower($fragment->node->getAttribute('type') ?? ''), ['checkbox', 'radio'], true) ? null : $fragment->bounds->height;
+        }
+
+        return null;
+    }
+
+    /**
+     * Whether a fragment is a non-atomic inline box.
+     */
+    private static function inlineBox(Fragment $fragment): bool
+    {
+        return 'inline' === ($fragment->style['display'] ?? null) && null === $fragment->text && !isset($fragment->style['-renderer-atomic-inline']) && !isset($fragment->style['-renderer-replaced']);
+    }
+
+    /**
+     * Whether a fragment is a block of the flow whose baseline is that of its lines, which it may not have.
+     */
+    private static function blockWithLines(Fragment $fragment): bool
+    {
+        return null === $fragment->text && \in_array($fragment->style['display'] ?? 'block', ['block', 'list-item'], true) && !isset($fragment->style['-renderer-replaced']) && \in_array(ComputedValues::overflowAxis($fragment->style, true), ['visible', 'clip'], true);
+    }
+
+    /**
+     * Whether a fragment is a replaced element laid out as a block, which has no line.
+     */
+    private static function blockLevelReplaced(Fragment $fragment): bool
+    {
+        return '1' === ($fragment->style['-renderer-replaced'] ?? null) && \in_array($fragment->style['display'] ?? 'inline', ['block', 'list-item', 'flex', 'grid', 'table', 'flow-root'], true);
+    }
+
+    /**
+     * Whether a fragment is a float, or an inline box holding floats alone.
+     */
+    private static function floatsOnly(Fragment $fragment): bool
+    {
+        if ('none' !== ($fragment->style['float'] ?? 'none')) {
+            return true;
+        }
+
+        return 'inline' === ($fragment->style['display'] ?? null) && null === $fragment->text && $fragment->children && array_all($fragment->children, self::floatsOnly(...));
+    }
+
+    /**
+     * The baseline of the first line in a fragment, from its top, or null when it has no line: the first in-flow text, an
+     * inline-level box on that line, or the first baseline of a block in it.
+     */
+    public static function firstBaselineOffset(Fragment $fragment): ?float
+    {
+        if ('1' === ($fragment->style['-renderer-replaced'] ?? null)) {
+            return null;
+        }
+        if (null !== $offset = self::colorWellBaseline($fragment)) {
+            return $offset;
+        }
+        if (null !== $fragment->text) {
+            return (float) ($fragment->style['-renderer-baseline'] ?? $fragment->bounds->height);
+        }
+        if (!$fragment->children && isset($fragment->style['-renderer-baseline'])) {
+            return (float) $fragment->style['-renderer-baseline'];
+        }
+        // The lines of a block container hold boxes; those of an inline box are parts of a line around it
+        $container = 'inline' !== ($fragment->style['display'] ?? 'block');
+        // A flex or grid container takes a baseline from the border box of a replaced item
+        $items = \in_array($fragment->style['display'] ?? 'block', ['flex', 'inline-flex', 'grid', 'inline-grid'], true);
+        foreach ($fragment->children as $child) {
+            if (null !== $child->topLayer || 'line-break' === ($child->style['display'] ?? null) || Box::isAbsolutelyPositioned($child->style) || 'none' !== ($child->style['float'] ?? 'none') || $container && self::emptyInline($child)) {
+                continue;
+            }
+            $display = $child->style['display'] ?? 'block';
+            $offset = match (true) {
+                null !== $child->text, 'inline' === $display => self::firstBaselineOffset($child),
+                // A block-level replaced element has no line
+                str_starts_with($display, 'inline') || '1' === ($child->style['-renderer-replaced'] ?? null) => !$items && self::blockLevelReplaced($child) ? null : self::inlineBaselineOffset($child),
+                default => self::firstBaselineOffset($child),
+            };
+            if (null !== $offset) {
+                return $child->bounds->y - $fragment->bounds->y + $offset - (float) ($child->style['-renderer-relative-y'] ?? 0) + (float) ($child->style['-renderer-baseline-applied'] ?? 0);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Whether a fragment is an inline box with nothing in it, which alone leaves its line empty.
+     */
+    private static function emptyInline(Fragment $fragment): bool
+    {
+        return 'inline' === ($fragment->style['display'] ?? null) && null === $fragment->text && null === $fragment->image && null === $fragment->content && 0.0 === $fragment->bounds->width && !isset($fragment->style['-renderer-replaced']) && !isset($fragment->style['-renderer-atomic-inline']) && array_all($fragment->children, self::emptyInline(...));
+    }
+
+    /**
+     * The item of a flex or a grid container whose baseline is its own, as Chrome picks it: on the topmost line or row, the
+     * first that aligns by its baseline, else the one at the start of the line, after a reversed direction or an order too.
+     * An item with no baseline takes the bottom of its border box.
+     */
+    private static function firstItem(Fragment $fragment): ?Fragment
+    {
+        $items = [];
+        $lineBottom = \INF;
+        $top = \INF;
+        foreach ($fragment->children as $child) {
+            if (null === $child->topLayer && !Box::isAbsolutelyPositioned($child->style)) {
+                $items[] = $child;
+                $lineBottom = min($lineBottom, $child->bounds->y + $child->bounds->height);
+                $top = min($top, $child->bounds->y);
+            }
+        }
+        $rtl = 'rtl' === ($fragment->style['direction'] ?? 'ltr');
+        $alignItems = $fragment->style['align-items'] ?? 'normal';
+        $first = null;
+        $firstKey = null;
+        foreach ($items as $item) {
+            // An item starts below the bottom of every item on the first line or row
+            if ($item->bounds->y >= $lineBottom && $item->bounds->y > $top) {
+                continue;
+            }
+            $align = $item->style['align-self'] ?? 'auto';
+            $key = [\in_array('auto' === $align ? $alignItems : $align, ['baseline', 'first baseline'], true) ? 0 : 1, $rtl ? -($item->bounds->x + $item->bounds->width) : $item->bounds->x];
+            if (null === $firstKey || $key < $firstKey) {
+                $first = $item;
+                $firstKey = $key;
+            }
+        }
+
+        return $first;
+    }
+
+    /**
+     * Like Chrome's, the baseline of a color well, which has no lines, is the bottom of its swatch, inside the paddings of
+     * its swatch wrapper, 4px by default, in its content box.
+     */
+    private static function colorWellBaseline(Fragment $fragment): ?float
+    {
+        // The well itself, not the inline box and the text of its value inside
+        if (null !== $fragment->pseudoElement || null !== $fragment->text || 'inline' === ($fragment->style['display'] ?? 'inline') || !$fragment->node instanceof \Dom\Element || 'input' !== $fragment->node->localName || Namespaces::HTML !== $fragment->node->namespaceURI || 'color' !== strtolower($fragment->node->getAttribute('type') ?? '')) {
+            return null;
+        }
+
+        // whose swatch only the HTML user agent style sheet gives
+        $style = $fragment->style;
+        if (!isset($style['-renderer-swatch-insets'])) {
+            return null;
+        }
+        $border = static fn (string $side): float => \in_array($style['border-'.$side.'-style'] ?? 'none', ['none', 'hidden'], true) ? 0.0 : (float) ($style['border-'.$side.'-width'] ?? 0);
+        $top = $border('top') + (float) ($style['padding-top'] ?? 0);
+        $bottom = $fragment->bounds->height - $border('bottom') - (float) ($style['padding-bottom'] ?? 0);
+        $width = max(0.0, $fragment->bounds->width - $border('left') - $border('right') - (float) ($style['padding-left'] ?? 0) - (float) ($style['padding-right'] ?? 0));
+        [$insetTop, $insetBottom] = array_map(static fn (string $inset): float => str_ends_with($inset, '%') ? (float) $inset * $width / 100 : (float) $inset, explode(' ', $style['-renderer-swatch-insets']) + [1 => '4']);
+
+        // The swatch takes what the paddings leave, if any
+        return $top + $insetTop + max(0.0, $bottom - $top - $insetTop - $insetBottom);
+    }
+
+    private static function alignsByText(Fragment $fragment): bool
+    {
+        if (null !== $fragment->pseudoElement || !$fragment->node instanceof \Dom\Element || Namespaces::HTML !== $fragment->node->namespaceURI) {
+            return false;
+        }
+
+        return ControlState::isButton($fragment->node) || 'input' === $fragment->node->localName && ControlState::isTextControl($fragment->node, strtolower($fragment->node->getAttribute('type') ?? 'text'));
+    }
+
+    /** @return array{float, float, TextMetrics} */
+    public function lineStrut(FontStyle $font): array
+    {
+        $metrics = $this->units->measureText('', $font);
+        $ascent = self::textBaseline($font, $metrics);
+
+        return [$ascent, $font->lineHeight - $ascent, $metrics];
+    }
+
+    /**
+     * @param array{float, float} $margins
+     *
+     * @return array{float, float, float, string, float, float, float, float, float}
+     */
+    public function inlineVerticalMetrics(Fragment $fragment, FontStyle $font, TextMetrics $metrics, array $style, array $margins = [0.0, 0.0], bool $emptyStrut = false): array
+    {
+        $align = $fragment->style['vertical-align'] ?? 'baseline';
+        [$marginTop, $marginBottom] = $margins;
+        $baseline = $marginTop + self::inlineBaselineOffset($fragment, 0.0 !== $marginBottom ? $marginBottom : null, $this->placements);
+        $height = $marginTop + $fragment->bounds->height + $marginBottom;
+        $childFont = $this->units->font($fragment->style, $style);
+        if ($emptyStrut) {
+            [$ascent, $descent, $childMetrics] = $this->lineStrut($childFont);
+            $state = [$ascent, $descent, 0.0];
+            foreach ($fragment->children as $child) {
+                if (null === $child->topLayer && !Box::isAbsolutelyPositioned($child->style) && 'none' === ($child->style['float'] ?? 'none')) {
+                    $state = self::extendLineMetrics($state, $this->inlineVerticalMetrics($child, $childFont, $childMetrics, $fragment->style, [0.0, 0.0], true));
+                }
+            }
+            $baseline = $marginTop + $state[0];
+            $height = $marginTop + $this->lineBoxHeight($state) + $marginBottom;
+        }
+        $before = -(float) ($fragment->style['-renderer-decoration-before'] ?? 0.0);
+        $after = -(float) ($fragment->style['-renderer-decoration-after'] ?? 0.0);
+        // The vertical padding and borders of an inline box overflow its line, as the decorated parts of a start-aligned
+        // line do
+        if (!isset($fragment->style['-renderer-decoration-before']) && null === $fragment->text && $fragment->children && 'inline' === ($fragment->style['display'] ?? null) && '1' !== ($fragment->style['-renderer-replaced'] ?? null)) {
+            $before -= self::verticalDecoration($fragment, 'top');
+            $after -= self::verticalDecoration($fragment, 'bottom');
+        }
+
+        $shift = match ($align) {
+            // As browsers do: a third of the parent's font size plus one pixel up, a fifth plus one down, in 1/64 pixel units
+            'super' => floor($font->size * 64 / 3) / 64 + 1,
+            'sub' => -(floor($font->size * 64 / 5) / 64 + 1),
+            // The midpoint of the box at half the parent's x-height above its baseline, an x-height of half the font size without one;
+            // that of an inline box is the midpoint of its line height, without the padding and borders that overflow it
+            // Like Chrome, in layout units: half the box's ascent less its descent truncated, half the x-height rounded
+            'middle' => null === $this->layoutMetrics ? LayoutUnits::roundedUnit(($metrics->xHeight ?? $font->size / 2) / 2) - LayoutUnits::truncatedUnit(($baseline + $before - ($height + $after - $baseline)) / 2) : ($height - $before + $after) / 2 + ($metrics->xHeight ?? $font->size / 2) / 2 - $baseline,
+            'text-top' => $metrics->ascent - $baseline,
+            'text-bottom' => $height - $metrics->descent - $baseline,
+            default => $this->units->length($align, $childFont->lineHeight, $childFont, 'vertical-align', true, false) ?? 0.0,
+        };
+        $applied = $this->layoutMetrics?->constrainLength($shift, 'vertical-align-'.$align, true) ?? $shift;
+
+        return [$baseline, $shift, $applied, $align, $height, $marginTop, $marginBottom, $emptyStrut ? 0.0 : $before, $emptyStrut ? 0.0 : $after];
+    }
+
+    /**
+     * The vertical padding and borders of a fragment.
+     */
+    public static function verticalDecorations(Fragment $fragment): float
+    {
+        return self::verticalDecoration($fragment, 'top') + self::verticalDecoration($fragment, 'bottom');
+    }
+
+    public static function verticalDecoration(Fragment $fragment, string $side): float
+    {
+        return (float) ($fragment->style['padding-'.$side] ?? 0) + (\in_array($fragment->style['border-'.$side.'-style'] ?? 'none', ['none', 'hidden'], true) ? 0.0 : (float) ($fragment->style['border-'.$side.'-width'] ?? 0));
+    }
+
+    /** @param array{float, float, float} $state */
+    public function lineBoxHeight(array $state): float
+    {
+        $required = max(0.0, $state[0] + $state[1], $state[2]);
+
+        return $this->layoutMetrics?->constrainLength($required, 'line-box-height', true) ?? $required;
+    }
+}

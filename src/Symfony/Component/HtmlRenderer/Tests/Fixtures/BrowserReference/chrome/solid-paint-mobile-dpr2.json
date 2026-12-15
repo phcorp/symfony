@@ -1,0 +1,8470 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "devicePixelRatio": 2,
+  "viewport": [
+    390,
+    844
+  ],
+  "clientWidth": 390,
+  "elements": {
+    "base": {
+      "bounds": [
+        0,
+        0,
+        96,
+        64
+      ],
+      "style": {
+        "display": "block",
+        "position": "relative",
+        "box-sizing": "content-box",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(32, 64, 192)",
+        "font-family": "Arial",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "word-spacing": "0px",
+        "direction": "ltr",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "grid-template-columns": "none",
+        "column-gap": "normal",
+        "row-gap": "normal",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px"
+      },
+      "textRectangles": [
+        [
+          16,
+          8,
+          32,
+          24
+        ]
+      ],
+      "platformFonts": []
+    },
+    "overlay": {
+      "bounds": [
+        16,
+        8,
+        32,
+        24
+      ],
+      "style": {
+        "display": "block",
+        "position": "absolute",
+        "box-sizing": "content-box",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(192, 32, 48)",
+        "font-family": "Arial",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "word-spacing": "0px",
+        "direction": "ltr",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "grid-template-columns": "none",
+        "column-gap": "normal",
+        "row-gap": "normal",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px"
+      },
+      "textRectangles": [
+        [
+          24,
+          16,
+          16,
+          16
+        ]
+      ],
+      "platformFonts": []
+    },
+    "stripe": {
+      "bounds": [
+        24,
+        16,
+        16,
+        16
+      ],
+      "style": {
+        "display": "block",
+        "position": "absolute",
+        "box-sizing": "content-box",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(0, 200, 80)",
+        "font-family": "Arial",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "word-spacing": "0px",
+        "direction": "ltr",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "grid-template-columns": "none",
+        "column-gap": "normal",
+        "row-gap": "normal",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px"
+      },
+      "textRectangles": [],
+      "platformFonts": []
+    },
+    "clip": {
+      "bounds": [
+        0,
+        64,
+        24,
+        24
+      ],
+      "style": {
+        "display": "block",
+        "position": "relative",
+        "box-sizing": "content-box",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(0, 0, 0)",
+        "font-family": "Arial",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "word-spacing": "0px",
+        "direction": "ltr",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "grid-template-columns": "none",
+        "column-gap": "normal",
+        "row-gap": "normal",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px"
+      },
+      "textRectangles": [
+        [
+          0,
+          64,
+          48,
+          24
+        ]
+      ],
+      "platformFonts": []
+    },
+    "wide": {
+      "bounds": [
+        0,
+        64,
+        48,
+        24
+      ],
+      "style": {
+        "display": "block",
+        "position": "static",
+        "box-sizing": "content-box",
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(224, 176, 16)",
+        "font-family": "Arial",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "word-spacing": "0px",
+        "direction": "ltr",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "grid-template-columns": "none",
+        "column-gap": "normal",
+        "row-gap": "normal",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px"
+      },
+      "textRectangles": [],
+      "platformFonts": []
+    }
+  },
+  "metrics": {
+    "[\"arial\",16,400,\"ltr\",\"normal\",0,0]": {
+      "0": [
+        8.8984375,
+        14,
+        3
+      ],
+      "": [
+        0,
+        14,
+        3
+      ],
+      "0M": [
+        22.2265625,
+        14,
+        3
+      ],
+      "0M ": [
+        26.671875,
+        14,
+        3
+      ],
+      "0M -": [
+        32,
+        14,
+        3
+      ],
+      "0M - ": [
+        36.4453125,
+        14,
+        3
+      ],
+      "0M - ​": [
+        36.4453125,
+        14,
+        3
+      ],
+      "M": [
+        13.328125,
+        14,
+        3
+      ],
+      "M ": [
+        17.7734375,
+        14,
+        3
+      ],
+      "M -": [
+        23.1015625,
+        14,
+        3
+      ],
+      "M - ": [
+        27.546875,
+        14,
+        3
+      ],
+      "M - ​": [
+        27.546875,
+        14,
+        3
+      ],
+      " ": [
+        4.4453125,
+        14,
+        3
+      ],
+      " -": [
+        9.7734375,
+        14,
+        3
+      ],
+      " - ": [
+        14.21875,
+        14,
+        3
+      ],
+      " - ​": [
+        14.21875,
+        14,
+        3
+      ],
+      "-": [
+        5.328125,
+        14,
+        3
+      ],
+      "- ": [
+        9.7734375,
+        14,
+        3
+      ],
+      "- ​": [
+        9.7734375,
+        14,
+        3
+      ],
+      " ": [
+        4.4453125,
+        14,
+        3
+      ],
+      " ​": [
+        4.4453125,
+        14,
+        3
+      ],
+      "​": [
+        0,
+        14,
+        3
+      ]
+    },
+    "[\"times\",16,400,\"ltr\",\"normal\",0,0]": {
+      "0": [
+        8,
+        14,
+        4
+      ],
+      "": [
+        0,
+        14,
+        4
+      ],
+      "0M": [
+        22.2265625,
+        14,
+        4
+      ],
+      "0M ": [
+        26.2265625,
+        14,
+        4
+      ],
+      "0M -": [
+        31.5546875,
+        14,
+        4
+      ],
+      "0M - ": [
+        35.5546875,
+        14,
+        4
+      ],
+      "0M - ​": [
+        35.5546875,
+        14,
+        4
+      ],
+      "M": [
+        14.2265625,
+        14,
+        4
+      ],
+      "M ": [
+        18.2265625,
+        14,
+        4
+      ],
+      "M -": [
+        23.5546875,
+        14,
+        4
+      ],
+      "M - ": [
+        27.5546875,
+        14,
+        4
+      ],
+      "M - ​": [
+        27.5546875,
+        14,
+        4
+      ],
+      " ": [
+        4,
+        14,
+        4
+      ],
+      " -": [
+        9.328125,
+        14,
+        4
+      ],
+      " - ": [
+        13.328125,
+        14,
+        4
+      ],
+      " - ​": [
+        13.328125,
+        14,
+        4
+      ],
+      "-": [
+        5.328125,
+        14,
+        4
+      ],
+      "- ": [
+        9.328125,
+        14,
+        4
+      ],
+      "- ​": [
+        9.328125,
+        14,
+        4
+      ],
+      " ": [
+        4,
+        14,
+        4
+      ],
+      " ​": [
+        4,
+        14,
+        4
+      ],
+      "​": [
+        0,
+        14,
+        4
+      ],
+      "B": [
+        10.671875,
+        14,
+        4
+      ],
+      "Br": [
+        16,
+        14,
+        4
+      ],
+      "Bro": [
+        24,
+        14,
+        4
+      ],
+      "Brow": [
+        35.5546875,
+        14,
+        4
+      ],
+      "Brows": [
+        41.78125,
+        14,
+        4
+      ],
+      "Browse": [
+        48.8828125,
+        14,
+        4
+      ],
+      "Browser": [
+        54.2109375,
+        14,
+        4
+      ],
+      "Browser ": [
+        58.2109375,
+        14,
+        4
+      ],
+      "Browser d": [
+        66.2109375,
+        14,
+        4
+      ],
+      "Browser de": [
+        73.3125,
+        14,
+        4
+      ],
+      "Browser def": [
+        78.640625,
+        14,
+        4
+      ],
+      "Browser defa": [
+        85.7421875,
+        14,
+        4
+      ],
+      "Browser defau": [
+        93.7421875,
+        14,
+        4
+      ],
+      "Browser defaul": [
+        98.1875,
+        14,
+        4
+      ],
+      "Browser default": [
+        102.6328125,
+        14,
+        4
+      ],
+      "Browser defaults": [
+        108.859375,
+        14,
+        4
+      ],
+      "Browser defaultsD": [
+        120.4140625,
+        14,
+        4
+      ],
+      "Browser defaultsDe": [
+        127.515625,
+        14,
+        4
+      ],
+      "Browser defaultsDef": [
+        132.84375,
+        14,
+        4
+      ],
+      "Browser defaultsDefa": [
+        139.9453125,
+        14,
+        4
+      ],
+      "Browser defaultsDefau": [
+        147.9453125,
+        14,
+        4
+      ],
+      "Browser defaultsDefaul": [
+        152.390625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault": [
+        156.8359375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault ": [
+        160.8359375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault t": [
+        165.28125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault te": [
+        172.3828125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault tex": [
+        180.3828125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault text": [
+        184.828125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textS": [
+        193.7265625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSe": [
+        200.828125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSec": [
+        207.9296875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSeco": [
+        215.9296875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecon": [
+        223.9296875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond": [
+        231.9296875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond ": [
+        235.9296875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond l": [
+        240.375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond li": [
+        244.8203125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond lin": [
+        252.8203125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond line": [
+        259.921875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond line ": [
+        263.921875,
+        14,
+        4
+      ],
+      "r": [
+        5.328125,
+        14,
+        4
+      ],
+      "ro": [
+        13.328125,
+        14,
+        4
+      ],
+      "row": [
+        24.8828125,
+        14,
+        4
+      ],
+      "rows": [
+        31.109375,
+        14,
+        4
+      ],
+      "rowse": [
+        38.2109375,
+        14,
+        4
+      ],
+      "rowser": [
+        43.5390625,
+        14,
+        4
+      ],
+      "rowser ": [
+        47.5390625,
+        14,
+        4
+      ],
+      "rowser d": [
+        55.5390625,
+        14,
+        4
+      ],
+      "rowser de": [
+        62.640625,
+        14,
+        4
+      ],
+      "rowser def": [
+        67.96875,
+        14,
+        4
+      ],
+      "rowser defa": [
+        75.0703125,
+        14,
+        4
+      ],
+      "rowser defau": [
+        83.0703125,
+        14,
+        4
+      ],
+      "rowser defaul": [
+        87.515625,
+        14,
+        4
+      ],
+      "rowser default": [
+        91.9609375,
+        14,
+        4
+      ],
+      "rowser defaults": [
+        98.1875,
+        14,
+        4
+      ],
+      "rowser defaultsD": [
+        109.7421875,
+        14,
+        4
+      ],
+      "rowser defaultsDe": [
+        116.84375,
+        14,
+        4
+      ],
+      "rowser defaultsDef": [
+        122.171875,
+        14,
+        4
+      ],
+      "rowser defaultsDefa": [
+        129.2734375,
+        14,
+        4
+      ],
+      "rowser defaultsDefau": [
+        137.2734375,
+        14,
+        4
+      ],
+      "rowser defaultsDefaul": [
+        141.71875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault": [
+        146.1640625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault ": [
+        150.1640625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault t": [
+        154.609375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault te": [
+        161.7109375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault tex": [
+        169.7109375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault text": [
+        174.15625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textS": [
+        183.0546875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSe": [
+        190.15625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSec": [
+        197.2578125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSeco": [
+        205.2578125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecon": [
+        213.2578125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond": [
+        221.2578125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond ": [
+        225.2578125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond l": [
+        229.703125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond li": [
+        234.1484375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond lin": [
+        242.1484375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond line": [
+        249.25,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond line ": [
+        253.25,
+        14,
+        4
+      ],
+      "o": [
+        8,
+        14,
+        4
+      ],
+      "ow": [
+        19.5546875,
+        14,
+        4
+      ],
+      "ows": [
+        25.78125,
+        14,
+        4
+      ],
+      "owse": [
+        32.8828125,
+        14,
+        4
+      ],
+      "owser": [
+        38.2109375,
+        14,
+        4
+      ],
+      "owser ": [
+        42.2109375,
+        14,
+        4
+      ],
+      "owser d": [
+        50.2109375,
+        14,
+        4
+      ],
+      "owser de": [
+        57.3125,
+        14,
+        4
+      ],
+      "owser def": [
+        62.640625,
+        14,
+        4
+      ],
+      "owser defa": [
+        69.7421875,
+        14,
+        4
+      ],
+      "owser defau": [
+        77.7421875,
+        14,
+        4
+      ],
+      "owser defaul": [
+        82.1875,
+        14,
+        4
+      ],
+      "owser default": [
+        86.6328125,
+        14,
+        4
+      ],
+      "owser defaults": [
+        92.859375,
+        14,
+        4
+      ],
+      "owser defaultsD": [
+        104.4140625,
+        14,
+        4
+      ],
+      "owser defaultsDe": [
+        111.515625,
+        14,
+        4
+      ],
+      "owser defaultsDef": [
+        116.84375,
+        14,
+        4
+      ],
+      "owser defaultsDefa": [
+        123.9453125,
+        14,
+        4
+      ],
+      "owser defaultsDefau": [
+        131.9453125,
+        14,
+        4
+      ],
+      "owser defaultsDefaul": [
+        136.390625,
+        14,
+        4
+      ],
+      "owser defaultsDefault": [
+        140.8359375,
+        14,
+        4
+      ],
+      "owser defaultsDefault ": [
+        144.8359375,
+        14,
+        4
+      ],
+      "owser defaultsDefault t": [
+        149.28125,
+        14,
+        4
+      ],
+      "owser defaultsDefault te": [
+        156.3828125,
+        14,
+        4
+      ],
+      "owser defaultsDefault tex": [
+        164.3828125,
+        14,
+        4
+      ],
+      "owser defaultsDefault text": [
+        168.828125,
+        14,
+        4
+      ],
+      "owser defaultsDefault textS": [
+        177.7265625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSe": [
+        184.828125,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSec": [
+        191.9296875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSeco": [
+        199.9296875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecon": [
+        207.9296875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond": [
+        215.9296875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond ": [
+        219.9296875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond l": [
+        224.375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond li": [
+        228.8203125,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond lin": [
+        236.8203125,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond line": [
+        243.921875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond line ": [
+        247.921875,
+        14,
+        4
+      ],
+      "w": [
+        11.5546875,
+        14,
+        4
+      ],
+      "ws": [
+        17.78125,
+        14,
+        4
+      ],
+      "wse": [
+        24.8828125,
+        14,
+        4
+      ],
+      "wser": [
+        30.2109375,
+        14,
+        4
+      ],
+      "wser ": [
+        34.2109375,
+        14,
+        4
+      ],
+      "wser d": [
+        42.2109375,
+        14,
+        4
+      ],
+      "wser de": [
+        49.3125,
+        14,
+        4
+      ],
+      "wser def": [
+        54.640625,
+        14,
+        4
+      ],
+      "wser defa": [
+        61.7421875,
+        14,
+        4
+      ],
+      "wser defau": [
+        69.7421875,
+        14,
+        4
+      ],
+      "wser defaul": [
+        74.1875,
+        14,
+        4
+      ],
+      "wser default": [
+        78.6328125,
+        14,
+        4
+      ],
+      "wser defaults": [
+        84.859375,
+        14,
+        4
+      ],
+      "wser defaultsD": [
+        96.4140625,
+        14,
+        4
+      ],
+      "wser defaultsDe": [
+        103.515625,
+        14,
+        4
+      ],
+      "wser defaultsDef": [
+        108.84375,
+        14,
+        4
+      ],
+      "wser defaultsDefa": [
+        115.9453125,
+        14,
+        4
+      ],
+      "wser defaultsDefau": [
+        123.9453125,
+        14,
+        4
+      ],
+      "wser defaultsDefaul": [
+        128.390625,
+        14,
+        4
+      ],
+      "wser defaultsDefault": [
+        132.8359375,
+        14,
+        4
+      ],
+      "wser defaultsDefault ": [
+        136.8359375,
+        14,
+        4
+      ],
+      "wser defaultsDefault t": [
+        141.28125,
+        14,
+        4
+      ],
+      "wser defaultsDefault te": [
+        148.3828125,
+        14,
+        4
+      ],
+      "wser defaultsDefault tex": [
+        156.3828125,
+        14,
+        4
+      ],
+      "wser defaultsDefault text": [
+        160.828125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textS": [
+        169.7265625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSe": [
+        176.828125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSec": [
+        183.9296875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSeco": [
+        191.9296875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecon": [
+        199.9296875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond": [
+        207.9296875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond ": [
+        211.9296875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond l": [
+        216.375,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond li": [
+        220.8203125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond lin": [
+        228.8203125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond line": [
+        235.921875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond line ": [
+        239.921875,
+        14,
+        4
+      ],
+      "s": [
+        6.2265625,
+        14,
+        4
+      ],
+      "se": [
+        13.328125,
+        14,
+        4
+      ],
+      "ser": [
+        18.65625,
+        14,
+        4
+      ],
+      "ser ": [
+        22.65625,
+        14,
+        4
+      ],
+      "ser d": [
+        30.65625,
+        14,
+        4
+      ],
+      "ser de": [
+        37.7578125,
+        14,
+        4
+      ],
+      "ser def": [
+        43.0859375,
+        14,
+        4
+      ],
+      "ser defa": [
+        50.1875,
+        14,
+        4
+      ],
+      "ser defau": [
+        58.1875,
+        14,
+        4
+      ],
+      "ser defaul": [
+        62.6328125,
+        14,
+        4
+      ],
+      "ser default": [
+        67.078125,
+        14,
+        4
+      ],
+      "ser defaults": [
+        73.3046875,
+        14,
+        4
+      ],
+      "ser defaultsD": [
+        84.859375,
+        14,
+        4
+      ],
+      "ser defaultsDe": [
+        91.9609375,
+        14,
+        4
+      ],
+      "ser defaultsDef": [
+        97.2890625,
+        14,
+        4
+      ],
+      "ser defaultsDefa": [
+        104.390625,
+        14,
+        4
+      ],
+      "ser defaultsDefau": [
+        112.390625,
+        14,
+        4
+      ],
+      "ser defaultsDefaul": [
+        116.8359375,
+        14,
+        4
+      ],
+      "ser defaultsDefault": [
+        121.28125,
+        14,
+        4
+      ],
+      "ser defaultsDefault ": [
+        125.28125,
+        14,
+        4
+      ],
+      "ser defaultsDefault t": [
+        129.7265625,
+        14,
+        4
+      ],
+      "ser defaultsDefault te": [
+        136.828125,
+        14,
+        4
+      ],
+      "ser defaultsDefault tex": [
+        144.828125,
+        14,
+        4
+      ],
+      "ser defaultsDefault text": [
+        149.2734375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textS": [
+        158.171875,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSe": [
+        165.2734375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSec": [
+        172.375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSeco": [
+        180.375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecon": [
+        188.375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond": [
+        196.375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond ": [
+        200.375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond l": [
+        204.8203125,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond li": [
+        209.265625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond lin": [
+        217.265625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond line": [
+        224.3671875,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond line ": [
+        228.3671875,
+        14,
+        4
+      ],
+      "e": [
+        7.1015625,
+        14,
+        4
+      ],
+      "er": [
+        12.4296875,
+        14,
+        4
+      ],
+      "er ": [
+        16.4296875,
+        14,
+        4
+      ],
+      "er d": [
+        24.4296875,
+        14,
+        4
+      ],
+      "er de": [
+        31.53125,
+        14,
+        4
+      ],
+      "er def": [
+        36.859375,
+        14,
+        4
+      ],
+      "er defa": [
+        43.9609375,
+        14,
+        4
+      ],
+      "er defau": [
+        51.9609375,
+        14,
+        4
+      ],
+      "er defaul": [
+        56.40625,
+        14,
+        4
+      ],
+      "er default": [
+        60.8515625,
+        14,
+        4
+      ],
+      "er defaults": [
+        67.078125,
+        14,
+        4
+      ],
+      "er defaultsD": [
+        78.6328125,
+        14,
+        4
+      ],
+      "er defaultsDe": [
+        85.734375,
+        14,
+        4
+      ],
+      "er defaultsDef": [
+        91.0625,
+        14,
+        4
+      ],
+      "er defaultsDefa": [
+        98.1640625,
+        14,
+        4
+      ],
+      "er defaultsDefau": [
+        106.1640625,
+        14,
+        4
+      ],
+      "er defaultsDefaul": [
+        110.609375,
+        14,
+        4
+      ],
+      "er defaultsDefault": [
+        115.0546875,
+        14,
+        4
+      ],
+      "er defaultsDefault ": [
+        119.0546875,
+        14,
+        4
+      ],
+      "er defaultsDefault t": [
+        123.5,
+        14,
+        4
+      ],
+      "er defaultsDefault te": [
+        130.6015625,
+        14,
+        4
+      ],
+      "er defaultsDefault tex": [
+        138.6015625,
+        14,
+        4
+      ],
+      "er defaultsDefault text": [
+        143.046875,
+        14,
+        4
+      ],
+      "er defaultsDefault textS": [
+        151.9453125,
+        14,
+        4
+      ],
+      "er defaultsDefault textSe": [
+        159.046875,
+        14,
+        4
+      ],
+      "er defaultsDefault textSec": [
+        166.1484375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSeco": [
+        174.1484375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecon": [
+        182.1484375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond": [
+        190.1484375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond ": [
+        194.1484375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond l": [
+        198.59375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond li": [
+        203.0390625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond lin": [
+        211.0390625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond line": [
+        218.140625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond line ": [
+        222.140625,
+        14,
+        4
+      ],
+      "r ": [
+        9.328125,
+        14,
+        4
+      ],
+      "r d": [
+        17.328125,
+        14,
+        4
+      ],
+      "r de": [
+        24.4296875,
+        14,
+        4
+      ],
+      "r def": [
+        29.7578125,
+        14,
+        4
+      ],
+      "r defa": [
+        36.859375,
+        14,
+        4
+      ],
+      "r defau": [
+        44.859375,
+        14,
+        4
+      ],
+      "r defaul": [
+        49.3046875,
+        14,
+        4
+      ],
+      "r default": [
+        53.75,
+        14,
+        4
+      ],
+      "r defaults": [
+        59.9765625,
+        14,
+        4
+      ],
+      "r defaultsD": [
+        71.53125,
+        14,
+        4
+      ],
+      "r defaultsDe": [
+        78.6328125,
+        14,
+        4
+      ],
+      "r defaultsDef": [
+        83.9609375,
+        14,
+        4
+      ],
+      "r defaultsDefa": [
+        91.0625,
+        14,
+        4
+      ],
+      "r defaultsDefau": [
+        99.0625,
+        14,
+        4
+      ],
+      "r defaultsDefaul": [
+        103.5078125,
+        14,
+        4
+      ],
+      "r defaultsDefault": [
+        107.953125,
+        14,
+        4
+      ],
+      "r defaultsDefault ": [
+        111.953125,
+        14,
+        4
+      ],
+      "r defaultsDefault t": [
+        116.3984375,
+        14,
+        4
+      ],
+      "r defaultsDefault te": [
+        123.5,
+        14,
+        4
+      ],
+      "r defaultsDefault tex": [
+        131.5,
+        14,
+        4
+      ],
+      "r defaultsDefault text": [
+        135.9453125,
+        14,
+        4
+      ],
+      "r defaultsDefault textS": [
+        144.84375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSe": [
+        151.9453125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSec": [
+        159.046875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSeco": [
+        167.046875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecon": [
+        175.046875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond": [
+        183.046875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond ": [
+        187.046875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond l": [
+        191.4921875,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond li": [
+        195.9375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond lin": [
+        203.9375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond line": [
+        211.0390625,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond line ": [
+        215.0390625,
+        14,
+        4
+      ],
+      " d": [
+        12,
+        14,
+        4
+      ],
+      " de": [
+        19.1015625,
+        14,
+        4
+      ],
+      " def": [
+        24.4296875,
+        14,
+        4
+      ],
+      " defa": [
+        31.53125,
+        14,
+        4
+      ],
+      " defau": [
+        39.53125,
+        14,
+        4
+      ],
+      " defaul": [
+        43.9765625,
+        14,
+        4
+      ],
+      " default": [
+        48.421875,
+        14,
+        4
+      ],
+      " defaults": [
+        54.6484375,
+        14,
+        4
+      ],
+      " defaultsD": [
+        66.203125,
+        14,
+        4
+      ],
+      " defaultsDe": [
+        73.3046875,
+        14,
+        4
+      ],
+      " defaultsDef": [
+        78.6328125,
+        14,
+        4
+      ],
+      " defaultsDefa": [
+        85.734375,
+        14,
+        4
+      ],
+      " defaultsDefau": [
+        93.734375,
+        14,
+        4
+      ],
+      " defaultsDefaul": [
+        98.1796875,
+        14,
+        4
+      ],
+      " defaultsDefault": [
+        102.625,
+        14,
+        4
+      ],
+      " defaultsDefault ": [
+        106.625,
+        14,
+        4
+      ],
+      " defaultsDefault t": [
+        111.0703125,
+        14,
+        4
+      ],
+      " defaultsDefault te": [
+        118.171875,
+        14,
+        4
+      ],
+      " defaultsDefault tex": [
+        126.171875,
+        14,
+        4
+      ],
+      " defaultsDefault text": [
+        130.6171875,
+        14,
+        4
+      ],
+      " defaultsDefault textS": [
+        139.515625,
+        14,
+        4
+      ],
+      " defaultsDefault textSe": [
+        146.6171875,
+        14,
+        4
+      ],
+      " defaultsDefault textSec": [
+        153.71875,
+        14,
+        4
+      ],
+      " defaultsDefault textSeco": [
+        161.71875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecon": [
+        169.71875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond": [
+        177.71875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond ": [
+        181.71875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond l": [
+        186.1640625,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond li": [
+        190.609375,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond lin": [
+        198.609375,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond line": [
+        205.7109375,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond line ": [
+        209.7109375,
+        14,
+        4
+      ],
+      "d": [
+        8,
+        14,
+        4
+      ],
+      "de": [
+        15.1015625,
+        14,
+        4
+      ],
+      "def": [
+        20.4296875,
+        14,
+        4
+      ],
+      "defa": [
+        27.53125,
+        14,
+        4
+      ],
+      "defau": [
+        35.53125,
+        14,
+        4
+      ],
+      "defaul": [
+        39.9765625,
+        14,
+        4
+      ],
+      "default": [
+        44.421875,
+        14,
+        4
+      ],
+      "defaults": [
+        50.6484375,
+        14,
+        4
+      ],
+      "defaultsD": [
+        62.203125,
+        14,
+        4
+      ],
+      "defaultsDe": [
+        69.3046875,
+        14,
+        4
+      ],
+      "defaultsDef": [
+        74.6328125,
+        14,
+        4
+      ],
+      "defaultsDefa": [
+        81.734375,
+        14,
+        4
+      ],
+      "defaultsDefau": [
+        89.734375,
+        14,
+        4
+      ],
+      "defaultsDefaul": [
+        94.1796875,
+        14,
+        4
+      ],
+      "defaultsDefault": [
+        98.625,
+        14,
+        4
+      ],
+      "defaultsDefault ": [
+        102.625,
+        14,
+        4
+      ],
+      "defaultsDefault t": [
+        107.0703125,
+        14,
+        4
+      ],
+      "defaultsDefault te": [
+        114.171875,
+        14,
+        4
+      ],
+      "defaultsDefault tex": [
+        122.171875,
+        14,
+        4
+      ],
+      "defaultsDefault text": [
+        126.6171875,
+        14,
+        4
+      ],
+      "defaultsDefault textS": [
+        135.515625,
+        14,
+        4
+      ],
+      "defaultsDefault textSe": [
+        142.6171875,
+        14,
+        4
+      ],
+      "defaultsDefault textSec": [
+        149.71875,
+        14,
+        4
+      ],
+      "defaultsDefault textSeco": [
+        157.71875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecon": [
+        165.71875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond": [
+        173.71875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond ": [
+        177.71875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond l": [
+        182.1640625,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond li": [
+        186.609375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond lin": [
+        194.609375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond line": [
+        201.7109375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond line ": [
+        205.7109375,
+        14,
+        4
+      ],
+      "ef": [
+        12.4296875,
+        14,
+        4
+      ],
+      "efa": [
+        19.53125,
+        14,
+        4
+      ],
+      "efau": [
+        27.53125,
+        14,
+        4
+      ],
+      "efaul": [
+        31.9765625,
+        14,
+        4
+      ],
+      "efault": [
+        36.421875,
+        14,
+        4
+      ],
+      "efaults": [
+        42.6484375,
+        14,
+        4
+      ],
+      "efaultsD": [
+        54.203125,
+        14,
+        4
+      ],
+      "efaultsDe": [
+        61.3046875,
+        14,
+        4
+      ],
+      "efaultsDef": [
+        66.6328125,
+        14,
+        4
+      ],
+      "efaultsDefa": [
+        73.734375,
+        14,
+        4
+      ],
+      "efaultsDefau": [
+        81.734375,
+        14,
+        4
+      ],
+      "efaultsDefaul": [
+        86.1796875,
+        14,
+        4
+      ],
+      "efaultsDefault": [
+        90.625,
+        14,
+        4
+      ],
+      "efaultsDefault ": [
+        94.625,
+        14,
+        4
+      ],
+      "efaultsDefault t": [
+        99.0703125,
+        14,
+        4
+      ],
+      "efaultsDefault te": [
+        106.171875,
+        14,
+        4
+      ],
+      "efaultsDefault tex": [
+        114.171875,
+        14,
+        4
+      ],
+      "efaultsDefault text": [
+        118.6171875,
+        14,
+        4
+      ],
+      "efaultsDefault textS": [
+        127.515625,
+        14,
+        4
+      ],
+      "efaultsDefault textSe": [
+        134.6171875,
+        14,
+        4
+      ],
+      "efaultsDefault textSec": [
+        141.71875,
+        14,
+        4
+      ],
+      "efaultsDefault textSeco": [
+        149.71875,
+        14,
+        4
+      ],
+      "efaultsDefault textSecon": [
+        157.71875,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond": [
+        165.71875,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond ": [
+        169.71875,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond l": [
+        174.1640625,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond li": [
+        178.609375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond lin": [
+        186.609375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond line": [
+        193.7109375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond line ": [
+        197.7109375,
+        14,
+        4
+      ],
+      "f": [
+        5.328125,
+        14,
+        4
+      ],
+      "fa": [
+        12.4296875,
+        14,
+        4
+      ],
+      "fau": [
+        20.4296875,
+        14,
+        4
+      ],
+      "faul": [
+        24.875,
+        14,
+        4
+      ],
+      "fault": [
+        29.3203125,
+        14,
+        4
+      ],
+      "faults": [
+        35.546875,
+        14,
+        4
+      ],
+      "faultsD": [
+        47.1015625,
+        14,
+        4
+      ],
+      "faultsDe": [
+        54.203125,
+        14,
+        4
+      ],
+      "faultsDef": [
+        59.53125,
+        14,
+        4
+      ],
+      "faultsDefa": [
+        66.6328125,
+        14,
+        4
+      ],
+      "faultsDefau": [
+        74.6328125,
+        14,
+        4
+      ],
+      "faultsDefaul": [
+        79.078125,
+        14,
+        4
+      ],
+      "faultsDefault": [
+        83.5234375,
+        14,
+        4
+      ],
+      "faultsDefault ": [
+        87.5234375,
+        14,
+        4
+      ],
+      "faultsDefault t": [
+        91.96875,
+        14,
+        4
+      ],
+      "faultsDefault te": [
+        99.0703125,
+        14,
+        4
+      ],
+      "faultsDefault tex": [
+        107.0703125,
+        14,
+        4
+      ],
+      "faultsDefault text": [
+        111.515625,
+        14,
+        4
+      ],
+      "faultsDefault textS": [
+        120.4140625,
+        14,
+        4
+      ],
+      "faultsDefault textSe": [
+        127.515625,
+        14,
+        4
+      ],
+      "faultsDefault textSec": [
+        134.6171875,
+        14,
+        4
+      ],
+      "faultsDefault textSeco": [
+        142.6171875,
+        14,
+        4
+      ],
+      "faultsDefault textSecon": [
+        150.6171875,
+        14,
+        4
+      ],
+      "faultsDefault textSecond": [
+        158.6171875,
+        14,
+        4
+      ],
+      "faultsDefault textSecond ": [
+        162.6171875,
+        14,
+        4
+      ],
+      "faultsDefault textSecond l": [
+        167.0625,
+        14,
+        4
+      ],
+      "faultsDefault textSecond li": [
+        171.5078125,
+        14,
+        4
+      ],
+      "faultsDefault textSecond lin": [
+        179.5078125,
+        14,
+        4
+      ],
+      "faultsDefault textSecond line": [
+        186.609375,
+        14,
+        4
+      ],
+      "faultsDefault textSecond line ": [
+        190.609375,
+        14,
+        4
+      ],
+      "a": [
+        7.1015625,
+        14,
+        4
+      ],
+      "au": [
+        15.1015625,
+        14,
+        4
+      ],
+      "aul": [
+        19.546875,
+        14,
+        4
+      ],
+      "ault": [
+        23.9921875,
+        14,
+        4
+      ],
+      "aults": [
+        30.21875,
+        14,
+        4
+      ],
+      "aultsD": [
+        41.7734375,
+        14,
+        4
+      ],
+      "aultsDe": [
+        48.875,
+        14,
+        4
+      ],
+      "aultsDef": [
+        54.203125,
+        14,
+        4
+      ],
+      "aultsDefa": [
+        61.3046875,
+        14,
+        4
+      ],
+      "aultsDefau": [
+        69.3046875,
+        14,
+        4
+      ],
+      "aultsDefaul": [
+        73.75,
+        14,
+        4
+      ],
+      "aultsDefault": [
+        78.1953125,
+        14,
+        4
+      ],
+      "aultsDefault ": [
+        82.1953125,
+        14,
+        4
+      ],
+      "aultsDefault t": [
+        86.640625,
+        14,
+        4
+      ],
+      "aultsDefault te": [
+        93.7421875,
+        14,
+        4
+      ],
+      "aultsDefault tex": [
+        101.7421875,
+        14,
+        4
+      ],
+      "aultsDefault text": [
+        106.1875,
+        14,
+        4
+      ],
+      "aultsDefault textS": [
+        115.0859375,
+        14,
+        4
+      ],
+      "aultsDefault textSe": [
+        122.1875,
+        14,
+        4
+      ],
+      "aultsDefault textSec": [
+        129.2890625,
+        14,
+        4
+      ],
+      "aultsDefault textSeco": [
+        137.2890625,
+        14,
+        4
+      ],
+      "aultsDefault textSecon": [
+        145.2890625,
+        14,
+        4
+      ],
+      "aultsDefault textSecond": [
+        153.2890625,
+        14,
+        4
+      ],
+      "aultsDefault textSecond ": [
+        157.2890625,
+        14,
+        4
+      ],
+      "aultsDefault textSecond l": [
+        161.734375,
+        14,
+        4
+      ],
+      "aultsDefault textSecond li": [
+        166.1796875,
+        14,
+        4
+      ],
+      "aultsDefault textSecond lin": [
+        174.1796875,
+        14,
+        4
+      ],
+      "aultsDefault textSecond line": [
+        181.28125,
+        14,
+        4
+      ],
+      "aultsDefault textSecond line ": [
+        185.28125,
+        14,
+        4
+      ],
+      "u": [
+        8,
+        14,
+        4
+      ],
+      "ul": [
+        12.4453125,
+        14,
+        4
+      ],
+      "ult": [
+        16.890625,
+        14,
+        4
+      ],
+      "ults": [
+        23.1171875,
+        14,
+        4
+      ],
+      "ultsD": [
+        34.671875,
+        14,
+        4
+      ],
+      "ultsDe": [
+        41.7734375,
+        14,
+        4
+      ],
+      "ultsDef": [
+        47.1015625,
+        14,
+        4
+      ],
+      "ultsDefa": [
+        54.203125,
+        14,
+        4
+      ],
+      "ultsDefau": [
+        62.203125,
+        14,
+        4
+      ],
+      "ultsDefaul": [
+        66.6484375,
+        14,
+        4
+      ],
+      "ultsDefault": [
+        71.09375,
+        14,
+        4
+      ],
+      "ultsDefault ": [
+        75.09375,
+        14,
+        4
+      ],
+      "ultsDefault t": [
+        79.5390625,
+        14,
+        4
+      ],
+      "ultsDefault te": [
+        86.640625,
+        14,
+        4
+      ],
+      "ultsDefault tex": [
+        94.640625,
+        14,
+        4
+      ],
+      "ultsDefault text": [
+        99.0859375,
+        14,
+        4
+      ],
+      "ultsDefault textS": [
+        107.984375,
+        14,
+        4
+      ],
+      "ultsDefault textSe": [
+        115.0859375,
+        14,
+        4
+      ],
+      "ultsDefault textSec": [
+        122.1875,
+        14,
+        4
+      ],
+      "ultsDefault textSeco": [
+        130.1875,
+        14,
+        4
+      ],
+      "ultsDefault textSecon": [
+        138.1875,
+        14,
+        4
+      ],
+      "ultsDefault textSecond": [
+        146.1875,
+        14,
+        4
+      ],
+      "ultsDefault textSecond ": [
+        150.1875,
+        14,
+        4
+      ],
+      "ultsDefault textSecond l": [
+        154.6328125,
+        14,
+        4
+      ],
+      "ultsDefault textSecond li": [
+        159.078125,
+        14,
+        4
+      ],
+      "ultsDefault textSecond lin": [
+        167.078125,
+        14,
+        4
+      ],
+      "ultsDefault textSecond line": [
+        174.1796875,
+        14,
+        4
+      ],
+      "ultsDefault textSecond line ": [
+        178.1796875,
+        14,
+        4
+      ],
+      "l": [
+        4.4453125,
+        14,
+        4
+      ],
+      "lt": [
+        8.890625,
+        14,
+        4
+      ],
+      "lts": [
+        15.1171875,
+        14,
+        4
+      ],
+      "ltsD": [
+        26.671875,
+        14,
+        4
+      ],
+      "ltsDe": [
+        33.7734375,
+        14,
+        4
+      ],
+      "ltsDef": [
+        39.1015625,
+        14,
+        4
+      ],
+      "ltsDefa": [
+        46.203125,
+        14,
+        4
+      ],
+      "ltsDefau": [
+        54.203125,
+        14,
+        4
+      ],
+      "ltsDefaul": [
+        58.6484375,
+        14,
+        4
+      ],
+      "ltsDefault": [
+        63.09375,
+        14,
+        4
+      ],
+      "ltsDefault ": [
+        67.09375,
+        14,
+        4
+      ],
+      "ltsDefault t": [
+        71.5390625,
+        14,
+        4
+      ],
+      "ltsDefault te": [
+        78.640625,
+        14,
+        4
+      ],
+      "ltsDefault tex": [
+        86.640625,
+        14,
+        4
+      ],
+      "ltsDefault text": [
+        91.0859375,
+        14,
+        4
+      ],
+      "ltsDefault textS": [
+        99.984375,
+        14,
+        4
+      ],
+      "ltsDefault textSe": [
+        107.0859375,
+        14,
+        4
+      ],
+      "ltsDefault textSec": [
+        114.1875,
+        14,
+        4
+      ],
+      "ltsDefault textSeco": [
+        122.1875,
+        14,
+        4
+      ],
+      "ltsDefault textSecon": [
+        130.1875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond": [
+        138.1875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond ": [
+        142.1875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond l": [
+        146.6328125,
+        14,
+        4
+      ],
+      "ltsDefault textSecond li": [
+        151.078125,
+        14,
+        4
+      ],
+      "ltsDefault textSecond lin": [
+        159.078125,
+        14,
+        4
+      ],
+      "ltsDefault textSecond line": [
+        166.1796875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond line ": [
+        170.1796875,
+        14,
+        4
+      ],
+      "t": [
+        4.4453125,
+        14,
+        4
+      ],
+      "ts": [
+        10.671875,
+        14,
+        4
+      ],
+      "tsD": [
+        22.2265625,
+        14,
+        4
+      ],
+      "tsDe": [
+        29.328125,
+        14,
+        4
+      ],
+      "tsDef": [
+        34.65625,
+        14,
+        4
+      ],
+      "tsDefa": [
+        41.7578125,
+        14,
+        4
+      ],
+      "tsDefau": [
+        49.7578125,
+        14,
+        4
+      ],
+      "tsDefaul": [
+        54.203125,
+        14,
+        4
+      ],
+      "tsDefault": [
+        58.6484375,
+        14,
+        4
+      ],
+      "tsDefault ": [
+        62.6484375,
+        14,
+        4
+      ],
+      "tsDefault t": [
+        67.09375,
+        14,
+        4
+      ],
+      "tsDefault te": [
+        74.1953125,
+        14,
+        4
+      ],
+      "tsDefault tex": [
+        82.1953125,
+        14,
+        4
+      ],
+      "tsDefault text": [
+        86.640625,
+        14,
+        4
+      ],
+      "tsDefault textS": [
+        95.5390625,
+        14,
+        4
+      ],
+      "tsDefault textSe": [
+        102.640625,
+        14,
+        4
+      ],
+      "tsDefault textSec": [
+        109.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSeco": [
+        117.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSecon": [
+        125.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSecond": [
+        133.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSecond ": [
+        137.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSecond l": [
+        142.1875,
+        14,
+        4
+      ],
+      "tsDefault textSecond li": [
+        146.6328125,
+        14,
+        4
+      ],
+      "tsDefault textSecond lin": [
+        154.6328125,
+        14,
+        4
+      ],
+      "tsDefault textSecond line": [
+        161.734375,
+        14,
+        4
+      ],
+      "tsDefault textSecond line ": [
+        165.734375,
+        14,
+        4
+      ],
+      "sD": [
+        17.78125,
+        14,
+        4
+      ],
+      "sDe": [
+        24.8828125,
+        14,
+        4
+      ],
+      "sDef": [
+        30.2109375,
+        14,
+        4
+      ],
+      "sDefa": [
+        37.3125,
+        14,
+        4
+      ],
+      "sDefau": [
+        45.3125,
+        14,
+        4
+      ],
+      "sDefaul": [
+        49.7578125,
+        14,
+        4
+      ],
+      "sDefault": [
+        54.203125,
+        14,
+        4
+      ],
+      "sDefault ": [
+        58.203125,
+        14,
+        4
+      ],
+      "sDefault t": [
+        62.6484375,
+        14,
+        4
+      ],
+      "sDefault te": [
+        69.75,
+        14,
+        4
+      ],
+      "sDefault tex": [
+        77.75,
+        14,
+        4
+      ],
+      "sDefault text": [
+        82.1953125,
+        14,
+        4
+      ],
+      "sDefault textS": [
+        91.09375,
+        14,
+        4
+      ],
+      "sDefault textSe": [
+        98.1953125,
+        14,
+        4
+      ],
+      "sDefault textSec": [
+        105.296875,
+        14,
+        4
+      ],
+      "sDefault textSeco": [
+        113.296875,
+        14,
+        4
+      ],
+      "sDefault textSecon": [
+        121.296875,
+        14,
+        4
+      ],
+      "sDefault textSecond": [
+        129.296875,
+        14,
+        4
+      ],
+      "sDefault textSecond ": [
+        133.296875,
+        14,
+        4
+      ],
+      "sDefault textSecond l": [
+        137.7421875,
+        14,
+        4
+      ],
+      "sDefault textSecond li": [
+        142.1875,
+        14,
+        4
+      ],
+      "sDefault textSecond lin": [
+        150.1875,
+        14,
+        4
+      ],
+      "sDefault textSecond line": [
+        157.2890625,
+        14,
+        4
+      ],
+      "sDefault textSecond line ": [
+        161.2890625,
+        14,
+        4
+      ],
+      "D": [
+        11.5546875,
+        14,
+        4
+      ],
+      "De": [
+        18.65625,
+        14,
+        4
+      ],
+      "Def": [
+        23.984375,
+        14,
+        4
+      ],
+      "Defa": [
+        31.0859375,
+        14,
+        4
+      ],
+      "Defau": [
+        39.0859375,
+        14,
+        4
+      ],
+      "Defaul": [
+        43.53125,
+        14,
+        4
+      ],
+      "Default": [
+        47.9765625,
+        14,
+        4
+      ],
+      "Default ": [
+        51.9765625,
+        14,
+        4
+      ],
+      "Default t": [
+        56.421875,
+        14,
+        4
+      ],
+      "Default te": [
+        63.5234375,
+        14,
+        4
+      ],
+      "Default tex": [
+        71.5234375,
+        14,
+        4
+      ],
+      "Default text": [
+        75.96875,
+        14,
+        4
+      ],
+      "Default textS": [
+        84.8671875,
+        14,
+        4
+      ],
+      "Default textSe": [
+        91.96875,
+        14,
+        4
+      ],
+      "Default textSec": [
+        99.0703125,
+        14,
+        4
+      ],
+      "Default textSeco": [
+        107.0703125,
+        14,
+        4
+      ],
+      "Default textSecon": [
+        115.0703125,
+        14,
+        4
+      ],
+      "Default textSecond": [
+        123.0703125,
+        14,
+        4
+      ],
+      "Default textSecond ": [
+        127.0703125,
+        14,
+        4
+      ],
+      "Default textSecond l": [
+        131.515625,
+        14,
+        4
+      ],
+      "Default textSecond li": [
+        135.9609375,
+        14,
+        4
+      ],
+      "Default textSecond lin": [
+        143.9609375,
+        14,
+        4
+      ],
+      "Default textSecond line": [
+        151.0625,
+        14,
+        4
+      ],
+      "Default textSecond line ": [
+        155.0625,
+        14,
+        4
+      ],
+      "efault ": [
+        40.421875,
+        14,
+        4
+      ],
+      "efault t": [
+        44.8671875,
+        14,
+        4
+      ],
+      "efault te": [
+        51.96875,
+        14,
+        4
+      ],
+      "efault tex": [
+        59.96875,
+        14,
+        4
+      ],
+      "efault text": [
+        64.4140625,
+        14,
+        4
+      ],
+      "efault textS": [
+        73.3125,
+        14,
+        4
+      ],
+      "efault textSe": [
+        80.4140625,
+        14,
+        4
+      ],
+      "efault textSec": [
+        87.515625,
+        14,
+        4
+      ],
+      "efault textSeco": [
+        95.515625,
+        14,
+        4
+      ],
+      "efault textSecon": [
+        103.515625,
+        14,
+        4
+      ],
+      "efault textSecond": [
+        111.515625,
+        14,
+        4
+      ],
+      "efault textSecond ": [
+        115.515625,
+        14,
+        4
+      ],
+      "efault textSecond l": [
+        119.9609375,
+        14,
+        4
+      ],
+      "efault textSecond li": [
+        124.40625,
+        14,
+        4
+      ],
+      "efault textSecond lin": [
+        132.40625,
+        14,
+        4
+      ],
+      "efault textSecond line": [
+        139.5078125,
+        14,
+        4
+      ],
+      "efault textSecond line ": [
+        143.5078125,
+        14,
+        4
+      ],
+      "fault ": [
+        33.3203125,
+        14,
+        4
+      ],
+      "fault t": [
+        37.765625,
+        14,
+        4
+      ],
+      "fault te": [
+        44.8671875,
+        14,
+        4
+      ],
+      "fault tex": [
+        52.8671875,
+        14,
+        4
+      ],
+      "fault text": [
+        57.3125,
+        14,
+        4
+      ],
+      "fault textS": [
+        66.2109375,
+        14,
+        4
+      ],
+      "fault textSe": [
+        73.3125,
+        14,
+        4
+      ],
+      "fault textSec": [
+        80.4140625,
+        14,
+        4
+      ],
+      "fault textSeco": [
+        88.4140625,
+        14,
+        4
+      ],
+      "fault textSecon": [
+        96.4140625,
+        14,
+        4
+      ],
+      "fault textSecond": [
+        104.4140625,
+        14,
+        4
+      ],
+      "fault textSecond ": [
+        108.4140625,
+        14,
+        4
+      ],
+      "fault textSecond l": [
+        112.859375,
+        14,
+        4
+      ],
+      "fault textSecond li": [
+        117.3046875,
+        14,
+        4
+      ],
+      "fault textSecond lin": [
+        125.3046875,
+        14,
+        4
+      ],
+      "fault textSecond line": [
+        132.40625,
+        14,
+        4
+      ],
+      "fault textSecond line ": [
+        136.40625,
+        14,
+        4
+      ],
+      "ault ": [
+        27.9921875,
+        14,
+        4
+      ],
+      "ault t": [
+        32.4375,
+        14,
+        4
+      ],
+      "ault te": [
+        39.5390625,
+        14,
+        4
+      ],
+      "ault tex": [
+        47.5390625,
+        14,
+        4
+      ],
+      "ault text": [
+        51.984375,
+        14,
+        4
+      ],
+      "ault textS": [
+        60.8828125,
+        14,
+        4
+      ],
+      "ault textSe": [
+        67.984375,
+        14,
+        4
+      ],
+      "ault textSec": [
+        75.0859375,
+        14,
+        4
+      ],
+      "ault textSeco": [
+        83.0859375,
+        14,
+        4
+      ],
+      "ault textSecon": [
+        91.0859375,
+        14,
+        4
+      ],
+      "ault textSecond": [
+        99.0859375,
+        14,
+        4
+      ],
+      "ault textSecond ": [
+        103.0859375,
+        14,
+        4
+      ],
+      "ault textSecond l": [
+        107.53125,
+        14,
+        4
+      ],
+      "ault textSecond li": [
+        111.9765625,
+        14,
+        4
+      ],
+      "ault textSecond lin": [
+        119.9765625,
+        14,
+        4
+      ],
+      "ault textSecond line": [
+        127.078125,
+        14,
+        4
+      ],
+      "ault textSecond line ": [
+        131.078125,
+        14,
+        4
+      ],
+      "ult ": [
+        20.890625,
+        14,
+        4
+      ],
+      "ult t": [
+        25.3359375,
+        14,
+        4
+      ],
+      "ult te": [
+        32.4375,
+        14,
+        4
+      ],
+      "ult tex": [
+        40.4375,
+        14,
+        4
+      ],
+      "ult text": [
+        44.8828125,
+        14,
+        4
+      ],
+      "ult textS": [
+        53.78125,
+        14,
+        4
+      ],
+      "ult textSe": [
+        60.8828125,
+        14,
+        4
+      ],
+      "ult textSec": [
+        67.984375,
+        14,
+        4
+      ],
+      "ult textSeco": [
+        75.984375,
+        14,
+        4
+      ],
+      "ult textSecon": [
+        83.984375,
+        14,
+        4
+      ],
+      "ult textSecond": [
+        91.984375,
+        14,
+        4
+      ],
+      "ult textSecond ": [
+        95.984375,
+        14,
+        4
+      ],
+      "ult textSecond l": [
+        100.4296875,
+        14,
+        4
+      ],
+      "ult textSecond li": [
+        104.875,
+        14,
+        4
+      ],
+      "ult textSecond lin": [
+        112.875,
+        14,
+        4
+      ],
+      "ult textSecond line": [
+        119.9765625,
+        14,
+        4
+      ],
+      "ult textSecond line ": [
+        123.9765625,
+        14,
+        4
+      ],
+      "lt ": [
+        12.890625,
+        14,
+        4
+      ],
+      "lt t": [
+        17.3359375,
+        14,
+        4
+      ],
+      "lt te": [
+        24.4375,
+        14,
+        4
+      ],
+      "lt tex": [
+        32.4375,
+        14,
+        4
+      ],
+      "lt text": [
+        36.8828125,
+        14,
+        4
+      ],
+      "lt textS": [
+        45.78125,
+        14,
+        4
+      ],
+      "lt textSe": [
+        52.8828125,
+        14,
+        4
+      ],
+      "lt textSec": [
+        59.984375,
+        14,
+        4
+      ],
+      "lt textSeco": [
+        67.984375,
+        14,
+        4
+      ],
+      "lt textSecon": [
+        75.984375,
+        14,
+        4
+      ],
+      "lt textSecond": [
+        83.984375,
+        14,
+        4
+      ],
+      "lt textSecond ": [
+        87.984375,
+        14,
+        4
+      ],
+      "lt textSecond l": [
+        92.4296875,
+        14,
+        4
+      ],
+      "lt textSecond li": [
+        96.875,
+        14,
+        4
+      ],
+      "lt textSecond lin": [
+        104.875,
+        14,
+        4
+      ],
+      "lt textSecond line": [
+        111.9765625,
+        14,
+        4
+      ],
+      "lt textSecond line ": [
+        115.9765625,
+        14,
+        4
+      ],
+      "t ": [
+        8.4453125,
+        14,
+        4
+      ],
+      "t t": [
+        12.890625,
+        14,
+        4
+      ],
+      "t te": [
+        19.9921875,
+        14,
+        4
+      ],
+      "t tex": [
+        27.9921875,
+        14,
+        4
+      ],
+      "t text": [
+        32.4375,
+        14,
+        4
+      ],
+      "t textS": [
+        41.3359375,
+        14,
+        4
+      ],
+      "t textSe": [
+        48.4375,
+        14,
+        4
+      ],
+      "t textSec": [
+        55.5390625,
+        14,
+        4
+      ],
+      "t textSeco": [
+        63.5390625,
+        14,
+        4
+      ],
+      "t textSecon": [
+        71.5390625,
+        14,
+        4
+      ],
+      "t textSecond": [
+        79.5390625,
+        14,
+        4
+      ],
+      "t textSecond ": [
+        83.5390625,
+        14,
+        4
+      ],
+      "t textSecond l": [
+        87.984375,
+        14,
+        4
+      ],
+      "t textSecond li": [
+        92.4296875,
+        14,
+        4
+      ],
+      "t textSecond lin": [
+        100.4296875,
+        14,
+        4
+      ],
+      "t textSecond line": [
+        107.53125,
+        14,
+        4
+      ],
+      "t textSecond line ": [
+        111.53125,
+        14,
+        4
+      ],
+      " t": [
+        8.4453125,
+        14,
+        4
+      ],
+      " te": [
+        15.546875,
+        14,
+        4
+      ],
+      " tex": [
+        23.546875,
+        14,
+        4
+      ],
+      " text": [
+        27.9921875,
+        14,
+        4
+      ],
+      " textS": [
+        36.890625,
+        14,
+        4
+      ],
+      " textSe": [
+        43.9921875,
+        14,
+        4
+      ],
+      " textSec": [
+        51.09375,
+        14,
+        4
+      ],
+      " textSeco": [
+        59.09375,
+        14,
+        4
+      ],
+      " textSecon": [
+        67.09375,
+        14,
+        4
+      ],
+      " textSecond": [
+        75.09375,
+        14,
+        4
+      ],
+      " textSecond ": [
+        79.09375,
+        14,
+        4
+      ],
+      " textSecond l": [
+        83.5390625,
+        14,
+        4
+      ],
+      " textSecond li": [
+        87.984375,
+        14,
+        4
+      ],
+      " textSecond lin": [
+        95.984375,
+        14,
+        4
+      ],
+      " textSecond line": [
+        103.0859375,
+        14,
+        4
+      ],
+      " textSecond line ": [
+        107.0859375,
+        14,
+        4
+      ],
+      "te": [
+        11.546875,
+        14,
+        4
+      ],
+      "tex": [
+        19.546875,
+        14,
+        4
+      ],
+      "text": [
+        23.9921875,
+        14,
+        4
+      ],
+      "textS": [
+        32.890625,
+        14,
+        4
+      ],
+      "textSe": [
+        39.9921875,
+        14,
+        4
+      ],
+      "textSec": [
+        47.09375,
+        14,
+        4
+      ],
+      "textSeco": [
+        55.09375,
+        14,
+        4
+      ],
+      "textSecon": [
+        63.09375,
+        14,
+        4
+      ],
+      "textSecond": [
+        71.09375,
+        14,
+        4
+      ],
+      "textSecond ": [
+        75.09375,
+        14,
+        4
+      ],
+      "textSecond l": [
+        79.5390625,
+        14,
+        4
+      ],
+      "textSecond li": [
+        83.984375,
+        14,
+        4
+      ],
+      "textSecond lin": [
+        91.984375,
+        14,
+        4
+      ],
+      "textSecond line": [
+        99.0859375,
+        14,
+        4
+      ],
+      "textSecond line ": [
+        103.0859375,
+        14,
+        4
+      ],
+      "ex": [
+        15.1015625,
+        14,
+        4
+      ],
+      "ext": [
+        19.546875,
+        14,
+        4
+      ],
+      "extS": [
+        28.4453125,
+        14,
+        4
+      ],
+      "extSe": [
+        35.546875,
+        14,
+        4
+      ],
+      "extSec": [
+        42.6484375,
+        14,
+        4
+      ],
+      "extSeco": [
+        50.6484375,
+        14,
+        4
+      ],
+      "extSecon": [
+        58.6484375,
+        14,
+        4
+      ],
+      "extSecond": [
+        66.6484375,
+        14,
+        4
+      ],
+      "extSecond ": [
+        70.6484375,
+        14,
+        4
+      ],
+      "extSecond l": [
+        75.09375,
+        14,
+        4
+      ],
+      "extSecond li": [
+        79.5390625,
+        14,
+        4
+      ],
+      "extSecond lin": [
+        87.5390625,
+        14,
+        4
+      ],
+      "extSecond line": [
+        94.640625,
+        14,
+        4
+      ],
+      "extSecond line ": [
+        98.640625,
+        14,
+        4
+      ],
+      "x": [
+        8,
+        14,
+        4
+      ],
+      "xt": [
+        12.4453125,
+        14,
+        4
+      ],
+      "xtS": [
+        21.34375,
+        14,
+        4
+      ],
+      "xtSe": [
+        28.4453125,
+        14,
+        4
+      ],
+      "xtSec": [
+        35.546875,
+        14,
+        4
+      ],
+      "xtSeco": [
+        43.546875,
+        14,
+        4
+      ],
+      "xtSecon": [
+        51.546875,
+        14,
+        4
+      ],
+      "xtSecond": [
+        59.546875,
+        14,
+        4
+      ],
+      "xtSecond ": [
+        63.546875,
+        14,
+        4
+      ],
+      "xtSecond l": [
+        67.9921875,
+        14,
+        4
+      ],
+      "xtSecond li": [
+        72.4375,
+        14,
+        4
+      ],
+      "xtSecond lin": [
+        80.4375,
+        14,
+        4
+      ],
+      "xtSecond line": [
+        87.5390625,
+        14,
+        4
+      ],
+      "xtSecond line ": [
+        91.5390625,
+        14,
+        4
+      ],
+      "tS": [
+        13.34375,
+        14,
+        4
+      ],
+      "tSe": [
+        20.4453125,
+        14,
+        4
+      ],
+      "tSec": [
+        27.546875,
+        14,
+        4
+      ],
+      "tSeco": [
+        35.546875,
+        14,
+        4
+      ],
+      "tSecon": [
+        43.546875,
+        14,
+        4
+      ],
+      "tSecond": [
+        51.546875,
+        14,
+        4
+      ],
+      "tSecond ": [
+        55.546875,
+        14,
+        4
+      ],
+      "tSecond l": [
+        59.9921875,
+        14,
+        4
+      ],
+      "tSecond li": [
+        64.4375,
+        14,
+        4
+      ],
+      "tSecond lin": [
+        72.4375,
+        14,
+        4
+      ],
+      "tSecond line": [
+        79.5390625,
+        14,
+        4
+      ],
+      "tSecond line ": [
+        83.5390625,
+        14,
+        4
+      ],
+      "S": [
+        8.8984375,
+        14,
+        4
+      ],
+      "Se": [
+        16,
+        14,
+        4
+      ],
+      "Sec": [
+        23.1015625,
+        14,
+        4
+      ],
+      "Seco": [
+        31.1015625,
+        14,
+        4
+      ],
+      "Secon": [
+        39.1015625,
+        14,
+        4
+      ],
+      "Second": [
+        47.1015625,
+        14,
+        4
+      ],
+      "Second ": [
+        51.1015625,
+        14,
+        4
+      ],
+      "Second l": [
+        55.546875,
+        14,
+        4
+      ],
+      "Second li": [
+        59.9921875,
+        14,
+        4
+      ],
+      "Second lin": [
+        67.9921875,
+        14,
+        4
+      ],
+      "Second line": [
+        75.09375,
+        14,
+        4
+      ],
+      "Second line ": [
+        79.09375,
+        14,
+        4
+      ],
+      "ec": [
+        14.203125,
+        14,
+        4
+      ],
+      "eco": [
+        22.203125,
+        14,
+        4
+      ],
+      "econ": [
+        30.203125,
+        14,
+        4
+      ],
+      "econd": [
+        38.203125,
+        14,
+        4
+      ],
+      "econd ": [
+        42.203125,
+        14,
+        4
+      ],
+      "econd l": [
+        46.6484375,
+        14,
+        4
+      ],
+      "econd li": [
+        51.09375,
+        14,
+        4
+      ],
+      "econd lin": [
+        59.09375,
+        14,
+        4
+      ],
+      "econd line": [
+        66.1953125,
+        14,
+        4
+      ],
+      "econd line ": [
+        70.1953125,
+        14,
+        4
+      ],
+      "c": [
+        7.1015625,
+        14,
+        4
+      ],
+      "co": [
+        15.1015625,
+        14,
+        4
+      ],
+      "con": [
+        23.1015625,
+        14,
+        4
+      ],
+      "cond": [
+        31.1015625,
+        14,
+        4
+      ],
+      "cond ": [
+        35.1015625,
+        14,
+        4
+      ],
+      "cond l": [
+        39.546875,
+        14,
+        4
+      ],
+      "cond li": [
+        43.9921875,
+        14,
+        4
+      ],
+      "cond lin": [
+        51.9921875,
+        14,
+        4
+      ],
+      "cond line": [
+        59.09375,
+        14,
+        4
+      ],
+      "cond line ": [
+        63.09375,
+        14,
+        4
+      ],
+      "on": [
+        16,
+        14,
+        4
+      ],
+      "ond": [
+        24,
+        14,
+        4
+      ],
+      "ond ": [
+        28,
+        14,
+        4
+      ],
+      "ond l": [
+        32.4453125,
+        14,
+        4
+      ],
+      "ond li": [
+        36.890625,
+        14,
+        4
+      ],
+      "ond lin": [
+        44.890625,
+        14,
+        4
+      ],
+      "ond line": [
+        51.9921875,
+        14,
+        4
+      ],
+      "ond line ": [
+        55.9921875,
+        14,
+        4
+      ],
+      "n": [
+        8,
+        14,
+        4
+      ],
+      "nd": [
+        16,
+        14,
+        4
+      ],
+      "nd ": [
+        20,
+        14,
+        4
+      ],
+      "nd l": [
+        24.4453125,
+        14,
+        4
+      ],
+      "nd li": [
+        28.890625,
+        14,
+        4
+      ],
+      "nd lin": [
+        36.890625,
+        14,
+        4
+      ],
+      "nd line": [
+        43.9921875,
+        14,
+        4
+      ],
+      "nd line ": [
+        47.9921875,
+        14,
+        4
+      ],
+      "d ": [
+        12,
+        14,
+        4
+      ],
+      "d l": [
+        16.4453125,
+        14,
+        4
+      ],
+      "d li": [
+        20.890625,
+        14,
+        4
+      ],
+      "d lin": [
+        28.890625,
+        14,
+        4
+      ],
+      "d line": [
+        35.9921875,
+        14,
+        4
+      ],
+      "d line ": [
+        39.9921875,
+        14,
+        4
+      ],
+      " l": [
+        8.4453125,
+        14,
+        4
+      ],
+      " li": [
+        12.890625,
+        14,
+        4
+      ],
+      " lin": [
+        20.890625,
+        14,
+        4
+      ],
+      " line": [
+        27.9921875,
+        14,
+        4
+      ],
+      " line ": [
+        31.9921875,
+        14,
+        4
+      ],
+      "li": [
+        8.890625,
+        14,
+        4
+      ],
+      "lin": [
+        16.890625,
+        14,
+        4
+      ],
+      "line": [
+        23.9921875,
+        14,
+        4
+      ],
+      "line ": [
+        27.9921875,
+        14,
+        4
+      ],
+      "i": [
+        4.4453125,
+        14,
+        4
+      ],
+      "in": [
+        12.4453125,
+        14,
+        4
+      ],
+      "ine": [
+        19.546875,
+        14,
+        4
+      ],
+      "ine ": [
+        23.546875,
+        14,
+        4
+      ],
+      "ne": [
+        15.1015625,
+        14,
+        4
+      ],
+      "ne ": [
+        19.1015625,
+        14,
+        4
+      ],
+      "e ": [
+        11.1015625,
+        14,
+        4
+      ]
+    },
+    "[\"sans-serif\",16,400,\"ltr\",\"normal\",0,0]": {
+      "": [
+        0,
+        14,
+        4
+      ],
+      "B": [
+        10.671875,
+        14,
+        4
+      ],
+      "Br": [
+        16,
+        14,
+        4
+      ],
+      "Bro": [
+        24.8984375,
+        14,
+        4
+      ],
+      "Brow": [
+        36.453125,
+        14,
+        4
+      ],
+      "Brows": [
+        44.453125,
+        14,
+        4
+      ],
+      "Browse": [
+        53.3515625,
+        14,
+        4
+      ],
+      "Browser": [
+        58.6796875,
+        14,
+        4
+      ],
+      "Browser ": [
+        63.125,
+        14,
+        4
+      ],
+      "Browser d": [
+        72.0234375,
+        14,
+        4
+      ],
+      "Browser de": [
+        80.921875,
+        14,
+        4
+      ],
+      "Browser def": [
+        85.3671875,
+        14,
+        4
+      ],
+      "Browser defa": [
+        94.265625,
+        14,
+        4
+      ],
+      "Browser defau": [
+        103.1640625,
+        14,
+        4
+      ],
+      "Browser defaul": [
+        106.71875,
+        14,
+        4
+      ],
+      "Browser default": [
+        111.1640625,
+        14,
+        4
+      ],
+      "Browser defaults": [
+        119.1640625,
+        14,
+        4
+      ],
+      "Browser defaultsD": [
+        130.71875,
+        14,
+        4
+      ],
+      "Browser defaultsDe": [
+        139.6171875,
+        14,
+        4
+      ],
+      "Browser defaultsDef": [
+        144.0625,
+        14,
+        4
+      ],
+      "Browser defaultsDefa": [
+        152.9609375,
+        14,
+        4
+      ],
+      "Browser defaultsDefau": [
+        161.859375,
+        14,
+        4
+      ],
+      "Browser defaultsDefaul": [
+        165.4140625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault": [
+        169.859375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault ": [
+        174.3046875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault t": [
+        178.75,
+        14,
+        4
+      ],
+      "Browser defaultsDefault te": [
+        187.6484375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault tex": [
+        195.6484375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault text": [
+        200.09375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textS": [
+        210.765625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSe": [
+        219.6640625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSec": [
+        227.6640625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSeco": [
+        236.5625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecon": [
+        245.4609375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond": [
+        254.359375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond ": [
+        258.8046875,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond l": [
+        262.359375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond li": [
+        265.9140625,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond lin": [
+        274.8125,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond line": [
+        283.7109375,
+        14,
+        4
+      ],
+      "Browser defaultsDefault textSecond line ": [
+        288.15625,
+        14,
+        4
+      ],
+      "r": [
+        5.328125,
+        14,
+        4
+      ],
+      "ro": [
+        14.2265625,
+        14,
+        4
+      ],
+      "row": [
+        25.78125,
+        14,
+        4
+      ],
+      "rows": [
+        33.78125,
+        14,
+        4
+      ],
+      "rowse": [
+        42.6796875,
+        14,
+        4
+      ],
+      "rowser": [
+        48.0078125,
+        14,
+        4
+      ],
+      "rowser ": [
+        52.453125,
+        14,
+        4
+      ],
+      "rowser d": [
+        61.3515625,
+        14,
+        4
+      ],
+      "rowser de": [
+        70.25,
+        14,
+        4
+      ],
+      "rowser def": [
+        74.6953125,
+        14,
+        4
+      ],
+      "rowser defa": [
+        83.59375,
+        14,
+        4
+      ],
+      "rowser defau": [
+        92.4921875,
+        14,
+        4
+      ],
+      "rowser defaul": [
+        96.046875,
+        14,
+        4
+      ],
+      "rowser default": [
+        100.4921875,
+        14,
+        4
+      ],
+      "rowser defaults": [
+        108.4921875,
+        14,
+        4
+      ],
+      "rowser defaultsD": [
+        120.046875,
+        14,
+        4
+      ],
+      "rowser defaultsDe": [
+        128.9453125,
+        14,
+        4
+      ],
+      "rowser defaultsDef": [
+        133.390625,
+        14,
+        4
+      ],
+      "rowser defaultsDefa": [
+        142.2890625,
+        14,
+        4
+      ],
+      "rowser defaultsDefau": [
+        151.1875,
+        14,
+        4
+      ],
+      "rowser defaultsDefaul": [
+        154.7421875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault": [
+        159.1875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault ": [
+        163.6328125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault t": [
+        168.078125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault te": [
+        176.9765625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault tex": [
+        184.9765625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault text": [
+        189.421875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textS": [
+        200.09375,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSe": [
+        208.9921875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSec": [
+        216.9921875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSeco": [
+        225.890625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecon": [
+        234.7890625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond": [
+        243.6875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond ": [
+        248.1328125,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond l": [
+        251.6875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond li": [
+        255.2421875,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond lin": [
+        264.140625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond line": [
+        273.0390625,
+        14,
+        4
+      ],
+      "rowser defaultsDefault textSecond line ": [
+        277.484375,
+        14,
+        4
+      ],
+      "o": [
+        8.8984375,
+        14,
+        4
+      ],
+      "ow": [
+        20.453125,
+        14,
+        4
+      ],
+      "ows": [
+        28.453125,
+        14,
+        4
+      ],
+      "owse": [
+        37.3515625,
+        14,
+        4
+      ],
+      "owser": [
+        42.6796875,
+        14,
+        4
+      ],
+      "owser ": [
+        47.125,
+        14,
+        4
+      ],
+      "owser d": [
+        56.0234375,
+        14,
+        4
+      ],
+      "owser de": [
+        64.921875,
+        14,
+        4
+      ],
+      "owser def": [
+        69.3671875,
+        14,
+        4
+      ],
+      "owser defa": [
+        78.265625,
+        14,
+        4
+      ],
+      "owser defau": [
+        87.1640625,
+        14,
+        4
+      ],
+      "owser defaul": [
+        90.71875,
+        14,
+        4
+      ],
+      "owser default": [
+        95.1640625,
+        14,
+        4
+      ],
+      "owser defaults": [
+        103.1640625,
+        14,
+        4
+      ],
+      "owser defaultsD": [
+        114.71875,
+        14,
+        4
+      ],
+      "owser defaultsDe": [
+        123.6171875,
+        14,
+        4
+      ],
+      "owser defaultsDef": [
+        128.0625,
+        14,
+        4
+      ],
+      "owser defaultsDefa": [
+        136.9609375,
+        14,
+        4
+      ],
+      "owser defaultsDefau": [
+        145.859375,
+        14,
+        4
+      ],
+      "owser defaultsDefaul": [
+        149.4140625,
+        14,
+        4
+      ],
+      "owser defaultsDefault": [
+        153.859375,
+        14,
+        4
+      ],
+      "owser defaultsDefault ": [
+        158.3046875,
+        14,
+        4
+      ],
+      "owser defaultsDefault t": [
+        162.75,
+        14,
+        4
+      ],
+      "owser defaultsDefault te": [
+        171.6484375,
+        14,
+        4
+      ],
+      "owser defaultsDefault tex": [
+        179.6484375,
+        14,
+        4
+      ],
+      "owser defaultsDefault text": [
+        184.09375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textS": [
+        194.765625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSe": [
+        203.6640625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSec": [
+        211.6640625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSeco": [
+        220.5625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecon": [
+        229.4609375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond": [
+        238.359375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond ": [
+        242.8046875,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond l": [
+        246.359375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond li": [
+        249.9140625,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond lin": [
+        258.8125,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond line": [
+        267.7109375,
+        14,
+        4
+      ],
+      "owser defaultsDefault textSecond line ": [
+        272.15625,
+        14,
+        4
+      ],
+      "w": [
+        11.5546875,
+        14,
+        4
+      ],
+      "ws": [
+        19.5546875,
+        14,
+        4
+      ],
+      "wse": [
+        28.453125,
+        14,
+        4
+      ],
+      "wser": [
+        33.78125,
+        14,
+        4
+      ],
+      "wser ": [
+        38.2265625,
+        14,
+        4
+      ],
+      "wser d": [
+        47.125,
+        14,
+        4
+      ],
+      "wser de": [
+        56.0234375,
+        14,
+        4
+      ],
+      "wser def": [
+        60.46875,
+        14,
+        4
+      ],
+      "wser defa": [
+        69.3671875,
+        14,
+        4
+      ],
+      "wser defau": [
+        78.265625,
+        14,
+        4
+      ],
+      "wser defaul": [
+        81.8203125,
+        14,
+        4
+      ],
+      "wser default": [
+        86.265625,
+        14,
+        4
+      ],
+      "wser defaults": [
+        94.265625,
+        14,
+        4
+      ],
+      "wser defaultsD": [
+        105.8203125,
+        14,
+        4
+      ],
+      "wser defaultsDe": [
+        114.71875,
+        14,
+        4
+      ],
+      "wser defaultsDef": [
+        119.1640625,
+        14,
+        4
+      ],
+      "wser defaultsDefa": [
+        128.0625,
+        14,
+        4
+      ],
+      "wser defaultsDefau": [
+        136.9609375,
+        14,
+        4
+      ],
+      "wser defaultsDefaul": [
+        140.515625,
+        14,
+        4
+      ],
+      "wser defaultsDefault": [
+        144.9609375,
+        14,
+        4
+      ],
+      "wser defaultsDefault ": [
+        149.40625,
+        14,
+        4
+      ],
+      "wser defaultsDefault t": [
+        153.8515625,
+        14,
+        4
+      ],
+      "wser defaultsDefault te": [
+        162.75,
+        14,
+        4
+      ],
+      "wser defaultsDefault tex": [
+        170.75,
+        14,
+        4
+      ],
+      "wser defaultsDefault text": [
+        175.1953125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textS": [
+        185.8671875,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSe": [
+        194.765625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSec": [
+        202.765625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSeco": [
+        211.6640625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecon": [
+        220.5625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond": [
+        229.4609375,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond ": [
+        233.90625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond l": [
+        237.4609375,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond li": [
+        241.015625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond lin": [
+        249.9140625,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond line": [
+        258.8125,
+        14,
+        4
+      ],
+      "wser defaultsDefault textSecond line ": [
+        263.2578125,
+        14,
+        4
+      ],
+      "s": [
+        8,
+        14,
+        4
+      ],
+      "se": [
+        16.8984375,
+        14,
+        4
+      ],
+      "ser": [
+        22.2265625,
+        14,
+        4
+      ],
+      "ser ": [
+        26.671875,
+        14,
+        4
+      ],
+      "ser d": [
+        35.5703125,
+        14,
+        4
+      ],
+      "ser de": [
+        44.46875,
+        14,
+        4
+      ],
+      "ser def": [
+        48.9140625,
+        14,
+        4
+      ],
+      "ser defa": [
+        57.8125,
+        14,
+        4
+      ],
+      "ser defau": [
+        66.7109375,
+        14,
+        4
+      ],
+      "ser defaul": [
+        70.265625,
+        14,
+        4
+      ],
+      "ser default": [
+        74.7109375,
+        14,
+        4
+      ],
+      "ser defaults": [
+        82.7109375,
+        14,
+        4
+      ],
+      "ser defaultsD": [
+        94.265625,
+        14,
+        4
+      ],
+      "ser defaultsDe": [
+        103.1640625,
+        14,
+        4
+      ],
+      "ser defaultsDef": [
+        107.609375,
+        14,
+        4
+      ],
+      "ser defaultsDefa": [
+        116.5078125,
+        14,
+        4
+      ],
+      "ser defaultsDefau": [
+        125.40625,
+        14,
+        4
+      ],
+      "ser defaultsDefaul": [
+        128.9609375,
+        14,
+        4
+      ],
+      "ser defaultsDefault": [
+        133.40625,
+        14,
+        4
+      ],
+      "ser defaultsDefault ": [
+        137.8515625,
+        14,
+        4
+      ],
+      "ser defaultsDefault t": [
+        142.296875,
+        14,
+        4
+      ],
+      "ser defaultsDefault te": [
+        151.1953125,
+        14,
+        4
+      ],
+      "ser defaultsDefault tex": [
+        159.1953125,
+        14,
+        4
+      ],
+      "ser defaultsDefault text": [
+        163.640625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textS": [
+        174.3125,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSe": [
+        183.2109375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSec": [
+        191.2109375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSeco": [
+        200.109375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecon": [
+        209.0078125,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond": [
+        217.90625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond ": [
+        222.3515625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond l": [
+        225.90625,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond li": [
+        229.4609375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond lin": [
+        238.359375,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond line": [
+        247.2578125,
+        14,
+        4
+      ],
+      "ser defaultsDefault textSecond line ": [
+        251.703125,
+        14,
+        4
+      ],
+      "e": [
+        8.8984375,
+        14,
+        4
+      ],
+      "er": [
+        14.2265625,
+        14,
+        4
+      ],
+      "er ": [
+        18.671875,
+        14,
+        4
+      ],
+      "er d": [
+        27.5703125,
+        14,
+        4
+      ],
+      "er de": [
+        36.46875,
+        14,
+        4
+      ],
+      "er def": [
+        40.9140625,
+        14,
+        4
+      ],
+      "er defa": [
+        49.8125,
+        14,
+        4
+      ],
+      "er defau": [
+        58.7109375,
+        14,
+        4
+      ],
+      "er defaul": [
+        62.265625,
+        14,
+        4
+      ],
+      "er default": [
+        66.7109375,
+        14,
+        4
+      ],
+      "er defaults": [
+        74.7109375,
+        14,
+        4
+      ],
+      "er defaultsD": [
+        86.265625,
+        14,
+        4
+      ],
+      "er defaultsDe": [
+        95.1640625,
+        14,
+        4
+      ],
+      "er defaultsDef": [
+        99.609375,
+        14,
+        4
+      ],
+      "er defaultsDefa": [
+        108.5078125,
+        14,
+        4
+      ],
+      "er defaultsDefau": [
+        117.40625,
+        14,
+        4
+      ],
+      "er defaultsDefaul": [
+        120.9609375,
+        14,
+        4
+      ],
+      "er defaultsDefault": [
+        125.40625,
+        14,
+        4
+      ],
+      "er defaultsDefault ": [
+        129.8515625,
+        14,
+        4
+      ],
+      "er defaultsDefault t": [
+        134.296875,
+        14,
+        4
+      ],
+      "er defaultsDefault te": [
+        143.1953125,
+        14,
+        4
+      ],
+      "er defaultsDefault tex": [
+        151.1953125,
+        14,
+        4
+      ],
+      "er defaultsDefault text": [
+        155.640625,
+        14,
+        4
+      ],
+      "er defaultsDefault textS": [
+        166.3125,
+        14,
+        4
+      ],
+      "er defaultsDefault textSe": [
+        175.2109375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSec": [
+        183.2109375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSeco": [
+        192.109375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecon": [
+        201.0078125,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond": [
+        209.90625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond ": [
+        214.3515625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond l": [
+        217.90625,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond li": [
+        221.4609375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond lin": [
+        230.359375,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond line": [
+        239.2578125,
+        14,
+        4
+      ],
+      "er defaultsDefault textSecond line ": [
+        243.703125,
+        14,
+        4
+      ],
+      "r ": [
+        9.7734375,
+        14,
+        4
+      ],
+      "r d": [
+        18.671875,
+        14,
+        4
+      ],
+      "r de": [
+        27.5703125,
+        14,
+        4
+      ],
+      "r def": [
+        32.015625,
+        14,
+        4
+      ],
+      "r defa": [
+        40.9140625,
+        14,
+        4
+      ],
+      "r defau": [
+        49.8125,
+        14,
+        4
+      ],
+      "r defaul": [
+        53.3671875,
+        14,
+        4
+      ],
+      "r default": [
+        57.8125,
+        14,
+        4
+      ],
+      "r defaults": [
+        65.8125,
+        14,
+        4
+      ],
+      "r defaultsD": [
+        77.3671875,
+        14,
+        4
+      ],
+      "r defaultsDe": [
+        86.265625,
+        14,
+        4
+      ],
+      "r defaultsDef": [
+        90.7109375,
+        14,
+        4
+      ],
+      "r defaultsDefa": [
+        99.609375,
+        14,
+        4
+      ],
+      "r defaultsDefau": [
+        108.5078125,
+        14,
+        4
+      ],
+      "r defaultsDefaul": [
+        112.0625,
+        14,
+        4
+      ],
+      "r defaultsDefault": [
+        116.5078125,
+        14,
+        4
+      ],
+      "r defaultsDefault ": [
+        120.953125,
+        14,
+        4
+      ],
+      "r defaultsDefault t": [
+        125.3984375,
+        14,
+        4
+      ],
+      "r defaultsDefault te": [
+        134.296875,
+        14,
+        4
+      ],
+      "r defaultsDefault tex": [
+        142.296875,
+        14,
+        4
+      ],
+      "r defaultsDefault text": [
+        146.7421875,
+        14,
+        4
+      ],
+      "r defaultsDefault textS": [
+        157.4140625,
+        14,
+        4
+      ],
+      "r defaultsDefault textSe": [
+        166.3125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSec": [
+        174.3125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSeco": [
+        183.2109375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecon": [
+        192.109375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond": [
+        201.0078125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond ": [
+        205.453125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond l": [
+        209.0078125,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond li": [
+        212.5625,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond lin": [
+        221.4609375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond line": [
+        230.359375,
+        14,
+        4
+      ],
+      "r defaultsDefault textSecond line ": [
+        234.8046875,
+        14,
+        4
+      ],
+      " ": [
+        4.4453125,
+        14,
+        4
+      ],
+      " d": [
+        13.34375,
+        14,
+        4
+      ],
+      " de": [
+        22.2421875,
+        14,
+        4
+      ],
+      " def": [
+        26.6875,
+        14,
+        4
+      ],
+      " defa": [
+        35.5859375,
+        14,
+        4
+      ],
+      " defau": [
+        44.484375,
+        14,
+        4
+      ],
+      " defaul": [
+        48.0390625,
+        14,
+        4
+      ],
+      " default": [
+        52.484375,
+        14,
+        4
+      ],
+      " defaults": [
+        60.484375,
+        14,
+        4
+      ],
+      " defaultsD": [
+        72.0390625,
+        14,
+        4
+      ],
+      " defaultsDe": [
+        80.9375,
+        14,
+        4
+      ],
+      " defaultsDef": [
+        85.3828125,
+        14,
+        4
+      ],
+      " defaultsDefa": [
+        94.28125,
+        14,
+        4
+      ],
+      " defaultsDefau": [
+        103.1796875,
+        14,
+        4
+      ],
+      " defaultsDefaul": [
+        106.734375,
+        14,
+        4
+      ],
+      " defaultsDefault": [
+        111.1796875,
+        14,
+        4
+      ],
+      " defaultsDefault ": [
+        115.625,
+        14,
+        4
+      ],
+      " defaultsDefault t": [
+        120.0703125,
+        14,
+        4
+      ],
+      " defaultsDefault te": [
+        128.96875,
+        14,
+        4
+      ],
+      " defaultsDefault tex": [
+        136.96875,
+        14,
+        4
+      ],
+      " defaultsDefault text": [
+        141.4140625,
+        14,
+        4
+      ],
+      " defaultsDefault textS": [
+        152.0859375,
+        14,
+        4
+      ],
+      " defaultsDefault textSe": [
+        160.984375,
+        14,
+        4
+      ],
+      " defaultsDefault textSec": [
+        168.984375,
+        14,
+        4
+      ],
+      " defaultsDefault textSeco": [
+        177.8828125,
+        14,
+        4
+      ],
+      " defaultsDefault textSecon": [
+        186.78125,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond": [
+        195.6796875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond ": [
+        200.125,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond l": [
+        203.6796875,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond li": [
+        207.234375,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond lin": [
+        216.1328125,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond line": [
+        225.03125,
+        14,
+        4
+      ],
+      " defaultsDefault textSecond line ": [
+        229.4765625,
+        14,
+        4
+      ],
+      "d": [
+        8.8984375,
+        14,
+        4
+      ],
+      "de": [
+        17.796875,
+        14,
+        4
+      ],
+      "def": [
+        22.2421875,
+        14,
+        4
+      ],
+      "defa": [
+        31.140625,
+        14,
+        4
+      ],
+      "defau": [
+        40.0390625,
+        14,
+        4
+      ],
+      "defaul": [
+        43.59375,
+        14,
+        4
+      ],
+      "default": [
+        48.0390625,
+        14,
+        4
+      ],
+      "defaults": [
+        56.0390625,
+        14,
+        4
+      ],
+      "defaultsD": [
+        67.59375,
+        14,
+        4
+      ],
+      "defaultsDe": [
+        76.4921875,
+        14,
+        4
+      ],
+      "defaultsDef": [
+        80.9375,
+        14,
+        4
+      ],
+      "defaultsDefa": [
+        89.8359375,
+        14,
+        4
+      ],
+      "defaultsDefau": [
+        98.734375,
+        14,
+        4
+      ],
+      "defaultsDefaul": [
+        102.2890625,
+        14,
+        4
+      ],
+      "defaultsDefault": [
+        106.734375,
+        14,
+        4
+      ],
+      "defaultsDefault ": [
+        111.1796875,
+        14,
+        4
+      ],
+      "defaultsDefault t": [
+        115.625,
+        14,
+        4
+      ],
+      "defaultsDefault te": [
+        124.5234375,
+        14,
+        4
+      ],
+      "defaultsDefault tex": [
+        132.5234375,
+        14,
+        4
+      ],
+      "defaultsDefault text": [
+        136.96875,
+        14,
+        4
+      ],
+      "defaultsDefault textS": [
+        147.640625,
+        14,
+        4
+      ],
+      "defaultsDefault textSe": [
+        156.5390625,
+        14,
+        4
+      ],
+      "defaultsDefault textSec": [
+        164.5390625,
+        14,
+        4
+      ],
+      "defaultsDefault textSeco": [
+        173.4375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecon": [
+        182.3359375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond": [
+        191.234375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond ": [
+        195.6796875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond l": [
+        199.234375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond li": [
+        202.7890625,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond lin": [
+        211.6875,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond line": [
+        220.5859375,
+        14,
+        4
+      ],
+      "defaultsDefault textSecond line ": [
+        225.03125,
+        14,
+        4
+      ],
+      "ef": [
+        13.34375,
+        14,
+        4
+      ],
+      "efa": [
+        22.2421875,
+        14,
+        4
+      ],
+      "efau": [
+        31.140625,
+        14,
+        4
+      ],
+      "efaul": [
+        34.6953125,
+        14,
+        4
+      ],
+      "efault": [
+        39.140625,
+        14,
+        4
+      ],
+      "efaults": [
+        47.140625,
+        14,
+        4
+      ],
+      "efaultsD": [
+        58.6953125,
+        14,
+        4
+      ],
+      "efaultsDe": [
+        67.59375,
+        14,
+        4
+      ],
+      "efaultsDef": [
+        72.0390625,
+        14,
+        4
+      ],
+      "efaultsDefa": [
+        80.9375,
+        14,
+        4
+      ],
+      "efaultsDefau": [
+        89.8359375,
+        14,
+        4
+      ],
+      "efaultsDefaul": [
+        93.390625,
+        14,
+        4
+      ],
+      "efaultsDefault": [
+        97.8359375,
+        14,
+        4
+      ],
+      "efaultsDefault ": [
+        102.28125,
+        14,
+        4
+      ],
+      "efaultsDefault t": [
+        106.7265625,
+        14,
+        4
+      ],
+      "efaultsDefault te": [
+        115.625,
+        14,
+        4
+      ],
+      "efaultsDefault tex": [
+        123.625,
+        14,
+        4
+      ],
+      "efaultsDefault text": [
+        128.0703125,
+        14,
+        4
+      ],
+      "efaultsDefault textS": [
+        138.7421875,
+        14,
+        4
+      ],
+      "efaultsDefault textSe": [
+        147.640625,
+        14,
+        4
+      ],
+      "efaultsDefault textSec": [
+        155.640625,
+        14,
+        4
+      ],
+      "efaultsDefault textSeco": [
+        164.5390625,
+        14,
+        4
+      ],
+      "efaultsDefault textSecon": [
+        173.4375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond": [
+        182.3359375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond ": [
+        186.78125,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond l": [
+        190.3359375,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond li": [
+        193.890625,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond lin": [
+        202.7890625,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond line": [
+        211.6875,
+        14,
+        4
+      ],
+      "efaultsDefault textSecond line ": [
+        216.1328125,
+        14,
+        4
+      ],
+      "f": [
+        4.4453125,
+        14,
+        4
+      ],
+      "fa": [
+        13.34375,
+        14,
+        4
+      ],
+      "fau": [
+        22.2421875,
+        14,
+        4
+      ],
+      "faul": [
+        25.796875,
+        14,
+        4
+      ],
+      "fault": [
+        30.2421875,
+        14,
+        4
+      ],
+      "faults": [
+        38.2421875,
+        14,
+        4
+      ],
+      "faultsD": [
+        49.796875,
+        14,
+        4
+      ],
+      "faultsDe": [
+        58.6953125,
+        14,
+        4
+      ],
+      "faultsDef": [
+        63.140625,
+        14,
+        4
+      ],
+      "faultsDefa": [
+        72.0390625,
+        14,
+        4
+      ],
+      "faultsDefau": [
+        80.9375,
+        14,
+        4
+      ],
+      "faultsDefaul": [
+        84.4921875,
+        14,
+        4
+      ],
+      "faultsDefault": [
+        88.9375,
+        14,
+        4
+      ],
+      "faultsDefault ": [
+        93.3828125,
+        14,
+        4
+      ],
+      "faultsDefault t": [
+        97.828125,
+        14,
+        4
+      ],
+      "faultsDefault te": [
+        106.7265625,
+        14,
+        4
+      ],
+      "faultsDefault tex": [
+        114.7265625,
+        14,
+        4
+      ],
+      "faultsDefault text": [
+        119.171875,
+        14,
+        4
+      ],
+      "faultsDefault textS": [
+        129.84375,
+        14,
+        4
+      ],
+      "faultsDefault textSe": [
+        138.7421875,
+        14,
+        4
+      ],
+      "faultsDefault textSec": [
+        146.7421875,
+        14,
+        4
+      ],
+      "faultsDefault textSeco": [
+        155.640625,
+        14,
+        4
+      ],
+      "faultsDefault textSecon": [
+        164.5390625,
+        14,
+        4
+      ],
+      "faultsDefault textSecond": [
+        173.4375,
+        14,
+        4
+      ],
+      "faultsDefault textSecond ": [
+        177.8828125,
+        14,
+        4
+      ],
+      "faultsDefault textSecond l": [
+        181.4375,
+        14,
+        4
+      ],
+      "faultsDefault textSecond li": [
+        184.9921875,
+        14,
+        4
+      ],
+      "faultsDefault textSecond lin": [
+        193.890625,
+        14,
+        4
+      ],
+      "faultsDefault textSecond line": [
+        202.7890625,
+        14,
+        4
+      ],
+      "faultsDefault textSecond line ": [
+        207.234375,
+        14,
+        4
+      ],
+      "a": [
+        8.8984375,
+        14,
+        4
+      ],
+      "au": [
+        17.796875,
+        14,
+        4
+      ],
+      "aul": [
+        21.3515625,
+        14,
+        4
+      ],
+      "ault": [
+        25.796875,
+        14,
+        4
+      ],
+      "aults": [
+        33.796875,
+        14,
+        4
+      ],
+      "aultsD": [
+        45.3515625,
+        14,
+        4
+      ],
+      "aultsDe": [
+        54.25,
+        14,
+        4
+      ],
+      "aultsDef": [
+        58.6953125,
+        14,
+        4
+      ],
+      "aultsDefa": [
+        67.59375,
+        14,
+        4
+      ],
+      "aultsDefau": [
+        76.4921875,
+        14,
+        4
+      ],
+      "aultsDefaul": [
+        80.046875,
+        14,
+        4
+      ],
+      "aultsDefault": [
+        84.4921875,
+        14,
+        4
+      ],
+      "aultsDefault ": [
+        88.9375,
+        14,
+        4
+      ],
+      "aultsDefault t": [
+        93.3828125,
+        14,
+        4
+      ],
+      "aultsDefault te": [
+        102.28125,
+        14,
+        4
+      ],
+      "aultsDefault tex": [
+        110.28125,
+        14,
+        4
+      ],
+      "aultsDefault text": [
+        114.7265625,
+        14,
+        4
+      ],
+      "aultsDefault textS": [
+        125.3984375,
+        14,
+        4
+      ],
+      "aultsDefault textSe": [
+        134.296875,
+        14,
+        4
+      ],
+      "aultsDefault textSec": [
+        142.296875,
+        14,
+        4
+      ],
+      "aultsDefault textSeco": [
+        151.1953125,
+        14,
+        4
+      ],
+      "aultsDefault textSecon": [
+        160.09375,
+        14,
+        4
+      ],
+      "aultsDefault textSecond": [
+        168.9921875,
+        14,
+        4
+      ],
+      "aultsDefault textSecond ": [
+        173.4375,
+        14,
+        4
+      ],
+      "aultsDefault textSecond l": [
+        176.9921875,
+        14,
+        4
+      ],
+      "aultsDefault textSecond li": [
+        180.546875,
+        14,
+        4
+      ],
+      "aultsDefault textSecond lin": [
+        189.4453125,
+        14,
+        4
+      ],
+      "aultsDefault textSecond line": [
+        198.34375,
+        14,
+        4
+      ],
+      "aultsDefault textSecond line ": [
+        202.7890625,
+        14,
+        4
+      ],
+      "u": [
+        8.8984375,
+        14,
+        4
+      ],
+      "ul": [
+        12.453125,
+        14,
+        4
+      ],
+      "ult": [
+        16.8984375,
+        14,
+        4
+      ],
+      "ults": [
+        24.8984375,
+        14,
+        4
+      ],
+      "ultsD": [
+        36.453125,
+        14,
+        4
+      ],
+      "ultsDe": [
+        45.3515625,
+        14,
+        4
+      ],
+      "ultsDef": [
+        49.796875,
+        14,
+        4
+      ],
+      "ultsDefa": [
+        58.6953125,
+        14,
+        4
+      ],
+      "ultsDefau": [
+        67.59375,
+        14,
+        4
+      ],
+      "ultsDefaul": [
+        71.1484375,
+        14,
+        4
+      ],
+      "ultsDefault": [
+        75.59375,
+        14,
+        4
+      ],
+      "ultsDefault ": [
+        80.0390625,
+        14,
+        4
+      ],
+      "ultsDefault t": [
+        84.484375,
+        14,
+        4
+      ],
+      "ultsDefault te": [
+        93.3828125,
+        14,
+        4
+      ],
+      "ultsDefault tex": [
+        101.3828125,
+        14,
+        4
+      ],
+      "ultsDefault text": [
+        105.828125,
+        14,
+        4
+      ],
+      "ultsDefault textS": [
+        116.5,
+        14,
+        4
+      ],
+      "ultsDefault textSe": [
+        125.3984375,
+        14,
+        4
+      ],
+      "ultsDefault textSec": [
+        133.3984375,
+        14,
+        4
+      ],
+      "ultsDefault textSeco": [
+        142.296875,
+        14,
+        4
+      ],
+      "ultsDefault textSecon": [
+        151.1953125,
+        14,
+        4
+      ],
+      "ultsDefault textSecond": [
+        160.09375,
+        14,
+        4
+      ],
+      "ultsDefault textSecond ": [
+        164.5390625,
+        14,
+        4
+      ],
+      "ultsDefault textSecond l": [
+        168.09375,
+        14,
+        4
+      ],
+      "ultsDefault textSecond li": [
+        171.6484375,
+        14,
+        4
+      ],
+      "ultsDefault textSecond lin": [
+        180.546875,
+        14,
+        4
+      ],
+      "ultsDefault textSecond line": [
+        189.4453125,
+        14,
+        4
+      ],
+      "ultsDefault textSecond line ": [
+        193.890625,
+        14,
+        4
+      ],
+      "l": [
+        3.5546875,
+        14,
+        4
+      ],
+      "lt": [
+        8,
+        14,
+        4
+      ],
+      "lts": [
+        16,
+        14,
+        4
+      ],
+      "ltsD": [
+        27.5546875,
+        14,
+        4
+      ],
+      "ltsDe": [
+        36.453125,
+        14,
+        4
+      ],
+      "ltsDef": [
+        40.8984375,
+        14,
+        4
+      ],
+      "ltsDefa": [
+        49.796875,
+        14,
+        4
+      ],
+      "ltsDefau": [
+        58.6953125,
+        14,
+        4
+      ],
+      "ltsDefaul": [
+        62.25,
+        14,
+        4
+      ],
+      "ltsDefault": [
+        66.6953125,
+        14,
+        4
+      ],
+      "ltsDefault ": [
+        71.140625,
+        14,
+        4
+      ],
+      "ltsDefault t": [
+        75.5859375,
+        14,
+        4
+      ],
+      "ltsDefault te": [
+        84.484375,
+        14,
+        4
+      ],
+      "ltsDefault tex": [
+        92.484375,
+        14,
+        4
+      ],
+      "ltsDefault text": [
+        96.9296875,
+        14,
+        4
+      ],
+      "ltsDefault textS": [
+        107.6015625,
+        14,
+        4
+      ],
+      "ltsDefault textSe": [
+        116.5,
+        14,
+        4
+      ],
+      "ltsDefault textSec": [
+        124.5,
+        14,
+        4
+      ],
+      "ltsDefault textSeco": [
+        133.3984375,
+        14,
+        4
+      ],
+      "ltsDefault textSecon": [
+        142.296875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond": [
+        151.1953125,
+        14,
+        4
+      ],
+      "ltsDefault textSecond ": [
+        155.640625,
+        14,
+        4
+      ],
+      "ltsDefault textSecond l": [
+        159.1953125,
+        14,
+        4
+      ],
+      "ltsDefault textSecond li": [
+        162.75,
+        14,
+        4
+      ],
+      "ltsDefault textSecond lin": [
+        171.6484375,
+        14,
+        4
+      ],
+      "ltsDefault textSecond line": [
+        180.546875,
+        14,
+        4
+      ],
+      "ltsDefault textSecond line ": [
+        184.9921875,
+        14,
+        4
+      ],
+      "t": [
+        4.4453125,
+        14,
+        4
+      ],
+      "ts": [
+        12.4453125,
+        14,
+        4
+      ],
+      "tsD": [
+        24,
+        14,
+        4
+      ],
+      "tsDe": [
+        32.8984375,
+        14,
+        4
+      ],
+      "tsDef": [
+        37.34375,
+        14,
+        4
+      ],
+      "tsDefa": [
+        46.2421875,
+        14,
+        4
+      ],
+      "tsDefau": [
+        55.140625,
+        14,
+        4
+      ],
+      "tsDefaul": [
+        58.6953125,
+        14,
+        4
+      ],
+      "tsDefault": [
+        63.140625,
+        14,
+        4
+      ],
+      "tsDefault ": [
+        67.5859375,
+        14,
+        4
+      ],
+      "tsDefault t": [
+        72.03125,
+        14,
+        4
+      ],
+      "tsDefault te": [
+        80.9296875,
+        14,
+        4
+      ],
+      "tsDefault tex": [
+        88.9296875,
+        14,
+        4
+      ],
+      "tsDefault text": [
+        93.375,
+        14,
+        4
+      ],
+      "tsDefault textS": [
+        104.046875,
+        14,
+        4
+      ],
+      "tsDefault textSe": [
+        112.9453125,
+        14,
+        4
+      ],
+      "tsDefault textSec": [
+        120.9453125,
+        14,
+        4
+      ],
+      "tsDefault textSeco": [
+        129.84375,
+        14,
+        4
+      ],
+      "tsDefault textSecon": [
+        138.7421875,
+        14,
+        4
+      ],
+      "tsDefault textSecond": [
+        147.640625,
+        14,
+        4
+      ],
+      "tsDefault textSecond ": [
+        152.0859375,
+        14,
+        4
+      ],
+      "tsDefault textSecond l": [
+        155.640625,
+        14,
+        4
+      ],
+      "tsDefault textSecond li": [
+        159.1953125,
+        14,
+        4
+      ],
+      "tsDefault textSecond lin": [
+        168.09375,
+        14,
+        4
+      ],
+      "tsDefault textSecond line": [
+        176.9921875,
+        14,
+        4
+      ],
+      "tsDefault textSecond line ": [
+        181.4375,
+        14,
+        4
+      ],
+      "sD": [
+        19.5546875,
+        14,
+        4
+      ],
+      "sDe": [
+        28.453125,
+        14,
+        4
+      ],
+      "sDef": [
+        32.8984375,
+        14,
+        4
+      ],
+      "sDefa": [
+        41.796875,
+        14,
+        4
+      ],
+      "sDefau": [
+        50.6953125,
+        14,
+        4
+      ],
+      "sDefaul": [
+        54.25,
+        14,
+        4
+      ],
+      "sDefault": [
+        58.6953125,
+        14,
+        4
+      ],
+      "sDefault ": [
+        63.140625,
+        14,
+        4
+      ],
+      "sDefault t": [
+        67.5859375,
+        14,
+        4
+      ],
+      "sDefault te": [
+        76.484375,
+        14,
+        4
+      ],
+      "sDefault tex": [
+        84.484375,
+        14,
+        4
+      ],
+      "sDefault text": [
+        88.9296875,
+        14,
+        4
+      ],
+      "sDefault textS": [
+        99.6015625,
+        14,
+        4
+      ],
+      "sDefault textSe": [
+        108.5,
+        14,
+        4
+      ],
+      "sDefault textSec": [
+        116.5,
+        14,
+        4
+      ],
+      "sDefault textSeco": [
+        125.3984375,
+        14,
+        4
+      ],
+      "sDefault textSecon": [
+        134.296875,
+        14,
+        4
+      ],
+      "sDefault textSecond": [
+        143.1953125,
+        14,
+        4
+      ],
+      "sDefault textSecond ": [
+        147.640625,
+        14,
+        4
+      ],
+      "sDefault textSecond l": [
+        151.1953125,
+        14,
+        4
+      ],
+      "sDefault textSecond li": [
+        154.75,
+        14,
+        4
+      ],
+      "sDefault textSecond lin": [
+        163.6484375,
+        14,
+        4
+      ],
+      "sDefault textSecond line": [
+        172.546875,
+        14,
+        4
+      ],
+      "sDefault textSecond line ": [
+        176.9921875,
+        14,
+        4
+      ],
+      "D": [
+        11.5546875,
+        14,
+        4
+      ],
+      "De": [
+        20.453125,
+        14,
+        4
+      ],
+      "Def": [
+        24.8984375,
+        14,
+        4
+      ],
+      "Defa": [
+        33.796875,
+        14,
+        4
+      ],
+      "Defau": [
+        42.6953125,
+        14,
+        4
+      ],
+      "Defaul": [
+        46.25,
+        14,
+        4
+      ],
+      "Default": [
+        50.6953125,
+        14,
+        4
+      ],
+      "Default ": [
+        55.140625,
+        14,
+        4
+      ],
+      "Default t": [
+        59.5859375,
+        14,
+        4
+      ],
+      "Default te": [
+        68.484375,
+        14,
+        4
+      ],
+      "Default tex": [
+        76.484375,
+        14,
+        4
+      ],
+      "Default text": [
+        80.9296875,
+        14,
+        4
+      ],
+      "Default textS": [
+        91.6015625,
+        14,
+        4
+      ],
+      "Default textSe": [
+        100.5,
+        14,
+        4
+      ],
+      "Default textSec": [
+        108.5,
+        14,
+        4
+      ],
+      "Default textSeco": [
+        117.3984375,
+        14,
+        4
+      ],
+      "Default textSecon": [
+        126.296875,
+        14,
+        4
+      ],
+      "Default textSecond": [
+        135.1953125,
+        14,
+        4
+      ],
+      "Default textSecond ": [
+        139.640625,
+        14,
+        4
+      ],
+      "Default textSecond l": [
+        143.1953125,
+        14,
+        4
+      ],
+      "Default textSecond li": [
+        146.75,
+        14,
+        4
+      ],
+      "Default textSecond lin": [
+        155.6484375,
+        14,
+        4
+      ],
+      "Default textSecond line": [
+        164.546875,
+        14,
+        4
+      ],
+      "Default textSecond line ": [
+        168.9921875,
+        14,
+        4
+      ],
+      "efault ": [
+        43.5859375,
+        14,
+        4
+      ],
+      "efault t": [
+        48.03125,
+        14,
+        4
+      ],
+      "efault te": [
+        56.9296875,
+        14,
+        4
+      ],
+      "efault tex": [
+        64.9296875,
+        14,
+        4
+      ],
+      "efault text": [
+        69.375,
+        14,
+        4
+      ],
+      "efault textS": [
+        80.046875,
+        14,
+        4
+      ],
+      "efault textSe": [
+        88.9453125,
+        14,
+        4
+      ],
+      "efault textSec": [
+        96.9453125,
+        14,
+        4
+      ],
+      "efault textSeco": [
+        105.84375,
+        14,
+        4
+      ],
+      "efault textSecon": [
+        114.7421875,
+        14,
+        4
+      ],
+      "efault textSecond": [
+        123.640625,
+        14,
+        4
+      ],
+      "efault textSecond ": [
+        128.0859375,
+        14,
+        4
+      ],
+      "efault textSecond l": [
+        131.640625,
+        14,
+        4
+      ],
+      "efault textSecond li": [
+        135.1953125,
+        14,
+        4
+      ],
+      "efault textSecond lin": [
+        144.09375,
+        14,
+        4
+      ],
+      "efault textSecond line": [
+        152.9921875,
+        14,
+        4
+      ],
+      "efault textSecond line ": [
+        157.4375,
+        14,
+        4
+      ],
+      "fault ": [
+        34.6875,
+        14,
+        4
+      ],
+      "fault t": [
+        39.1328125,
+        14,
+        4
+      ],
+      "fault te": [
+        48.03125,
+        14,
+        4
+      ],
+      "fault tex": [
+        56.03125,
+        14,
+        4
+      ],
+      "fault text": [
+        60.4765625,
+        14,
+        4
+      ],
+      "fault textS": [
+        71.1484375,
+        14,
+        4
+      ],
+      "fault textSe": [
+        80.046875,
+        14,
+        4
+      ],
+      "fault textSec": [
+        88.046875,
+        14,
+        4
+      ],
+      "fault textSeco": [
+        96.9453125,
+        14,
+        4
+      ],
+      "fault textSecon": [
+        105.84375,
+        14,
+        4
+      ],
+      "fault textSecond": [
+        114.7421875,
+        14,
+        4
+      ],
+      "fault textSecond ": [
+        119.1875,
+        14,
+        4
+      ],
+      "fault textSecond l": [
+        122.7421875,
+        14,
+        4
+      ],
+      "fault textSecond li": [
+        126.296875,
+        14,
+        4
+      ],
+      "fault textSecond lin": [
+        135.1953125,
+        14,
+        4
+      ],
+      "fault textSecond line": [
+        144.09375,
+        14,
+        4
+      ],
+      "fault textSecond line ": [
+        148.5390625,
+        14,
+        4
+      ],
+      "ault ": [
+        30.2421875,
+        14,
+        4
+      ],
+      "ault t": [
+        34.6875,
+        14,
+        4
+      ],
+      "ault te": [
+        43.5859375,
+        14,
+        4
+      ],
+      "ault tex": [
+        51.5859375,
+        14,
+        4
+      ],
+      "ault text": [
+        56.03125,
+        14,
+        4
+      ],
+      "ault textS": [
+        66.703125,
+        14,
+        4
+      ],
+      "ault textSe": [
+        75.6015625,
+        14,
+        4
+      ],
+      "ault textSec": [
+        83.6015625,
+        14,
+        4
+      ],
+      "ault textSeco": [
+        92.5,
+        14,
+        4
+      ],
+      "ault textSecon": [
+        101.3984375,
+        14,
+        4
+      ],
+      "ault textSecond": [
+        110.296875,
+        14,
+        4
+      ],
+      "ault textSecond ": [
+        114.7421875,
+        14,
+        4
+      ],
+      "ault textSecond l": [
+        118.296875,
+        14,
+        4
+      ],
+      "ault textSecond li": [
+        121.8515625,
+        14,
+        4
+      ],
+      "ault textSecond lin": [
+        130.75,
+        14,
+        4
+      ],
+      "ault textSecond line": [
+        139.6484375,
+        14,
+        4
+      ],
+      "ault textSecond line ": [
+        144.09375,
+        14,
+        4
+      ],
+      "ult ": [
+        21.34375,
+        14,
+        4
+      ],
+      "ult t": [
+        25.7890625,
+        14,
+        4
+      ],
+      "ult te": [
+        34.6875,
+        14,
+        4
+      ],
+      "ult tex": [
+        42.6875,
+        14,
+        4
+      ],
+      "ult text": [
+        47.1328125,
+        14,
+        4
+      ],
+      "ult textS": [
+        57.8046875,
+        14,
+        4
+      ],
+      "ult textSe": [
+        66.703125,
+        14,
+        4
+      ],
+      "ult textSec": [
+        74.703125,
+        14,
+        4
+      ],
+      "ult textSeco": [
+        83.6015625,
+        14,
+        4
+      ],
+      "ult textSecon": [
+        92.5,
+        14,
+        4
+      ],
+      "ult textSecond": [
+        101.3984375,
+        14,
+        4
+      ],
+      "ult textSecond ": [
+        105.84375,
+        14,
+        4
+      ],
+      "ult textSecond l": [
+        109.3984375,
+        14,
+        4
+      ],
+      "ult textSecond li": [
+        112.953125,
+        14,
+        4
+      ],
+      "ult textSecond lin": [
+        121.8515625,
+        14,
+        4
+      ],
+      "ult textSecond line": [
+        130.75,
+        14,
+        4
+      ],
+      "ult textSecond line ": [
+        135.1953125,
+        14,
+        4
+      ],
+      "lt ": [
+        12.4453125,
+        14,
+        4
+      ],
+      "lt t": [
+        16.890625,
+        14,
+        4
+      ],
+      "lt te": [
+        25.7890625,
+        14,
+        4
+      ],
+      "lt tex": [
+        33.7890625,
+        14,
+        4
+      ],
+      "lt text": [
+        38.234375,
+        14,
+        4
+      ],
+      "lt textS": [
+        48.90625,
+        14,
+        4
+      ],
+      "lt textSe": [
+        57.8046875,
+        14,
+        4
+      ],
+      "lt textSec": [
+        65.8046875,
+        14,
+        4
+      ],
+      "lt textSeco": [
+        74.703125,
+        14,
+        4
+      ],
+      "lt textSecon": [
+        83.6015625,
+        14,
+        4
+      ],
+      "lt textSecond": [
+        92.5,
+        14,
+        4
+      ],
+      "lt textSecond ": [
+        96.9453125,
+        14,
+        4
+      ],
+      "lt textSecond l": [
+        100.5,
+        14,
+        4
+      ],
+      "lt textSecond li": [
+        104.0546875,
+        14,
+        4
+      ],
+      "lt textSecond lin": [
+        112.953125,
+        14,
+        4
+      ],
+      "lt textSecond line": [
+        121.8515625,
+        14,
+        4
+      ],
+      "lt textSecond line ": [
+        126.296875,
+        14,
+        4
+      ],
+      "t ": [
+        8.890625,
+        14,
+        4
+      ],
+      "t t": [
+        13.3359375,
+        14,
+        4
+      ],
+      "t te": [
+        22.234375,
+        14,
+        4
+      ],
+      "t tex": [
+        30.234375,
+        14,
+        4
+      ],
+      "t text": [
+        34.6796875,
+        14,
+        4
+      ],
+      "t textS": [
+        45.3515625,
+        14,
+        4
+      ],
+      "t textSe": [
+        54.25,
+        14,
+        4
+      ],
+      "t textSec": [
+        62.25,
+        14,
+        4
+      ],
+      "t textSeco": [
+        71.1484375,
+        14,
+        4
+      ],
+      "t textSecon": [
+        80.046875,
+        14,
+        4
+      ],
+      "t textSecond": [
+        88.9453125,
+        14,
+        4
+      ],
+      "t textSecond ": [
+        93.390625,
+        14,
+        4
+      ],
+      "t textSecond l": [
+        96.9453125,
+        14,
+        4
+      ],
+      "t textSecond li": [
+        100.5,
+        14,
+        4
+      ],
+      "t textSecond lin": [
+        109.3984375,
+        14,
+        4
+      ],
+      "t textSecond line": [
+        118.296875,
+        14,
+        4
+      ],
+      "t textSecond line ": [
+        122.7421875,
+        14,
+        4
+      ],
+      " t": [
+        8.890625,
+        14,
+        4
+      ],
+      " te": [
+        17.7890625,
+        14,
+        4
+      ],
+      " tex": [
+        25.7890625,
+        14,
+        4
+      ],
+      " text": [
+        30.234375,
+        14,
+        4
+      ],
+      " textS": [
+        40.90625,
+        14,
+        4
+      ],
+      " textSe": [
+        49.8046875,
+        14,
+        4
+      ],
+      " textSec": [
+        57.8046875,
+        14,
+        4
+      ],
+      " textSeco": [
+        66.703125,
+        14,
+        4
+      ],
+      " textSecon": [
+        75.6015625,
+        14,
+        4
+      ],
+      " textSecond": [
+        84.5,
+        14,
+        4
+      ],
+      " textSecond ": [
+        88.9453125,
+        14,
+        4
+      ],
+      " textSecond l": [
+        92.5,
+        14,
+        4
+      ],
+      " textSecond li": [
+        96.0546875,
+        14,
+        4
+      ],
+      " textSecond lin": [
+        104.953125,
+        14,
+        4
+      ],
+      " textSecond line": [
+        113.8515625,
+        14,
+        4
+      ],
+      " textSecond line ": [
+        118.296875,
+        14,
+        4
+      ],
+      "te": [
+        13.34375,
+        14,
+        4
+      ],
+      "tex": [
+        21.34375,
+        14,
+        4
+      ],
+      "text": [
+        25.7890625,
+        14,
+        4
+      ],
+      "textS": [
+        36.4609375,
+        14,
+        4
+      ],
+      "textSe": [
+        45.359375,
+        14,
+        4
+      ],
+      "textSec": [
+        53.359375,
+        14,
+        4
+      ],
+      "textSeco": [
+        62.2578125,
+        14,
+        4
+      ],
+      "textSecon": [
+        71.15625,
+        14,
+        4
+      ],
+      "textSecond": [
+        80.0546875,
+        14,
+        4
+      ],
+      "textSecond ": [
+        84.5,
+        14,
+        4
+      ],
+      "textSecond l": [
+        88.0546875,
+        14,
+        4
+      ],
+      "textSecond li": [
+        91.609375,
+        14,
+        4
+      ],
+      "textSecond lin": [
+        100.5078125,
+        14,
+        4
+      ],
+      "textSecond line": [
+        109.40625,
+        14,
+        4
+      ],
+      "textSecond line ": [
+        113.8515625,
+        14,
+        4
+      ],
+      "ex": [
+        16.8984375,
+        14,
+        4
+      ],
+      "ext": [
+        21.34375,
+        14,
+        4
+      ],
+      "extS": [
+        32.015625,
+        14,
+        4
+      ],
+      "extSe": [
+        40.9140625,
+        14,
+        4
+      ],
+      "extSec": [
+        48.9140625,
+        14,
+        4
+      ],
+      "extSeco": [
+        57.8125,
+        14,
+        4
+      ],
+      "extSecon": [
+        66.7109375,
+        14,
+        4
+      ],
+      "extSecond": [
+        75.609375,
+        14,
+        4
+      ],
+      "extSecond ": [
+        80.0546875,
+        14,
+        4
+      ],
+      "extSecond l": [
+        83.609375,
+        14,
+        4
+      ],
+      "extSecond li": [
+        87.1640625,
+        14,
+        4
+      ],
+      "extSecond lin": [
+        96.0625,
+        14,
+        4
+      ],
+      "extSecond line": [
+        104.9609375,
+        14,
+        4
+      ],
+      "extSecond line ": [
+        109.40625,
+        14,
+        4
+      ],
+      "x": [
+        8,
+        14,
+        4
+      ],
+      "xt": [
+        12.4453125,
+        14,
+        4
+      ],
+      "xtS": [
+        23.1171875,
+        14,
+        4
+      ],
+      "xtSe": [
+        32.015625,
+        14,
+        4
+      ],
+      "xtSec": [
+        40.015625,
+        14,
+        4
+      ],
+      "xtSeco": [
+        48.9140625,
+        14,
+        4
+      ],
+      "xtSecon": [
+        57.8125,
+        14,
+        4
+      ],
+      "xtSecond": [
+        66.7109375,
+        14,
+        4
+      ],
+      "xtSecond ": [
+        71.15625,
+        14,
+        4
+      ],
+      "xtSecond l": [
+        74.7109375,
+        14,
+        4
+      ],
+      "xtSecond li": [
+        78.265625,
+        14,
+        4
+      ],
+      "xtSecond lin": [
+        87.1640625,
+        14,
+        4
+      ],
+      "xtSecond line": [
+        96.0625,
+        14,
+        4
+      ],
+      "xtSecond line ": [
+        100.5078125,
+        14,
+        4
+      ],
+      "tS": [
+        15.1171875,
+        14,
+        4
+      ],
+      "tSe": [
+        24.015625,
+        14,
+        4
+      ],
+      "tSec": [
+        32.015625,
+        14,
+        4
+      ],
+      "tSeco": [
+        40.9140625,
+        14,
+        4
+      ],
+      "tSecon": [
+        49.8125,
+        14,
+        4
+      ],
+      "tSecond": [
+        58.7109375,
+        14,
+        4
+      ],
+      "tSecond ": [
+        63.15625,
+        14,
+        4
+      ],
+      "tSecond l": [
+        66.7109375,
+        14,
+        4
+      ],
+      "tSecond li": [
+        70.265625,
+        14,
+        4
+      ],
+      "tSecond lin": [
+        79.1640625,
+        14,
+        4
+      ],
+      "tSecond line": [
+        88.0625,
+        14,
+        4
+      ],
+      "tSecond line ": [
+        92.5078125,
+        14,
+        4
+      ],
+      "S": [
+        10.671875,
+        14,
+        4
+      ],
+      "Se": [
+        19.5703125,
+        14,
+        4
+      ],
+      "Sec": [
+        27.5703125,
+        14,
+        4
+      ],
+      "Seco": [
+        36.46875,
+        14,
+        4
+      ],
+      "Secon": [
+        45.3671875,
+        14,
+        4
+      ],
+      "Second": [
+        54.265625,
+        14,
+        4
+      ],
+      "Second ": [
+        58.7109375,
+        14,
+        4
+      ],
+      "Second l": [
+        62.265625,
+        14,
+        4
+      ],
+      "Second li": [
+        65.8203125,
+        14,
+        4
+      ],
+      "Second lin": [
+        74.71875,
+        14,
+        4
+      ],
+      "Second line": [
+        83.6171875,
+        14,
+        4
+      ],
+      "Second line ": [
+        88.0625,
+        14,
+        4
+      ],
+      "ec": [
+        16.8984375,
+        14,
+        4
+      ],
+      "eco": [
+        25.796875,
+        14,
+        4
+      ],
+      "econ": [
+        34.6953125,
+        14,
+        4
+      ],
+      "econd": [
+        43.59375,
+        14,
+        4
+      ],
+      "econd ": [
+        48.0390625,
+        14,
+        4
+      ],
+      "econd l": [
+        51.59375,
+        14,
+        4
+      ],
+      "econd li": [
+        55.1484375,
+        14,
+        4
+      ],
+      "econd lin": [
+        64.046875,
+        14,
+        4
+      ],
+      "econd line": [
+        72.9453125,
+        14,
+        4
+      ],
+      "econd line ": [
+        77.390625,
+        14,
+        4
+      ],
+      "c": [
+        8,
+        14,
+        4
+      ],
+      "co": [
+        16.8984375,
+        14,
+        4
+      ],
+      "con": [
+        25.796875,
+        14,
+        4
+      ],
+      "cond": [
+        34.6953125,
+        14,
+        4
+      ],
+      "cond ": [
+        39.140625,
+        14,
+        4
+      ],
+      "cond l": [
+        42.6953125,
+        14,
+        4
+      ],
+      "cond li": [
+        46.25,
+        14,
+        4
+      ],
+      "cond lin": [
+        55.1484375,
+        14,
+        4
+      ],
+      "cond line": [
+        64.046875,
+        14,
+        4
+      ],
+      "cond line ": [
+        68.4921875,
+        14,
+        4
+      ],
+      "on": [
+        17.796875,
+        14,
+        4
+      ],
+      "ond": [
+        26.6953125,
+        14,
+        4
+      ],
+      "ond ": [
+        31.140625,
+        14,
+        4
+      ],
+      "ond l": [
+        34.6953125,
+        14,
+        4
+      ],
+      "ond li": [
+        38.25,
+        14,
+        4
+      ],
+      "ond lin": [
+        47.1484375,
+        14,
+        4
+      ],
+      "ond line": [
+        56.046875,
+        14,
+        4
+      ],
+      "ond line ": [
+        60.4921875,
+        14,
+        4
+      ],
+      "n": [
+        8.8984375,
+        14,
+        4
+      ],
+      "nd": [
+        17.796875,
+        14,
+        4
+      ],
+      "nd ": [
+        22.2421875,
+        14,
+        4
+      ],
+      "nd l": [
+        25.796875,
+        14,
+        4
+      ],
+      "nd li": [
+        29.3515625,
+        14,
+        4
+      ],
+      "nd lin": [
+        38.25,
+        14,
+        4
+      ],
+      "nd line": [
+        47.1484375,
+        14,
+        4
+      ],
+      "nd line ": [
+        51.59375,
+        14,
+        4
+      ],
+      "d ": [
+        13.34375,
+        14,
+        4
+      ],
+      "d l": [
+        16.8984375,
+        14,
+        4
+      ],
+      "d li": [
+        20.453125,
+        14,
+        4
+      ],
+      "d lin": [
+        29.3515625,
+        14,
+        4
+      ],
+      "d line": [
+        38.25,
+        14,
+        4
+      ],
+      "d line ": [
+        42.6953125,
+        14,
+        4
+      ],
+      " l": [
+        8,
+        14,
+        4
+      ],
+      " li": [
+        11.5546875,
+        14,
+        4
+      ],
+      " lin": [
+        20.453125,
+        14,
+        4
+      ],
+      " line": [
+        29.3515625,
+        14,
+        4
+      ],
+      " line ": [
+        33.796875,
+        14,
+        4
+      ],
+      "li": [
+        7.109375,
+        14,
+        4
+      ],
+      "lin": [
+        16.0078125,
+        14,
+        4
+      ],
+      "line": [
+        24.90625,
+        14,
+        4
+      ],
+      "line ": [
+        29.3515625,
+        14,
+        4
+      ],
+      "i": [
+        3.5546875,
+        14,
+        4
+      ],
+      "in": [
+        12.453125,
+        14,
+        4
+      ],
+      "ine": [
+        21.3515625,
+        14,
+        4
+      ],
+      "ine ": [
+        25.796875,
+        14,
+        4
+      ],
+      "ne": [
+        17.796875,
+        14,
+        4
+      ],
+      "ne ": [
+        22.2421875,
+        14,
+        4
+      ],
+      "e ": [
+        13.34375,
+        14,
+        4
+      ]
+    }
+  },
+  "normalMetrics": {
+    "[\"arial\",16,400,\"ltr\",\"normal\",0,0]": {
+      "lineHeight": 18,
+      "text": "M",
+      "method": "off-flow-independent-inline-block",
+      "computedFont": "16px Arial"
+    },
+    "[\"times\",16,400,\"ltr\",\"normal\",0,0]": {
+      "lineHeight": 18,
+      "text": "M",
+      "method": "off-flow-independent-inline-block",
+      "computedFont": "16px Times"
+    },
+    "[\"sans-serif\",16,400,\"ltr\",\"normal\",0,0]": {
+      "lineHeight": 18,
+      "text": "M",
+      "method": "off-flow-independent-inline-block",
+      "computedFont": "16px sans-serif"
+    }
+  },
+  "probes": [
+    {
+      "element": "overlay",
+      "point": [
+        32,
+        20
+      ],
+      "devicePixel": [
+        64,
+        40
+      ],
+      "pixelCenter": [
+        32.25,
+        20.25
+      ],
+      "opacityControl": {
+        "kind": "isolated-solid-group",
+        "opacity": 0.5,
+        "isolated": [
+          15,
+          132,
+          135,
+          255
+        ],
+        "nonisolated": [
+          56,
+          124,
+          100,
+          255
+        ]
+      },
+      "rgba": [
+        15,
+        132,
+        135,
+        255
+      ]
+    },
+    {
+      "element": "stripe",
+      "point": [
+        32,
+        24
+      ],
+      "devicePixel": [
+        64,
+        48
+      ],
+      "pixelCenter": [
+        32.25,
+        24.25
+      ],
+      "opacityControl": {
+        "kind": "isolated-solid-group",
+        "opacity": 0.5,
+        "isolated": [
+          15,
+          132,
+          135,
+          255
+        ],
+        "nonisolated": [
+          56,
+          124,
+          100,
+          255
+        ]
+      },
+      "rgba": [
+        15,
+        132,
+        135,
+        255
+      ]
+    },
+    {
+      "element": "clip",
+      "point": [
+        28,
+        76
+      ],
+      "devicePixel": [
+        56,
+        152
+      ],
+      "pixelCenter": [
+        28.25,
+        76.25
+      ],
+      "rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "normalLineHeight": 18,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "profile": {
+    "id": "mobile-dpr2",
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "sourceSha256": "e0901459bc03060738e1afc569b9c49db3f6694c7a18f9fc40427f8e8f7a0386",
+  "screenshotSha256": "29b6b2eace68045bef97f41a4d66d246f94799e94e5825123263971f8e0aecbb",
+  "screenshotSize": [
+    780,
+    1688
+  ],
+  "deviceDefaultFont": {
+    "sourceReference": "chrome/ua-defaults-mobile-dpr2.json",
+    "family": "Times",
+    "size": 16,
+    "weight": 400,
+    "direction": "ltr",
+    "style": "normal",
+    "normalLineHeight": 18
+  },
+  "metricSources": {
+    "[\"times\",16,400,\"ltr\",\"normal\",0,0]": "chrome/ua-defaults-mobile-dpr2.json",
+    "[\"sans-serif\",16,400,\"ltr\",\"normal\",0,0]": "chrome/ua-defaults-mobile-dpr2.json"
+  }
+}

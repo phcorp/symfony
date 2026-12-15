@@ -1,0 +1,6376 @@
+{
+  "metadata": {
+    "purpose": "Independent Chrome writing-mode grammar, canonical aliases, invalid declarations, inheritance, computed-time custom properties and supports conditions. Geometry is captured but these references assert computed writing mode. CSS-wide keywords substituted through var fallback are included; layered reversion is a separate cascade concern."
+  },
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "properties": [
+    "writing-mode",
+    "direction"
+  ],
+  "scenes": [
+    {
+      "name": "horizontal-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:horizontal-tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:horizontal-tb'>Text</div></div>"
+    },
+    {
+      "name": "vertical-rl",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical-rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:vertical-rl'>Text</div></div>"
+    },
+    {
+      "name": "vertical-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical-lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:vertical-lr'>Text</div></div>"
+    },
+    {
+      "name": "sideways-rl",
+      "selector": "#target",
+      "declarations": "writing-mode:sideways-rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:sideways-rl'>Text</div></div>"
+    },
+    {
+      "name": "sideways-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:sideways-lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:sideways-lr'>Text</div></div>"
+    },
+    {
+      "name": "tb-rl",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:tb-rl'>Text</div></div>"
+    },
+    {
+      "name": "tb",
+      "selector": "#target",
+      "declarations": "writing-mode:tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:tb'>Text</div></div>"
+    },
+    {
+      "name": "tb-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:tb-lr'>Text</div></div>"
+    },
+    {
+      "name": "lr",
+      "selector": "#target",
+      "declarations": "writing-mode:lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:lr'>Text</div></div>"
+    },
+    {
+      "name": "lr-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:lr-tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:lr-tb'>Text</div></div>"
+    },
+    {
+      "name": "rl",
+      "selector": "#target",
+      "declarations": "writing-mode:rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:rl'>Text</div></div>"
+    },
+    {
+      "name": "rl-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:rl-tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:rl-tb'>Text</div></div>"
+    },
+    {
+      "name": "vertical",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:vertical'>Text</div></div>"
+    },
+    {
+      "name": "horizontal",
+      "selector": "#target",
+      "declarations": "writing-mode:horizontal",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:horizontal'>Text</div></div>"
+    },
+    {
+      "name": "bogus",
+      "selector": "#target",
+      "declarations": "writing-mode:bogus",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:bogus'>Text</div></div>"
+    },
+    {
+      "name": "VERTICAL-LR",
+      "selector": "#target",
+      "declarations": "writing-mode:VERTICAL-LR",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:VERTICAL-LR'>Text</div></div>"
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "selector": "#target",
+      "declarations": "writing-mode:\"vertical-rl\"",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:\"vertical-rl\"'>Text</div></div>"
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical-rl vertical-lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style='writing-mode:vertical-rl vertical-lr'>Text</div></div>"
+    },
+    {
+      "name": "earlier-valid",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical-rl;writing-mode:vertical",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:horizontal-tb\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:vertical\">Text</div></div>"
+    },
+    {
+      "name": "invalid-inherits",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical\">Text</div></div>"
+    },
+    {
+      "name": "initial",
+      "selector": "#target",
+      "declarations": "writing-mode:initial",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:initial\">Text</div></div>"
+    },
+    {
+      "name": "unset",
+      "selector": "#target",
+      "declarations": "writing-mode:unset",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:unset\">Text</div></div>"
+    },
+    {
+      "name": "inherit",
+      "selector": "#target",
+      "declarations": "writing-mode:inherit",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:inherit\">Text</div></div>"
+    },
+    {
+      "name": "invalid-var",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical-rl;--mode:vertical;writing-mode:var(--mode)",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;--mode:vertical;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "valid-var",
+      "selector": "#target",
+      "declarations": "--mode:vertical-rl;writing-mode:var(--mode)",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "uppercase-var",
+      "selector": "#target",
+      "declarations": "--mode:VERTICAL-RL;writing-mode:var(--mode)",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div id=\"parent\" style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:VERTICAL-RL;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "svg tb-rl",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:tb-rl\">Text</text></svg>"
+    },
+    {
+      "name": "svg tb",
+      "selector": "#target",
+      "declarations": "writing-mode:tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:tb\">Text</text></svg>"
+    },
+    {
+      "name": "svg tb-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:tb-lr\">Text</text></svg>"
+    },
+    {
+      "name": "svg lr",
+      "selector": "#target",
+      "declarations": "writing-mode:lr",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:lr\">Text</text></svg>"
+    },
+    {
+      "name": "svg lr-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:lr-tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:lr-tb\">Text</text></svg>"
+    },
+    {
+      "name": "svg rl",
+      "selector": "#target",
+      "declarations": "writing-mode:rl",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:rl\">Text</text></svg>"
+    },
+    {
+      "name": "svg rl-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:rl-tb",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:rl-tb\">Text</text></svg>"
+    },
+    {
+      "name": "svg vertical",
+      "selector": "#target",
+      "declarations": "writing-mode:vertical",
+      "parentMode": "horizontal-tb",
+      "html": "<!doctype html><svg><text id=\"target\" style=\"writing-mode:vertical\">Text</text></svg>"
+    },
+    {
+      "name": "supports vertical",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:vertical){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "supports vertical-rl",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:vertical-rl){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-lr",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:tb-lr\">Text</div></div>"
+    },
+    {
+      "name": "supports alias tb-lr",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:tb-lr){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias lr",
+      "selector": "#target",
+      "declarations": "writing-mode:lr",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:lr\">Text</div></div>"
+    },
+    {
+      "name": "supports alias lr",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:lr){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:lr-tb",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:lr-tb\">Text</div></div>"
+    },
+    {
+      "name": "supports alias lr-tb",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:lr-tb){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias rl",
+      "selector": "#target",
+      "declarations": "writing-mode:rl",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:rl\">Text</div></div>"
+    },
+    {
+      "name": "supports alias rl",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:rl){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "selector": "#target",
+      "declarations": "writing-mode:rl-tb",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:rl-tb\">Text</div></div>"
+    },
+    {
+      "name": "supports alias rl-tb",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:rl-tb){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias tb",
+      "selector": "#target",
+      "declarations": "writing-mode:tb",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:tb\">Text</div></div>"
+    },
+    {
+      "name": "supports alias tb",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:tb){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "selector": "#target",
+      "declarations": "writing-mode:tb-rl",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:tb-rl\">Text</div></div>"
+    },
+    {
+      "name": "supports alias tb-rl",
+      "selector": "#target",
+      "html": "<!doctype html><style>@supports(writing-mode:tb-rl){#target{writing-mode:vertical-lr}}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "INITIAL",
+      "selector": "#target",
+      "declarations": "writing-mode:INITIAL",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:INITIAL\">Text</div></div>"
+    },
+    {
+      "name": "UNSET",
+      "selector": "#target",
+      "declarations": "writing-mode:UNSET",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:UNSET\">Text</div></div>"
+    },
+    {
+      "name": "INHERIT",
+      "selector": "#target",
+      "declarations": "writing-mode:INHERIT",
+      "parentMode": "vertical-lr",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:INHERIT\">Text</div></div>"
+    },
+    {
+      "name": "fallback initial",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,initial)\">Text</div></div>"
+    },
+    {
+      "name": "fallback inherit",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,inherit)\">Text</div></div>"
+    },
+    {
+      "name": "fallback unset",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,unset)\">Text</div></div>"
+    },
+    {
+      "name": "fallback revert",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,revert)\">Text</div></div>"
+    },
+    {
+      "name": "fallback revert-layer",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,revert-layer)\">Text</div></div>"
+    },
+    {
+      "name": "fallback INITIAL",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"writing-mode:vertical-rl;writing-mode:var(--missing,INITIAL)\">Text</div></div>"
+    },
+    {
+      "name": "variable initial",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:initial;writing-mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "variable inherit",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:inherit;writing-mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "variable unset",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:unset;writing-mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "variable revert",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:revert;writing-mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "variable revert-layer",
+      "selector": "#target",
+      "html": "<!doctype html><div style=\"writing-mode:vertical-lr\"><div id=\"target\" style=\"--mode:revert-layer;writing-mode:vertical-rl;writing-mode:var(--mode)\">Text</div></div>"
+    },
+    {
+      "name": "pseudo invalid",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "--mode:vertical;writing-mode:var(--mode)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";--mode:vertical;writing-mode:var(--mode)}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "pseudo uppercase",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "--mode:VERTICAL-RL;writing-mode:var(--mode)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";--mode:VERTICAL-RL;writing-mode:var(--mode)}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "pseudo initial",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "writing-mode:var(--missing,initial)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";writing-mode:var(--missing,initial)}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "pseudo inherit",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "writing-mode:var(--missing,inherit)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";writing-mode:var(--missing,inherit)}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "pseudo unset",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "writing-mode:var(--missing,unset)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";writing-mode:var(--missing,unset)}</style><div id=\"target\">Text</div>"
+    },
+    {
+      "name": "pseudo revert",
+      "selector": "#target",
+      "pseudo": "::before",
+      "declarations": "writing-mode:var(--missing,revert)",
+      "html": "<!doctype html><style>#target{writing-mode:vertical-lr}#target::before{content:\"X\";writing-mode:var(--missing,revert)}</style><div id=\"target\">Text</div>"
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89",
+  "records": [
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 374
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 752
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "horizontal-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "vertical-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "sideways-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "sideways-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "tb-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "lr-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "rl-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "horizontal",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "bogus",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "VERTICAL-LR",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "\"vertical-rl\"",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "vertical-rl vertical-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "earlier-valid",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-inherits",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "initial",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "unset",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherit",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "invalid-var",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "valid-var",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "uppercase-var",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "svg tb-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.21875,
+      "width": 18
+    },
+    {
+      "name": "svg tb-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg lr-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg rl-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "svg vertical",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.21875
+    },
+    {
+      "name": "supports vertical",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "supports vertical-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 1424
+    },
+    {
+      "name": "inherited alias lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias lr-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias lr-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias rl-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "supports alias rl-tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "inherited alias tb-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "supports alias tb-rl",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INITIAL",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "UNSET",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "INHERIT",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback initial",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "fallback inherit",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback unset",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback revert-layer",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "fallback INITIAL",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 18,
+      "width": 28.203125
+    },
+    {
+      "name": "variable initial",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable inherit",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable unset",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "variable revert-layer",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 28.203125,
+      "width": 18
+    },
+    {
+      "name": "pseudo invalid",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo uppercase",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-rl",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo initial",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "horizontal-tb",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 23
+    },
+    {
+      "name": "pseudo inherit",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo unset",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    },
+    {
+      "name": "pseudo revert",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "styles": {
+        "writing-mode": "vertical-lr",
+        "direction": "ltr"
+      },
+      "height": 39.765625,
+      "width": 18
+    }
+  ]
+}

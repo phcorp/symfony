@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "purpose": "Native CSS intrinsic-size transition midpoint, sampled by pausing the CSS transition at 500ms. Device-metric tests scale resolved geometry independently."
+  },
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "0px auto",
+      "html": "<!doctype html><style>html,body{margin:0;width:240px}#ref{height:0px;overflow:hidden;interpolate-size:allow-keywords;transition:height 1s linear}#ref.open{height:auto}</style><div id=\"ref\"><div id=\"item\" style=\"height:10.25px\"></div><div style=\"height:20.5px\"></div></div><script>const box=document.getElementById(\"ref\");box.getBoundingClientRect();box.className=\"open\";box.getBoundingClientRect();for(const animation of box.getAnimations()){animation.pause();animation.currentTime=500;}box.getBoundingClientRect();</script>",
+      "rects": [
+        [
+          0,
+          0,
+          240,
+          15.375
+        ],
+        [
+          0,
+          0,
+          240,
+          10.25
+        ]
+      ]
+    },
+    {
+      "name": "4px auto",
+      "html": "<!doctype html><style>html,body{margin:0;width:240px}#ref{height:4px;overflow:hidden;interpolate-size:allow-keywords;transition:height 1s linear}#ref.open{height:auto}</style><div id=\"ref\"><div id=\"item\" style=\"height:10.25px\"></div><div style=\"height:20.5px\"></div></div><script>const box=document.getElementById(\"ref\");box.getBoundingClientRect();box.className=\"open\";box.getBoundingClientRect();for(const animation of box.getAnimations()){animation.pause();animation.currentTime=500;}box.getBoundingClientRect();</script>",
+      "rects": [
+        [
+          0,
+          0,
+          240,
+          17.375
+        ],
+        [
+          0,
+          0,
+          240,
+          10.25
+        ]
+      ]
+    },
+    {
+      "name": "0px calc-size(auto, size + 2px)",
+      "html": "<!doctype html><style>html,body{margin:0;width:240px}#ref{height:0px;overflow:hidden;interpolate-size:allow-keywords;transition:height 1s linear}#ref.open{height:calc-size(auto, size + 2px)}</style><div id=\"ref\"><div id=\"item\" style=\"height:10.25px\"></div><div style=\"height:20.5px\"></div></div><script>const box=document.getElementById(\"ref\");box.getBoundingClientRect();box.className=\"open\";box.getBoundingClientRect();for(const animation of box.getAnimations()){animation.pause();animation.currentTime=500;}box.getBoundingClientRect();</script>",
+      "rects": [
+        [
+          0,
+          0,
+          240,
+          16.375
+        ],
+        [
+          0,
+          0,
+          240,
+          10.25
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

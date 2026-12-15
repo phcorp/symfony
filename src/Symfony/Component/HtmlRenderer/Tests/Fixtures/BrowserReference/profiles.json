@@ -1,0 +1,58 @@
+{
+  "profiles": [
+    {
+      "id": "mobile-dpr1",
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    {
+      "id": "mobile-dpr2",
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    {
+      "id": "tablet-dpr1",
+      "width": 768,
+      "height": 1024,
+      "dpr": 1
+    },
+    {
+      "id": "tablet-dpr2",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2
+    },
+    {
+      "id": "desktop-dpr1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    {
+      "id": "desktop-dpr2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    }
+  ],
+  "fixtures": [
+    "bootstrap-static",
+    "ua-defaults",
+    "solid-paint"
+  ],
+  "choices": {
+    "viewports": "Explicit CSS fixture sizes, not claims about particular devices.",
+    "font": "UA defaults remain unmodified. Bootstrap explicitly selects Arial while retaining its component font sizes and line heights; solid paint has no text.",
+    "media": "screen,light color scheme,reduced motion; hidden scrollbar chrome; no touch or mobile user-agent emulation.",
+    "javascript": "No Bootstrap JavaScript is loaded; only static CSS components are covered."
+  },
+  "bootstrap": {
+    "version": "6.0.0-alpha.2",
+    "source": "https://raw.githubusercontent.com/twbs/bootstrap/v6.0.0-alpha.2/dist/css/bootstrap.css",
+    "release": "https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2",
+    "css_sha256": "4df5807d5807353e17dda52a7ee6c0acb9aabb1401553b026136a2b3e145b480",
+    "license_sha256": "bc0cd18d94c028f1c0b62ec9fdaddcb9921c1e07c29cf52dc7df8cca9daf2488"
+  }
+}
