@@ -1,0 +1,77 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "0 box",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:40ch}p{margin:0}button,textarea{font:inherit;appearance:none;border:0;padding:0;margin:0;min-height:1lh;background:transparent}button{display:inline-block;flex-shrink:0}button::before{content:\"[ \"}button::after{content:\" ]\"}textarea{white-space:pre-wrap}</style><p id=\"ref\" style=\"margin:0;display:flex;gap:1ch\">Label <button id=\"item\">B</button></p>",
+      "rects": [
+        [
+          0,
+          0,
+          385.3125,
+          16
+        ],
+        [
+          57.796875,
+          0,
+          48.171875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "1 box",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:40ch}p{margin:0}button,textarea{font:inherit;appearance:none;border:0;padding:0;margin:0;min-height:1lh;background:transparent}button{display:inline-block;flex-shrink:0}button::before{content:\"[ \"}button::after{content:\" ]\"}textarea{white-space:pre-wrap}</style><p id=\"ref\" style=\"margin:0;white-space:pre\">A <button id=\"item\">B</button> C</p>",
+      "rects": [
+        [
+          0,
+          0,
+          385.3125,
+          16
+        ],
+        [
+          19.265625,
+          0,
+          48.171875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "2 box",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:40ch}p{margin:0}button,textarea{font:inherit;appearance:none;border:0;padding:0;margin:0;min-height:1lh;background:transparent}button{display:inline-block;flex-shrink:0}button::before{content:\"[ \"}button::after{content:\" ]\"}textarea{white-space:pre-wrap}</style><p id=\"ref\" style=\"margin:0\">Label <textarea id=\"item\" rows=\"3\" style=\"width:6ch\">AB</textarea>!</p>",
+      "rects": [
+        [
+          0,
+          0,
+          385.3125,
+          51
+        ],
+        [
+          57.796875,
+          0,
+          57.796875,
+          48
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

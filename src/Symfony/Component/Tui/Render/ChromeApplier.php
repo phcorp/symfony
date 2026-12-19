@@ -12,7 +12,6 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
-use Symfony\Component\Tui\Style\Border;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\TextAlign;
 use Symfony\Component\Tui\Widget\AbstractWidget;
@@ -24,16 +23,17 @@ use Symfony\Component\Tui\Widget\AbstractWidget;
  * padding adds space inside, borders draw a box, and background colors
  * fill the area. The result is cached for performance.
  *
- * @experimental
+ * A rendering backend that draws widgets in its own layout draws their
+ * chrome with it, as the native renderer does.
  *
- * @internal
+ * @experimental
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
 final class ChromeApplier
 {
     public function __construct(
-        private readonly WidgetRendererInterface $widgetRenderer,
+        private readonly RendererInterface $widgetRenderer,
     ) {
     }
 
@@ -73,7 +73,7 @@ final class ChromeApplier
         if ($borderLeft + $borderRight > $maxHorizontalBorder) {
             $borderLeft = min($borderLeft, $maxHorizontalBorder);
             $borderRight = min($borderRight, max(0, $maxHorizontalBorder - $borderLeft));
-            $border = new Border($borderTop, $borderRight, $borderBottom, $borderLeft, $border->pattern, $border->color);
+            $border = $border->withWidths($borderTop, $borderRight, $borderBottom, $borderLeft);
         }
 
         $innerWidth = max(1, $width - $borderLeft - $borderRight);

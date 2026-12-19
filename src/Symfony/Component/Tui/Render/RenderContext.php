@@ -37,6 +37,7 @@ final class RenderContext
 {
     private readonly Style $style;
     private readonly FontRegistry $fontRegistry;
+    private ?\Closure $contentRenderer = null;
 
     public function __construct(
         private readonly int $columns,
@@ -78,6 +79,33 @@ final class RenderContext
     public function shouldFillRows(): bool
     {
         return $this->fillRows;
+    }
+
+    /**
+     * Returns how the widget being rendered draws child content it lays out itself.
+     *
+     * Set by the renderer on the context it passes to render(), and dropped by every with*() copy.
+     *
+     * @return (\Closure(\Symfony\Component\Tui\Widget\AbstractWidget, self, int, int): string[])|null The content, its context and its row/column origin inside the widget
+     *
+     * @internal
+     */
+    public function getContentRenderer(): ?\Closure
+    {
+        return $this->contentRenderer;
+    }
+
+    /**
+     * @param (\Closure(\Symfony\Component\Tui\Widget\AbstractWidget, self, int, int): string[])|null $contentRenderer
+     *
+     * @internal
+     */
+    public function withContentRenderer(?\Closure $contentRenderer): self
+    {
+        $context = clone $this;
+        $context->contentRenderer = $contentRenderer;
+
+        return $context;
     }
 
     /**

@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\TabChangeEvent;
 use Symfony\Component\Tui\Focus\FocusManager;
 use Symfony\Component\Tui\Input\Key;
@@ -28,7 +29,7 @@ use Symfony\Component\Tui\Render\RenderContext;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface
+class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface, VisualOrderInterface
 {
     use FocusableTrait;
     use KeybindingsTrait;
@@ -481,7 +482,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
         }
 
         $contentRows = max(0, $rows - 3);
-        $contentLines = $contentRows > 0 ? $this->renderActiveContent($context->withRows($contentRows)) : [];
+        $contentLines = $contentRows > 0 ? $this->renderActiveContent($context, $context->withRows($contentRows), TabPosition::Top === $this->position ? 3 : 0, 0) : [];
 
         $headerLines = [$top, $middle, $bottom];
         $contentLines = array_map(
@@ -540,7 +541,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
 
         // Reserve 2 rows for first/last full-width separators
         $innerRows = max(0, $rows - 2);
-        $contentLines = $contentColumns > 0 && $innerRows > 0 ? $this->renderActiveContent($context->withSize($contentColumns, $innerRows)) : [];
+        $contentLines = $contentColumns > 0 && $innerRows > 0 ? $this->renderActiveContent($context, $context->withSize($contentColumns, $innerRows), 1, $headerAtRight ? 0 : $headerWidth) : [];
 
         if ($headerAtRight) {
             $firstLine = $this->padLineWithLeftFill($firstHeaderLine, $columns, '─');
@@ -629,9 +630,14 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
     /**
      * @return string[]
      */
-    private function renderActiveContent(RenderContext $context): array
+    private function renderActiveContent(RenderContext $tabsContext, RenderContext $context, int $row, int $column): array
     {
         $content = $this->tabs[$this->activeIndex]->getContent();
+
+        // The renderer's callback also tracks where the content is drawn
+        if (null !== $renderContent = $tabsContext->getContentRenderer()) {
+            return $renderContent($content, $context, $row, $column);
+        }
 
         return $this->getContext()?->renderWidget($content, $context) ?? [];
     }
@@ -642,7 +648,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
     private function buildHorizontalTabSegment(TabItem $tab, bool $active): array
     {
         $chars = self::HORIZONTAL_BORDER_CHARS[$this->position->value];
-        $label = ' '.$this->toSingleLine($tab->getLabel()).' ';
+        $label = ' '.Bidi::visual($this->toSingleLine($tab->getLabel())).' ';
         $contentWidth = max(1, AnsiUtils::visibleWidth($label));
 
         $outer = $this->applyElement('separator', $chars['outer_left']).$this->applyElement('separator', str_repeat('─', $contentWidth)).$this->applyElement('separator', $chars['outer_right']);
@@ -694,7 +700,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
             return TabPosition::Right === $this->position ? $inner.$outer : $outer.$inner;
         }
 
-        $label = ' '.$this->toSingleLine($tab->getLabel()).' ';
+        $label = ' '.Bidi::visual($this->toSingleLine($tab->getLabel())).' ';
         $styled = $active ? $this->applyElement('tab-active', $label) : $this->applyElement('tab', $label);
         $label = $this->padLine(AnsiUtils::truncateToWidth($styled, $innerWidth, ''), $innerWidth);
 

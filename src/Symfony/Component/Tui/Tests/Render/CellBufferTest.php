@@ -16,6 +16,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Tui\Ansi\AnsiUtils;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
 use Symfony\Component\Tui\Render\CellBuffer;
+use Symfony\Component\Tui\Render\SgrCodec;
+use Symfony\Component\Tui\Style\Color;
+use Symfony\Component\Tui\Style\CursorShape;
 
 class CellBufferTest extends TestCase
 {
@@ -315,16 +318,21 @@ class CellBufferTest extends TestCase
         $this->assertSame('!         ', $plain[2]);
     }
 
-    public function testOscHyperlinkStripped()
+    public function testOscHyperlinkKept()
     {
-        $buf = new CellBuffer(20, 1);
-        // OSC 8 hyperlink should be consumed (not rendered as visible chars)
+        $buf = new CellBuffer(12, 1);
         $buf->writeAnsiLines(["\x1b]8;;https://example.com\x07Link\x1b]8;;\x07 Text"]);
 
-        $lines = $buf->toLines();
-        $plain = preg_replace('/\x1b\[[0-9;]*m/', '', $lines[0]);
-        // Only "Link Text" should be visible
-        $this->assertStringStartsWith('Link Text', $plain);
+        $this->assertSame("\x1b]8;;https://example.com\x07Link\x1b]8;;\x07 Text   ", $buf->toLines()[0]);
+    }
+
+    public function testOscHyperlinkKeptUnderAndOverAnOverlay()
+    {
+        $buf = new CellBuffer(12, 1);
+        $buf->writeAnsiLines(["\x1b]8;;https://example.com\x07Link\x1b]8;;\x07 Text"]);
+        $buf->writeAnsiLines(["  \x1b]8;id=1;https://other.test\x1b\\X\x1b]8;;\x1b\\"], 0, 0, true);
+
+        $this->assertSame("\x1b]8;;https://example.com\x07Li\x1b]8;id=1;https://other.test\x07X\x1b]8;;https://example.com\x07k\x1b]8;;\x07 Text   ", $buf->toLines()[0]);
     }
 
     public function testBrightForegroundColors()
@@ -472,7 +480,15 @@ class CellBufferTest extends TestCase
         $buf = new CellBuffer(10, 1);
         $buf->writeAnsiLines(["\u{2068}ab\u{2069}\u{200B}".AnsiUtils::cursorMarker().'c']);
 
-        $this->assertSame(['row' => 0, 'col' => 2], $buf->getCursorPosition());
+        $this->assertSame(['row' => 0, 'col' => 2, 'shape' => CursorShape::Block->value, 'color' => null], $buf->getCursorPosition());
+    }
+
+    public function testCursorMarkerShapeAndColor()
+    {
+        $buf = new CellBuffer(10, 1);
+        $buf->writeAnsiLines(['ab'.AnsiUtils::cursorMarker(CursorShape::SteadyBar, Color::hex('#FF8000')).'c']);
+
+        $this->assertSame(['row' => 0, 'col' => 2, 'shape' => CursorShape::SteadyBar->value, 'color' => '#ff8000'], $buf->getCursorPosition());
     }
 
     public function testEmojiSequenceTakesTwoCells()
@@ -517,5 +533,118 @@ class CellBufferTest extends TestCase
         $buf->writeAnsiLines(['漢'], 0, 1);
 
         $this->assertSame(' 漢 ', $buf->toLines()[0]);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideStylesKeptThroughTheBuffer(): iterable
+    {
+        yield 'concealed text' => ["\e[8mab", "\e[0;8mab\e[0m"];
+        yield 'a double underline' => ["\e[21mab", "\e[0;21mab\e[0m"];
+        yield 'an overline' => ["\e[53mab", "\e[0;53mab\e[0m"];
+        yield 'a curly underline, not a background' => ["\e[4:3mab", "\e[0;4;4:3mab\e[0m"];
+        yield 'a double underline given with a colon' => ["\e[4:2mab", "\e[0;21;4:2mab\e[0m"];
+        yield 'the color of an underline' => ["\e[4;58;5;1ma\e[58;2;1;2;3mb", "\e[0;4;58;5;1ma\e[0;4;58;2;1;2;3mb\e[0m"];
+        yield 'a curly underline in a color' => ["\e[4:3;58:2::1:2:3ma\e[59mb", "\e[0;4;4:3;58;2;1;2;3ma\e[0;4;4:3mb\e[0m"];
+        yield 'a plain underline after a curly one' => ["\e[4:3ma\e[4mb", "\e[0;4;4:3ma\e[0;4mb\e[0m"];
+        yield 'a color given with colons' => ["\e[38:2::1:2:3mab", "\e[0;38;2;1;2;3mab\e[0m"];
+    }
+
+    #[DataProvider('provideStylesKeptThroughTheBuffer')]
+    public function testStylesAreKeptThroughTheBuffer(string $line, string $expected)
+    {
+        $buffer = new CellBuffer(2, 1);
+        $buffer->writeAnsiLines([$line]);
+
+        $this->assertSame([$expected], $buffer->toLines());
+    }
+
+    public function testTransparentSpacesDrawNothingWhateverTheirForeground()
+    {
+        $buf = new CellBuffer(6, 1);
+        $buf->writeAnsiLines(['abcdef']);
+        $buf->writeAnsiLines(["\x1b[1;31m X\t"], 0, 0, true);
+
+        $this->assertSame("a\x1b[0;1;31mX\x1b[0mcdef", $buf->toLines()[0]);
+    }
+
+    public function testTransparentHiddenTextDrawsNothing()
+    {
+        $buf = new CellBuffer(6, 1);
+        $buf->writeAnsiLines(['abcdef']);
+        $buf->writeAnsiLines(["\x1b[8mXY\x1b[28mZ"], 0, 0, true);
+
+        $this->assertSame('abZdef', $buf->toLines()[0]);
+    }
+
+    public function testTransparentSpacesShowingAnAttributeAreDrawn()
+    {
+        $buf = new CellBuffer(4, 1);
+        $buf->writeAnsiLines(['abcd']);
+        $buf->writeAnsiLines(["\x1b[4m \x1b[24;9m \x1b[29;7m "], 0, 0, true);
+
+        $this->assertSame("\x1b[0;4m \x1b[0;9m \x1b[0;7m \x1b[0md", $buf->toLines()[0]);
+    }
+
+    public function testZeroWidthCharacterAtTheStartOfALineWrittenOverOthersIsDropped()
+    {
+        $buf = new CellBuffer(6, 1);
+        $buf->writeAnsiLines(["a\u{200B}b\u{200B}c"]);
+        $buf->writeAnsiLines(["\u{200B}b\u{200B}c"], 0, 1, true);
+
+        $this->assertSame("a\u{200B}b\u{200B}c   ", $buf->toLines()[0]);
+    }
+
+    public function testCombiningMarkAfterATransparentSpaceDoesNotJoinTheCellUnderIt()
+    {
+        $buf = new CellBuffer(4, 1);
+        $buf->writeAnsiLines(['xyz']);
+        $buf->writeAnsiLines(["a \x1b[31m\u{0301}"], 0, 0, true);
+
+        $this->assertSame('ayz ', $buf->toLines()[0]);
+    }
+
+    public function testWrittenCellsAreReported()
+    {
+        $buf = new CellBuffer(6, 2);
+        $written = [];
+        $buf->writeAnsiLines(["a \x1b[44mb\x1b[49m漢"], 1, 1, true, $written);
+
+        $this->assertSame([7 => false, 9 => true, 10 => false, 11 => false], $written);
+    }
+
+    public function testGetAndSetCell()
+    {
+        $buf = new CellBuffer(4, 1);
+        $buf->writeAnsiLines(["\x1b]8;;https://example.com\x07\x1b[1;4:3;31;44;58;5;2m漢\x1b[0mx"]);
+
+        $this->assertSame(['char' => '漢', 'width' => 2, 'foreground' => '31', 'background' => '44', 'attributes' => SgrCodec::ATTR_BOLD | SgrCodec::ATTR_UNDERLINE, 'underline' => '4:3;58;5;2', 'link' => ';https://example.com'], $buf->getCell(0, 0));
+        $this->assertSame(0, $buf->getCell(0, 1)['width']);
+        $this->assertNull($buf->getCell(0, 4));
+        $this->assertNull($buf->getCell(-1, 0));
+
+        $buf->setCell(0, 2, 'y', '32', '41', '58;5;3', 'id=1;https://symfony.com');
+        $buf->setCell(0, 3, underline: '');
+        $buf->setCell(1, 0, 'z');
+
+        $this->assertSame("\x1b[0;1;4;31;44;4:3;58;5;2m\x1b]8;;https://example.com\x07漢\x1b[0;32;41;58;5;3m\x1b]8;id=1;https://symfony.com\x07y\x1b[0m\x1b]8;;\x07 ", $buf->toLines()[0]);
+    }
+
+    public function testToLinesSerializesARangeOfRows()
+    {
+        $buf = new CellBuffer(2, 4);
+        $buf->writeAnsiLines(['ab', 'cd', 'ef', 'gh']);
+
+        $this->assertSame(['', 'cd', 'ef', ''], $buf->toLines(1, 3));
+        $this->assertSame(['', '', '', 'gh'], $buf->toLines(3));
+    }
+
+    public function testToLinesWritesSequencesBeforeCells()
+    {
+        $buf = new CellBuffer(3, 2);
+        $buf->writeAnsiLines(["\x1b[31mabc", 'def']);
+
+        $this->assertSame(["\x1b[0;31ma\x1b]66;s=2;B\x07bc\x1b[0m", 'def'], $buf->toLines(sequences: [1 => "\x1b]66;s=2;B\x07"]));
     }
 }

@@ -1,0 +1,109 @@
+{
+  "The numbers of the items after it": {
+    "kind": "state",
+    "html": "<style>li:hover { display: none }</style><ol><li>a</li><li>b</li><li>c</li></ol>",
+    "selector": "li",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "An element hidden, and what it holds": {
+    "kind": "state",
+    "html": "<style>div:hover p { display: none } p { margin: 0 }</style><div><p>a</p></div><p>b</p>",
+    "selector": "div",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "Its focus, shown by its form": {
+    "kind": "state",
+    "html": "<style>form:focus-within { border: 1px solid } </style><form><input aria-label=\"x\"></form>",
+    "selector": "input",
+    "state": "focus",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float, its parent now a grid": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } div:hover { display: grid; grid-template-columns: 6ch 1fr } p { margin: 0 }</style><div class=\"f\">F</div><div><p>one two three four five six seven</p><p>b</p></div>",
+    "selector": "div:not(.f)",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float, its parent now a row": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } div:hover { display: flex } p { margin: 0 }</style><div class=\"f\">F</div><div><p>one two three four five six seven</p><p>b</p></div>",
+    "selector": "div:not(.f)",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float, its parent now a table": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } div:hover { display: table } p { margin: 0 }</style><div class=\"f\">F</div><div><p>one two three four five six seven</p></div>",
+    "selector": "div:not(.f)",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float, its parent now out of the flow": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } section { position: relative } div:hover { position: absolute; top: 0; left: 0 } p { margin: 0 }</style><section><div class=\"f\">F</div><div><p>one two three four five six seven</p></div></section>",
+    "selector": "div:not(.f)",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float, its parent now in columns": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } div:hover { columns: 2 } p { margin: 0 }</style><div class=\"f\">F</div><div><p>one two three four five six seven</p></div>",
+    "selector": "div:not(.f)",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "A text beside a float before a select restyled as it is drawn": {
+    "kind": "state",
+    "html": "<style>.f { float: left; width: 8ch; height: 4 } p { margin: 0 } p:hover { color: red }</style><div class=\"f\">F</div><p>one two three four five six seven</p><select><option>a</option><option>bb</option></select><p>after</p>",
+    "selector": "p",
+    "state": "hover",
+    "columns": 40,
+    "rows": 12
+  },
+  "table-mutation": {
+    "kind": "table-mutation",
+    "method": "testTheColumnsOfATableFollowACellWhoseTextChanged",
+    "html": "<table><tr><td id=\"a\">a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>",
+    "columns": 40,
+    "rows": 5
+  },
+  "absolute-mutation": {
+    "kind": "absolute-mutation",
+    "method": "testAnAbsoluteBoxThatFittedItsHeightIsDrawnPastItOnceItsTextGrows",
+    "html": "<div style=\"position: relative; height: 4\"><div style=\"position: absolute; top: 0; left: 0; width: 10ch; height: 50%\"><p id=\"p\" style=\"margin: 0\">short</p></div></div><p style=\"margin: 0\">after</p>",
+    "columns": 20,
+    "rows": 8
+  },
+  "subgrid-mutation": {
+    "kind": "subgrid-mutation",
+    "method": "testTheRowsOfASubgridFollowTheTextOfAnotherItemOfItsGrid",
+    "html": "<style>.g { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2ch } .g > div { display: grid; grid-row: span 2; grid-template-rows: subgrid } h4, p { margin: 0 }</style><div class=\"g\"><div><h4>a</h4><p>text a</p></div><div><h4 id=\"b\">a title that wraps</h4><p id=\"c\">text b</p></div></div>",
+    "columns": 20,
+    "rows": 5
+  },
+  "narrow-gradients": {
+    "kind": "narrow-gradients",
+    "method": "testTheRowsOfANarrowBoxArePaintedEachInTheColorsOfItsCells",
+    "html": "<div style=\"width: 4ch; height: 6; background: linear-gradient(to bottom, #ff0000, #0000ff)\"></div><div style=\"width: 4ch; height: 6; background: radial-gradient(circle closest-side, #ffff00 90%, #000080)\"></div>",
+    "columns": 20,
+    "rows": 12
+  },
+  "layered-gradients": {
+    "kind": "layered-gradients",
+    "method": "testTheRowsOfLayersArePaintedByTheRowsOfEachLayer",
+    "html": "<div style=\"height: 6; background: linear-gradient(to right, #ff000080, #0000ff80) no-repeat 0 0 / 100% 2, linear-gradient(to right, #00ff00, #ffff00)\">x</div><p>after</p>",
+    "columns": 20,
+    "rows": 10
+  }
+}

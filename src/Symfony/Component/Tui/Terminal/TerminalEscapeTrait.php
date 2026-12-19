@@ -22,6 +22,8 @@ use Symfony\Component\Tui\Terminal\ProgramStatus\ProgramStatus;
  */
 trait TerminalEscapeTrait
 {
+    private int $pushedTitles = 0;
+
     abstract public function write(string $data): void;
 
     public function moveBy(int $lines): void
@@ -67,6 +69,21 @@ trait TerminalEscapeTrait
         $this->write("\x1b]0;{$safe}\x07");
     }
 
+    public function pushTitle(): void
+    {
+        // XTWINOPS: the icon and window titles
+        $this->write("\x1b[22;0t");
+        ++$this->pushedTitles;
+    }
+
+    public function popTitle(): void
+    {
+        if (0 < $this->pushedTitles) {
+            $this->write("\x1b[23;0t");
+            --$this->pushedTitles;
+        }
+    }
+
     public function setProgramStatus(ProgramStatus $status): void
     {
         $this->write($status->toEscapeSequence());
@@ -75,5 +92,11 @@ trait TerminalEscapeTrait
     public function clearProgramStatus(?string $id = null): void
     {
         $this->write(ProgramStatus::toClearEscapeSequence($id));
+    }
+
+    private function popPushedTitles(): void
+    {
+        $this->write(str_repeat("\x1b[23;0t", $this->pushedTitles));
+        $this->pushedTitles = 0;
     }
 }

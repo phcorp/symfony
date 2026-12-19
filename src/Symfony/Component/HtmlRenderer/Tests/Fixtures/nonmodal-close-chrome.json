@@ -1,0 +1,1585 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "name": "show-both",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": []
+    },
+    {
+      "name": "show-any",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "attribute-any",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "show-reverse",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "initial-both",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\" open><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\" open><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "show-any-canceled",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "modal-default",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "default"
+        ],
+        [
+          "close",
+          "default"
+        ]
+      ]
+    },
+    {
+      "name": "modal-none",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": true,
+            "modal": true
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": true,
+            "modal": true
+          }
+        },
+        "popover": false
+      },
+      "events": []
+    },
+    {
+      "name": "modal-after-nonmodal",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "default"
+        ],
+        [
+          "close",
+          "default"
+        ]
+      ]
+    },
+    {
+      "name": "nonmodal-after-modal",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "popover-after-nonmodal",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog><div id=\"popup\" popover>Popup</div>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": true
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": []
+    },
+    {
+      "name": "nonmodal-after-popover",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog><div id=\"popup\" popover>Popup</div>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "inert-show-both",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog inert id=\"default\"><p>Default</p><button>OK</button></dialog><dialog inert id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog inert id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": []
+    },
+    {
+      "name": "inert-show-reverse",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog inert id=\"default\"><p>Default</p><button>OK</button></dialog><dialog inert id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog inert id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "inert-show-any",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog inert id=\"default\"><p>Default</p><button>OK</button></dialog><dialog inert id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog inert id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ]
+    },
+    {
+      "name": "initial-any-then-default",
+      "html": "<p id=\"page\">The page under the dialogs</p><dialog inert id=\"default\"><p>Default</p><button>OK</button></dialog><dialog inert id=\"any\" closedby=\"any\" open><p>Any</p><button>OK</button></dialog><dialog inert id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "events": []
+    }
+  ],
+  "pointerCases": [
+    {
+      "name": "show-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "attribute-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "inside-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "any-content",
+        "any-content"
+      ],
+      "events": [],
+      "clickTargets": [
+        "any"
+      ]
+    },
+    {
+      "name": "show-both",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "show-reverse",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "modal-default",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [],
+      "clickTargets": null
+    },
+    {
+      "name": "modal-none",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": true,
+            "modal": true
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": true,
+            "modal": true
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [],
+      "clickTargets": null
+    },
+    {
+      "name": "modal-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": true
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": null
+    },
+    {
+      "name": "show-any-canceled",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "two-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\" closedby=\"any\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "default"
+        ],
+        [
+          "close",
+          "default"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "popover-outside",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog><div id=\"popup\" popover>Popup</div>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": true
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "page"
+      ]
+    },
+    {
+      "name": "popover-inside",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog><div id=\"popup\" popover>Popup</div>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": true
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": true
+      },
+      "targets": [
+        "popup",
+        "popup"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": [
+        "popup"
+      ]
+    },
+    {
+      "name": "outside-to-inside",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "any-content"
+      ],
+      "events": [],
+      "clickTargets": null
+    },
+    {
+      "name": "inside-to-outside",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "any-content",
+        "page"
+      ],
+      "events": [],
+      "clickTargets": null
+    },
+    {
+      "name": "nonmodal-after-modal",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [],
+      "clickTargets": null
+    },
+    {
+      "name": "nonmodal-after-modal-any",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\" closedby=\"any\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": false,
+            "modal": false
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "page",
+        "page"
+      ],
+      "events": [
+        [
+          "cancel",
+          "default"
+        ],
+        [
+          "close",
+          "default"
+        ]
+      ],
+      "clickTargets": null
+    },
+    {
+      "name": "inside-modal-with-nonmodal",
+      "html": "<style>dialog{position:absolute;top:100px;left:100px;width:120px;height:80px;margin:0;padding:0;border:1px solid}dialog:modal{position:fixed}[popover]{position:fixed;left:240px;top:200px;width:80px;height:40px;margin:0}</style><p id=\"page\">The page under the dialogs</p><dialog id=\"default\"><p>Default</p><button>OK</button></dialog><dialog id=\"any\" closedby=\"any\"><p>Any</p><button>OK</button></dialog><dialog id=\"none\" closedby=\"none\"><p>None</p><button>OK</button></dialog>",
+      "before": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": true,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "after": {
+        "dialogs": {
+          "default": {
+            "open": true,
+            "modal": true
+          },
+          "any": {
+            "open": false,
+            "modal": false
+          },
+          "none": {
+            "open": false,
+            "modal": false
+          }
+        },
+        "popover": false
+      },
+      "targets": [
+        "default-content",
+        "default-content"
+      ],
+      "events": [
+        [
+          "cancel",
+          "any"
+        ],
+        [
+          "close",
+          "any"
+        ]
+      ],
+      "clickTargets": null
+    }
+  ],
+  "pointerNotes": "State and close requests use trusted Chrome pointer pairs. Ordinary nonmodal clicks retain their source targets. Browser backdrop and drag click retargeting are outside the normalized document event contract."
+}
