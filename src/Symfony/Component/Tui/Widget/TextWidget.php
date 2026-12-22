@@ -68,6 +68,8 @@ use Symfony\Component\Tui\Widget\Figlet\FigletRenderer;
  */
 class TextWidget extends AbstractWidget
 {
+    private string $ellipsis = '...';
+
     /**
      * @param string $text     Text content to display
      * @param bool   $truncate When true, truncate lines to fit width instead of wrapping
@@ -89,6 +91,33 @@ class TextWidget extends AbstractWidget
         }
 
         return $this;
+    }
+
+    /**
+     * Truncates the lines that do not fit the width instead of wrapping them.
+     *
+     * @param string $ellipsis The end of a truncated line, empty for none
+     *
+     * @return $this
+     */
+    public function setTruncate(bool $truncate = true, string $ellipsis = '...'): static
+    {
+        $ellipsis = str_replace(["\r\n", "\r", "\n"], ' ', $ellipsis);
+        if ($this->truncate !== $truncate || $this->ellipsis !== $ellipsis) {
+            $this->truncate = $truncate;
+            $this->ellipsis = $ellipsis;
+            $this->invalidate();
+        }
+
+        return $this;
+    }
+
+    /**
+     * Whether the lines that do not fit the width are truncated instead of wrapped.
+     */
+    public function isTruncated(): bool
+    {
+        return $this->truncate;
     }
 
     /**
@@ -133,7 +162,7 @@ class TextWidget extends AbstractWidget
             $lines = preg_split('/\r\n|\r|\n/', $normalizedText) ?: [$normalizedText];
             $processedLines = [];
             foreach ($lines as $line) {
-                $processedLines[] = AnsiUtils::truncateToWidth($line, $contentColumns);
+                $processedLines[] = AnsiUtils::truncateToWidth($line, $contentColumns, $this->ellipsis);
             }
         } else {
             $processedLines = TextWrapper::wrapTextWithAnsi($normalizedText, $contentColumns);
