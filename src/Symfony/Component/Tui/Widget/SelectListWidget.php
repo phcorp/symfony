@@ -31,8 +31,12 @@ use Symfony\Component\Tui\Style\Style;
  * In multiselect mode, Space toggles the highlighted item and Enter confirms
  * all checked items.
  *
- * Item `label`, `description`, and `value` are rendered to the terminal
- * as-is and are not sanitized. See {@see TextWidget} for the raw-passthrough
+ * Consecutive items with the same `group` get a heading with its name,
+ * styled by the "group" element. Headings are not items: they cannot be
+ * selected and do not count in the number of visible items.
+ *
+ * Item `label`, `description`, `group`, and `value` are rendered to the
+ * terminal as-is and are not sanitized. See {@see TextWidget} for the raw-passthrough
  * contract: never pass untrusted bytes here; sanitize upstream via
  * {@see Util\StringUtils::stripControlBytes()}.
  *
@@ -57,7 +61,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     private int $lastRenderRows = 0;
 
     /**
-     * @param list<array{value: string, label: string, description?: string, checked?: bool}> $items
+     * @param list<array{value: string, label: string, description?: string, checked?: bool, group?: string}> $items
      */
     public function __construct(
         private array $items,
@@ -90,7 +94,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     }
 
     /**
-     * @param list<array{value: string, label: string, description?: string, checked?: bool}> $items
+     * @param list<array{value: string, label: string, description?: string, checked?: bool, group?: string}> $items
      *
      * @return $this
      */
@@ -103,6 +107,24 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
         $this->invalidate();
 
         return $this;
+    }
+
+    /**
+     * Returns all the items, whatever the filter, with their current "checked" state.
+     *
+     * @return list<array{value: string, label: string, description?: string, checked?: bool, group?: string}>
+     */
+    public function getItems(): array
+    {
+        return $this->items;
+    }
+
+    /**
+     * Returns the index of the highlighted item among the items that match the filter.
+     */
+    public function getSelectedIndex(): int
+    {
+        return $this->selectedIndex;
     }
 
     /**
@@ -149,7 +171,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     /**
      * Get the currently selected item.
      *
-     * @return array{value: string, label: string, description?: string, checked?: bool}|null
+     * @return array{value: string, label: string, description?: string, checked?: bool, group?: string}|null
      */
     public function getSelectedItem(): ?array
     {
@@ -157,7 +179,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     }
 
     /**
-     * @return list<array{value: string, label: string, description?: string, checked?: bool}>
+     * @return list<array{value: string, label: string, description?: string, checked?: bool, group?: string}>
      */
     public function getSelectedItems(): array
     {
@@ -423,6 +445,11 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
         for ($i = $start; $i < $end; ++$i) {
             $rows = $rowsByIndex[$i];
             if ($i === $start && $clamp > 0) {
+                // The heading is the first row to go, so that the arrow and the label stay visible
+                if ($this->startsGroup($i)) {
+                    $rows = \array_slice($rows, 1);
+                    --$clamp;
+                }
                 $rows = \array_slice($rows, 0, \count($rows) - $clamp);
             }
             // The prefix is wider than very narrow widgets, so clamp every
@@ -478,8 +505,22 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     {
         $item = $this->getFilteredItem($index);
         $description = isset($item['description']) ? $this->normalizeDescription($item['description']) : null;
+        $rows = $this->renderItemRows($item, $index === $this->selectedIndex, $description, $columns, $labelColumnWidth);
 
-        return $this->renderItemRows($item, $index === $this->selectedIndex, $description, $columns, $labelColumnWidth);
+        // The heading scrolls with the first item of its group
+        if ($this->startsGroup($index)) {
+            $heading = $this->applyElement('group', AnsiUtils::truncateToWidth($this->normalizeDescription($item['group']), $columns, '…'));
+            array_unshift($rows, $heading.$this->fieldStyleBoundary($heading, null));
+        }
+
+        return $rows;
+    }
+
+    private function startsGroup(int $index): bool
+    {
+        $group = $this->normalizeDescription($this->getFilteredItem($index)['group'] ?? '');
+
+        return '' !== $group && $group !== $this->normalizeDescription($this->getFilteredItem($index - 1)['group'] ?? '');
     }
 
     /**
@@ -487,7 +528,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
      * their side-by-side columns. Continuation rows keep the arrow only on
      * the first physical row and align under each column.
      *
-     * @param array{value: string, label: string, description?: string, checked?: bool} $item
+     * @param array{value: string, label: string, description?: string, checked?: bool, group?: string} $item
      *
      * @return list<string>
      */
@@ -709,7 +750,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
     }
 
     /**
-     * @return array{value: string, label: string, description?: string, checked?: bool}|null
+     * @return array{value: string, label: string, description?: string, checked?: bool, group?: string}|null
      */
     private function getFilteredItem(int $index): ?array
     {
