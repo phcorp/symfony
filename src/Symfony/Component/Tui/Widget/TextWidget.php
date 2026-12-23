@@ -96,16 +96,12 @@ class TextWidget extends AbstractWidget
     /**
      * Truncates the lines that do not fit the width instead of wrapping them.
      *
-     * @param string $ellipsis The end of a truncated line, empty for none
-     *
      * @return $this
      */
-    public function setTruncate(bool $truncate = true, string $ellipsis = '...'): static
+    public function setTruncate(bool $truncate): static
     {
-        $ellipsis = str_replace(["\r\n", "\r", "\n"], ' ', $ellipsis);
-        if ($this->truncate !== $truncate || $this->ellipsis !== $ellipsis) {
+        if ($this->truncate !== $truncate) {
             $this->truncate = $truncate;
-            $this->ellipsis = $ellipsis;
             $this->invalidate();
         }
 
@@ -113,11 +109,21 @@ class TextWidget extends AbstractWidget
     }
 
     /**
-     * Whether the lines that do not fit the width are truncated instead of wrapped.
+     * Sets the end of the truncated lines, "..." by default.
+     *
+     * @param string $ellipsis An empty string for none
+     *
+     * @return $this
      */
-    public function isTruncated(): bool
+    public function setEllipsis(string $ellipsis): static
     {
-        return $this->truncate;
+        $ellipsis = str_replace(["\r\n", "\r", "\n"], ' ', $ellipsis);
+        if ($this->ellipsis !== $ellipsis) {
+            $this->ellipsis = $ellipsis;
+            $this->invalidate();
+        }
+
+        return $this;
     }
 
     /**

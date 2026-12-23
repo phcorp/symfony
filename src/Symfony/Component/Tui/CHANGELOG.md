@@ -6,7 +6,7 @@ CHANGELOG
 
  * Add `Tui::all()` to get the widgets added to the root container
  * Add `InputWidget::setPlaceholder()`, `setReadOnly()`, `setMaxLength()` and `setMasked()`, with their getters, and `InputWidget::getPrompt()`
- * Add `TextWidget::setTruncate()` and `isTruncated()` to truncate or wrap the text after construction, with a choice of ellipsis
+ * Add `TextWidget::setTruncate()` to truncate or wrap the text after construction, and `TextWidget::setEllipsis()` to choose the ellipsis
 
 8.2
 ---
