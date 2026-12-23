@@ -416,7 +416,7 @@ class SelectListTest extends TestCase
         ], 10);
         $lines = array_map(static fn (string $line) => rtrim(AnsiUtils::stripAnsiCodes($line)), $list->render(new RenderContext(30, 24)));
 
-        $this->assertSame(['Fruits', '→ Apple', '  Banana', 'Vegetables', '  Carrot', '  Dates'], $lines);
+        $this->assertSame(['Fruits', '→ Apple', '  Banana', 'Vegetables', '  Carrot', '', '  Dates'], $lines);
         $this->assertStringContainsString("\x1b[90mFruits", $list->render(new RenderContext(30, 24))[0], 'Gray by default.');
 
         $list->handleInput("\x1b[B"); // Down: the headings are not items
@@ -449,8 +449,8 @@ class SelectListTest extends TestCase
         ]);
         $lines = $list->render(new RenderContext(30, 24));
 
-        $this->assertSame(['Two words', '→ A', '  B', 'red', '  C', '  D', '  E'], array_map(AnsiUtils::stripAnsiCodes(...), $lines));
-        $this->assertStringEndsWith("\x1b[0m", $lines[3]);
+        $this->assertSame(['Two words', '→ A', '', '  B', 'red', '  C', '  D', '', '  E'], array_map(AnsiUtils::stripAnsiCodes(...), $lines));
+        $this->assertStringEndsWith("\x1b[0m", $lines[4]);
     }
 
     public function testGroupsFollowTheFilter()
@@ -485,6 +485,50 @@ class SelectListTest extends TestCase
                 $list->handleInput("\x1b[B");
             }
         }
+    }
+
+    #[DataProvider('scrollingGroupsProvider')]
+    public function testTheHeightDoesNotChangeWhileScrollingThroughGroups(array $groups, int $rows, int $expected)
+    {
+        $items = [];
+        foreach ($groups as $i => $group) {
+            $items[] = ['value' => (string) $i, 'label' => 'Item '.$i, 'group' => $group];
+        }
+        $list = new SelectListWidget($items, 5);
+
+        foreach ($items as $i => $item) {
+            $lines = array_map(AnsiUtils::stripAnsiCodes(...), $list->render(new RenderContext(30, $rows)));
+            $this->assertCount($expected, $lines, 'Item '.$i);
+            $this->assertContains('→ Item '.$i, $lines);
+            $this->assertSame(\sprintf('  (%d/%d)', $i + 1, \count($items)), end($lines));
+            $list->handleInput("\x1b[B");
+        }
+    }
+
+    public function testTheRoomForHeadingsFollowsTheItemsAndTheFilter()
+    {
+        $list = new SelectListWidget([
+            ['value' => 'a1', 'label' => 'A1', 'group' => 'One'],
+            ['value' => 'a2', 'label' => 'A2', 'group' => 'One'],
+            ['value' => 'a3', 'label' => 'A3', 'group' => 'Two'],
+            ['value' => 'b1', 'label' => 'B1', 'group' => 'Three'],
+        ], 2);
+        $this->assertCount(5, $list->render(new RenderContext(30, 24)));
+
+        $list->setFilter('a1');
+        $this->assertCount(2, $list->render(new RenderContext(30, 24)));
+
+        $list->setItems([['value' => 'a', 'label' => 'A'], ['value' => 'b', 'label' => 'B'], ['value' => 'c', 'label' => 'C']]);
+        $this->assertCount(3, $list->render(new RenderContext(30, 24)));
+    }
+
+    public static function scrollingGroupsProvider(): iterable
+    {
+        yield 'three items per group' => [['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'C'], 24, 8];
+        yield 'little room' => [['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'C'], 5, 5];
+        yield 'items without a group' => [['', '', 'A', 'A', '', '', '', 'B', '', '', '', ''], 24, 9];
+        yield 'one long group' => [['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A'], 24, 7];
+        yield 'no groups' => [['', '', '', '', '', '', '', ''], 24, 6];
     }
 
     public function testTheItemsAndTheSelectedIndex()
