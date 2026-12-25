@@ -14,9 +14,11 @@ namespace Symfony\Component\Tui\Widget\Util;
 /**
  * General-purpose string utilities for terminal input handling.
  *
- * @experimental
+ * Text written to the terminal as is, like that of TextWidget, is sanitized
+ * with sanitizeUtf8() then stripControlBytes() when it does not come from a
+ * trusted source.
  *
- * @internal
+ * @experimental
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
@@ -29,6 +31,8 @@ final class StringUtils
      * Does NOT check for C1 control characters (U+0080-U+009F) at the byte
      * level, because bytes 0x80-0x9F are valid UTF-8 continuation bytes used
      * in multi-byte characters like emojis (e.g. 😀 = \xF0\x9F\x98\x80).
+     *
+     * @internal
      */
     public static function hasControlChars(string $data): bool
     {

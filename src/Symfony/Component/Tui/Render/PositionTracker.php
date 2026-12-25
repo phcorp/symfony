@@ -129,6 +129,14 @@ final class PositionTracker
     }
 
     /**
+     * How many positions are on the stack: one more than before once the position of a widget is pushed.
+     */
+    public function depth(): int
+    {
+        return \count($this->positionStack);
+    }
+
+    /**
      * Whether position tracking is active (has a non-empty stack).
      */
     public function isActive(): bool

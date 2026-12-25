@@ -83,7 +83,7 @@ final class Keybindings
     }
 
     /**
-     * @internal
+     * Returns the parser that reads the key events of these bindings, to read the text a key event types with {@see KeyParser::decodePrintable()}.
      */
     public function getParser(): KeyParser
     {

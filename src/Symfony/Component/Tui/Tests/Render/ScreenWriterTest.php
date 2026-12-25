@@ -635,6 +635,20 @@ class ScreenWriterTest extends TestCase
         $this->assertStringEndsWith(self::SHOW_CURSOR.self::SYNC_END, $output);
     }
 
+    public function testRenderExceptionPreviewHasNoSgrSequence()
+    {
+        $screenWriter = new ScreenWriter(new VirtualTerminal(20, 24));
+        $screenWriter->writeFrame(new ArrayLineBuffer(['Hello']));
+
+        try {
+            // A colon group, like the underline color CellBuffer writes, is part of the sequence
+            $screenWriter->writeFrame(new ArrayLineBuffer(["\x1b[0;4:3;58:2::1:2:3m".str_repeat('X', 30)."\x1b[0m"]));
+            $this->fail('Expected RenderException was not thrown');
+        } catch (RenderException $e) {
+            $this->assertStringContainsString('Line preview: "'.str_repeat('X', 30).'".', $e->getMessage());
+        }
+    }
+
     public function testScreenWriterCanRenderAfterRenderException()
     {
         $terminal = new VirtualTerminal(20, 24);
@@ -1096,13 +1110,13 @@ class ScreenWriterTest extends TestCase
         foreach ($steps as $step) {
             if (\is_int($step)) {
                 $screen = self::resizeLikeTermux($screen, 20, $step);
-                $writer->followTermuxHeightChange($rows, $step);
+                $writer->onTerminalHeightChange($rows, $step);
                 $rows = $step;
             } elseif (\is_string($step)) {
                 // Two height changes, "16>12", reported by a single SIGWINCH
                 [$intermediate, $step] = array_map(intval(...), explode('>', $step));
                 $screen = self::resizeLikeTermux(self::resizeLikeTermux($screen, 20, $intermediate), 20, $step);
-                $writer->followTermuxHeightChange($rows, $step);
+                $writer->onTerminalHeightChange($rows, $step);
                 $rows = $step;
             } else {
                 $lines = $step;

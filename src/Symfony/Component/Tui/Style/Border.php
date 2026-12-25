@@ -38,6 +38,35 @@ final class Border
     public readonly BorderPattern $pattern;
     public readonly ?Color $color;
 
+    /**
+     * The colors of the top, right, bottom and left sides, each one null for the color of the border.
+     *
+     * @var array{?Color, ?Color, ?Color, ?Color}
+     */
+    public readonly array $sideColors;
+
+    /**
+     * The patterns of the top, right, bottom and left sides, each one null for the pattern of the border.
+     *
+     * @var array{?BorderPattern, ?BorderPattern, ?BorderPattern, ?BorderPattern}
+     */
+    public readonly array $sidePatterns;
+
+    /**
+     * The shapes of the top-left, top-right, bottom-right and bottom-left corners, each one null for the corner of
+     * the patterns.
+     *
+     * @var array{?CornerShape, ?CornerShape, ?CornerShape, ?CornerShape}
+     */
+    public readonly array $cornerShapes;
+
+    /**
+     * @param array<int, Color|string|int|null>|null     $sideColors   The colors of the top, right, bottom and left sides, over the color of the border
+     * @param array<int, BorderPattern|string|null>|null $sidePatterns The patterns of the top, right, bottom and left sides, over the pattern of the border
+     * @param array<int, CornerShape|null>|null          $cornerShapes The shapes of the top-left, top-right, bottom-right and bottom-left corners
+     *
+     * @throws InvalidArgumentException When a side or a corner is not one of 0 to 3, or a shape not a CornerShape
+     */
     public function __construct(
         int $top,
         int $right,
@@ -45,6 +74,9 @@ final class Border
         int $left,
         BorderPattern|string|null $pattern = null,
         Color|string|int|null $color = null,
+        ?array $sideColors = null,
+        ?array $sidePatterns = null,
+        ?array $cornerShapes = null,
     ) {
         $this->top = max(0, $top);
         $this->right = max(0, $right);
@@ -52,6 +84,9 @@ final class Border
         $this->left = max(0, $left);
         $this->pattern = self::normalizePattern($pattern);
         $this->color = null !== $color ? Color::from($color) : null;
+        $this->sideColors = self::bySide($sideColors, 'side', static fn (Color|string|int $color): Color => Color::from($color));
+        $this->sidePatterns = self::bySide($sidePatterns, 'side', self::normalizePattern(...));
+        $this->cornerShapes = self::bySide($cornerShapes, 'corner', static fn (mixed $shape): CornerShape => $shape instanceof CornerShape ? $shape : throw new InvalidArgumentException(\sprintf('The shape of a corner of a border must be a "%s", "%s" given.', CornerShape::class, get_debug_type($shape))));
     }
 
     /**
@@ -71,7 +106,8 @@ final class Border
                 return $border;
             }
 
-            return new self($border->top, $border->right, $border->bottom, $border->left, $pattern ?? $border->pattern, $color ?? $border->color);
+            // Its corners kept, and the patterns or the colors of its sides that are not set for all of them
+            return new self($border->top, $border->right, $border->bottom, $border->left, $pattern ?? $border->pattern, $color ?? $border->color, null !== $color ? null : $border->sideColors, null !== $pattern ? null : $border->sidePatterns, $border->cornerShapes);
         }
 
         return match (\count($border)) {
@@ -123,7 +159,7 @@ final class Border
      */
     public function withPattern(BorderPattern|string|null $pattern): self
     {
-        return new self($this->top, $this->right, $this->bottom, $this->left, $pattern, $this->color);
+        return new self($this->top, $this->right, $this->bottom, $this->left, $pattern, $this->color, $this->sideColors, null, $this->cornerShapes);
     }
 
     /**
@@ -131,18 +167,65 @@ final class Border
      */
     public function withColor(Color|string|int|null $color): self
     {
-        return new self($this->top, $this->right, $this->bottom, $this->left, $this->pattern, $color);
+        return new self($this->top, $this->right, $this->bottom, $this->left, $this->pattern, $color, null, $this->sidePatterns, $this->cornerShapes);
     }
 
     /**
-     * @param string[] $innerLines
+     * The values of the sides or corners given, from 0 to 3, each one normalized, null where none is given.
      *
-     * @return string[]
+     * @template T
      *
-     * @internal
+     * @param array<array-key, mixed>|null $values
+     * @param \Closure(mixed): T           $normalize
+     *
+     * @return array{?T, ?T, ?T, ?T}
+     */
+    private static function bySide(?array $values, string $what, \Closure $normalize): array
+    {
+        $sides = [null, null, null, null];
+        foreach ($values ?? [] as $side => $value) {
+            if (!\is_int($side) || $side < 0 || $side > 3) {
+                throw new InvalidArgumentException(\sprintf('The "%s" values of a border must be keyed from 0 to 3, "%s" given.', $what, $side));
+            }
+            $sides[$side] = null !== $value ? $normalize($value) : null;
+        }
+
+        return $sides;
+    }
+
+    /**
+     * The pattern of a side: 0 is the top, then clockwise.
+     */
+    private function getSidePattern(int $side): BorderPattern
+    {
+        return $this->sidePatterns[$side] ?? $this->pattern;
+    }
+
+    /**
+     * Create a new border with other widths, the same patterns and colors.
+     */
+    public function withWidths(int $top, int $right, int $bottom, int $left): self
+    {
+        return new self($top, $right, $bottom, $left, $this->pattern, $this->color, $this->sideColors, $this->sidePatterns, $this->cornerShapes);
+    }
+
+    /**
+     * Draws the border around the lines of a box.
+     *
+     * The inner style is that of the box: its color is that of the border when the border has none, and its
+     * background that of the half cells of the patterns drawn toward the inside. The outer style gives the colors
+     * of the half cells drawn toward the outside.
+     *
+     * @param string[] $innerLines The lines inside the border, each one $innerWidth columns wide
+     *
+     * @return string[] The lines of the box, from the top row of the border to its bottom one
      */
     public function wrapLines(array $innerLines, int $innerWidth, Style $innerStyle, ?Style $outerStyle = null): array
     {
+        if ([null, null, null, null] !== $this->sidePatterns || [null, null, null, null] !== $this->sideColors || [null, null, null, null] !== $this->cornerShapes) {
+            return $this->wrapLinesBySide($innerLines, $innerWidth, $innerStyle, $outerStyle ?? new Style());
+        }
+
         $pattern = $this->pattern;
         $chars = $pattern->getChars();
         $strategies = $pattern->getStrategies();
@@ -172,6 +255,59 @@ final class Border
         }
 
         return $lines;
+    }
+
+    /**
+     * Draws a border whose sides have their own patterns or colors, the corners joining them.
+     *
+     * @param string[] $innerLines
+     *
+     * @return string[]
+     */
+    private function wrapLinesBySide(array $innerLines, int $innerWidth, Style $innerStyle, Style $outerStyle): array
+    {
+        [$top, $right, $bottom, $left] = array_map($this->getSidePattern(...), [0, 1, 2, 3]);
+        $borderColor = $this->color ?? $innerStyle->getColor();
+        [$topColor, $rightColor, $bottomColor, $leftColor] = [$this->sideColors[0] ?? $borderColor, $this->sideColors[1] ?? $borderColor, $this->sideColors[2] ?? $borderColor, $this->sideColors[3] ?? $borderColor];
+        // A segment of a pattern, at a row and column of its 3x3 grid
+        $segment = static function (BorderPattern $pattern, int $row, int $column, int $width, ?Color $color, ?string $char = null) use ($outerStyle, $innerStyle): string {
+            $char ??= $pattern->getChars()[$row][$column];
+
+            return $width > 0 ? $pattern->applyBorderSegment(str_repeat('' !== $char ? $char : ' ', $width), $pattern->getStrategies()[$row][$column], $outerStyle, $innerStyle, $color) : '';
+        };
+        $row = fn (BorderPattern $pattern, int $row, ?Color $color): string => $segment($pattern, $row, 0, $this->left, $color, $this->cornerChar(0 === $row ? 0 : 3, BorderPattern::corner($pattern, $left, 0 === $row ? 0 : 2, 0)))
+            .$segment($pattern, $row, 1, $innerWidth, $color)
+            .$segment($pattern, $row, 2, $this->right, $color, $this->cornerChar(0 === $row ? 1 : 2, BorderPattern::corner($pattern, $right, 0 === $row ? 0 : 2, 2)));
+
+        $lines = [];
+        for ($i = 0; $i < $this->top; ++$i) {
+            $lines[] = $row($top, 0, $topColor);
+        }
+        $leftSegment = $segment($left, 1, 0, $this->left, $leftColor);
+        $rightSegment = $segment($right, 1, 2, $this->right, $rightColor);
+        foreach ($innerLines as $line) {
+            $lines[] = $leftSegment.$line.$rightSegment;
+        }
+        for ($i = 0; $i < $this->bottom; ++$i) {
+            $lines[] = $row($bottom, 2, $bottomColor);
+        }
+
+        return $lines;
+    }
+
+    /**
+     * The character of a corner, from the one the patterns draw there: rounded when it is a light corner, beveled
+     * when it is a line.
+     *
+     * @param int $corner 0 is the top-left one, then clockwise
+     */
+    private function cornerChar(int $corner, string $char): string
+    {
+        return match ($this->cornerShapes[$corner]) {
+            CornerShape::Round => ['┌' => '╭', '┐' => '╮', '┘' => '╯', '└' => '╰'][$char] ?? $char,
+            CornerShape::Bevel => '' === trim($char) ? $char : (0 === $corner % 2 ? '╱' : '╲'),
+            default => $char,
+        };
     }
 
     /**

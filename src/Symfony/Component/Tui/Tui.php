@@ -19,12 +19,17 @@ use Symfony\Component\Tui\Event\AbstractEvent;
 use Symfony\Component\Tui\Event\InputEvent;
 use Symfony\Component\Tui\Event\TickEvent;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
+use Symfony\Component\Tui\Exception\LogicException;
 use Symfony\Component\Tui\Focus\FocusManager;
+use Symfony\Component\Tui\Focus\FocusPolicyInterface;
 use Symfony\Component\Tui\Input\Keybindings;
 use Symfony\Component\Tui\Loop\AdaptativeTicker;
 use Symfony\Component\Tui\Loop\TickRuntimeInterface;
 use Symfony\Component\Tui\Loop\TickScheduler;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
+use Symfony\Component\Tui\Render\LineBufferInterface;
 use Symfony\Component\Tui\Render\Renderer;
+use Symfony\Component\Tui\Render\RendererInterface;
 use Symfony\Component\Tui\Render\RenderRequestorInterface;
 use Symfony\Component\Tui\Render\ScreenWriter;
 use Symfony\Component\Tui\Render\WidgetRect;
@@ -62,8 +67,11 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
 {
     private ContainerWidget $root;
     private Keybindings $keybindings;
-    private Renderer $renderer;
-    private ScreenWriter $screenWriter;
+    private RendererInterface $renderer;
+    /** @var list<StyleSheet> */
+    private array $styleSheets = [];
+    private FrameWriterInterface $frameWriter;
+    private ?int $scrollOffset = null;
     private WidgetTree $widgetTree;
     private FocusManager $focusManager;
     private TickScheduler $tickScheduler;
@@ -76,6 +84,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
 
     private bool $renderRequested = false;
     private bool $running = false;
+    private bool $started = false;
     private bool $stopped = false;
     private bool $restoresOnShutdown = false;
     private bool $ticking = false;
@@ -88,7 +97,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
     private ?Suspension $runSuspension = null;
 
     /**
-     * @param Renderer|null                 $renderer        @internal Override the default renderer; framework-internal use only
+     * @param RendererInterface|null        $renderer        The rendering backend, see setRenderer()
      * @param EventDispatcherInterface|null $eventDispatcher Reference dispatcher; the terminal must use the same instance
      */
     public function __construct(
@@ -96,7 +105,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         ?TerminalInterface $terminal = null,
         ?Keybindings $keybindings = null,
         ?FontRegistry $fontRegistry = null,
-        ?Renderer $renderer = null,
+        ?RendererInterface $renderer = null,
         ?EventDispatcherInterface $eventDispatcher = null,
     ) {
         $this->eventDispatcher = $eventDispatcher ?? $terminal?->getEventDispatcher() ?? new EventDispatcher();
@@ -109,20 +118,101 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         $this->root = new ContainerWidget();
         $this->root->expandVertically(true);
         $this->renderer = $renderer ?? new Renderer($styleSheet, $fontRegistry);
-        $this->screenWriter = new ScreenWriter($this->terminal);
+        if (null !== $styleSheet) {
+            $this->styleSheets[] = clone $styleSheet;
+            // Like a stylesheet added later, see addStyleSheet()
+            $renderer?->addStyleSheet($styleSheet);
+        }
+        $this->frameWriter = new ScreenWriter($this->terminal);
 
         // Share the KeyParser so Kitty protocol state is consistent
         $this->focusManager = new FocusManager(
             $this,
             keybindings: $this->keybindings,
             eventDispatcher: $this->eventDispatcher,
-            renderer: $this->renderer,
         );
+
+        $this->focusManager->setPolicy($this->renderer instanceof FocusPolicyInterface ? $this->renderer : null);
 
         $this->widgetTree = new WidgetTree($this, $this->keybindings, $this->focusManager, $this->renderer, $this->terminal, $this->eventDispatcher);
         $this->widgetTree->setRoot($this->root);
         $this->tickScheduler = new TickScheduler();
         $this->adaptativeTicker = new AdaptativeTicker($this);
+    }
+
+    /**
+     * Selects the rendering backend before the first start.
+     *
+     * Copies of the stylesheets added so far are added to it, and the widgets
+     * attached so far are drawn by it. A renderer that fails to start leaves
+     * the previous one in place.
+     *
+     * @return $this
+     *
+     * @throws LogicException When the TUI was already started
+     */
+    public function setRenderer(RendererInterface $renderer): static
+    {
+        if ($this->started) {
+            throw new LogicException('The renderer must be selected before starting the TUI.');
+        }
+        if ($this->renderer === $renderer) {
+            return $this;
+        }
+        // What can fail comes first, so that a renderer that throws leaves the previous one in place
+        foreach ($this->styleSheets as $styleSheet) {
+            $renderer->addStyleSheet(clone $styleSheet);
+        }
+        $this->renderer = $renderer;
+        $this->widgetTree->setRenderer($renderer);
+        $this->focusManager->setPolicy($renderer instanceof FocusPolicyInterface ? $renderer : null);
+        $this->widgetTree->refreshStyles();
+        $this->root->invalidate();
+        // The new renderer may refuse the focused widget, see FocusPolicyInterface
+        $this->focusManager->revalidateFocus();
+        $this->requestRender();
+
+        return $this;
+    }
+
+    public function getRenderer(): RendererInterface
+    {
+        return $this->renderer;
+    }
+
+    /**
+     * Selects the writer of the frames before the first start, like one that
+     * turns into terminal output the sequences some widgets put in their lines.
+     *
+     * What the frames hold depends on the widgets, not on the renderer: the
+     * writer is selected on its own. It gets the scroll offset set so far, and
+     * the previous writer is closed.
+     *
+     * @return $this
+     *
+     * @throws LogicException When the TUI was already started
+     */
+    public function setFrameWriter(FrameWriterInterface $frameWriter): static
+    {
+        if ($this->started) {
+            throw new LogicException('The frame writer must be selected before starting the TUI.');
+        }
+        if ($this->frameWriter === $frameWriter) {
+            return $this;
+        }
+        if (null !== $this->scrollOffset) {
+            $frameWriter->setScrollOffset($this->scrollOffset);
+        }
+        $previous = $this->frameWriter;
+        $this->frameWriter = $frameWriter;
+        $previous->close();
+
+        return $this;
+    }
+
+    public function getFrameWriter(): FrameWriterInterface
+    {
+        return $this->frameWriter;
     }
 
     /**
@@ -189,13 +279,18 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
      * Add a stylesheet on top of the existing ones.
      *
      * User stylesheets are merged on top of defaults (last wins for same selectors).
+     * The current renderer gets this stylesheet, a renderer selected later a
+     * copy of it as it is now, see setRenderer().
      *
      * @return $this
      */
     public function addStyleSheet(StyleSheet $styleSheet): static
     {
+        $this->styleSheets[] = clone $styleSheet;
         $this->renderer->addStyleSheet($styleSheet);
+        // The widgets drawn before keep their revisions, but not their styles
         $this->widgetTree->refreshStyles();
+        $this->root->invalidate();
         $this->requestRender();
 
         return $this;
@@ -232,9 +327,10 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
     {
         if ($this->stopped) {
             // The terminal was handed back, so what it shows is unknown
-            $this->screenWriter->restart();
+            $this->frameWriter->restart();
         }
 
+        $this->started = true;
         $this->running = true;
         $this->stopped = false;
         $this->lastTickAt = null;
@@ -321,25 +417,38 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         }
         $this->stopped = true;
 
-        // Move cursor to end of content
-        $state = $this->screenWriter->getState();
-        if ($state['line_count'] > 0) {
-            // cursor_row is a zero-based index, line_count a count
-            $lineDiff = $state['line_count'] - 1 - $state['cursor_row'];
+        // The terminal is given back even when the frame writer fails
+        try {
+            try {
+                // Move cursor to end of content
+                $state = $this->frameWriter->getState();
+                if ($state['line_count'] > 0) {
+                    // cursor_row is a zero-based index, line_count a count
+                    $lineDiff = $state['line_count'] - 1 - $state['cursor_row'];
 
-            if ($lineDiff > 0) {
-                $this->terminal->write("\x1b[{$lineDiff}B");
-            } elseif ($lineDiff < 0) {
-                $this->terminal->write("\x1b[".(-$lineDiff).'A');
+                    if ($lineDiff > 0) {
+                        $this->terminal->write("\x1b[{$lineDiff}B");
+                    } elseif ($lineDiff < 0) {
+                        $this->terminal->write("\x1b[".(-$lineDiff).'A');
+                    }
+
+                    $this->terminal->write("\r\n");
+                }
+            } finally {
+                $this->frameWriter->close();
             }
-
-            $this->terminal->write("\r\n");
+        } finally {
+            try {
+                // Restore default cursor shape (DECSCUSR 0) and show cursor
+                try {
+                    $this->terminal->write("\x1b[0 q");
+                } finally {
+                    $this->terminal->showCursor();
+                }
+            } finally {
+                $this->terminal->stop();
+            }
         }
-
-        // Restore default cursor shape (DECSCUSR 0) and show cursor
-        $this->terminal->write("\x1b[0 q");
-        $this->terminal->showCursor();
-        $this->terminal->stop();
     }
 
     /**
@@ -474,7 +583,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
     public function requestRender(bool $force = false): void
     {
         if ($force) {
-            $this->screenWriter->reset();
+            $this->frameWriter->reset();
         }
 
         $this->renderRequested = true;
@@ -490,7 +599,8 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
      */
     public function setScrollOffset(int $offset): void
     {
-        $this->screenWriter->setScrollOffset($offset);
+        $this->frameWriter->setScrollOffset($offset);
+        $this->scrollOffset = $offset;
     }
 
     /**
@@ -538,17 +648,24 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
             $columns = $this->terminal->getColumns();
             $rows = $this->terminal->getRows();
             $frame = $this->renderer->renderFrame($this->root, $columns, $rows);
+            // The focused widget is checked once a frame, its styles resolved, not on each key: see
+            // FocusManager::revalidateFocus()
             if ($this->focusManager->refreshFocus()) {
                 // Render again at once, so that no frame shows the previous focus
                 $this->renderRequested = false;
                 $frame = $this->renderer->renderFrame($this->root, $columns, $rows);
             }
-
-            // A widget can call stop() while it renders
-            if (!$this->stopped) {
-                $this->screenWriter->writeFrame($frame);
-            }
+            $this->writeFrame($frame);
         }
+    }
+
+    private function writeFrame(LineBufferInterface $frame): void
+    {
+        // A widget can call stop() while it renders
+        if ($this->stopped) {
+            return;
+        }
+        $this->frameWriter->writeFrame($frame);
     }
 
     /**
@@ -565,9 +682,9 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
             return;
         }
 
-        // Pass input to focused component
+        // Pass input to focused component, unless it was disabled
         $focused = $this->focusManager->getFocus();
-        if ($focused instanceof FocusableInterface) {
+        if ($focused instanceof FocusableInterface && !$focused->hasState(AbstractWidget::STATE_DISABLED)) {
             $revisionBeforeInput = $this->root->getRenderRevision();
             $focused->handleInput($data);
             if ($this->root->getRenderRevision() !== $revisionBeforeInput) {
@@ -626,7 +743,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         // Termux changes the height whenever its software keyboard shows or hides, and a full repaint each time would replay all the content.
         // Multiplexers inherit TERMUX_VERSION but move rows their own way on shrink (tmux deletes the rows below the cursor), so they are excluded.
         if ($heightOnly && false !== getenv('TERMUX_VERSION') && false === getenv('TMUX') && false === getenv('STY') && false === getenv('ZELLIJ')) {
-            $this->screenWriter->followTermuxHeightChange($previousRows, $rows);
+            $this->frameWriter->onTerminalHeightChange($previousRows, $rows);
             $this->requestRender();
 
             return;

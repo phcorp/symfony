@@ -1,0 +1,1661 @@
+{
+    "chrome": "Chrome/158.0.8127.37",
+    "html": "<!doctype html><style>body{margin:0}input,p,button,label,a,textarea,#z,#neg{display:block;width:100px;height:30px;margin:0;padding:0;border:0}img{display:block}dialog{width:180px;height:180px}</style><input id=\"before\"><p id=\"p\">Text</p><button id=\"b\"><span id=\"s\">OK</span></button><label id=\"l\" for=\"c\">Check</label><input id=\"c\" type=\"checkbox\"><input id=\"peer\" type=\"radio\" name=\"g\" checked><input id=\"r\" type=\"radio\" name=\"g\"><a id=\"a\" href=\"#missing\">Link</a><button id=\"d\" disabled>Disabled</button><input id=\"dc\" type=\"checkbox\" disabled><div id=\"z\" tabindex=\"0\">Zero</div><div id=\"neg\" tabindex=\"-1\">Negative</div><textarea id=\"t\">Text</textarea><img id=\"map\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQElEQVRYhe3PQQ0AIBDAsAP/wpCFCB4NyapgW3Pma1sHvGpAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQLv0ywEIizxxoQAAAABJRU5ErkJggg==\" width=\"64\" height=\"32\" usemap=\"#nav\"><map name=\"nav\"><area id=\"ma\" shape=\"rect\" coords=\"0,0,32,32\" href=\"#missing\"><area id=\"mb\" shape=\"rect\" coords=\"32,0,64,32\" href=\"#other\"></map><dialog id=\"dlg\"><input id=\"inside\"><button id=\"modalbutton\">Modal</button><p id=\"modalplain\">Plain</p></dialog>",
+    "literalHtml": "<input type=\"checkbox\">",
+    "cases": [
+        {
+            "target": "p",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "p",
+                        "focused": null,
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "p",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "p",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "p",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "p",
+                        "focused": null,
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "p",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "p",
+                        "focused": null,
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "b",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "b",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "b",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "b",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "b",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "b",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "l",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "l",
+                        "focused": null,
+                        "checked": false
+                    },
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "l",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "l",
+                        "focused": "before",
+                        "checked": false
+                    },
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "l",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "l",
+                        "focused": null,
+                        "checked": false
+                    },
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "l",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "l",
+                        "focused": null,
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "before",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "c",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "r",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "r",
+                "after": "r",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        false
+                    ],
+                    [
+                        "r",
+                        true
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "r",
+                        "focused": "r",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "r",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        false
+                    ],
+                    [
+                        "r",
+                        true
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "r",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "r",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "r",
+                "after": "r",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        false
+                    ],
+                    [
+                        "r",
+                        true
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "r",
+                        "focused": "r",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "r",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "r",
+                "after": "r",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "r",
+                        "focused": "r",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "a",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "a",
+                "after": "a",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "a",
+                        "focused": "a",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "a",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "a",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "a",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "a",
+                "after": "a",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "a",
+                        "focused": "a",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "a",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "a",
+                "after": "a",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "a",
+                        "focused": "a",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "z",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "z",
+                "after": "z",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "z",
+                        "focused": "z",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "z",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "z",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "z",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "z",
+                "after": "z",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "z",
+                        "focused": "z",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "z",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "z",
+                "after": "z",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "z",
+                        "focused": "z",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "neg",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "neg",
+                "after": "neg",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "neg",
+                        "focused": "neg",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "neg",
+            "cancel": "pointerdown",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "neg",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "neg",
+            "cancel": "pointerup",
+            "literal": false,
+            "expected": {
+                "down": "neg",
+                "after": "neg",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "neg",
+                        "focused": "neg",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "neg",
+            "cancel": "click",
+            "literal": false,
+            "expected": {
+                "down": "neg",
+                "after": "neg",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "neg",
+                        "focused": "neg",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "s",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "b",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "b",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "d",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "dc",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "t",
+            "cancel": null,
+            "literal": false,
+            "expected": {
+                "down": "t",
+                "after": "t",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "t",
+                        "focused": "t",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "ma",
+            "cancel": null,
+            "pointSelector": "map",
+            "offset": [
+                8,
+                8
+            ],
+            "literal": false,
+            "expected": {
+                "down": "ma",
+                "after": "ma",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "ma",
+                        "focused": "ma",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "ma",
+            "cancel": "pointerdown",
+            "pointSelector": "map",
+            "offset": [
+                8,
+                8
+            ],
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "ma",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "ma",
+            "cancel": "pointerup",
+            "pointSelector": "map",
+            "offset": [
+                8,
+                8
+            ],
+            "literal": false,
+            "expected": {
+                "down": "ma",
+                "after": "ma",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "ma",
+                        "focused": "ma",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "ma",
+            "cancel": "click",
+            "pointSelector": "map",
+            "offset": [
+                8,
+                8
+            ],
+            "literal": false,
+            "expected": {
+                "down": "ma",
+                "after": "ma",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "ma",
+                        "focused": "ma",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "modal": true,
+            "literal": false,
+            "initialFocus": "inside",
+            "expected": {
+                "down": "dlg",
+                "after": "dlg",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "dlg",
+                        "focused": "dlg",
+                        "checked": false
+                    }
+                ]
+            },
+            "focusOnly": true
+        },
+        {
+            "target": "modalbutton",
+            "cancel": null,
+            "modal": true,
+            "literal": false,
+            "initialFocus": "inside",
+            "expected": {
+                "down": "modalbutton",
+                "after": "modalbutton",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "modalbutton",
+                        "focused": "modalbutton",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "modalplain",
+            "cancel": null,
+            "modal": true,
+            "literal": false,
+            "initialFocus": "inside",
+            "expected": {
+                "down": "dlg",
+                "after": "dlg",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "modalplain",
+                        "focused": "dlg",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "literal-checkbox",
+            "selector": "input",
+            "cancel": "pointerdown",
+            "noInitial": true,
+            "literal": true,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": true,
+                "radios": [],
+                "clicks": [
+                    {
+                        "target": "input",
+                        "focused": null,
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "literal-checkbox",
+            "selector": "input",
+            "cancel": "pointerup",
+            "noInitial": true,
+            "literal": true,
+            "expected": {
+                "down": "input",
+                "after": "input",
+                "checked": true,
+                "radios": [],
+                "clicks": [
+                    {
+                        "target": "input",
+                        "focused": "input",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "literal-checkbox",
+            "selector": "input",
+            "cancel": "click",
+            "noInitial": true,
+            "literal": true,
+            "expected": {
+                "down": "input",
+                "after": "input",
+                "checked": false,
+                "radios": [],
+                "clicks": [
+                    {
+                        "target": "input",
+                        "focused": "input",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "click",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": null,
+            "callbackType": "click",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "before",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "before",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "l",
+            "cancel": null,
+            "callbackType": "click",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": "c",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "l",
+                        "focused": "before",
+                        "checked": false
+                    },
+                    {
+                        "target": "c",
+                        "focused": "c",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "focus",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": null,
+            "callbackType": "focus",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "before",
+                "after": "before",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "before",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "pointerup",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "s",
+                        "focused": "before",
+                        "checked": false
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": null,
+            "callbackType": "pointerup",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "before",
+                "checked": true,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "before",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "c",
+            "cancel": "click",
+            "callbackType": "click",
+            "callbackAction": "focus-before",
+            "literal": false,
+            "expected": {
+                "down": "c",
+                "after": "before",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": [
+                    {
+                        "target": "c",
+                        "focused": "before",
+                        "checked": true
+                    }
+                ]
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "pointerdown",
+            "callbackAction": "disable",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "pointerdown",
+            "callbackAction": "remove",
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "t",
+            "cancel": null,
+            "callbackType": "focus",
+            "callbackAction": "remove",
+            "focusOnly": true,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "pointerdown",
+            "callbackAction": "show-modal",
+            "focusOnly": true,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "c",
+            "cancel": null,
+            "callbackType": "pointerdown",
+            "callbackAction": "show-modal",
+            "focusOnly": true,
+            "literal": false,
+            "expected": {
+                "down": null,
+                "after": null,
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "focus",
+            "callbackAction": "show-modal",
+            "focusOnly": true,
+            "literal": false,
+            "expected": {
+                "down": "inside",
+                "after": "inside",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        },
+        {
+            "target": "b",
+            "cancel": null,
+            "callbackType": "click",
+            "callbackAction": "show-modal",
+            "focusOnly": true,
+            "literal": false,
+            "expected": {
+                "down": "b",
+                "after": "inside",
+                "checked": false,
+                "radios": [
+                    [
+                        "peer",
+                        true
+                    ],
+                    [
+                        "r",
+                        false
+                    ]
+                ],
+                "clicks": []
+            }
+        }
+    ]
+}

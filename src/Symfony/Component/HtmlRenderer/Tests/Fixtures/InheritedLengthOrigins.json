@@ -1,0 +1,158 @@
+[
+  {
+    "property": "scroll-padding-top",
+    "value": "1em",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:1em;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-margin-top",
+    "value": "1em",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-margin-top:1em;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-margin-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "1em",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:1em;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "margin-left",
+    "value": "1em",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;margin-left:1em;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;margin-left:inherit\">Text</div></div>"
+  },
+  {
+    "property": "width",
+    "value": "1em",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;width:1em;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;width:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "calc(10% + 1em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:calc(10% + 1em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "min(10%, 1em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:min(10%, 1em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "clamp(1em, 25%, 3em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:clamp(1em, 25%, 3em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "calc(2500% + 20000em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:calc(2500% + 20000em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "calc(10% + 1em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:calc(10% + 1em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "margin-left",
+    "value": "calc(10% + 1em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;margin-left:calc(10% + 1em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;margin-left:inherit\">Text</div></div>"
+  },
+  {
+    "property": "width",
+    "value": "calc(50% + 1em)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;width:calc(50% + 1em);\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;width:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "10%",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:10%;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "10%",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:10%;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "margin-left",
+    "value": "10%",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;margin-left:10%;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;margin-left:inherit\">Text</div></div>"
+  },
+  {
+    "property": "width",
+    "value": "50%",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;width:50%;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;width:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "1lh",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:1lh;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "1lh",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:1lh;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "margin-left",
+    "value": "1lh",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;margin-left:1lh;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;margin-left:inherit\">Text</div></div>"
+  },
+  {
+    "property": "width",
+    "value": "1lh",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;width:1lh;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;width:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "var(--gap)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:var(--gap);--gap:1em\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "var(--gap)",
+    "childValue": "var(--gap)",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:var(--gap);--gap:1em\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:var(--gap)\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "var(--gap)",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:var(--gap);--gap:1em\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "var(--gap)",
+    "childValue": "var(--gap)",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:var(--gap);--gap:1em\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:var(--gap)\">Text</div></div>"
+  },
+  {
+    "property": "scroll-padding-top",
+    "value": "1rem",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;scroll-padding-top:1rem;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;scroll-padding-top:inherit\">Text</div></div>"
+  },
+  {
+    "property": "padding-top",
+    "value": "1rem",
+    "childValue": "inherit",
+    "html": "<!doctype html><style>html{font-size:32px;line-height:48px}body{margin:0}*{box-sizing:content-box}</style><div id=\"parent\" style=\"font-size:20px;line-height:40px;width:200px;height:120px;padding-top:1rem;\"><div id=\"child\" style=\"font-size:10px;line-height:15px;width:100px;height:60px;padding-top:inherit\">Text</div></div>"
+  }
+]

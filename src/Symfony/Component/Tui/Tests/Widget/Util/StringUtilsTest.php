@@ -82,6 +82,28 @@ class StringUtilsTest extends TestCase
         yield 'beyond U+10FFFF' => ["a\xF4\x90\x80\x80b", 'ab'];
     }
 
+    // --- stripControlBytes ---
+
+    #[DataProvider('stripControlBytesProvider')]
+    public function testStripControlBytes(string $input, string $expected)
+    {
+        $this->assertSame($expected, StringUtils::stripControlBytes($input));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function stripControlBytesProvider(): iterable
+    {
+        yield 'plain text' => ['café 👋', 'café 👋'];
+        yield 'tab and line feed are kept' => ["a\tb\nc", "a\tb\nc"];
+        yield 'escape sequence introducer' => ["a\x1b[31mb\x1b]0;title\x07c", 'a[31mb]0;titlec'];
+        yield 'carriage return, NUL and DEL' => ["a\rb\x00c\x7fd", 'abcd'];
+        yield '8-bit CSI' => ["a\u{9B}31mb", 'a31mb'];
+    }
+
+    // --- decodeCtrlLetterKeys ---
+
     #[DataProvider('ctrlLetterKeysProvider')]
     public function testDecodeCtrlLetterKeys(string $input, string $expected)
     {

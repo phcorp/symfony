@@ -1,0 +1,7182 @@
+{
+  "chrome": "Chrome/158.0.8127.89",
+  "scope": "Multi-column fragmentation: column heights, margins at unforced and forced breaks, spanners inside plain, sliced and formatting-root boxes, sliced and cloned box decorations. Border boxes of every element with an id, relative to the root, in CSS pixels.",
+  "cases": [
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-overflow",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:16px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            192,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            16,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "auto-fill-height",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px;height:48px;column-fill:auto}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p><p id=e>d</p></div><p id=end>end</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "e": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "child-margins",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.c p{margin:16px 0}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=a>a</p><p id=b>b</p><p id=d>c</p></div><p id=end>next</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            56
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-break-truncates",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=x>x</p><p id=a style=\"margin:16px 0\">a</p><p id=b>b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            48
+          ]
+        ],
+        "x": [
+          [
+            0,
+            0,
+            88,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "unforced-breaks-balance",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=m>b</p><p id=d class=m>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            58.671875
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            0,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            58.671875,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "forced-break-keeps-margins",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:3;column-gap:8px}.m{margin:32px 0}.n{break-before:column}</style><div id=root style=\"width:184px\"><div id=c class=c><p id=a class=m>a</p><p id=b class=\"m n\">b</p><p id=d>c</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "a": [
+          [
+            0,
+            32,
+            56,
+            16
+          ]
+        ],
+        "b": [
+          [
+            64,
+            32,
+            56,
+            16
+          ]
+        ],
+        "d": [
+          [
+            128,
+            0,
+            56,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-unforced-break",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{margin:16px 0}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s1><p id=a>a</p><p id=b>b</p></section><section id=s2><p id=d>c</p><p id=e>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            56
+          ]
+        ],
+        "s1": [
+          [
+            0,
+            16,
+            88,
+            32
+          ]
+        ],
+        "a": [
+          [
+            0,
+            16,
+            88,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            32,
+            88,
+            16
+          ]
+        ],
+        "s2": [
+          [
+            96,
+            0,
+            88,
+            32
+          ]
+        ],
+        "d": [
+          [
+            96,
+            0,
+            88,
+            16
+          ]
+        ],
+        "e": [
+          [
+            96,
+            16,
+            88,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            56,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-in-plain-block",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=d>c</p><p id=e>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            16
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            32,
+            80,
+            16
+          ],
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            16,
+            168,
+            16
+          ]
+        ],
+        "d": [
+          [
+            0,
+            32,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            88,
+            32,
+            80,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><p id=d>c</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p><p id=g>f</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            32
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ],
+          [
+            0,
+            48,
+            80,
+            32
+          ],
+          [
+            88,
+            48,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ],
+        "d": [
+          [
+            96,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            32,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ],
+        "f": [
+          [
+            8,
+            64,
+            64,
+            16
+          ]
+        ],
+        "g": [
+          [
+            96,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-slices-padded-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:16px 8px;margin:16px 0}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b>b</p><h2 id=t>Title</h2><p id=e>d</p><p id=f>e</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            112
+          ]
+        ],
+        "s": [
+          [
+            0,
+            16,
+            80,
+            40
+          ],
+          [
+            88,
+            0,
+            80,
+            16
+          ],
+          [
+            0,
+            72,
+            80,
+            40
+          ],
+          [
+            88,
+            72,
+            80,
+            40
+          ]
+        ],
+        "a": [
+          [
+            16,
+            40,
+            48,
+            16
+          ]
+        ],
+        "b": [
+          [
+            104,
+            0,
+            48,
+            16
+          ]
+        ],
+        "t": [
+          [
+            0,
+            56,
+            168,
+            16
+          ]
+        ],
+        "e": [
+          [
+            16,
+            72,
+            48,
+            16
+          ]
+        ],
+        "f": [
+          [
+            104,
+            72,
+            48,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            112,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-overflow-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;overflow:hidden}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            80
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            8,
+            48,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "spanner-stays-in-flow-root",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;display:flow-root}h2{column-span:all}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><h2 id=t>Title</h2><p id=b>b</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            32
+          ]
+        ],
+        "a": [
+          [
+            8,
+            16,
+            64,
+            16
+          ]
+        ],
+        "t": [
+          [
+            8,
+            32,
+            64,
+            16
+          ]
+        ],
+        "b": [
+          [
+            96,
+            0,
+            64,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sliced-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            48
+          ],
+          [
+            64,
+            0,
+            56,
+            48
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            0,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:solid;border-width:16px 8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:120px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            120,
+            64
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            56,
+            64
+          ],
+          [
+            64,
+            0,
+            56,
+            64
+          ]
+        ],
+        "p": [
+          [
+            8,
+            16,
+            40,
+            32
+          ],
+          [
+            72,
+            16,
+            40,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cloned-padded-box",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}section{border:8px solid;padding:8px;box-decoration-break:clone}p{orphans:1;widows:1}</style><div id=root style=\"width:184px\"><div id=c class=c><section id=s><p id=p>a<br>b<br>c<br>d<br>e<br>f</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            184,
+            80
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            88,
+            80
+          ],
+          [
+            96,
+            0,
+            88,
+            80
+          ]
+        ],
+        "p": [
+          [
+            16,
+            16,
+            56,
+            48
+          ],
+          [
+            112,
+            16,
+            56,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            80,
+            184,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "paragraph-broken-between-lines",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}p{orphans:1;widows:3}</style><div id=root style=\"width:168px\"><div id=c class=c><p id=p>1<br>2<br>3<br>4</p></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "p": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block-broken-between-children",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:8px}.k{break-inside:avoid}</style><div id=root style=\"width:168px\"><div id=c class=c><section id=s><p id=a>a</p><p id=b class=k>b<br>c<br>d</p></section></div><p id=end>after</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            168,
+            48
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            48
+          ],
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            88,
+            0,
+            80,
+            48
+          ]
+        ],
+        "end": [
+          [
+            0,
+            48,
+            168,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero-height-owner-overflows",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div><p id=end>C</p></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            32
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            0
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            0,
+            0,
+            80,
+            16
+          ]
+        ],
+        "b": [
+          [
+            0,
+            16,
+            80,
+            16
+          ]
+        ],
+        "d": [
+          [
+            80,
+            0,
+            80,
+            16
+          ]
+        ],
+        "e": [
+          [
+            80,
+            16,
+            80,
+            16
+          ]
+        ],
+        "end": [
+          [
+            0,
+            32,
+            160,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 390,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 768,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bordered-zero-height-owner-overflows",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "html": "<!doctype html><style>html,body{margin:0}body{font:16px/16px monospace}p,h2{margin:0;font:inherit}.c{columns:2;column-gap:0}section{height:0;border:1px solid}</style><div id=root style=\"width:160px\"><div id=c class=c><section id=s><p id=a>p1</p><p id=b>p2</p><p id=d>p3</p><p id=e>p4</p></section></div></div>",
+      "clientWidth": 1440,
+      "boxes": {
+        "c": [
+          [
+            0,
+            0,
+            160,
+            33
+          ]
+        ],
+        "s": [
+          [
+            0,
+            0,
+            80,
+            2
+          ],
+          [
+            80,
+            0,
+            80,
+            0
+          ]
+        ],
+        "a": [
+          [
+            1,
+            1,
+            78,
+            16
+          ]
+        ],
+        "b": [
+          [
+            1,
+            17,
+            78,
+            16
+          ]
+        ],
+        "d": [
+          [
+            81,
+            0,
+            78,
+            16
+          ]
+        ],
+        "e": [
+          [
+            81,
+            16,
+            78,
+            16
+          ]
+        ]
+      }
+    }
+  ]
+}

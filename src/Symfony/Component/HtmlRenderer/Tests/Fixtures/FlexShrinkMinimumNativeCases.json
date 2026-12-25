@@ -1,0 +1,925 @@
+{
+  "metadata": {
+    "purpose": "Native CSS Flexbox interpretation of every original shrink input. Widths are measured before device cell projection; automatic minimums, zero shrink and subunit total factors are not rewritten.",
+    "additionalControls": "Explicit zero minimums retain factor weighting and constrained-shrink coverage when native automatic minimums prevent shrinking. These additional inputs do not replace the original thirteen."
+  },
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "original-0-0",
+      "input": 0,
+      "item": 0,
+      "columns": 20,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:20ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 0 auto\">keep this width</div><div style=\"flex:0 1 auto\">this one gives way</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          64
+        ],
+        [
+          0,
+          0,
+          144.5,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "original-0-1",
+      "input": 0,
+      "item": 1,
+      "columns": 20,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:20ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 0 auto\">keep this width</div><div id=\"item\" style=\"flex:0 1 auto\">this one gives way</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          64
+        ],
+        [
+          144.5,
+          0,
+          48.15625,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "original-1-0",
+      "input": 1,
+      "item": 0,
+      "columns": 16,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:16ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 3 auto\">aaaaaaaaaa</div><div style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          154.125,
+          16
+        ],
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-1-1",
+      "input": 1,
+      "item": 1,
+      "columns": 16,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:16ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 3 auto\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          154.125,
+          16
+        ],
+        [
+          96.328125,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-2-0",
+      "input": 2,
+      "item": 0,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto\">aaaaaaaaaa</div><div style=\"flex:0 2 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          16
+        ],
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-2-1",
+      "input": 2,
+      "item": 1,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 2 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          16
+        ],
+        [
+          96.328125,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-3-0",
+      "input": 3,
+      "item": 0,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 2 auto\">aaaaaaaaaa</div><div style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          16
+        ],
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-3-1",
+      "input": 3,
+      "item": 1,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 2 auto\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          16
+        ],
+        [
+          96.328125,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-4-0",
+      "input": 4,
+      "item": 0,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto\">aaaaaaaaaaaaaaaaaaaa</div><div style=\"flex:0 0.5 auto\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          16
+        ],
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-4-1",
+      "input": 4,
+      "item": 1,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto\">aaaaaaaaaaaaaaaaaaaa</div><div id=\"item\" style=\"flex:0 0.5 auto\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          16
+        ],
+        [
+          192.65625,
+          0,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-5-0",
+      "input": 5,
+      "item": 0,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 0.4 auto\">aaaaaaaaaaaaaaaaaaaa</div><div style=\"flex:0 0.2 auto\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          16
+        ],
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-5-1",
+      "input": 5,
+      "item": 1,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 0.4 auto\">aaaaaaaaaaaaaaaaaaaa</div><div id=\"item\" style=\"flex:0 0.2 auto\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          16
+        ],
+        [
+          192.65625,
+          0,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-6-0",
+      "input": 6,
+      "item": 0,
+      "columns": 10,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:10ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 0 auto\">aaaaaaaaaa</div><div style=\"flex:0 0 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ],
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-6-1",
+      "input": 6,
+      "item": 1,
+      "columns": 10,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:10ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 0 auto\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 0 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ],
+        [
+          96.328125,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-7-0",
+      "input": 7,
+      "item": 0,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto\">aaaaaaaaaa</div><div style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          16
+        ],
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-7-1",
+      "input": 7,
+      "item": 1,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          16
+        ],
+        [
+          96.328125,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-8-0",
+      "input": 8,
+      "item": 0,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:9ch\">aaaaaaaaaa</div><div style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          16
+        ],
+        [
+          0,
+          0,
+          86.6875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-8-1",
+      "input": 8,
+      "item": 1,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:9ch\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          16
+        ],
+        [
+          86.6875,
+          0,
+          96.328125,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-9-0",
+      "input": 9,
+      "item": 0,
+      "columns": 21,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:21ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto\">Volume</div><div style=\"flex:0 1 auto\">a long text that gives way</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          202.28125,
+          32
+        ],
+        [
+          0,
+          0,
+          57.796875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "original-9-1",
+      "input": 9,
+      "item": 1,
+      "columns": 21,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:21ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto\">Volume</div><div id=\"item\" style=\"flex:0 1 auto\">a long text that gives way</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          202.28125,
+          32
+        ],
+        [
+          57.796875,
+          0,
+          144.484375,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "original-10-0",
+      "input": 10,
+      "item": 0,
+      "columns": 7,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:7ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto\">Volume</div><div style=\"flex:0 1 auto\">abcdef</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          67.421875,
+          16
+        ],
+        [
+          0,
+          0,
+          57.796875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-10-1",
+      "input": 10,
+      "item": 1,
+      "columns": 7,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:7ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto\">Volume</div><div id=\"item\" style=\"flex:0 1 auto\">abcdef</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          67.421875,
+          16
+        ],
+        [
+          57.796875,
+          0,
+          57.796875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-11-0",
+      "input": 11,
+      "item": 0,
+      "columns": 20,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:20ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:5ch\">a</div><div style=\"flex:0 1 auto\">b</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ],
+        [
+          0,
+          0,
+          48.15625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-11-1",
+      "input": 11,
+      "item": 1,
+      "columns": 20,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:20ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:5ch\">a</div><div id=\"item\" style=\"flex:0 1 auto\">b</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ],
+        [
+          48.15625,
+          0,
+          9.640625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-12-0",
+      "input": 12,
+      "item": 0,
+      "columns": 10,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:10ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:8ch\">aaaaaaaaaa</div><div style=\"flex:0 1 auto;min-width:8ch\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ],
+        [
+          0,
+          0,
+          77.0625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "original-12-1",
+      "input": 12,
+      "item": 1,
+      "columns": 10,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:10ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:8ch\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto;min-width:8ch\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          96.328125,
+          16
+        ],
+        [
+          77.0625,
+          0,
+          77.0625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-13-0",
+      "input": 13,
+      "original": 1,
+      "item": 0,
+      "columns": 16,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:16ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 3 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          154.125,
+          32
+        ],
+        [
+          0,
+          0,
+          67.4375,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-13-1",
+      "input": 13,
+      "original": 1,
+      "item": 1,
+      "columns": 16,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:16ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 3 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          154.125,
+          32
+        ],
+        [
+          67.4375,
+          0,
+          86.6875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-14-0",
+      "input": 14,
+      "original": 2,
+      "item": 0,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div style=\"flex:0 2 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          32
+        ],
+        [
+          0,
+          0,
+          86.6875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-14-1",
+      "input": 14,
+      "original": 2,
+      "item": 1,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 2 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          32
+        ],
+        [
+          86.6875,
+          0,
+          77.0625,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-15-0",
+      "input": 15,
+      "original": 3,
+      "item": 0,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 2 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          32
+        ],
+        [
+          0,
+          0,
+          77.0625,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-15-1",
+      "input": 15,
+      "original": 3,
+      "item": 1,
+      "columns": 17,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:17ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 2 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          163.75,
+          32
+        ],
+        [
+          77.0625,
+          0,
+          86.6875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-16-0",
+      "input": 16,
+      "original": 4,
+      "item": 0,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaaaaaaaaaaaa</div><div style=\"flex:0 0.5 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          32
+        ],
+        [
+          0,
+          0,
+          128.4375,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-16-1",
+      "input": 16,
+      "original": 4,
+      "item": 1,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaaaaaaaaaaaa</div><div id=\"item\" style=\"flex:0 0.5 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          32
+        ],
+        [
+          128.4375,
+          0,
+          160.546875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-17-0",
+      "input": 17,
+      "original": 5,
+      "item": 0,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 0.4 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaaaaaaaaaaaa</div><div style=\"flex:0 0.2 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          32
+        ],
+        [
+          0,
+          0,
+          154.125,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-17-1",
+      "input": 17,
+      "original": 5,
+      "item": 1,
+      "columns": 30,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:30ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 0.4 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaaaaaaaaaaaa</div><div id=\"item\" style=\"flex:0 0.2 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbbbbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          288.984375,
+          32
+        ],
+        [
+          154.125,
+          0,
+          173.390625,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-18-0",
+      "input": 18,
+      "original": 7,
+      "item": 0,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          32
+        ],
+        [
+          0,
+          0,
+          57.796875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-18-1",
+      "input": 18,
+      "original": 7,
+      "item": 1,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          32
+        ],
+        [
+          57.796875,
+          0,
+          57.796875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-19-0",
+      "input": 19,
+      "original": 8,
+      "item": 0,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:9ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          64
+        ],
+        [
+          0,
+          0,
+          86.6875,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-19-1",
+      "input": 19,
+      "original": 8,
+      "item": 1,
+      "columns": 12,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:9ch;overflow-wrap:anywhere\">aaaaaaaaaa</div><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">bbbbbbbbbb</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          64
+        ],
+        [
+          86.6875,
+          0,
+          28.90625,
+          64
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-20-0",
+      "input": 20,
+      "original": 10,
+      "item": 0,
+      "columns": 7,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:7ch;font:16px/16px monospace}</style><div id=\"ref\"><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">Volume</div><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">abcdef</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          67.421875,
+          32
+        ],
+        [
+          0,
+          0,
+          33.71875,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "explicit-min-20-1",
+      "input": 20,
+      "original": 10,
+      "item": 1,
+      "columns": 7,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:7ch;font:16px/16px monospace}</style><div id=\"ref\"><div style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">Volume</div><div id=\"item\" style=\"flex:0 1 auto;min-width:0ch;overflow-wrap:anywhere\">abcdef</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          67.421875,
+          32
+        ],
+        [
+          33.71875,
+          0,
+          33.703125,
+          32
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}
