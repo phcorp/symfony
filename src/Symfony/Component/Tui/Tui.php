@@ -19,11 +19,14 @@ use Symfony\Component\Tui\Event\AbstractEvent;
 use Symfony\Component\Tui\Event\InputEvent;
 use Symfony\Component\Tui\Event\TickEvent;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
+use Symfony\Component\Tui\Exception\LogicException;
 use Symfony\Component\Tui\Focus\FocusManager;
 use Symfony\Component\Tui\Input\Keybindings;
 use Symfony\Component\Tui\Loop\AdaptativeTicker;
 use Symfony\Component\Tui\Loop\TickRuntimeInterface;
 use Symfony\Component\Tui\Loop\TickScheduler;
+use Symfony\Component\Tui\Render\ConcatenatedLineBuffer;
+use Symfony\Component\Tui\Render\OffsetLineBuffer;
 use Symfony\Component\Tui\Render\Renderer;
 use Symfony\Component\Tui\Render\RenderRequestorInterface;
 use Symfony\Component\Tui\Render\ScreenWriter;
@@ -95,6 +98,11 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
      *                                                        Rows above a finalized widget must not change afterwards: an application that changes
      *                                                        or removes them must call requestRender(true) before rendering again, which replays the frame once
      */
+    /** @var list<string> Committed rows that are not in the scrollback yet */
+    private array $committedLines = [];
+    private int $committedOffset = 0;
+    private ?\Closure $replay = null;
+
     public function __construct(
         ?StyleSheet $styleSheet = null,
         ?TerminalInterface $terminal = null,
@@ -486,6 +494,43 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
     }
 
     /**
+     * Provide the committed widgets again, for the redraws that clear the scrollback.
+     *
+     * @param \Closure(): iterable<AbstractWidget> $replay
+     */
+    public function onReplay(\Closure $replay): void
+    {
+        $this->replay = $replay;
+    }
+
+    /**
+     * Write a finished widget above the live ones, and forget it.
+     */
+    public function commit(AbstractWidget $widget): void
+    {
+        if (!$this->renderer->isCommittedRegionsEnabled()) {
+            throw new LogicException('Widgets can only be committed with committed regions.');
+        }
+
+        $this->remove($widget);
+        $this->renderCommitted([$widget]);
+        $this->requestRender();
+    }
+
+    /**
+     * @param iterable<AbstractWidget> $widgets
+     */
+    private function renderCommitted(iterable $widgets): void
+    {
+        foreach ($widgets as $widget) {
+            $root = (new ContainerWidget())->add($widget);
+            foreach ($this->renderer->renderFrame($root, $this->terminal->getColumns(), $this->terminal->getRows()) as $line) {
+                $this->committedLines[] = $line;
+            }
+        }
+    }
+
+    /**
      * Request a render on the next tick.
      *
      * @param bool $force If true, clear all cached state and do full re-render
@@ -557,6 +602,11 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
             $this->renderRequested = false;
             $columns = $this->terminal->getColumns();
             $rows = $this->terminal->getRows();
+            if ($this->replay && $this->screenWriter->needsReplay()) {
+                $this->committedLines = [];
+                $this->committedOffset = 0;
+                $this->renderCommitted(($this->replay)());
+            }
             $frame = $this->renderer->renderFrame($this->root, $columns, $rows);
             if ($this->focusManager->refreshFocus()) {
                 // Render again at once, so that no frame shows the previous focus
@@ -566,7 +616,15 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
 
             // A widget can call stop() while it renders
             if (!$this->stopped) {
-                $this->screenWriter->writeFrame($frame, $this->renderer->getCommittedLineCount(), $this->renderer->getTransientRowCount());
+                $committed = $this->committedOffset + \count($this->committedLines);
+                if ($committed > 0) {
+                    $frame = new ConcatenatedLineBuffer([new OffsetLineBuffer($this->committedOffset, $this->committedLines), $frame]);
+                }
+                $this->screenWriter->writeFrame($frame, $committed + $this->renderer->getCommittedLineCount(), $this->renderer->getTransientRowCount());
+                if (0 < $dropped = min($committed, $this->screenWriter->getScrollbackLineCount()) - $this->committedOffset) {
+                    $this->committedLines = \array_slice($this->committedLines, $dropped);
+                    $this->committedOffset += $dropped;
+                }
             }
         }
     }

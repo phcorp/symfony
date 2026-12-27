@@ -179,6 +179,16 @@ final class ScreenWriter
         $this->maxLinesRendered = 0;
     }
 
+    public function needsReplay(): bool
+    {
+        return -1 === $this->previousWidth || (0 !== $this->previousWidth && ($this->previousWidth !== $this->terminal->getColumns() || $this->previousHeight !== $this->terminal->getRows()));
+    }
+
+    public function getScrollbackLineCount(): int
+    {
+        return $this->scrollbackLineCount;
+    }
+
     /**
      * Forget what was drawn, so that the next write draws everything from the cursor on, without clearing the screen.
      *
