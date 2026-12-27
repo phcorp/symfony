@@ -557,6 +557,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
             $this->renderRequested = false;
             $columns = $this->terminal->getColumns();
             $rows = $this->terminal->getRows();
+            $this->renderer->skipScrolledRows($this->screenWriter->needsReplay() ? 0 : $this->screenWriter->getScrollbackLineCount());
             $frame = $this->renderer->renderFrame($this->root, $columns, $rows);
             if ($this->focusManager->refreshFocus()) {
                 // Render again at once, so that no frame shows the previous focus

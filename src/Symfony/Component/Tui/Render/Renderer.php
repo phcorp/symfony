@@ -76,6 +76,9 @@ final class Renderer implements WidgetRendererInterface
      * @var \WeakMap<AbstractWidget, array{\WeakReference<LineBufferInterface>, int, list<array{int, int}>}>
      */
     private \WeakMap $regionCache;
+    /** @var \WeakMap<ContainerWidget, array{int, int, AbstractWidget, int}> Leading children in the scrollback: count, rows, last one, rows without its gap */
+    private \WeakMap $skipped;
+    private int $scrolledRows = 0;
     private int $committedLineCount = 0;
     private int $transientRowCount = 0;
     private readonly bool $committedRegions;
@@ -88,6 +91,7 @@ final class Renderer implements WidgetRendererInterface
         $this->fontRegistry = $fontRegistry ?? new FontRegistry();
         $this->styleCache = new \WeakMap();
         $this->regionCache = new \WeakMap();
+        $this->skipped = new \WeakMap();
         $this->committedRegions = $committedRegions;
         $this->positionTracker = new PositionTracker($committedRegions);
         $this->layoutEngine = new LayoutEngine($this, $this->positionTracker, $this->fontRegistry);
@@ -159,6 +163,57 @@ final class Renderer implements WidgetRendererInterface
         }
 
         return $result;
+    }
+
+    /**
+     * Do not render the widgets above this row again, as they are in the scrollback; 0 renders everything.
+     */
+    public function skipScrolledRows(int $rows): void
+    {
+        if (0 === $this->scrolledRows = $rows) {
+            foreach ($this->skipped as $container => $_) {
+                for ($widget = $container; $widget; $widget = $widget->getParent()) {
+                    $widget->clearRenderCache();
+                }
+            }
+            $this->skipped = new \WeakMap();
+        }
+    }
+
+    /**
+     * @param list<AbstractWidget> $children
+     *
+     * @return array{int, int, ?AbstractWidget, int}
+     */
+    private function findSkipped(ContainerWidget $container, array $children, Style $style): array
+    {
+        $skipped = $this->skipped[$container] ?? [0, 0, null, 0];
+        if ($skipped[0] > 0 && ($children[$skipped[0] - 1] ?? null) !== $skipped[2]) {
+            $skipped = [0, 0, null, 0];
+        }
+        if (0 === $this->scrolledRows || Direction::Horizontal === $style->getDirection() || null !== $style->getAlign() || null !== $style->getVerticalAlign()
+            || !$this->chromeApplier->isIdentity($style) || ($this->postRenderOverridden[$container::class] ?? true) || null === $origin = $this->positionTracker->getWidgetRect($container)?->row) {
+            return $skipped;
+        }
+        $gap = $style->getGap() ?? 0;
+        for ($i = $skipped[0]; isset($children[$i]); ++$i) {
+            if ($children[$i] instanceof VerticallyExpandableInterface && $children[$i]->isVerticallyExpanded()) {
+                break;
+            }
+            if (!$rect = $this->positionTracker->getWidgetRect($children[$i])) {
+                continue;
+            }
+            if ($rect->row + $rect->rows + $gap > $this->scrolledRows) {
+                break;
+            }
+            $rows = $rect->row + $rect->rows - $origin;
+            $skipped = [$i + 1, $rows + $gap, $children[$i], $rows];
+        }
+        if ($skipped[0] > 0) {
+            $this->skipped[$container] = $skipped;
+        }
+
+        return $skipped;
     }
 
     public function getCommittedLineCount(): int
@@ -245,9 +300,9 @@ final class Renderer implements WidgetRendererInterface
             $style = $this->resolveStyle($widget);
             $vertical = Direction::Vertical === ($style->getDirection() ?? Direction::Vertical);
             $gap = $style->getGap() ?? 0;
-            $previousPlaced = false;
-            $lastingSeen = false;
-            foreach ($widget->all() as $child) {
+            [$skippedCount, , , $committed] = $this->skipped[$widget] ?? [0, 0, null, 0];
+            $previousPlaced = $lastingSeen = $skippedCount > 0;
+            foreach ($skippedCount ? \array_slice($widget->all(), $skippedCount) : $widget->all() as $child) {
                 if (!$this->positionTracker->wasPlaced($child) || null === $rect = $this->positionTracker->getWidgetRect($child)) {
                     continue;
                 }
@@ -402,7 +457,8 @@ final class Renderer implements WidgetRendererInterface
     private function renderContainer(ContainerWidget $widget, RenderContext $context, Style $resolvedStyle): LineBufferInterface
     {
         $children = [];
-        foreach ($widget->all() as $child) {
+        [$skippedCount, $skippedRows, , $skippedHeight] = $this->committedRegions ? $this->findSkipped($widget, $widget->all(), $resolvedStyle) : [0, 0, null, 0];
+        foreach ($skippedCount ? \array_slice($widget->all(), $skippedCount) : $widget->all() as $child) {
             if (!$this->resolveStyle($child)->getHidden()) {
                 $children[] = $child;
             } elseif ($this->positionTracker->isActive()) {
@@ -414,7 +470,7 @@ final class Renderer implements WidgetRendererInterface
         $rows = $context->getRows();
 
         if (!$children) {
-            return $this->chromeApplier->apply(new ArrayLineBuffer([]), $columns, $resolvedStyle, $widget);
+            return $this->chromeApplier->apply($skippedCount ? new OffsetLineBuffer($skippedHeight) : new ArrayLineBuffer([]), $columns, $resolvedStyle, $widget);
         }
 
         [$innerColumns, $innerRows] = $this->chromeApplier->computeInnerDimensions($columns, $rows, $resolvedStyle);
@@ -431,7 +487,7 @@ final class Renderer implements WidgetRendererInterface
         if ($this->positionTracker->isActive()) {
             [$parentRow, $parentCol] = $this->positionTracker->currentOffset();
             [$chromeTop, $chromeLeft] = $this->chromeApplier->computeChromeOffset($resolvedStyle, $columns);
-            $this->positionTracker->push($parentRow + $chromeTop, $parentCol + $chromeLeft);
+            $this->positionTracker->push($parentRow + $chromeTop + $skippedRows, $parentCol + $chromeLeft);
         }
 
         $align = $resolvedStyle->getAlign();
@@ -450,6 +506,9 @@ final class Renderer implements WidgetRendererInterface
         );
 
         $this->positionTracker->pop();
+        if ($skippedCount) {
+            $childLines = new ConcatenatedLineBuffer([new OffsetLineBuffer(\count($childLines) ? $skippedRows : $skippedHeight), $childLines]);
+        }
 
         if ($hasVerticalAlign && \count($childLines) < $innerRows
             && ($context->shouldFillRows() || $widget->isVerticallyExpanded())
