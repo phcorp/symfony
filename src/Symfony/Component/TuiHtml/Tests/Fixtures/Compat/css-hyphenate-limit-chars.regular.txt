@@ -1,0 +1,24 @@
+
+┌──────────┐
+│Any extra-│
+│ordinary  │
+│hyphen    │
+└──────────┘
+
+┌──────────┐
+│Any extra-│
+│ordinary  │
+│hyphen    │
+└──────────┘
+
+┌──────────┐
+│Any extra-│
+│ordinary  │
+│hyphen    │
+└──────────┘
+
+┌──────────┐
+│Any extra-│
+│ordinary  │
+│hyphen    │
+└──────────┘
