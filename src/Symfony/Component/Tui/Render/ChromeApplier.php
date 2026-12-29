@@ -12,7 +12,6 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
-use Symfony\Component\Tui\Style\Border;
 use Symfony\Component\Tui\Style\Style;
 use Symfony\Component\Tui\Style\TextAlign;
 use Symfony\Component\Tui\Widget\AbstractWidget;
@@ -24,16 +23,21 @@ use Symfony\Component\Tui\Widget\AbstractWidget;
  * padding adds space inside, borders draw a box, and background colors
  * fill the area. The result is cached for performance.
  *
- * @experimental
+ * A rendering backend that draws widgets in its own layout draws their
+ * chrome with it, as the native renderer does.
  *
- * @internal
+ * @experimental
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
 final class ChromeApplier
 {
+    /**
+     * @param \Closure(AbstractWidget): Style $resolveStyle Resolves the style of a widget, like RendererInterface::resolveStyle(): the outer
+     *                                                      style of a border comes from those of the ancestors of the widget
+     */
     public function __construct(
-        private readonly WidgetRendererInterface $widgetRenderer,
+        private readonly \Closure $resolveStyle,
     ) {
     }
 
@@ -68,9 +72,7 @@ final class ChromeApplier
 
         [$clampedBorderLeft, $clampedBorderRight, $paddingLeft, $paddingRight] = $this->clampHorizontalChrome($borderLeft, $borderRight, $paddingLeft, $paddingRight, $width);
         if ($clampedBorderLeft !== $borderLeft || $clampedBorderRight !== $borderRight) {
-            $borderLeft = $clampedBorderLeft;
-            $borderRight = $clampedBorderRight;
-            $border = new Border($borderTop, $borderRight, $borderBottom, $borderLeft, $border->pattern, $border->color);
+            $border = $border->withWidths($borderTop, $borderRight = $clampedBorderRight, $borderBottom, $borderLeft = $clampedBorderLeft);
         }
 
         $innerWidth = max(1, $width - $borderLeft - $borderRight);
@@ -248,7 +250,7 @@ final class ChromeApplier
         // parent (first) so closer ancestors override more distant ones
         $resolvedStyles = [];
         for ($i = \count($ancestors) - 1; $i >= 0; --$i) {
-            $resolvedStyles[] = $this->widgetRenderer->resolveStyle($ancestors[$i]);
+            $resolvedStyles[] = ($this->resolveStyle)($ancestors[$i]);
         }
 
         return Style::mergeAll($resolvedStyles);

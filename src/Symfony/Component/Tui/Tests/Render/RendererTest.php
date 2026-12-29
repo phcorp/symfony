@@ -156,7 +156,7 @@ class RendererTest extends TestCase
         $final->finalize()->setStyle((new Style())->withHidden());
         $head->show = $final;
         $lines = $renderer->renderFrame($root, 40, 10);
-        $this->assertSame(['head', 'editor'], array_map('rtrim', $lines->toArray()));
+        $this->assertSame(['head', 'editor'], \array_map('rtrim', $lines->toArray()));
         $this->assertSame(0, $renderer->getCommittedLineCount());
     }
 
@@ -559,7 +559,7 @@ class RendererTest extends TestCase
         // Only 2 visible children should produce lines
         $this->assertCount(2, $result);
 
-        $visible = implode("\n", array_map(static fn (string $line) => AnsiUtils::stripAnsiCodes($line), $result));
+        $visible = implode("\n", \array_map(static fn (string $line) => AnsiUtils::stripAnsiCodes($line), $result));
         $this->assertStringContainsString('Visible', $visible);
         $this->assertStringContainsString('Also visible', $visible);
         $this->assertStringNotContainsString('Hidden', $visible);
@@ -1029,6 +1029,37 @@ class RendererTest extends TestCase
         yield 'border' => [new Style(border: Border::all(1))];
         yield 'left border' => [new Style(border: new Border(0, 0, 0, 3))];
         yield 'border and padding' => [new Style(padding: new Padding(1, 3, 1, 2), border: new Border(1, 2, 1, 2))];
+    }
+
+    #[DataProvider('narrowBoxWidths')]
+    public function testWidgetPositionTrackingWithChromeClampedToANarrowContainer(int $boxColumns)
+    {
+        $renderer = new Renderer();
+        $root = new ContainerWidget();
+        $root->setStyle(new Style(direction: Direction::Horizontal));
+        $markers = [];
+        foreach (['A', 'B', 'C'] as $text) {
+            // Fewer columns than 2 of border and 2 of padding: the padding, then the border, is left out to keep a column
+            // for the content
+            $box = new ContainerWidget();
+            $box->setStyle(new Style(padding: new Padding(0, 1, 0, 1), border: Border::all(1)));
+            $box->add($markers[] = new TextWidget($text));
+            $root->add($box);
+        }
+
+        $lines = $renderer->renderFrame($root, 3 * $boxColumns, 10)->toArray();
+
+        foreach ($markers as $marker) {
+            $rect = $renderer->getWidgetRect($marker);
+            $this->assertSame($marker->getText(), mb_substr(AnsiUtils::stripAnsiCodes($lines[$rect->row]), $rect->col, 1));
+        }
+    }
+
+    public static function narrowBoxWidths(): iterable
+    {
+        yield 'no padding' => [3];
+        yield 'one border' => [2];
+        yield 'no border' => [1];
     }
 
     public function testWidgetPositionTrackingForHorizontalChildren()
@@ -1741,7 +1772,7 @@ class RendererTest extends TestCase
         // The nested container is cached after the first frame
         foreach (['a', 'b', 'abcdef'] as $content) {
             $text->setText($content);
-            $lines = array_map(AnsiUtils::stripAnsiCodes(...), $renderer->renderFrame($root, 16, 10)->toArray());
+            $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $renderer->renderFrame($root, 16, 10)->toArray());
 
             $rect = $renderer->getWidgetRect($text);
             $this->assertSame($content, mb_substr($lines[$rect->row], $rect->col, \strlen($content)));
@@ -1919,7 +1950,7 @@ class RendererTest extends TestCase
                 ++$this->calls;
                 $this->seenLines = $lines;
 
-                return array_map(strtoupper(...), $lines);
+                return \array_map(strtoupper(...), $lines);
             }
         };
     }

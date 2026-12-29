@@ -31,4 +31,12 @@ enum CursorShape: int
     case SteadyUnderline = 4;
     case Bar = 5;
     case SteadyBar = 6;
+
+    /**
+     * The same shape, not blinking.
+     */
+    public function steady(): self
+    {
+        return self::from($this->value + $this->value % 2);
+    }
 }

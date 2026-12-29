@@ -28,13 +28,16 @@ use Symfony\Component\Tui\Terminal\TerminalInterface;
  * - Writing ANSI sequences to the terminal
  * - Managing cursor position for differential rendering
  *
- * @experimental
+ * It is the frame writer of a TUI by default (see Tui::setFrameWriter()).
+ * Lines can hold metadata the terminal must not receive, which the line
+ * transform removes, and sequences to draw over cells after the lines, like
+ * glyphs spanning several rows, which the overlay provider gives.
  *
- * @internal
+ * @experimental
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-final class ScreenWriter
+final class ScreenWriter implements FrameWriterInterface
 {
     private const RESET_CURSOR_COLOR = "\x1b]112\x07";
 
@@ -65,13 +68,26 @@ final class ScreenWriter
     private ?string $cursorColor = null;
     private readonly LineBufferDiffer $lineBufferDiffer;
 
+    /**
+     * @param (\Closure(string): string)|null                                               $lineTransform   Gives what the terminal receives of a line written, removing metadata without changing the cells it draws
+     * @param (\Closure(LineBufferInterface, int, int): list<array{int, int, string}>)|null $overlayProvider Given the frame and the first and last of its rows written again, returns the sequences to write after them at a row and a column of the frame; called before anything is written
+     */
     public function __construct(
         private readonly TerminalInterface $terminal,
-        ?LineBufferDiffer $lineBufferDiffer = null,
+        private readonly ?\Closure $lineTransform = null,
+        private readonly ?\Closure $overlayProvider = null,
         bool $committedRegions = false,
     ) {
-        $this->lineBufferDiffer = $lineBufferDiffer ?? new LineBufferDiffer();
+        $this->lineBufferDiffer = new LineBufferDiffer();
         $this->committedRegions = $committedRegions && !$terminal->isVirtual();
+    }
+
+    public function close(): void
+    {
+        if (null !== $this->cursorColor) {
+            $this->terminal->write(self::RESET_CURSOR_COLOR);
+            $this->cursorColor = null;
+        }
     }
 
     public function setShowHardwareCursor(bool $enabled): void
@@ -183,15 +199,6 @@ final class ScreenWriter
     }
 
     /**
-     * Give the cursor the shape and the color it has outside of the TUI.
-     */
-    public function restoreCursor(): void
-    {
-        $this->terminal->write("\x1b[0 q".(null !== $this->cursorColor ? self::RESET_CURSOR_COLOR : ''));
-        $this->cursorColor = null;
-    }
-
-    /**
      * Forget what was drawn, so that the next write draws everything from the cursor on, without clearing the screen.
      *
      * Others may have written to the terminal since: what they left on the screen and in the scrollback is kept,
@@ -235,7 +242,7 @@ final class ScreenWriter
      * On growth, it brings rows back from the scrollback, then adds blank rows at the bottom.
      * When the rows it moves cannot be known, the next write repaints the whole screen.
      */
-    public function followTermuxHeightChange(int $previousRows, int $rows): void
+    public function onTerminalHeightChange(int $previousRows, int $rows): void
     {
         if ($this->committedRegions) {
             $this->reset();
@@ -511,6 +518,7 @@ final class ScreenWriter
             $first = false;
         }
 
+        $overlays = $this->prepareOverlays($newLines, 0, \count($newLines) - 1);
         $this->terminal->write($buffer);
         $this->resetLineCount = 0;
         $this->hardwareCursorRow = max(0, \count($newLines) - 1);
@@ -524,6 +532,7 @@ final class ScreenWriter
         }
         $this->scrollbackLineCount = max(0, \count($newLines) - $this->terminal->getRows());
 
+        $this->writeOverlays($overlays, \count($newLines));
         $this->positionHardwareCursor($cursorPos, \count($newLines));
         $this->terminal->write("\x1b[?2026l"); // Publish the content and the restored cursor together
         $this->previousWidth = $this->terminal->getColumns();
@@ -542,7 +551,7 @@ final class ScreenWriter
     {
         $lineCount = \count($newLines);
         $first = min(max(0, $lineCount - $rows), $this->scrollbackLineCount);
-        $lines = array_map($this->prepareLine(...), $newLines->slice($first, $lineCount - $first));
+        $lines = \array_map($this->prepareLine(...), $newLines->slice($first, $lineCount - $first));
 
         $buffer = "\x1b[?2026h\x1b[?25l\x1b[H\x1b[2K"; // Begin synchronized output with the cursor hidden, home and erase the first row
         $buffer .= implode("\r\n\x1b[2K", array_pad($lines, $rows, ''));
@@ -552,12 +561,14 @@ final class ScreenWriter
             $buffer .= "\x1b[{$up}A";
         }
 
+        $overlays = $this->prepareOverlays($newLines, $first, $lineCount - 1);
         $this->terminal->write($buffer);
         $this->scrollbackMatchesLines = false;
         $this->hardwareCursorRow = max(0, $lineCount - 1);
         $this->maxLinesRendered = $lineCount;
         $this->scrollbackLineCount = max($this->scrollbackLineCount, $lineCount - $rows);
 
+        $this->writeOverlays($overlays, $lineCount);
         $this->positionHardwareCursor($cursorPos, $lineCount);
         $this->terminal->write("\x1b[?2026l"); // Publish the content and the restored cursor together
         $this->previousWidth = $this->terminal->getColumns();
@@ -608,9 +619,11 @@ final class ScreenWriter
             $buffer .= "\x1b[{$moveUp}A";
         }
 
+        $overlays = $this->prepareOverlays($newLines, $newLineCount, $previousLineCount - 1);
         $this->terminal->write($buffer);
         $this->hardwareCursorRow = $targetRow;
 
+        $this->writeOverlays($overlays, $newLineCount);
         $this->positionHardwareCursor($cursorPos, \count($newLines));
         $this->terminal->write("\x1b[?2026l"); // Publish the content and the restored cursor together
         $this->previousWidth = $this->terminal->getColumns();
@@ -672,7 +685,7 @@ final class ScreenWriter
                 $this->previousWidth = -1;
 
                 // Strip ANSI codes for readable debug output
-                $plainLine = preg_replace('/\x1b(?:\[[0-9;]*[a-zA-Z]|\][^\x07]*\x07)/', '', $line);
+                $plainLine = preg_replace('/\x1b(?:\[[0-9;:]*[a-zA-Z]|\][^\x07]*\x07)/', '', $line);
                 $preview = mb_substr($plainLine, 0, 100);
 
                 throw new RenderException(\sprintf("Rendered line %d exceeds terminal width (%d > %d).\nLine preview: \"%s\"%s.", $i, $lineWidth, $width, $preview, mb_strlen($plainLine) > 100 ? '...' : ''), $i, $lineWidth, $width);
@@ -689,12 +702,14 @@ final class ScreenWriter
             $buffer .= "\x1b[{$extraLines}A";
         }
 
+        $overlays = $this->prepareOverlays($newLines, $firstChanged, $lastChanged);
         $this->terminal->write($buffer);
 
         $this->hardwareCursorRow = $finalCursorRow;
         $this->maxLinesRendered = max($this->maxLinesRendered, \count($newLines));
         $this->scrollbackLineCount = max($this->scrollbackLineCount, $this->maxLinesRendered - $this->terminal->getRows());
 
+        $this->writeOverlays($overlays, \count($newLines));
         $this->positionHardwareCursor($cursorPos, \count($newLines));
         $this->terminal->write("\x1b[?2026l"); // Publish the content and the restored cursor together
         $this->previousWidth = $this->terminal->getColumns();
@@ -716,7 +731,9 @@ final class ScreenWriter
                 continue;
             }
 
-            [$shape, $color] = explode(';', substr($line, $markerIndex + \strlen(AnsiUtils::CURSOR_MARKER_PREFIX), $endIndex - $markerIndex - \strlen(AnsiUtils::CURSOR_MARKER_PREFIX)), 2) + [1 => null];
+            $payload = substr($line, $markerIndex + \strlen(AnsiUtils::CURSOR_MARKER_PREFIX), $endIndex - $markerIndex - \strlen(AnsiUtils::CURSOR_MARKER_PREFIX));
+            [$shape, $color] = array_pad(explode(';', $payload, 2), 2, null);
+            $color = null !== $color && preg_match('/\A#[0-9a-fA-F]{6}\z/D', $color) ? strtolower($color) : null;
 
             return ['row' => $row, 'col' => AnsiUtils::visibleWidth(substr($line, 0, $markerIndex)), 'shape' => (int) $shape, 'color' => $color];
         }
@@ -726,6 +743,15 @@ final class ScreenWriter
 
     private function prepareLine(string $line): string
     {
+        if (null !== $this->lineTransform) {
+            try {
+                $line = ($this->lineTransform)($line);
+            } catch (\Throwable $e) {
+                $this->reset();
+                throw $e;
+            }
+        }
+
         if (str_contains($line, "\t")) {
             $line = self::expandTabs($line);
         }
@@ -784,6 +810,7 @@ final class ScreenWriter
     {
         if (null === $cursorPos || $totalLines <= 0) {
             $this->terminal->hideCursor();
+            $this->close();
 
             return;
         }
@@ -820,5 +847,39 @@ final class ScreenWriter
         } else {
             $this->terminal->hideCursor();
         }
+    }
+
+    /** @return list<array{int, int, string}> */
+    private function prepareOverlays(LineBufferInterface $lines, int $first, int $last): array
+    {
+        if (null === $this->overlayProvider) {
+            return [];
+        }
+        try {
+            return ($this->overlayProvider)($lines, $first, $last);
+        } catch (\Throwable $e) {
+            $this->reset();
+            throw $e;
+        }
+    }
+
+    /** @param list<array{int, int, string}> $overlays */
+    private function writeOverlays(array $overlays, int $totalLines): void
+    {
+        if (!$overlays || $totalLines <= 0) {
+            return;
+        }
+        $buffer = '';
+        // The cursor cannot go up into the scrollback
+        $top = $this->terminal->isVirtual() ? 0 : max(0, $totalLines - $this->terminal->getRows());
+        foreach ($overlays as [$row, $col, $payload]) {
+            if ($row < $top) {
+                continue;
+            }
+            $delta = min($row, $totalLines - 1) - $this->hardwareCursorRow;
+            $buffer .= ($delta > 0 ? "\x1b[{$delta}B" : ($delta < 0 ? "\x1b[".-$delta.'A' : ''))."\x1b[".($col + 1).'G'.$payload;
+            $this->hardwareCursorRow += $delta;
+        }
+        $this->terminal->write($buffer);
     }
 }

@@ -40,11 +40,9 @@ use Symfony\Component\Tui\Widget\VisualOrderInterface;
  *
  * @experimental
  *
- * @internal
- *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-final class Renderer implements WidgetRendererInterface
+final class Renderer implements WidgetRendererInterface, RendererInterface
 {
     private StyleSheet $styleSheet;
     private FontRegistry $fontRegistry;
@@ -109,7 +107,7 @@ final class Renderer implements WidgetRendererInterface
         $this->committedRegions = $committedRegions;
         $this->positionTracker = new PositionTracker($committedRegions);
         $this->layoutEngine = new LayoutEngine($this, $this->positionTracker, $this->fontRegistry);
-        $this->chromeApplier = new ChromeApplier($this);
+        $this->chromeApplier = new ChromeApplier($this->resolveStyle(...));
         $this->outerColors = new \WeakMap();
 
         if (null !== $styleSheet) {
@@ -124,16 +122,24 @@ final class Renderer implements WidgetRendererInterface
         }
     }
 
+    public function resolveElement(AbstractWidget $widget, string $element): Style
+    {
+        return $this->styleSheet->resolveElement($widget, $element);
+    }
+
     /**
      * Add a stylesheet.
      */
     public function addStyleSheet(StyleSheet $styleSheet): void
     {
         $this->styleSheet->merge($styleSheet);
+        $this->styleCache = new \WeakMap();
     }
 
     /**
      * Get the stylesheet.
+     *
+     * @internal
      */
     public function getStyleSheet(): StyleSheet
     {
@@ -229,7 +235,9 @@ final class Renderer implements WidgetRendererInterface
 
         if ($resolvedStyle->getHidden()) {
             $lines = new ArrayLineBuffer([]);
-            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            if ($revision === $widget->getRenderRevision() - $this->syncRevisions) {
+                $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            }
             if ($this->committedRegions) {
                 $this->regionCache[$widget] = [\WeakReference::create($lines), 0, []];
             }
@@ -345,6 +353,9 @@ final class Renderer implements WidgetRendererInterface
         return $style;
     }
 
+    /**
+     * @internal
+     */
     public function measureIntrinsicWidth(AbstractWidget $widget, int $maxColumns, int $rows): int
     {
         $resolvedStyle = $this->resolveStyle($widget);

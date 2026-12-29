@@ -357,8 +357,6 @@ final class KeyParser
      * Return the text typed by a key event in the Kitty protocol or in xterm's modifyOtherKeys format, if any.
      *
      * Some terminals report keys that type text as escape sequences, like the digits and operators of the keypad or shifted letters.
-     *
-     * @internal
      */
     public function decodePrintable(string $data): ?string
     {

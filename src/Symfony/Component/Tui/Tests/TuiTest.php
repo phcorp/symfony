@@ -21,10 +21,13 @@ use Symfony\Component\Tui\Ansi\AnsiUtils;
 use Symfony\Component\Tui\Event\InputEvent;
 use Symfony\Component\Tui\Event\TickEvent;
 use Symfony\Component\Tui\Exception\InvalidArgumentException;
+use Symfony\Component\Tui\Exception\LogicException;
 use Symfony\Component\Tui\Input\Key;
 use Symfony\Component\Tui\Input\Keybindings;
+use Symfony\Component\Tui\Render\FrameWriterInterface;
 use Symfony\Component\Tui\Render\RenderContext;
 use Symfony\Component\Tui\Render\Renderer;
+use Symfony\Component\Tui\Render\RendererInterface;
 use Symfony\Component\Tui\Style\CursorShape;
 use Symfony\Component\Tui\Style\Direction;
 use Symfony\Component\Tui\Style\Style;
@@ -178,6 +181,36 @@ class TuiTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('The renderer must be created with committedRegions: true when Tui renders committed regions.');
         new Tui(null, $terminal, null, null, new Renderer(), null, true);
+    }
+
+    public function testCommittedRegionsNeedTheNativeRenderer()
+    {
+        $terminal = $this->createStub(TerminalInterface::class);
+        $terminal->method('getEventDispatcher')->willReturn(new EventDispatcher());
+        $terminal->method('isVirtual')->willReturn(false);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The renderer must be created with committedRegions: true when Tui renders committed regions.');
+        new Tui(null, $terminal, null, null, $this->createStub(RendererInterface::class), null, true);
+    }
+
+    public function testTheRendererAndTheFrameWriterStayWithCommittedRegions()
+    {
+        $terminal = $this->createStub(TerminalInterface::class);
+        $terminal->method('getEventDispatcher')->willReturn(new EventDispatcher());
+        $terminal->method('isVirtual')->willReturn(false);
+        $tui = new Tui(null, $terminal, null, null, null, null, true);
+
+        try {
+            $tui->setRenderer(new Renderer(null, null, true));
+            $this->fail('The renderer was replaced.');
+        } catch (LogicException $e) {
+            $this->assertSame('The renderer cannot be replaced when the TUI renders committed regions.', $e->getMessage());
+        }
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('The frame writer cannot be replaced when the TUI renders committed regions.');
+        $tui->setFrameWriter($this->createStub(FrameWriterInterface::class));
     }
 
     public function testFlagsDoNotChangeOutputWhenCommittedRegionsAreDisabled()
@@ -364,6 +397,77 @@ class TuiTest extends TestCase
         $tui->processRender();
         $this->assertSame([], $screen->getScrollback());
         $this->assertSame(['A', 'B', 'popup', 'second', 'footer'], \array_map('rtrim', $screen->getLines()));
+    }
+
+    #[DataProvider('provideShutdownFailures')]
+    public function testShutdownClosesWriterAndRestoresTerminalAfterFailure(string $failure)
+    {
+        $error = new \RuntimeException('Shutdown failed.');
+        $writer = $this->createMock(FrameWriterInterface::class);
+        if ('state' === $failure) {
+            $writer->expects($this->once())->method('getState')->willThrowException($error);
+        } else {
+            $writer->expects($this->once())->method('getState')->willReturn(['cursor_row' => 0, 'line_count' => 1]);
+        }
+        $close = $writer->expects($this->once())->method('close');
+        if ('close' === $failure) {
+            $close->willThrowException($error);
+        }
+        $terminal = $this->createMock(TerminalInterface::class);
+        $terminal->method('getEventDispatcher')->willReturn(new EventDispatcher());
+        $terminal->method('write')->willReturnCallback(static function (string $output) use ($failure, $error): void {
+            if (('write' === $failure && "\r\n" === $output) || ('restore' === $failure && "\x1b[0 q" === $output)) {
+                throw $error;
+            }
+        });
+        $terminal->expects($this->once())->method('showCursor');
+        $terminal->expects($this->once())->method('stop');
+        $tui = new Tui(terminal: $terminal);
+        $tui->setFrameWriter($writer);
+
+        try {
+            $tui->stop();
+            $this->fail('The shutdown error must propagate.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame($error, $e);
+        }
+
+        $tui->stop();
+    }
+
+    public static function provideShutdownFailures(): iterable
+    {
+        yield 'reading writer state' => ['state'];
+        yield 'positioning the cursor' => ['write'];
+        yield 'closing the writer' => ['close'];
+        yield 'restoring cursor shape' => ['restore'];
+    }
+
+    public function testRendererGivenToTheConstructorGetsTheStylesheetGivenWithIt()
+    {
+        $styleSheet = new StyleSheet()->addRule('.marked', new Style()->withColor('blue'));
+        $renderer = new Renderer();
+        new Tui($styleSheet, new VirtualTerminal(20, 5), null, null, $renderer);
+
+        $widget = new TextWidget('x');
+        $widget->addStyleClass('marked');
+        $this->assertNotNull($renderer->resolveStyle($widget)->getColor());
+    }
+
+    public function testSelectedRendererGetsTheStylesheetsAddedBefore()
+    {
+        $tui = new Tui(new StyleSheet()->addRule('.first', new Style()->withColor('blue')), new VirtualTerminal(20, 5));
+        $tui->addStyleSheet(new StyleSheet()->addRule('.second', new Style()->withColor('red')));
+        $renderer = new Renderer();
+        $tui->setRenderer($renderer);
+
+        $this->assertSame($renderer, $tui->getRenderer());
+        $first = new TextWidget('x');
+        $first->addStyleClass('first');
+        $second = new TextWidget('x');
+        $second->addStyleClass('second');
+        $this->assertNotNull($renderer->resolveStyle($first)->getColor());
+        $this->assertNotNull($renderer->resolveStyle($second)->getColor());
     }
 
     public function testRejectsTerminalUsingDifferentEventDispatcher()
