@@ -1,0 +1,887 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "table before decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after decorated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          4,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after ordinary",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          42
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:table}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:flex}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::before{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after decorated isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after decorated negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after decorated negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}#ref::after{margin:-4px 5px;padding:2px 3px;border:1px solid;content:\"-\";display:grid}</style><div id=\"ref\"><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table before ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "table after ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:table\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex before ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "flex after ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:flex\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          28,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          -4,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid before ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div><span id=\"item\">tabled</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          12,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after ordinary isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          46
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after ordinary negative",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          34
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "grid after ordinary negative isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}#ref{display:flow-root}</style><div id=\"ref\"><span id=\"item\">tabled</span><div style=\"margin:-4px 5px;padding:2px 3px;border:1px solid;display:grid\">-</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          30
+        ],
+        [
+          0,
+          -2,
+          57.796875,
+          19
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

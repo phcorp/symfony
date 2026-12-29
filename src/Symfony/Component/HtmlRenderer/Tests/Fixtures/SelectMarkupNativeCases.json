@@ -1,0 +1,603 @@
+{
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "scenes": [
+    {
+      "name": "selects",
+      "html": "<!doctype html><select id=\"a\"><option>A <b>one</b></option></select><select id=\"b\"><option>B <i>two</i></select>"
+    },
+    {
+      "name": "raw",
+      "html": "<!doctype html><title>Literal &lt;select&gt;</title><style>p::before { content: \"<select>\" }</style><script>const html = \"<select></select>\";</script><!-- <select> --><div title=\"quoted > <select>\">x</div><textarea>&lt;select&gt;</textarea><select><option><b>x</b></option></select>"
+    },
+    {
+      "name": "shadow",
+      "html": "<x-host><template shadowrootmode=\"open\"><select id=\"s\"><option><b>x</b></option></select></template></x-host>"
+    }
+  ],
+  "records": [
+    {
+      "name": "selects",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    },
+    {
+      "name": "selects",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    },
+    {
+      "name": "selects",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    },
+    {
+      "name": "selects",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    },
+    {
+      "name": "selects",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    },
+    {
+      "name": "selects",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "selects": [
+        {
+          "id": "a",
+          "options": [
+            {
+              "text": "A one",
+              "html": "A <b>one</b>",
+              "bold": "one",
+              "italic": null
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "options": [
+            {
+              "text": "B two",
+              "html": "B <i>two</i>",
+              "bold": null,
+              "italic": "two"
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": false
+    },
+    {
+      "name": "raw",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "selects": [
+        {
+          "id": "",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "Literal <select>",
+      "style": "p::before { content: \"<select>\" }",
+      "script": "const html = \"<select></select>\";",
+      "attribute": "quoted > <select>",
+      "textarea": "<select>",
+      "shadow": false
+    },
+    {
+      "name": "shadow",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "selects": [
+        {
+          "id": "s",
+          "options": [
+            {
+              "text": "x",
+              "html": "<b>x</b>",
+              "bold": "x",
+              "italic": null
+            }
+          ]
+        }
+      ],
+      "title": "",
+      "style": null,
+      "script": null,
+      "attribute": null,
+      "textarea": null,
+      "shadow": true
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

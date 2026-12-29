@@ -1,0 +1,737 @@
+{
+  "profiles": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      768,
+      1024,
+      2
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1440,
+      900,
+      2
+    ]
+  ],
+  "controls": [
+    "input",
+    "textarea"
+  ],
+  "chrome": "Chrome/158.0.8127.89",
+  "records": [
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            390,
+            844,
+            1
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            844,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            390,
+            844,
+            1
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            390,
+            844,
+            1
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            844,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            390,
+            844,
+            1
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            390,
+            844,
+            2
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            844,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            390,
+            844,
+            2
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            390,
+            844,
+            2
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            844,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            390,
+            844,
+            2
+          ],
+          "width": 369.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            768,
+            1024,
+            1
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            1024,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            768,
+            1024,
+            1
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            768,
+            1024,
+            1
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            1024,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            768,
+            1024,
+            1
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            768,
+            1024,
+            2
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            1024,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            768,
+            1024,
+            2
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            768,
+            1024,
+            2
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            1024,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            768,
+            1024,
+            2
+          ],
+          "width": 747.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            1440,
+            900,
+            1
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            900,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            1440,
+            900,
+            1
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            1440,
+            900,
+            1
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            900,
+            1
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            1440,
+            900,
+            1
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "tag": "input",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            1440,
+            900,
+            2
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            900,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            1440,
+            900,
+            2
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "tag": "textarea",
+      "states": [
+        {
+          "phase": "initial",
+          "viewport": [
+            1440,
+            900,
+            2
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "narrow",
+          "viewport": [
+            101,
+            900,
+            2
+          ],
+          "width": 80.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        },
+        {
+          "phase": "expanded",
+          "viewport": [
+            1440,
+            900,
+            2
+          ],
+          "width": 1419.75,
+          "scroll": 0,
+          "selection": [
+            17,
+            17
+          ],
+          "value": "abcdefghijklmnopq",
+          "focused": true
+        }
+      ]
+    }
+  ]
+}

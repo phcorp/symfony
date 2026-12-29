@@ -1,0 +1,95 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "left both",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\" style=\"float:left;width:5ch;height:3lh\">F</div><div id=\"item\" style=\"clear:both;margin-top:2lh;display:flex\"><span>a</span><span>b</span></div>",
+      "rects": [
+        [
+          0,
+          0,
+          48.15625,
+          48
+        ],
+        [
+          0,
+          48,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "right both",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\" style=\"float:right;width:5ch;height:3lh\">R<br>R<br>R</div><div id=\"item\" style=\"clear:both;margin-top:2lh;display:flex\"><span>a</span><span>b</span></div>",
+      "rects": [
+        [
+          144.5,
+          0,
+          48.15625,
+          48
+        ],
+        [
+          0,
+          48,
+          192.65625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "right left",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch}</style><div id=\"ref\" style=\"float:right;width:5ch;height:3lh\">R<br>R<br>R</div><div id=\"item\" style=\"clear:left;margin-top:2lh;display:flex\"><span>a</span><span>b</span></div>",
+      "rects": [
+        [
+          144.5,
+          32,
+          48.15625,
+          48
+        ],
+        [
+          0,
+          32,
+          144.5,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "right left isolated",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}body{width:20ch;display:flow-root}</style><div id=\"ref\" style=\"float:right;width:5ch;height:3lh\">R<br>R<br>R</div><div id=\"item\" style=\"clear:left;margin-top:2lh;display:flex\"><span>a</span><span>b</span></div>",
+      "rects": [
+        [
+          144.5,
+          0,
+          48.15625,
+          48
+        ],
+        [
+          0,
+          32,
+          144.5,
+          16
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

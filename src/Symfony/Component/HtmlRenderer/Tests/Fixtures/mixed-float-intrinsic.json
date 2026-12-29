@@ -1,0 +1,92 @@
+[
+  [
+    "left-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span>Some text</div></div>",
+    96.0,
+    1
+  ],
+  [
+    "text-left",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\">Some text<span style=\"float:left;clear:none\">[i]</span></div></div>",
+    96.0,
+    1
+  ],
+  [
+    "right-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:right;clear:none\">[i]</span>Some text</div></div>",
+    96.0,
+    1
+  ],
+  [
+    "text-right",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\">Some text<span style=\"float:right;clear:none\">[i]</span></div></div>",
+    96.0,
+    1
+  ],
+  [
+    "left-right-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span><span style=\"float:right;clear:none\">[i]</span>Some text</div></div>",
+    120.0,
+    2
+  ],
+  [
+    "left-text-right",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span>Some text<span style=\"float:right;clear:none\">[i]</span></div></div>",
+    120.0,
+    2
+  ],
+  [
+    "text-left-right",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\">Some text<span style=\"float:left;clear:none\">[i]</span><span style=\"float:right;clear:none\">[i]</span></div></div>",
+    120.0,
+    2
+  ],
+  [
+    "clear-both-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span><span style=\"float:left;clear:both\">[i]</span>Some text</div></div>",
+    96.0,
+    1
+  ],
+  [
+    "left-text-block",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span>Some text<p>other text</p></div></div>",
+    96.0,
+    1
+  ],
+  [
+    "left-text-br-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span>Some text<br>other text</div></div>",
+    96.0,
+    1
+  ],
+  [
+    "text-left-block",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\">Some text<span style=\"float:left;clear:none\">[i]</span><p>other text</p></div></div>",
+    96.0,
+    1
+  ],
+  [
+    "left-inline-children",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span><b>Some</b> text</div></div>",
+    96.0,
+    1
+  ],
+  [
+    "left-text-clearright-text",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;clear:none\">[i]</span>Some text<span style=\"float:right;clear:right\">[i]</span>other text</div></div>",
+    200.0,
+    2
+  ],
+  [
+    "left-text-br-longer",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;height:16px\">[i]</span>x<br>A considerably longer line</div></div>",
+    208.0,
+    0
+  ],
+  [
+    "fractional-float-width",
+    "<!doctype html><style>html,body,p{margin:0}body{font:16px/16px monospace;letter-spacing:calc(8px - 1ch)}#host{position:relative;width:320px;height:160px}#owner{position:absolute;top:0;left:0}</style><div id=\"host\"><div id=\"owner\"><span style=\"float:left;width:24.5px;height:16px;clear:none\">[i]</span>Some text</div></div>",
+    96.5,
+    1
+  ]
+]
