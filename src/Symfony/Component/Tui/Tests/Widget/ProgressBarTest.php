@@ -265,7 +265,7 @@ class ProgressBarTest extends TestCase
         $bar->setEmptyBarCharacter('-');
         $bar->setMessage("one\r\ntwo");
         $bar->setMessage("three\n\nfour", 'filename');
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $bar->render(new RenderContext(30, 24)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $bar->render(new RenderContext(30, 24)));
 
         $this->assertSame(['one two three four [----]     '], $lines);
     }
@@ -331,6 +331,26 @@ class ProgressBarTest extends TestCase
 
         $bar->setMaxSteps(0);
         $this->assertSame(0, $bar->getMaxSteps());
+    }
+
+    public function testAnIndeterminateBarHasTheIndeterminateState()
+    {
+        $bar = new ProgressBarWidget();
+        $this->assertTrue($bar->hasState('indeterminate'));
+
+        $bar->setMaxSteps(10);
+        $this->assertFalse($bar->hasState('indeterminate'));
+    }
+
+    public function testAFinishedIndeterminateBarIsNoLongerIndeterminate()
+    {
+        $bar = new ProgressBarWidget();
+        $bar->start();
+        $bar->advance(5);
+        $bar->finish();
+
+        $this->assertSame(5, $bar->getMaxSteps());
+        $this->assertFalse($bar->hasState('indeterminate'));
     }
 
     public function testNegativeMaxStepsMakesIndeterminate()

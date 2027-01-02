@@ -1,0 +1,102 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "quirks empty",
+      "html": "<style>body{margin:0;font:16px/16px monospace}img{border:1px solid}</style><p style=\"margin:0\">Before <img src=\"data:image/png;base64,aW52YWxpZA==\" width=\"20\" height=\"20\" alt=\"\"> after.</p>",
+      "rects": [
+        [
+          67.4375,
+          0,
+          22,
+          22
+        ],
+        [
+          89.4375,
+          6,
+          67.4375,
+          19
+        ]
+      ],
+      "followingText": "img"
+    },
+    {
+      "name": "quirks missing",
+      "html": "<style>body{margin:0;font:16px/16px monospace}img{border:1px solid}</style><p style=\"margin:0\">Before <img src=\"data:image/png;base64,aW52YWxpZA==\" width=\"20\" height=\"20\" alt=\"missing\"> after.</p>",
+      "rects": [
+        [
+          67.4375,
+          0,
+          22,
+          22
+        ],
+        [
+          89.4375,
+          6,
+          67.4375,
+          19
+        ]
+      ],
+      "followingText": "img"
+    },
+    {
+      "name": "standards empty",
+      "html": "<!doctype html><style>body{margin:0;font:16px/16px monospace}img{border:1px solid}</style><p style=\"margin:0\">Before <img src=\"data:image/png;base64,aW52YWxpZA==\" width=\"20\" height=\"20\" alt=\"\"> after.</p>",
+      "rects": [
+        [
+          67.4375,
+          0,
+          22,
+          22
+        ],
+        [
+          89.4375,
+          6,
+          67.4375,
+          19
+        ]
+      ],
+      "followingText": "img"
+    },
+    {
+      "name": "standards missing",
+      "html": "<!doctype html><style>body{margin:0;font:16px/16px monospace}img{border:1px solid}</style><p style=\"margin:0\">Before <img src=\"data:image/png;base64,aW52YWxpZA==\" width=\"20\" height=\"20\" alt=\"missing\"> after.</p>",
+      "rects": [
+        [
+          67.4375,
+          0,
+          85.4375,
+          18
+        ],
+        [
+          152.875,
+          -1,
+          67.4375,
+          19
+        ]
+      ],
+      "followingText": "img"
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89",
+  "metadata": {
+    "purpose": "Chrome failed-image allocation and the Range of its immediately following text. Deterministic text measurement uses the captured character advance; glyph ink and baseline offsets are not asserted."
+  }
+}

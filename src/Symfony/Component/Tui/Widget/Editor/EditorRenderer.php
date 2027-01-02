@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget\Editor;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Ansi\TextWrapper;
 use Symfony\Component\Tui\Style\Color;
 use Symfony\Component\Tui\Style\CursorShape;
@@ -130,6 +131,8 @@ final class EditorRenderer
 
         $result = [];
         $chunkCount = \count($chunks);
+        // Wrapped chunks keep the paragraph direction of the whole logical line.
+        $level = Bidi::isEnabled() && Bidi::hasRightToLeft($line) ? Bidi::direction($line) ?? 0 : null;
 
         foreach ($chunks as $i => $chunk) {
             $chunkText = $chunk['text'];
@@ -155,6 +158,10 @@ final class EditorRenderer
 
             if ($hasCursor) {
                 $displayLine = $this->renderCursorInChunk($chunkText, $cursorPosInChunk, $columns, $cursorShape, $cursorColor, $focused);
+            }
+
+            if (null !== $level) {
+                $displayLine = Bidi::reorderLine($displayLine, $level);
             }
 
             // A grapheme cannot be split, so a chunk still overflows when one

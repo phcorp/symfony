@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\TabChangeEvent;
 use Symfony\Component\Tui\Focus\FocusManager;
 use Symfony\Component\Tui\Input\Key;
@@ -28,7 +29,7 @@ use Symfony\Component\Tui\Render\RenderContext;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface
+class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetContainerInterface, VisualOrderInterface
 {
     use FocusableTrait;
     use KeybindingsTrait;
@@ -105,7 +106,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
     {
         $id = $widget->getId();
         if (null === $id) {
-            $existingIds = array_map(static fn (TabItem $tab) => $tab->getId(), $this->tabs);
+            $existingIds = \array_map(static fn (TabItem $tab) => $tab->getId(), $this->tabs);
             $n = \count($this->tabs);
             while (\in_array($id = 'tab_'.$n, $existingIds, true)) {
                 ++$n;
@@ -460,7 +461,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
         $contentLines = $contentRows > 0 ? $this->renderActiveContent($context->withRows($contentRows), TabPosition::Top === $this->position ? 3 : 0, 0) : [];
 
         $headerLines = [$top, $middle, $bottom];
-        $contentLines = array_map(
+        $contentLines = \array_map(
             fn (string $line): string => $this->padLine(AnsiUtils::truncateToWidth($line, $columns, ''), $columns),
             \array_slice($contentLines, 0, $contentRows),
         );
@@ -618,7 +619,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
     private function buildHorizontalTabSegment(TabItem $tab, bool $active): array
     {
         $chars = self::HORIZONTAL_BORDER_CHARS[$this->position->value];
-        $label = ' '.$this->toSingleLine($tab->getLabel()).' ';
+        $label = ' '.Bidi::visual($this->toSingleLine($tab->getLabel())).' ';
         $contentWidth = max(1, AnsiUtils::visibleWidth($label));
 
         $outer = $this->applyElement('separator', $chars['outer_left']).$this->applyElement('separator', str_repeat('─', $contentWidth)).$this->applyElement('separator', $chars['outer_right']);
@@ -670,7 +671,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
             return TabPosition::Right === $this->position ? $inner.$outer : $outer.$inner;
         }
 
-        $label = ' '.$this->toSingleLine($tab->getLabel()).' ';
+        $label = ' '.Bidi::visual($this->toSingleLine($tab->getLabel())).' ';
         $styled = $active ? $this->applyElement('tab-active', $label) : $this->applyElement('tab', $label);
         $label = $this->padLine(AnsiUtils::truncateToWidth($styled, $innerWidth, ''), $innerWidth);
 

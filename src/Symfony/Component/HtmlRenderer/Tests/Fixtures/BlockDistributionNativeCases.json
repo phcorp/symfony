@@ -1,0 +1,147 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "centered-six-columns",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}main{width:20ch}#ref{width:20ch}#item{width:6ch;margin-inline:auto}</style><main><div id=\"ref\"><div id=\"item\">box</div></div></main>",
+      "selectors": [
+        "ref",
+        "item"
+      ],
+      "advanceFrom": [
+        0,
+        2,
+        20
+      ],
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ],
+        [
+          67.421875,
+          0,
+          57.796875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "fixed-margin-inside-centered-wrapper",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}main{width:20ch}#ref{width:7ch;margin-inline:auto}#item{width:6ch;margin-left:1ch}</style><main><div id=\"ref\"><div id=\"item\">box</div></div></main>",
+      "selectors": [
+        "ref",
+        "item"
+      ],
+      "advanceFrom": [
+        0,
+        2,
+        7
+      ],
+      "rects": [
+        [
+          62.609375,
+          0,
+          67.421875,
+          16
+        ],
+        [
+          72.234375,
+          0,
+          57.796875,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "space-around-with-gap",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}main{width:20ch}#ref{display:flex;justify-content:space-around;gap:1ch}#ref{color:red}</style><main><div id=\"ref\"><span id=\"item\">a</span><span id=\"other\">b</span></div></main>",
+      "selectors": [
+        "ref",
+        "item",
+        "other"
+      ],
+      "advanceFrom": [
+        0,
+        2,
+        20
+      ],
+      "followingText": "#item",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ],
+        [
+          40.9375,
+          0,
+          9.640625,
+          16
+        ],
+        [
+          142.078125,
+          0,
+          9.640625,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "reset-distribution",
+      "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}main{width:20ch}#ref{display:flex;justify-content:space-around;gap:1ch}#ref{justify-content:initial}</style><main><div id=\"ref\"><span id=\"item\">a</span><span id=\"other\">b</span></div></main>",
+      "selectors": [
+        "ref",
+        "item",
+        "other"
+      ],
+      "advanceFrom": [
+        0,
+        2,
+        20
+      ],
+      "followingText": "#item",
+      "rects": [
+        [
+          0,
+          0,
+          192.65625,
+          16
+        ],
+        [
+          0,
+          0,
+          9.640625,
+          16
+        ],
+        [
+          19.265625,
+          0,
+          9.640625,
+          16
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

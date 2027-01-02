@@ -1,0 +1,4050 @@
+[
+  {
+    "name": "row-ltr-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-ltr-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-ltr-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-ltr-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-rtl-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-rtl-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-rtl-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-rtl-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-ltr-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-ltr-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-ltr-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-ltr-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-rtl-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-rtl-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-rtl-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-rtl-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      2,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-start-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      8,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-start-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-end-numeric",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin:2px 4px 6px 8px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      76,
+      64,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-end-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-start-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:start}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-end-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:end}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-center-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:center}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "center"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-stretch-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      100,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-auto-none",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "row-ltr-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-ltr-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-rtl-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-ltr-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      35,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      80,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "row-reverse-rtl-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:auto;align-self:stretch;margin-top:auto;margin-bottom:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      40,
+      20,
+      0
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-ltr-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      0,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-rtl-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      0,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-ltr-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-start-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-start-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-start;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-start"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-end-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-flex-end-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:flex-end;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      40,
+      70,
+      20,
+      10
+    ],
+    "align": "flex-end"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-stretch-auto-start",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      100,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-stretch-auto-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "column-reverse-rtl-wrap-reverse-stretch-auto-both",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:auto;height:10px;align-self:stretch;margin-left:auto;margin-right:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      50,
+      70,
+      0,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-ltr-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-rtl-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-ltr-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-row-reverse-rtl-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-ltr-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-rtl-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-ltr-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-reverse-normal-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:normal}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "normal"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-reverse-stretch-flex-end",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:flex-end;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:stretch}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "stretch"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-reverse-auto-normal",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:normal;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "fallback-column-reverse-rtl-wrap-reverse-auto-stretch",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;align-items:stretch;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px;align-self:auto}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": "auto"
+  },
+  {
+    "name": "default-row-ltr-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-ltr-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-rtl-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-rtl-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-reverse-ltr-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-reverse-ltr-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-reverse-rtl-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-row-reverse-rtl-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:row-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-ltr-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-ltr-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-rtl-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-rtl-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      0,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-reverse-ltr-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-reverse-ltr-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column-reverse;direction:ltr;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-reverse-rtl-wrap",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      80,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  },
+  {
+    "name": "default-column-reverse-rtl-wrap-reverse",
+    "html": "<!doctype html><style>html,body{margin:0;padding:0;font:16px/16px monospace}#host{display:flex;width:100px;height:80px;writing-mode:horizontal-tb;flex-direction:column-reverse;direction:rtl;flex-wrap:wrap-reverse}#child{width:20px;height:10px}</style><div id=\"host\"><div id=\"child\"></div></div>",
+    "bounds": [
+      0,
+      70,
+      20,
+      10
+    ],
+    "align": null
+  }
+]

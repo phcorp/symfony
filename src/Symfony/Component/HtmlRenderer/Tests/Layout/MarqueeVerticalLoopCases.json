@@ -1,0 +1,5195 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "cases": [
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -18,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "scroll",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"scroll\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 255,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        30,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(32px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "slide",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"slide\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(-16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 170,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "up",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"up\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 1,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"1\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        14,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    },
+    {
+      "behavior": "alternate",
+      "direction": "down",
+      "loop": 2,
+      "html": "<style>html,body{margin:0}marquee{width:120px;height:32px;font:16px/16px monospace}</style><marquee id=\"m\" behavior=\"alternate\" direction=\"down\" scrollamount=\"16\" loop=\"2\">News</marquee>",
+      "sequence": [
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        },
+        {
+          "frames": [
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(16px)",
+              "computedOffset": 0
+            },
+            {
+              "offset": null,
+              "easing": "linear",
+              "composite": "auto",
+              "transform": "translateY(0px)",
+              "computedOffset": 1
+            }
+          ],
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 85,
+            "easing": "linear",
+            "endDelay": 0,
+            "fill": "forwards",
+            "iterationStart": 0,
+            "iterations": 1
+          }
+        }
+      ],
+      "final": [
+        0,
+        -2,
+        38.53125,
+        19
+      ],
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "advance": 9.6328125,
+      "display": "inline-block",
+      "overflow": "hidden",
+      "whiteSpace": "normal",
+      "amount": 16,
+      "delay": 85,
+      "trueSpeed": false,
+      "origin": [
+        0,
+        -2
+      ]
+    }
+  ]
+}

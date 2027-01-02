@@ -1,0 +1,96 @@
+{
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "projection": "Legacy cell margins are expressed as CSS em lengths. The border barrier uses explicit 16px block and 8px inline borders to project one terminal cell. ref/item identify the original first/second or parent/child boxes.",
+  "cases": [
+    {
+      "name": "siblings",
+      "html": "<!doctype html><style>html,body,div{margin:0;padding:0;font:16px/16px monospace}body{width:160px}</style><div><div id=\"ref\" style=\"margin-bottom:1em\">x0</div><div id=\"item\" style=\"margin-top:3em\">x1</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          160,
+          16
+        ],
+        [
+          0,
+          64,
+          160,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "flex-column",
+      "html": "<!doctype html><style>html,body,div{margin:0;padding:0;font:16px/16px monospace}body{width:160px}</style><div style=\"display:flex;flex-direction:column\"><div id=\"ref\" style=\"margin-bottom:1em\">x0</div><div id=\"item\" style=\"margin-top:3em\">x1</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          160,
+          16
+        ],
+        [
+          0,
+          80,
+          160,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "parent-child",
+      "html": "<!doctype html><style>html,body,div{margin:0;padding:0;font:16px/16px monospace}body{width:160px}</style><div id=\"ref\" style=\"margin-top:2em\"><div id=\"item\" style=\"margin-top:1em\">x</div></div>",
+      "rects": [
+        [
+          0,
+          32,
+          160,
+          16
+        ],
+        [
+          0,
+          32,
+          160,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "border-barrier",
+      "html": "<!doctype html><style>html,body,div{margin:0;padding:0;font:16px/16px monospace}body{width:160px}</style><div id=\"ref\" style=\"margin-top:2em;border:1px solid;border-width:16px 8px\"><div id=\"item\" style=\"margin-top:1em\">x</div></div>",
+      "rects": [
+        [
+          0,
+          32,
+          160,
+          64
+        ],
+        [
+          8,
+          64,
+          144,
+          16
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

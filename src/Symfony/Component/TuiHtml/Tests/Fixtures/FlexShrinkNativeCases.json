@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "purpose": "Independent fractional flex shrink before terminal cell quantization. Equal items share ten available character widths; remainder ordering belongs to the terminal measurement contract."
+  },
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "equal-shrink-0",
+      "index": 0,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;column-gap:1ch;font:16px/16px monospace}#ref>div{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}</style><div id=\"ref\"><div id=\"item\">aaaa</div><div>bbbb</div><div>cccc</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          32
+        ],
+        [
+          0,
+          0,
+          32.125,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "equal-shrink-1",
+      "index": 1,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;column-gap:1ch;font:16px/16px monospace}#ref>div{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}</style><div id=\"ref\"><div>aaaa</div><div id=\"item\">bbbb</div><div>cccc</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          32
+        ],
+        [
+          41.75,
+          0,
+          32.109375,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "equal-shrink-2",
+      "index": 2,
+      "html": "<!doctype html><style>body{margin:0}#ref{display:flex;width:12ch;column-gap:1ch;font:16px/16px monospace}#ref>div{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}</style><div id=\"ref\"><div>aaaa</div><div>bbbb</div><div id=\"item\">cccc</div></div>",
+      "rects": [
+        [
+          0,
+          0,
+          115.59375,
+          32
+        ],
+        [
+          83.484375,
+          0,
+          32.109375,
+          32
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

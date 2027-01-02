@@ -155,6 +155,22 @@ class TabsWidgetTest extends TestCase
         $this->assertSame($tabs, $tui->getFocus());
     }
 
+    public function testDisabledContentIsNotFocused()
+    {
+        $disabled = new InputWidget()->setDisabled();
+        $tabs = new TabsWidget([
+            new TabItem('first', 'First', $first = new InputWidget()),
+            new TabItem('second', 'Second', new ContainerWidget()->add($disabled)->add($enabled = new InputWidget())),
+        ])->setFocusContentOnSwitch(true);
+
+        $tui = new Tui(terminal: new VirtualTerminal(80, 24));
+        $tui->add($tabs);
+        $tui->setFocus($first);
+
+        $tabs->setActiveTab(1);
+        $this->assertSame($enabled, $tui->getFocus());
+    }
+
     public function testTabChangeEventIsDispatched()
     {
         $tabs = new TabsWidget([
@@ -257,7 +273,7 @@ class TabsWidgetTest extends TestCase
         $tui = new Tui(terminal: new VirtualTerminal(80, 24));
         $tui->add($tabs);
 
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
 
         $this->assertSame('first line', trim($lines[0]));
         $this->assertSame('second line', trim($lines[1]));
@@ -354,7 +370,7 @@ class TabsWidgetTest extends TestCase
         $tui = new Tui(terminal: new VirtualTerminal(80, 24));
         $tui->add($tabs);
 
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
 
         $this->assertSame(30, AnsiUtils::visibleWidth($lines[0]));
         $this->assertStringEndsWith('╮', $lines[0]);
@@ -443,7 +459,7 @@ class TabsWidgetTest extends TestCase
         $tui->add($tabs);
 
         // The first tab box spans columns 0 to 8 (╭ + ' First ' + ╮)
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
 
         // Separator against the content above: the active tab opens upwards with ┐ ┌,
         // the inactive one stays closed with ┬, and the ─ fill runs to the right edge
@@ -454,7 +470,7 @@ class TabsWidgetTest extends TestCase
         $this->assertSame('╰───────╯╰────────╯           ', $lines[4]);
 
         $tabs->setActiveTab(1);
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(30, 20)));
 
         $this->assertSame('┬───────┬┐        ┌───────────', $lines[1]);
         $this->assertSame('╰───────╯╰────────╯           ', $lines[3]);
@@ -513,7 +529,7 @@ class TabsWidgetTest extends TestCase
         $this->assertSame('─', $chars[8], 'Tab 2 bottom: ─ (no line, active at edge)');
 
         // Outer corners sit on the right edge
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(40, 20)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(40, 20)));
         $this->assertStringEndsWith('╮', $lines[0]);
         $this->assertStringEndsWith('╯', $lines[2]);
     }
@@ -620,7 +636,7 @@ class TabsWidgetTest extends TestCase
         $tui->add($tabs);
         $tabs->setActiveTab(5);
 
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(20, 6)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $tabs->render(new RenderContext(20, 6)));
         $output = implode("\n", $lines);
 
         $this->assertStringContainsString('T5', $output);
@@ -811,7 +827,7 @@ class TabsWidgetTest extends TestCase
         $tabs->remove($first);
         $tabs->add(new TextWidget('c'));
 
-        $ids = array_map(static fn (TabItem $tab) => $tab->getId(), $tabs->getTabs());
+        $ids = \array_map(static fn (TabItem $tab) => $tab->getId(), $tabs->getTabs());
 
         $this->assertSame(['tab_1', 'tab_2'], $ids);
     }
@@ -859,7 +875,7 @@ class TabsWidgetTest extends TestCase
             new TabItem('a', "one\r\ntwo", new TextWidget('x')),
             new TabItem('b', "three\n\nfour", new TextWidget('y')),
         ]);
-        $lines = array_map(static fn (string $line): string => rtrim(AnsiUtils::stripAnsiCodes($line), ' '), $tabs->render(new RenderContext(40, 24)));
+        $lines = \array_map(static fn (string $line): string => rtrim(AnsiUtils::stripAnsiCodes($line), ' '), $tabs->render(new RenderContext(40, 24)));
 
         $this->assertSame([
             '╭─────────╮╭────────────╮',
@@ -868,7 +884,7 @@ class TabsWidgetTest extends TestCase
         ], $lines);
 
         $tabs->setPosition(TabPosition::Left);
-        $lines = array_map(static fn (string $line): string => rtrim(AnsiUtils::stripAnsiCodes($line), ' '), $tabs->render(new RenderContext(40, 24)));
+        $lines = \array_map(static fn (string $line): string => rtrim(AnsiUtils::stripAnsiCodes($line), ' '), $tabs->render(new RenderContext(40, 24)));
 
         $this->assertSame([
             '╭───────────────────────────────────────',

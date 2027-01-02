@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "purpose": "Independent marker presence and hidden vendor pseudo-element control; fixed body width and native monospace font for repeatable geometry. Source inputs are retained separately. The terminal disclosure glyph itself follows the documented CSS disclosure marker policy."
+  },
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "devicePixelRatios": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "name": "styled",
+      "source": "<style>.faq summary { color: #ff0000 }</style><details class=\"faq\" id=\"d\"><summary>Question</summary><p>Answer</p></details>",
+      "html": "<!doctype html><style>html,body{margin:0;font:16px/16px monospace}body{width:320px}</style><style>.faq summary { color: #ff0000 }</style><details class=\"faq\" id=\"d\"><summary id=\"ref\"><span id=\"item\">Question</span></summary><p>Answer</p></details>",
+      "rects": [
+        [
+          0,
+          0,
+          320,
+          16
+        ],
+        [
+          16.9375,
+          -2,
+          77.0625,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "list-none",
+      "source": "<style>summary { list-style: none }</style><details id=\"d\"><summary>Question</summary></details>",
+      "html": "<!doctype html><style>html,body{margin:0;font:16px/16px monospace}body{width:320px}</style><style>summary { list-style: none }</style><details id=\"d\"><summary id=\"ref\"><span id=\"item\">Question</span></summary></details>",
+      "rects": [
+        [
+          0,
+          0,
+          320,
+          16
+        ],
+        [
+          0,
+          -2,
+          77.0625,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "webkit-hidden",
+      "source": "<style>summary::-webkit-details-marker { display: none }</style><details id=\"d\"><summary>Question</summary></details>",
+      "html": "<!doctype html><style>html,body{margin:0;font:16px/16px monospace}body{width:320px}</style><style>summary::-webkit-details-marker { display: none }</style><details id=\"d\"><summary id=\"ref\"><span id=\"item\">Question</span></summary></details>",
+      "rects": [
+        [
+          0,
+          0,
+          320,
+          16
+        ],
+        [
+          16.9375,
+          -2,
+          77.0625,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "custom-closed",
+      "source": "<style>summary::marker { content: \"+ \" } details[open] > summary::marker { content: \"− \" }</style><details id=\"d\"><summary>Question</summary></details>",
+      "html": "<!doctype html><style>html,body{margin:0;font:16px/16px monospace}body{width:320px}</style><style>summary::marker { content: \"+ \" } details[open] > summary::marker { content: \"− \" }</style><details id=\"d\"><summary id=\"ref\"><span id=\"item\">Question</span></summary></details>",
+      "rects": [
+        [
+          0,
+          0,
+          320,
+          16
+        ],
+        [
+          19.265625,
+          -2,
+          77.0625,
+          19
+        ]
+      ]
+    },
+    {
+      "name": "custom-open",
+      "source": "<style>summary::marker { content: \"+ \" } details[open] > summary::marker { content: \"− \" }</style><details id=\"d\" open><summary>Question</summary><p>a</p></details>",
+      "html": "<!doctype html><style>html,body{margin:0;font:16px/16px monospace}body{width:320px}</style><style>summary::marker { content: \"+ \" } details[open] > summary::marker { content: \"− \" }</style><details id=\"d\" open><summary id=\"ref\"><span id=\"item\">Question</span></summary><p>a</p></details>",
+      "rects": [
+        [
+          0,
+          0,
+          320,
+          16
+        ],
+        [
+          19.265625,
+          -2,
+          77.0625,
+          19
+        ]
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}

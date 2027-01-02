@@ -403,7 +403,8 @@ class TerminalTest extends TestCase
         fclose($pipes[2]);
 
         $this->assertSame(0, proc_close($process), $errors);
-        $output = strtr($output, ["\x1b[?2004h\x1b[?u" => '<start>', "\x1b[?2004h" => '<start>', "\x1b[?u" => '', "\x1b[?2004l" => '<stop>', "\x1b[22;0t" => '<save>', "\x1b[23;0t" => '<restore>', "\x1b]0;" => '', "\x07" => '']);
+        // The explicit BiDi mode is set while the terminal runs when the intl extension is available
+        $output = strtr($output, ["\x1b[?2004h\x1b[?u" => '<start>', "\x1b[?2004h" => '<start>', "\x1b[?u" => '', "\x1b[?2004l" => '<stop>', "\x1b[22;0t" => '<save>', "\x1b[23;0t" => '<restore>', "\x1b]0;" => '', "\x07" => '', "\x1b[8l" => '', "\x1b[8h" => '']);
         $this->assertSame($expected, $output);
     }
 

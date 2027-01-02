@@ -221,10 +221,17 @@ final class TextWrapper
         if ($hasSoftHyphen || str_contains($line, "\u{200B}")) {
             $tokens = self::splitAtBreakOpportunities($tokens);
         }
+        // Words joined by no-break spaces too wide for a line, like the words of an inline block or of a nowrap element:
+        // broken at those spaces rather than inside a word
+        if (str_contains($line, "\u{00A0}")) {
+            $tokens = self::splitWideAtNoBreakSpaces($tokens, $width);
+        }
 
         $currentLine = '';
         $currentVisibleLength = 0;
         $afterSoftHyphen = false;
+        // Whether the line ends with no-break spaces that broke a too wide word: dropped at a break like other spaces
+        $endsInBreakSpace = false;
 
         foreach ($tokens as $token) {
             $tokenText = $token['text'];
@@ -239,7 +246,7 @@ final class TextWrapper
                 $lineStart = '';
                 if ($currentVisibleLength > 0) {
                     // Trim before adding the reset, which would keep the trailing spaces from being trimmed
-                    $wrapped[] = self::trimLineEnd($currentLine).$hyphen.$tracker->getLineEndReset();
+                    $wrapped[] = self::trimLineEnd($currentLine, $endsInBreakSpace).$hyphen.$tracker->getLineEndReset();
                     $currentLine = '';
                     $currentVisibleLength = 0;
                 } elseif ($currentLine !== $tracker->getActiveCodes()) {
@@ -257,11 +264,15 @@ final class TextWrapper
                 }
                 $currentLine = $brokenLines[$lastIndex] ?? '';
                 $currentVisibleLength = $broken['last_width'];
+                $endsInBreakSpace = false;
                 continue;
             }
 
             // Check if adding this token, and the hyphen it may need, would exceed width
             $totalNeeded = $currentVisibleLength + $tokenVisibleLength + ($afterSoftHyphen ? 1 : 0);
+            if (($token['break_before'] ?? false) && $currentVisibleLength > 0) {
+                $totalNeeded = $width + 1;
+            }
 
             if ($totalNeeded > $width && $currentVisibleLength > 0) {
                 // The codes of this whitespace can end the style of the previous word, so they end this line
@@ -273,7 +284,7 @@ final class TextWrapper
                 }
 
                 // Trim trailing whitespace, then add the line end reset
-                $lineToWrap = self::trimLineEnd($currentLine).$hyphen.$ending;
+                $lineToWrap = self::trimLineEnd($currentLine, $endsInBreakSpace).$hyphen.$ending;
                 if ('' !== $lineEndReset = $tracker->getLineEndReset()) {
                     $lineToWrap .= $lineEndReset;
                 }
@@ -287,11 +298,19 @@ final class TextWrapper
                     $currentLine = $tracker->getActiveCodes().$tokenText;
                     $currentVisibleLength = $tokenVisibleLength;
                 }
+            } elseif ($isWhitespace && 0 === $currentVisibleLength && $wrapped) {
+                // More whitespace after a break, like a space after the no-break spaces that broke a word: a line does not
+                // start with it either, only its codes are kept, after the active ones when the line has nothing yet
+                if ('' !== $kept = str_replace([' ', "\t", "\u{00A0}"], '', $tokenText)) {
+                    $currentLine .= ('' === $currentLine ? $tracker->getActiveCodes() : '').$kept;
+                }
             } else {
                 // Add to current line
                 $currentLine .= '' === $currentLine ? $tracker->getActiveCodes().$tokenText : $tokenText;
                 $currentVisibleLength += $tokenVisibleLength;
             }
+
+            $endsInBreakSpace = $isWhitespace && \array_key_exists('break_before', $token) && $currentVisibleLength > 0;
 
             if ($token['has_ansi']) {
                 $tracker->processText($tokenText);
@@ -299,20 +318,60 @@ final class TextWrapper
         }
 
         if ('' !== $currentLine) {
-            $wrapped[] = rtrim($currentLine);
+            $wrapped[] = self::trimLineEnd($currentLine, $endsInBreakSpace);
         }
 
         // Trailing whitespace kept before an ANSI reset (e.g. from a highlighted
         // blank line) can push a line past the requested width; clamp each line.
-        return $wrapped ? array_map(static fn (string $line): string => AnsiUtils::truncateToWidth($line, $width, ''), $wrapped) : [''];
+        return $wrapped ? \array_map(static fn (string $line): string => AnsiUtils::truncateToWidth($line, $width, ''), $wrapped) : [''];
     }
 
     /**
-     * Remove the whitespace and the zero-width spaces a line would end with at a break.
+     * Remove the whitespace and the zero-width spaces a line would end with at a break, and its trailing no-break
+     * spaces when they broke a word.
      */
-    private static function trimLineEnd(string $line): string
+    private static function trimLineEnd(string $line, bool $noBreakSpaces = false): string
     {
+        if ($noBreakSpaces) {
+            return preg_replace('/(?:[ \t]|\xE2\x80\x8B|\xC2\xA0)++$/D', '', $line) ?? $line;
+        }
+
         return str_contains($line, "\u{200B}") ? preg_replace('/(?<![ \t])(?<!\xE2\x80\x8B)(?:[ \t]|\xE2\x80\x8B)++$/D', '', $line) ?? $line : rtrim($line);
+    }
+
+    /**
+     * Splits the words wider than a line at their no-break spaces, each run of them a whitespace token.
+     *
+     * @param array<int, array{text: string, width: int, is_whitespace: bool, has_ansi: bool, before_soft_hyphen?: bool}> $tokens
+     *
+     * @return list<array{text: string, width: int, is_whitespace: bool, has_ansi: bool, before_soft_hyphen?: bool, break_before?: bool}>
+     */
+    private static function splitWideAtNoBreakSpaces(array $tokens, int $width): array
+    {
+        $split = [];
+        foreach ($tokens as $token) {
+            if ($token['is_whitespace'] || $token['width'] <= $width || !str_contains($token['text'], "\u{00A0}")) {
+                $split[] = $token;
+                continue;
+            }
+            // On a line of its own, like an inline block too wide for the rest of the line
+            $first = true;
+            foreach (preg_split('/((?:\x{00A0})+)/u', $token['text'], -1, \PREG_SPLIT_DELIM_CAPTURE | \PREG_SPLIT_NO_EMPTY) ?: [$token['text']] as $piece) {
+                $split[] = [
+                    'text' => $piece,
+                    'width' => AnsiUtils::visibleWidth($piece),
+                    'is_whitespace' => '' === str_replace("\u{00A0}", '', $piece),
+                    'has_ansi' => str_contains($piece, "\x1b"),
+                    'break_before' => $first,
+                ];
+                $first = false;
+            }
+            if ($token['before_soft_hyphen'] ?? false) {
+                $split[array_key_last($split)]['before_soft_hyphen'] = true;
+            }
+        }
+
+        return $split;
     }
 
     /**
@@ -520,7 +579,7 @@ final class TextWrapper
             }
         }
 
-        return array_map(static fn (string $piece): array => [
+        return \array_map(static fn (string $piece): array => [
             'text' => $piece,
             'width' => AnsiUtils::visibleWidth($piece),
             'is_whitespace' => false,

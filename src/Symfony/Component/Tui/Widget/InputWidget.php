@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Widget;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Event\CancelEvent;
 use Symfony\Component\Tui\Event\ChangeEvent;
 use Symfony\Component\Tui\Event\SubmitEvent;
@@ -29,7 +30,7 @@ use Symfony\Component\Tui\Widget\Util\StringUtils;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class InputWidget extends AbstractWidget implements FocusableInterface
+class InputWidget extends AbstractWidget implements FocusableInterface, VisualOrderInterface
 {
     use BracketedPasteTrait;
     use FocusableTrait;
@@ -230,7 +231,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
      */
     public function setSuggestions(array $suggestions): static
     {
-        $suggestions = array_map(StringUtils::singleLine(...), array_values($suggestions));
+        $suggestions = \array_map(StringUtils::singleLine(...), array_values($suggestions));
         if ($this->suggestions !== $suggestions) {
             $this->suggestions = $suggestions;
             $this->invalidate();
@@ -559,6 +560,11 @@ class InputWidget extends AbstractWidget implements FocusableInterface
             $textWithCursor = $beforeCursor.$marker.$atCursor.$afterCursor;
         }
 
+        // Keep the prompt outside the value's paragraph; cursor markers move with their character.
+        if (Bidi::isEnabled() && Bidi::hasRightToLeft($value)) {
+            $textWithCursor = Bidi::reorderLine($textWithCursor, Bidi::direction($value) ?? 0);
+        }
+
         // Pad to width
         $visualLength = AnsiUtils::visibleWidth($textWithCursor);
         $padding = str_repeat(' ', max(0, $availableColumns - $visualLength));
@@ -736,7 +742,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
         $this->undoStack[] = $before;
         $this->redoStack = [];
 
-        $bytes = array_sum(array_map(static fn (Line $line) => \strlen($line->getText()), $this->undoStack));
+        $bytes = array_sum(\array_map(static fn (Line $line) => \strlen($line->getText()), $this->undoStack));
         while (\count($this->undoStack) > 100 || ($bytes > self::MAX_UNDO_BYTES && \count($this->undoStack) > 1)) {
             $bytes -= \strlen(array_shift($this->undoStack)->getText());
         }

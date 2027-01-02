@@ -1,0 +1,2940 @@
+{
+  "queries": [
+    "screen",
+    "not print",
+    "print",
+    "not screen",
+    "(min-width: 40ch)",
+    "screen and (width >= 80ch)",
+    "(width > 80ch)",
+    "(min-width: 643px)",
+    "(min-width: 40ch) and (max-width: 90ch)",
+    "not all and (min-width: 40ch)"
+  ],
+  "profiles": [
+    {
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen"
+    },
+    {
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print"
+    }
+  ],
+  "cases": [
+    {
+      "query": "screen",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        8,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        8,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        312,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        312,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        320,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        320,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        632,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        632,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        640,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        640,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        643,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        643,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        648,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        648,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        720,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        720,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        728,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        728,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        960,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        960,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "print",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "type": "screen",
+      "matches": false
+    },
+    {
+      "query": "screen",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": false
+    },
+    {
+      "query": "not print",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": false
+    },
+    {
+      "query": "print",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": true
+    },
+    {
+      "query": "not screen",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": true
+    },
+    {
+      "query": "screen and (width >= 80ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": false
+    },
+    {
+      "query": "(width > 80ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 643px)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": true
+    },
+    {
+      "query": "(min-width: 40ch) and (max-width: 90ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": false
+    },
+    {
+      "query": "not all and (min-width: 40ch)",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "type": "print",
+      "matches": false
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89",
+  "initialFont": {
+    "family": "Times",
+    "size": 16,
+    "zeroWidth": 8
+  }
+}

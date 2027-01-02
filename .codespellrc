@@ -10,4 +10,9 @@
 # "eror" is used in TwigBridge's DebugCommandTest to test alternative suggestions
 # "filetest" is the FileTest class of the HttpFoundation and Validator tests
 # "februar" is the German month name in Form date transformer tests
-ignore-words-list = smove,hastable,signall,caf,ser,atleast,grigorian,truncat,eror,filetest,februar
+# Browser and terminal rendering fixtures record clipped words verbatim.
+# "nd" is an ordinal suffix, "iterm" names a terminal protocol, and "secondy" is a layout coordinate.
+# Recorded text runs are keyed by the clipped text they measure, like "nwo":[28.9,15,4], or listed between the graphemes around them, like ["","Worl","d",30.2].
+# "bu" and "lod" are a class and an id of recorded geometry scenes.
+ignore-words-list = smove,hastable,signall,caf,ser,atleast,grigorian,truncat,eror,filetest,februar,afte,bu,colum,conten,defaul,fo,ine,iterm,lod,ment,nam,nce,nd,ond,ons,ontent,respons,secon,secondy,seve,sive,siz,stati,te,thi,thre,ue,vie,whe,wser
+ignore-regex = "[^"]{1,256}":\[\[?-?[0-9.]+,|^ *\[("[^"]*",){3}-?[0-9.]+\],?$

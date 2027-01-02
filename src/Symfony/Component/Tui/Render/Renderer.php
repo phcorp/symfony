@@ -12,6 +12,7 @@
 namespace Symfony\Component\Tui\Render;
 
 use Symfony\Component\Tui\Ansi\AnsiUtils;
+use Symfony\Component\Tui\Ansi\Bidi;
 use Symfony\Component\Tui\Exception\RenderException;
 use Symfony\Component\Tui\Style\Align;
 use Symfony\Component\Tui\Style\DefaultStyleSheet;
@@ -23,6 +24,7 @@ use Symfony\Component\Tui\Widget\ContainerWidget;
 use Symfony\Component\Tui\Widget\Figlet\FontRegistry;
 use Symfony\Component\Tui\Widget\ParentInterface;
 use Symfony\Component\Tui\Widget\VerticallyExpandableInterface;
+use Symfony\Component\Tui\Widget\VisualOrderInterface;
 
 /**
  * Renders the widget tree with style resolution, layout, and chrome.
@@ -38,11 +40,9 @@ use Symfony\Component\Tui\Widget\VerticallyExpandableInterface;
  *
  * @experimental
  *
- * @internal
- *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-final class Renderer implements WidgetRendererInterface
+final class Renderer implements WidgetRendererInterface, RendererInterface
 {
     private StyleSheet $styleSheet;
     private FontRegistry $fontRegistry;
@@ -67,6 +67,15 @@ final class Renderer implements WidgetRendererInterface
 
     /** Current terminal columns, set during render() for breakpoint resolution */
     private ?int $currentColumns = null;
+    /** Whether the lines of widgets are drawn in visual order, decided once during a frame, null outside of one (see Bidi::isEnabled()) */
+    private ?bool $visualOrder = null;
+    /**
+     * The lines of the widgets rendered by the widget rendering, already in visual order: not reordered again with its
+     * own; null when no widget whose lines are reordered is rendering.
+     *
+     * @var list<LineBufferInterface>|null
+     */
+    private ?array $childLines = null;
 
     /**
      * Resolved styles for the current frame, keyed on the widget's render
@@ -98,7 +107,7 @@ final class Renderer implements WidgetRendererInterface
         $this->committedRegions = $committedRegions;
         $this->positionTracker = new PositionTracker($committedRegions);
         $this->layoutEngine = new LayoutEngine($this, $this->positionTracker, $this->fontRegistry);
-        $this->chromeApplier = new ChromeApplier($this);
+        $this->chromeApplier = new ChromeApplier($this->resolveStyle(...));
         $this->outerColors = new \WeakMap();
 
         if (null !== $styleSheet) {
@@ -113,16 +122,24 @@ final class Renderer implements WidgetRendererInterface
         }
     }
 
+    public function resolveElement(AbstractWidget $widget, string $element): Style
+    {
+        return $this->styleSheet->resolveElement($widget, $element);
+    }
+
     /**
      * Add a stylesheet.
      */
     public function addStyleSheet(StyleSheet $styleSheet): void
     {
         $this->styleSheet->merge($styleSheet);
+        $this->styleCache = new \WeakMap();
     }
 
     /**
      * Get the stylesheet.
+     *
+     * @internal
      */
     public function getStyleSheet(): StyleSheet
     {
@@ -155,6 +172,7 @@ final class Renderer implements WidgetRendererInterface
         $context = new RenderContext($columns, $rows, null, $this->fontRegistry, fillRows: true);
         $this->currentColumns = $columns;
         $this->styleCache = new \WeakMap();
+        $this->visualOrder = Bidi::isEnabled();
         $this->positionTracker->reset();
 
         $this->tracksComposites = true;
@@ -162,6 +180,7 @@ final class Renderer implements WidgetRendererInterface
             $result = $this->renderWidgetLines($root, $context);
         } finally {
             $this->tracksComposites = false;
+            $this->visualOrder = null;
         }
 
         $this->positionTracker->setWidgetRect($root, new WidgetRect(0, 0, $columns, \count($result)));
@@ -191,6 +210,17 @@ final class Renderer implements WidgetRendererInterface
 
     public function renderWidgetLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
     {
+        $lines = $this->renderLines($widget, $context);
+        // Lines asked for by a widget while it renders: not reordered again with its own lines
+        if (null !== $this->childLines) {
+            $this->childLines[] = $lines;
+        }
+
+        return $lines;
+    }
+
+    private function renderLines(AbstractWidget $widget, RenderContext $context): LineBufferInterface
+    {
         $this->syncWidget($widget);
 
         $cacheColumns = $context->getColumns();
@@ -205,7 +235,9 @@ final class Renderer implements WidgetRendererInterface
 
         if ($resolvedStyle->getHidden()) {
             $lines = new ArrayLineBuffer([]);
-            $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            if ($revision === $widget->getRenderRevision() - $this->syncRevisions) {
+                $widget->setRenderCache($lines, $cacheColumns, $cacheRows);
+            }
             if ($this->committedRegions) {
                 $this->regionCache[$widget] = [\WeakReference::create($lines), 0, []];
             }
@@ -228,8 +260,22 @@ final class Renderer implements WidgetRendererInterface
             $lines = $this->renderContainer($widget, $styledContext, $resolvedStyle);
         } else {
             $innerContext = $this->chromeApplier->computeInnerContext($styledContext, $resolvedStyle);
-            $lines = new ArrayLineBuffer(array_values($widget instanceof ParentInterface && $this->tracksComposites ? $this->renderComposite($widget, $innerContext, $context->getColumns(), $resolvedStyle) : $widget->render($innerContext)));
-            $lines = $this->chromeApplier->apply($lines, $context->getColumns(), $resolvedStyle, $widget);
+            // The terminal is told not to reorder bidirectional text (see Terminal): drawn here in visual order, as
+            // left-to-right paragraphs like the terminals that reorder by default, unless the widget does it itself
+            $visualOrder = !$widget instanceof VisualOrderInterface && ($this->visualOrder ?? Bidi::isEnabled());
+            $outerChildLines = $this->childLines;
+            $this->childLines = $visualOrder ? [] : null;
+            try {
+                $rendered = array_values($widget instanceof ParentInterface && $this->tracksComposites ? $this->renderComposite($widget, $innerContext, $context->getColumns(), $resolvedStyle) : $widget->render($innerContext));
+                $childLines = $this->childLines;
+            } finally {
+                $this->childLines = $outerChildLines;
+            }
+            // One look at all the lines: most hold nothing to reorder
+            if ($visualOrder && Bidi::mayNeedReordering(implode('', $rendered))) {
+                $rendered = $this->reorderOwnLines($rendered, $childLines ?? []);
+            }
+            $lines = $this->chromeApplier->apply(new ArrayLineBuffer($rendered), $context->getColumns(), $resolvedStyle, $widget);
         }
 
         // Reflection once per class: the hook costs nothing to widgets that
@@ -307,6 +353,9 @@ final class Renderer implements WidgetRendererInterface
         return $style;
     }
 
+    /**
+     * @internal
+     */
     public function measureIntrinsicWidth(AbstractWidget $widget, int $maxColumns, int $rows): int
     {
         $resolvedStyle = $this->resolveStyle($widget);
@@ -427,7 +476,7 @@ final class Renderer implements WidgetRendererInterface
      */
     private function renderComposite(AbstractWidget&ParentInterface $widget, RenderContext $innerContext, int $columns, Style $resolvedStyle): array
     {
-        $previousRects = array_map($this->positionTracker->getWidgetRect(...), $children = $widget->all());
+        $previousRects = \array_map($this->positionTracker->getWidgetRect(...), $children = $widget->all());
 
         // While a layout measures the widget, the positions start at the origin: they are moved once it has its place
         [$row, $column] = $this->positionTracker->isActive() ? $this->positionTracker->currentOffset() : [0, 0];
@@ -633,5 +682,58 @@ final class Renderer implements WidgetRendererInterface
         }
 
         return $count;
+    }
+
+    /**
+     * The lines of a widget in visual order, but for those of the widgets it rendered, which already are: a line is
+     * left as is when it is one of them, as many times as they were returned, or when it holds some of them, like
+     * indented or within a border, and nothing else to reorder.
+     *
+     * @param string[]                  $lines
+     * @param list<LineBufferInterface> $childLines
+     *
+     * @return string[]
+     */
+    private function reorderOwnLines(array $lines, array $childLines): array
+    {
+        // The lines that reordering again would change, and how many times they were returned
+        $children = [];
+        foreach ($childLines as $buffer) {
+            foreach ($buffer as $line) {
+                if (Bidi::needsReordering($line, 0)) {
+                    $children[$line] = ($children[$line] ?? 0) + 1;
+                }
+            }
+        }
+        $own = [];
+        foreach ($lines as $i => $line) {
+            if (!Bidi::needsReordering($line, 0)) {
+                continue;
+            }
+            if (0 < ($children[$line] ?? 0)) {
+                --$children[$line];
+            } else {
+                $own[$i] = $line;
+            }
+        }
+        // Those not found as they were returned, drawn inside lines of the widget: a line holds them when nothing else
+        // in it needs reordering, the longest looked for first so that the text of a shorter one in them is not
+        $children = \array_map(static fn (int|string $child): string => rtrim((string) $child), array_keys(array_filter($children)));
+        if (1 < \count($children)) {
+            usort($children, static fn (string $a, string $b): int => \strlen($b) <=> \strlen($a));
+        }
+        foreach ($own as $i => $line) {
+            $rest = $line;
+            foreach ($children as $child) {
+                if (str_contains($rest, $child)) {
+                    $rest = str_replace($child, '', $rest);
+                }
+            }
+            if ($rest === $line || Bidi::needsReordering($rest, 0)) {
+                $lines[$i] = Bidi::reorderLine($line, 0);
+            }
+        }
+
+        return $lines;
     }
 }

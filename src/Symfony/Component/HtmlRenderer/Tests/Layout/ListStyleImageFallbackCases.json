@@ -1,0 +1,341 @@
+{
+  "cases": [
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        390,
+        844,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        768,
+        1024,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        768,
+        1024,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "missing",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:url(data:image/png;base64,AA==)}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "mode": "none",
+      "html": "<style>html,body{margin:0}body{font:16px/16px monospace;width:200px}ul{margin:0;padding:0 0 0 40px}li{list-style-type:square;list-style-image:none}</style><ul><li id=\"item\">missing</li></ul>",
+      "viewport": [
+        1440,
+        900,
+        2
+      ],
+      "item": [
+        40,
+        0,
+        160,
+        16
+      ],
+      "text": [
+        40,
+        -2,
+        19.265625,
+        19
+      ],
+      "advance": 9.6328125,
+      "marker": [
+        22,
+        0,
+        7,
+        16
+      ]
+    }
+  ],
+  "chrome": "Chrome/158.0.8127.89"
+}
