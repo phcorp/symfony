@@ -49,7 +49,7 @@ class SettingsListTest extends TestCase
         $lines = $widget->render(new RenderContext($columns, 24));
 
         // Without the setting above, and the other setting and the hint below
-        $this->assertSame($expected, array_map(AnsiUtils::stripAnsiCodes(...), \array_slice($lines, 1, -2)));
+        $this->assertSame($expected, \array_map(AnsiUtils::stripAnsiCodes(...), \array_slice($lines, 1, -2)));
         foreach ($lines as $line) {
             $this->assertLessThanOrEqual($columns, AnsiUtils::visibleWidth($line));
         }
@@ -388,7 +388,7 @@ class SettingsListTest extends TestCase
             new SettingItem('a', "one\r\ntwo", "three\nfour"),
             new SettingItem('b', "five\nsix", 'seven'),
         ]);
-        $lines = array_map(AnsiUtils::stripAnsiCodes(...), $widget->render(new RenderContext(30, 24)));
+        $lines = \array_map(AnsiUtils::stripAnsiCodes(...), $widget->render(new RenderContext(30, 24)));
 
         $this->assertCount(3, $lines);
         $this->assertSame('→ one two         three four', $lines[0]);
@@ -477,5 +477,13 @@ class SettingsListTest extends TestCase
         $widget->handleInput($key);
 
         return $widget->getValue('theme');
+    }
+
+    public function testGetItems()
+    {
+        $items = [new SettingItem('theme', 'Theme', 'dark', null, ['light', 'dark'])];
+        $list = new SettingsListWidget($items);
+
+        $this->assertSame($items, $list->getItems());
     }
 }

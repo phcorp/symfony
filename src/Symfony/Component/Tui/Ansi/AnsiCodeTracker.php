@@ -172,6 +172,66 @@ final class AnsiCodeTracker
             || null !== $this->link;
     }
 
+    public function isBold(): bool
+    {
+        return $this->bold;
+    }
+
+    public function isDim(): bool
+    {
+        return $this->dim;
+    }
+
+    public function isItalic(): bool
+    {
+        return $this->italic;
+    }
+
+    /**
+     * Whether the text is underlined, by a plain, double or styled (like curly) underline.
+     */
+    public function isUnderline(): bool
+    {
+        return $this->underline || $this->doubleUnderline;
+    }
+
+    public function isStrikethrough(): bool
+    {
+        return $this->strikethrough;
+    }
+
+    /**
+     * The foreground color set, as its SGR parameters, like 36, 38;2;255;0;0 or 38:2::255:0:0; null for the default one.
+     */
+    public function getForeground(): ?string
+    {
+        return $this->fgColor;
+    }
+
+    /**
+     * The background color set, as its SGR parameters, like 44, 48;2;0;0;255 or 48:2::0:0:255; null for the default one.
+     */
+    public function getBackground(): ?string
+    {
+        return $this->bgColor;
+    }
+
+    /**
+     * Whether the colors are swapped, like SGR 7: the glyphs drawn in the background color.
+     */
+    public function isInverse(): bool
+    {
+        return $this->inverse;
+    }
+
+    /**
+     * Whether the characters drawn now are hidden, like SGR 8: drawn as spaces.
+     */
+    public function isHidden(): bool
+    {
+        return $this->hidden;
+    }
+
     /**
      * Whether the cells drawn now are painted even when they are spaces: a background, reverse video, or a line drawn
      * across them, like an underline, a line through or an overline.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>Native HTML</title>
+<style>
+  :root { color-scheme: light dark }
+  body { font: 15px/1.5 system-ui; margin: 24px }
+  h1 { font-size: 26px; margin: 0 0 4px }
+  .lead { margin: 0 0 20px; opacity: .7 }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px }
+  .card { padding: 14px 16px; border: 1px solid #8884; border-radius: 12px; box-shadow: 0 4px 14px #0002 }
+  .card b { display: block; font-size: 22px }
+  .card:nth-child(2) { background: linear-gradient(135deg, #6d28d9, #db2777); color: white }
+  .card:nth-child(3) { border: 2px dashed #d97706 }
+  .card:hover { border-color: #2563eb }
+  form { display: grid; grid-template-columns: max-content 1fr; gap: 10px 14px; align-items: center }
+  form > label, form > span { display: block }
+  form input:not([type=checkbox], [type=radio]), form select, form textarea { width: 260px; box-sizing: border-box }
+  .bar { height: 10px; border-radius: 5px; background: repeating-linear-gradient(45deg, #2563eb 0 8px, #60a5fa 8px 16px) }
+  .styled { border: 0; border-radius: 8px; padding: 7px 16px; background: #2563eb; color: white }
+  .styled:hover { background: #1d4ed8 }
+  .spin { width: 14px; height: 14px; border: 3px solid #8885; border-top-color: #2563eb; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .log { height: 54px; overflow: auto; border: 1px solid #8884; border-radius: 8px; padding: 6px 10px; margin: 16px 0 }
+  table { border-collapse: collapse } td, th { border: 1px solid #8888; padding: 3px 10px }
+  dialog { border: 1px solid #8888; border-radius: 12px; padding: 18px; box-shadow: 0 10px 40px #0006 }
+</style>
+<h1>Native HTML</h1>
+<p class="lead">Laid out by PHP, drawn by the window: <a href="https://symfony.com/">a link</a>, <em>emphasis</em>, <code>code</code>, <s>old</s>, H<sub>2</sub>O.</p>
+<div class="cards">
+  <div class="card">Visitors <b>12,480</b> this week</div>
+  <div class="card">Revenue <b>€ 3,204</b> this month</div>
+  <div class="card">Errors <b>0.02 %</b> <span class="spin"></span> live</div>
+</div>
+<div class="bar"></div><br>
+<form action="/save" method="post">
+  <label for="name">Name</label> <input id="name" name="name" placeholder="Your name" value="Ada">
+  <label for="secret">Password</label> <input id="secret" name="secret" type="password" maxlength="12" value="secret">
+  <label for="count">Count</label> <input id="count" name="count" type="number" min="0" max="10" step="0.5" value="1">
+  <label for="level">Level</label> <input id="level" name="level" type="range" step="5">
+  <label for="fruit">Fruit</label> <select id="fruit" name="fruit"><option>Apple<option selected>Pear</select>
+  <label for="colors">Colors</label> <select id="colors" name="colors[]" multiple size="3"><option selected>Red<option>Green<option selected>Blue</select>
+  <span>News</span> <span><label><input name="news" type="checkbox" checked> by mail</label> <label><input name="often" type="radio" value="d" checked> daily</label> <label><input name="often" type="radio" value="w"> weekly</label></span>
+  <label for="notes">Notes</label> <textarea id="notes" name="notes" rows="2">Some notes</textarea>
+  <span></span> <span><button>Save</button> <button type="button" class="styled" id="open">Open a dialog</button></span>
+</form>
+<div class="log" id="log"><div>What you do is listed here; it scrolls.</div></div>
+<table><tr><th>Host<th>Text<th>Graphics<tr><td>macOS<td>CoreText<td>CoreGraphics<tr><td>Linux<td>Pango<td>cairo</table>
+<dialog id="dialog"><p>A dialog over the form.</p><form method="dialog"><label for="inside">Value</label> <input id="inside" name="inside" value="In the dialog"><span></span><button>Close</button></form></dialog>
+</html>
